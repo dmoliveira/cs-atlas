@@ -1,0 +1,342 @@
+{
+  "instructions": {
+    "ask": "Which value identifies the next instruction to fetch in this machine?",
+    "choices": ["The accumulator", "The last data value stored", "The program counter"],
+    "correct": 2,
+    "explain": "The program counter names a location in the instruction stream. The accumulator carries a data value and can change without redirecting control flow.",
+    "walkthrough": "Assume an unconditional branch at 52 with an accumulator of 9. Before the branch, PC = 52 and ACC = 9. After it, PC = 40 and ACC = 9. The next fetch reads 40. Without the branch it would have read 56."
+  },
+  "signed": {
+    "ask": "Which four-bit addition overflows the signed range even though it fits in four unsigned bits?",
+    "choices": ["0001 + 0010", "0111 + 0001", "1111 + 0001"],
+    "correct": 1,
+    "explain": "Seven plus one needs a positive eight, beyond the signed maximum of seven. The last pair represents −1 plus 1 when signed. That one has an unsigned carry but a valid signed zero.",
+    "walkthrough": "The patterns are 1111 for −1, 0000 for 0 and 0001 for 1. Incrementing 0111 produces 1000. Its leading position weighs −8, so interpreting the result as signed gives −8. The mathematical result +8 is outside the four-bit signed range."
+  },
+  "cache-lines": {
+    "ask": "A cold cache with 4-byte blocks reads addresses 4 then 7 with no intervening access. Why is the second read a hit?",
+    "choices": [
+      "The second address is a multiple of four.",
+      "Both addresses lie in block 1.",
+      "Any two reads produce one hit."
+    ],
+    "correct": 1,
+    "explain": "The aligned block starting at byte 4 ends at byte 7. The first miss fetches all its bytes. Byte 8 would begin a different block.",
+    "walkthrough": "With four slots, blocks 0, 4, 8 and 12 all map to slot 0. Use a stride of 16 bytes. Twelve such reads all miss. Twelve sequential reads starting at 0 touch just three blocks, giving three misses and nine hits."
+  },
+  "pipelines": {
+    "ask": "A balanced pipeline gains stages at the same clock period. Which quantity grows even if it still completes one instruction per cycle once full?",
+    "choices": [
+      "The ideal gap between completed results",
+      "The number of input instructions",
+      "The time to the first result"
+    ],
+    "correct": 2,
+    "explain": "A result must cross every stage. The filled pipeline can overlap that travel with many other instructions, leaving the ideal completion interval unchanged.",
+    "walkthrough": "For five stages and four independent instructions, ideal completions occur in cycles 5, 6, 7, 8. Freeze the entire pipeline for cycles 3 and 4. Completions shift to 7, 8, 9, 10. First-result latency is seven cycles. Average throughput over the whole run is 4 ÷ 10 per cycle."
+  },
+  "branches-cpu": {
+    "ask": "For a branch measured from the next instruction, what does a displacement of zero mean?",
+    "choices": [
+      "Continue at the next instruction.",
+      "Execute the same branch forever.",
+      "Jump to address zero."
+    ],
+    "correct": 0,
+    "explain": "A relative displacement is added to its base. Zero leaves the already advanced address in place. A displacement of −1 instruction would return to the branch itself.",
+    "walkthrough": "Put DEC R at 40, CMP R, 0 at 44 and branch-if-positive at 48. Its displacement is (40 − 52) ÷ 4 = −3. With R starting at 2, the first decrement leaves 1 and jumps back. The second leaves 0 and execution continues at 52."
+  },
+  "cycles": {
+    "ask": "An optimization halves executed instructions but doubles average cycles per instruction at a fixed clock rate. How does run time change?",
+    "choices": ["It halves.", "It stays the same.", "It doubles."],
+    "correct": 1,
+    "explain": "Executed instructions times average cycles per instruction sets the cycle count. The two changes cancel before the clock rate enters the calculation.",
+    "walkthrough": "Machine A executes 6 million instructions at 2 cycles each and 3 GHz, taking 4 ms. B runs 4 million instructions at 2 GHz. In 4 ms B has 8 million cycles available. It ties A at an average of two cycles per instruction."
+  },
+  "bytes": {
+    "ask": "Which quantity should a sender use for the length field of a UTF-8 byte record?",
+    "choices": ["The encoded byte count", "The number of visible letters", "The number of words"],
+    "correct": 0,
+    "explain": "A decoder advances its cursor over bytes. A single visible symbol can use several bytes, and it can even have multiple equivalent representations.",
+    "walkthrough": "new TextEncoder().encode(\"é\").length gives 2 for the precomposed character. The sequence U+0065 followed by U+0301 takes one plus two bytes, so its length is 3. They can look alike on screen while their stored bytes differ."
+  },
+  "endian": {
+    "ask": "Which unsigned two-byte pattern has the same value in either byte order?",
+    "choices": ["[0, 7]", "[7, 0]", "[7, 7]"],
+    "correct": 2,
+    "explain": "Swapping equal bytes leaves the pattern unchanged. Swapping zero with seven moves the seven between weights 1 and 256.",
+    "walkthrough": "For a valid integer n, return [n % 256, Math.floor(n / 256)]. To decode [lo, hi], return lo + 256 * hi. Check 0 ↔ [0, 0], 255 ↔ [255, 0], 256 ↔ [0, 1] and 65535 ↔ [255, 255]. Loop over the range and check decode(encode(n)) equals n."
+  },
+  "lifetime": {
+    "ask": "Two names refer to one array. Which action is visible through both names?",
+    "choices": [
+      "Assigning a new array to one name",
+      "Letting one local name go out of scope",
+      "Changing one element of that array"
+    ],
+    "correct": 2,
+    "explain": "Both names lead to the same storage, so a mutation is shared. Rebinding one name does not replace the reference held by the other.",
+    "walkthrough": "Let a = [2, 4], b = a and c = a.slice(). After setting b[0] = 9, both a and b read [9, 4] while c reads [2, 4]. For nested arrays a shallow copy still shares the nested values."
+  },
+  "streams": {
+    "ask": "A read ends halfway through a record. What should a decoder do if more bytes may arrive?",
+    "choices": [
+      "Retain the partial suffix for the next read.",
+      "Insert zeros to complete the record.",
+      "Treat the read boundary as the record end."
+    ],
+    "correct": 0,
+    "explain": "The stream’s chunk size says nothing about logical record size. Only the record format or a definitive end-of-stream signal can justify finishing the parse.",
+    "walkthrough": "Split ABCDEF after positions 1, 2, 3, 4 or 5. The retained suffix after the first read is A, AB, empty, D or DE respectively. After both reads the decoder should have emitted ABC and DEF exactly once with no bytes left over."
+  },
+  "alignment": {
+    "ask": "Why can a record contain padding after its final field?",
+    "choices": [
+      "So its field values can all become positive.",
+      "So the next record in an array starts suitably aligned.",
+      "So byte order can change between records."
+    ],
+    "correct": 1,
+    "explain": "Array elements use the record size as a stride. If the stride violates the record alignment, later records can begin at invalid offsets.",
+    "walkthrough": "Specify one byte for the flag, four little-endian bytes for the count and one byte for the tag. That is six bytes on disk. A raw structure dump might include gaps, different field offsets or a different byte order. Serialize each field deliberately."
+  },
+  "ownership": {
+    "ask": "A function opens a resource, then decoding may fail. Which arrangement covers both normal and early exits?",
+    "choices": [
+      "Close only after reporting a valid result.",
+      "Open a second copy when decoding fails.",
+      "Release the acquired resource in a cleanup block."
+    ],
+    "correct": 2,
+    "explain": "A cleanup block around the use of a successfully acquired resource runs on both paths. A second copy creates a second obligation without satisfying the first.",
+    "walkthrough": "After open, the reader owns the file. After allocation it owns both file and buffer. On a decode error, release the buffer and close the file in reverse acquisition order. If allocation failed, only the file needs cleanup. Never close a handle that was not acquired."
+  },
+  "scheduling": {
+    "ask": "Under round robin, what usually happens to an unfinished job when its time slice expires?",
+    "choices": [
+      "It loses its earlier work.",
+      "It returns to the end of the ready queue.",
+      "It keeps the processor until completion."
+    ],
+    "correct": 1,
+    "explain": "The scheduler preserves the task’s execution state and rotates it behind other ready work. A blocked job would instead wait for its event.",
+    "walkthrough": "Using A = 5 and B = 2 with A first, quantum one produces A B A B A A A. First responses are 0 and 1, completions 7 and 4. Running to completion gives first responses 0 and 5, completions 5 and 7. Both schedules end at 7 with free switches."
+  },
+  "virtual": {
+    "ask": "A virtual page moves to a different physical frame of the same size. What stays the same for each address?",
+    "choices": [
+      "Its offset within the page",
+      "Its complete physical address",
+      "The physical frame number"
+    ],
+    "correct": 0,
+    "explain": "Changing the frame substitutes a new base address for all bytes in the page. Each byte retains its distance from the base.",
+    "walkthrough": "Use 128-byte pages. Map virtual pages 0 and 1 to frames 10 and 2. Virtual address 127 becomes 10 × 128 + 127 = 1407. Virtual address 128 becomes 2 × 128 + 0 = 256. Consecutive virtual bytes need not be consecutive physically."
+  },
+  "replacement": {
+    "ask": "A page already in memory is read again. Which replacement policy changes its recency ordering on this hit?",
+    "choices": ["Least recently used", "First in first out", "Neither policy ever records hits"],
+    "correct": 0,
+    "explain": "A hit makes the page the most recently used page under LRU. FIFO retains the original arrival order even if the page is used frequently.",
+    "walkthrough": "On A, B, A, C, B, FIFO evicts A to admit C because A arrived first. The final B hits, giving three misses. LRU refreshes A on the third request and evicts B instead. Its last B misses, bringing the count to four."
+  },
+  "storage": {
+    "ask": "A file grows from 4095 to 4096 bytes in a system with 4096-byte blocks. How many extra data blocks are needed in the simple model?",
+    "choices": ["One", "Zero", "Two"],
+    "correct": 1,
+    "explain": "The added byte fits the existing block exactly. A further byte would cross the boundary and require another block.",
+    "walkthrough": "Assume 1024-byte blocks, no inline storage, no compression, no sharing and ignore metadata. A thousand one-byte files need 1000 blocks, or 1,024,000 bytes. A single 1000-byte file needs one 1024-byte block. Counting metadata separately would usually widen the gap."
+  },
+  "processes": {
+    "ask": "Two independent processes both have a variable at virtual address 100. What can you infer about the physical bytes?",
+    "choices": [
+      "Both names necessarily point to the same physical location.",
+      "The second process must have overwritten the first.",
+      "The mappings must be checked to know whether they share bytes."
+    ],
+    "correct": 2,
+    "explain": "An address needs its address-space context. Independent mappings can refer to different frames or to an explicitly shared frame.",
+    "walkthrough": "Draw producer memory → pipe managed by the operating system → consumer memory. The producer writes a record and the consumer reads a copy into its own buffer. Modifying that buffer later does not rewrite the producer’s original array."
+  },
+  "io-wait": {
+    "ask": "A task cannot run until a device finishes. What makes processor work during that wait useful?",
+    "choices": [
+      "An independent task is ready to run.",
+      "The waiting task repeats the same status check.",
+      "The device and processor both need the same unshared resource."
+    ],
+    "correct": 0,
+    "explain": "Independent work can use the otherwise idle processor. Polling may consume cycles without completing a second job.",
+    "walkthrough": "A runs from 0 to 2 and waits until 7. B runs from 2 to 7, using five of its seven milliseconds. A preempts B and finishes at 8. B resumes and finishes at 10. Compared with the nonpreemptive schedule A finishes two milliseconds earlier, B one later, and total elapsed time stays 10."
+  },
+  "delay": {
+    "ask": "On a fixed idle link a message doubles in size. Which part of the end-to-end delay doubles in this model?",
+    "choices": ["The transmission time", "The propagation time", "Both delay components"],
+    "correct": 0,
+    "explain": "Putting twice as many bits onto a constant-rate link takes twice as long. The distance the signal travels stays the same.",
+    "walkthrough": "Choose 5 ms of propagation. At 4 Mbps a 1000-byte payload adds 2 ms and 2000 bytes adds 4 ms. At 8 Mbps those contributions are 1 and 2 ms. Both lines meet the vertical axis at 5 ms, the delay a signal experiences before any size-dependent cost."
+  },
+  "paths": {
+    "ask": "Which change invalidates the guarantee that ordinary breadth-first search finds the fastest route?",
+    "choices": [
+      "Vertices have names instead of numbers.",
+      "Links can have different travel times.",
+      "Two routes contain the same number of hops."
+    ],
+    "correct": 1,
+    "explain": "Breadth-first layers count edges. A single expensive edge may cost more than several inexpensive ones. Use accumulated costs when comparing paths with different travel times.",
+    "walkthrough": "Connect A directly to C at cost 20, and add A–B and B–C at cost 3 each. A queue by hops finds the direct edge first. Choosing the smallest tentative cost visits B at 3 and improves C to 6 before committing to it."
+  },
+  "sequence": {
+    "ask": "Bytes 0–4 have been delivered and bytes 8–10 have arrived. The receiver then gets another copy of 8–10. What is still needed first?",
+    "choices": ["Byte 5", "Byte 8", "Byte 11"],
+    "correct": 0,
+    "explain": "A duplicate does not close a gap. The cumulative acknowledgment points to the first missing position in the contiguous prefix.",
+    "walkthrough": "Deliver chunks 9 through 1 into a set while expecting 0. Peak out-of-order storage is nine chunks if 0 is immediately delivered on arrival. Then drain 1 through 9. A design that enqueues 0 before draining can momentarily store ten, so specify the measurement point."
+  },
+  "windows": {
+    "ask": "A sender has room for only one packet in flight. What change lets it make better use of a long idle path when acknowledgments are slow?",
+    "choices": [
+      "Wait longer after each acknowledgment.",
+      "Send a shorter message using the same stop-and-wait rule.",
+      "Permit several outstanding packets."
+    ],
+    "correct": 2,
+    "explain": "The window controls how much work may proceed before a reply. A larger window can overlap transmission and acknowledgment delay until the link itself is busy.",
+    "walkthrough": "With negligible serialization and one acknowledgment cycle per round trip, a one-packet window can retire 3 packets in 3 rounds. A four-packet window can retire 12. A path delivering at most 2 packets per round limits the second case to 6 in the steady-state model."
+  },
+  "framing": {
+    "ask": "The payload limit is 1000 bytes. Increasing a message from 2000 to 2001 bytes changes which overhead?",
+    "choices": [
+      "It makes each existing header twice as large.",
+      "It adds no header because the last byte is small.",
+      "It requires one more packet header."
+    ],
+    "correct": 2,
+    "explain": "The payload limit is a hard per-packet maximum. One extra byte above an exact multiple creates a partial packet with its own full header.",
+    "walkthrough": "At a 500-byte limit, 3001 data bytes need seven headers and one repeated 520-byte packet. Total traffic is 3001 + 140 + 520 = 3661 bytes. At 1000 it is 3001 + 80 + 1020 = 4101. Smaller packets win here because the repeated first payload is shorter."
+  },
+  "queues-network": {
+    "ask": "Arrivals continuously exceed departures at the bottleneck. What does a larger finite buffer change?",
+    "choices": [
+      "It delays the first overflow.",
+      "It permanently fixes the service rate mismatch.",
+      "It makes propagation instantaneous."
+    ],
+    "correct": 0,
+    "explain": "The growth rate of the backlog depends on the excess input rate. More space buys time, but cannot absorb positive growth forever.",
+    "walkthrough": "The first packet enters service, the second and third fill the waiting slots. With no space left the fourth and fifth must be dropped or refused under a reject-new policy. At time 3 the first packet finishes and the next can start."
+  },
+  "keys": {
+    "ask": "Which key allows many students per course and many courses per student while blocking duplicate enrollments in the same course offering?",
+    "choices": ["Only student_id", "The pair (student_id, offering_id)", "Only offering_id"],
+    "correct": 1,
+    "explain": "Each individual identifier may repeat. Requiring the pair to be unique expresses the exact rule.",
+    "walkthrough": "Use Students(student_id, name), Offerings(offering_id, title) and Enrollments(student_id, offering_id). Both columns of the last table reference their parent tables and together form its primary key. Use distinct offering IDs if the same course runs again."
+  },
+  "joins": {
+    "ask": "Which count gives zero for a reader with no loans after a left join from readers?",
+    "choices": ["COUNT(*)", "COUNT(readers.id)", "COUNT(loans.id) with non-null loan IDs"],
+    "correct": 2,
+    "explain": "The unmatched reader contributes one joined row whose loan columns are null. A count of the loan ID ignores that null while a count of all rows includes it.",
+    "walkthrough": "Try SELECT r.id, COUNT(l.id) FROM readers r LEFT JOIN loans l ON r.id = l.reader_id GROUP BY r.id. Change LEFT JOIN to INNER JOIN. For readers A, B, C with 2, 0, 1 loans, B appears only with the left join. COUNT(*) there would mistakenly give B one."
+  },
+  "indexes": {
+    "ask": "A query returns nearly every row of a table. Why might a sequential scan be cheaper than following an index?",
+    "choices": [
+      "Indexes cannot support range conditions.",
+      "Many scattered row reads may outweigh the index benefit.",
+      "A sequential scan always reads zero pages."
+    ],
+    "correct": 1,
+    "explain": "An index can identify rows cheaply, but retrieving their data may cause repeated visits to many pages. Whether a scan wins depends on layout, coverage and caching.",
+    "walkthrough": "Suppose the root is cached, one leaf locates each row and the data needs one more page. A lookup costs two reads. If 100 data pages hold most requested rows, a full scan costs roughly 100 reads, whereas separate lookups can revisit pages and add index reads. Count cache hits explicitly."
+  },
+  "transactions": {
+    "ask": "A reader should never observe the debit without the matching credit. Which design best expresses this invariant?",
+    "choices": [
+      "Commit both writes together and use isolation that hides partial changes.",
+      "Commit the debit, then start a new transaction for the credit.",
+      "Run the two writes in different sessions at the same time."
+    ],
+    "correct": 0,
+    "explain": "An atomic transaction can roll back either failure. Hiding uncommitted writes from readers prevents partial observations during execution.",
+    "walkthrough": "Stock starts at 10. Two clients read 10, compute 9 and both save 9. One sale disappears. Use UPDATE stock SET units = units - 1 WHERE id = 7 AND units > 0 within the transaction. Check the affected row count before recording the sale."
+  },
+  "normalization": {
+    "ask": "When is keeping an email address on a receipt justified even if the reader has a current email field?",
+    "choices": [
+      "The receipt must preserve the address used on the purchase date.",
+      "The table designer wants two editable copies of current email.",
+      "A reader might have multiple transactions this year."
+    ],
+    "correct": 0,
+    "explain": "Historical address and current address answer different questions. Keeping a snapshot is appropriate when later changes must leave the original receipt intact.",
+    "walkthrough": "For one lecturer per offering, keep Lecturer(id, office), Offering(id, course, lecturer_id) and Enrollment(student_id, offering_id). If team teaching is allowed, move the assignment to Teaching(offering_id, lecturer_id). A lecturer’s office still appears only once."
+  },
+  "grouping": {
+    "ask": "Which clause selects only groups with at least three rows after grouping?",
+    "choices": ["WHERE COUNT(*) >= 3", "HAVING COUNT(*) >= 3", "ORDER BY COUNT(*)"],
+    "correct": 1,
+    "explain": "A WHERE predicate filters input rows before grouping. HAVING can use the aggregate of each finished group. Sorting alone discards no groups.",
+    "walkthrough": "Use SELECT r.id, COUNT(l.id) FROM readers r LEFT JOIN loans l ON l.reader_id = r.id AND l.returned_at IS NULL GROUP BY r.id. Filtering the join preserves readers whose loans were all returned. Count the non-null loan key to show zero for a missing match."
+  },
+  "contracts": {
+    "ask": "Removing a missing entry is allowed to fail. Which promise is most useful to callers?",
+    "choices": [
+      "Failure may delete any entry to save space.",
+      "Failure always reports a successful deletion.",
+      "Failure leaves every existing entry unchanged."
+    ],
+    "correct": 2,
+    "explain": "A caller can recover from a rejected operation if the state is predictable. The contract should distinguish the missing-entry case from a successful removal.",
+    "walkthrough": "Choose a stable ID. On success return the removed item, reduce length by one and preserve the relative order of the rest. On a miss return an explicit absent result with no state change. If a miss signals a programmer mistake, an exception can communicate that policy instead."
+  },
+  "tests": {
+    "ask": "A function accepts ages at least 18. Which test distinguishes >= 18 from > 18?",
+    "choices": ["Age 18", "Age 17", "Age 19"],
+    "correct": 0,
+    "explain": "Both comparisons reject 17 and accept 19. They differ exactly at 18. A defect that survives the full test suite tells you something useful about coverage.",
+    "walkthrough": "For the interval 3 through 8, change the upper comparison from <= 8 to < 8. The accepted case 8 must now fail. If only 7 and 9 were tested, add 8 and verify the original implementation passes before repeating the change."
+  },
+  "cohesion": {
+    "ask": "A summary formatter writes files, prints to a terminal and builds HTML. Which refactoring most directly reduces duplicated output logic?",
+    "choices": [
+      "Add a separate formatter for every output device.",
+      "Make every formatter know every destination.",
+      "Have the formatter produce text for a separate writer."
+    ],
+    "correct": 2,
+    "explain": "Formatting and delivery vary for different reasons. A narrow interface lets each implementation change independently.",
+    "walkthrough": "Use format(report) to return text and write(text) to deliver it. With one shared contract, adding a new device requires one writer and a wiring change. Existing formatters need no copy. If a device needs a binary representation, reconsider what the shared boundary should carry."
+  },
+  "delivery": {
+    "ask": "Two independent checks must both pass. What determines the elapsed time of the check phase when they start together on separate workers?",
+    "choices": [
+      "The sum of both durations",
+      "The duration of the slower check",
+      "The duration of the faster check"
+    ],
+    "correct": 1,
+    "explain": "Both must finish, but their running times overlap. Simultaneous execution assumes the workers have their own capacity.",
+    "walkthrough": "Draw build → unit checks and build → browser checks, then join both at publish. Keep a previously tested artifact. Rehearse restoring it to a test environment and verify a known page and saved record before calling the rollback successful."
+  },
+  "invariants": {
+    "ask": "A sorter always returns an empty list. Which property detects this for every nonempty input?",
+    "choices": [
+      "Sorting the result again makes no change.",
+      "The output has the same length as the input.",
+      "Adjacent output entries are ordered."
+    ],
+    "correct": 1,
+    "explain": "An empty list has no disordered adjacent pair and remains empty on another sort. Checking preservation of inputs detects this degenerate implementation.",
+    "walkthrough": "Snapshot all event IDs and times. After a successful move, every ID other than the requested one must keep its interval. After a rejected move, even the moved ID must have its original times. Compare independent snapshots rather than two references to the same mutable list."
+  },
+  "dependencies": {
+    "ask": "A shared utility depends on a view that also depends on the utility. What prevents a prerequisite-first order?",
+    "choices": ["A component with two clients", "Two independent components", "A directed cycle"],
+    "correct": 2,
+    "explain": "A cycle would require a component to appear earlier than itself in the finished order. Several clients can share the same utility without creating a cycle.",
+    "walkthrough": "The path date library → view → planner → date library closes a cycle. Extract the tiny formatting contract the date code needs into a lower-level module, or pass a formatting function from the caller. The library no longer needs to import its own client."
+  }
+}

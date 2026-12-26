@@ -1,0 +1,358 @@
+{
+  "vectors": {
+    "ask": "Two displacements add to the zero vector. What can you conclude about the journey?",
+    "choices": [
+      "The traveler never moved.",
+      "The two legs meet at a right angle.",
+      "It ends where it started."
+    ],
+    "correct": 2,
+    "explain": "Displacement measures the change in position, so a return trip cancels even though it can cover considerable distance. With two nonzero legs their directions are opposite.",
+    "walkthrough": "The original path goes through (3, 2) to (2, 6). The reverse order goes through (−1, 4) to the same endpoint. Both cover √13 + √17 units. The direct displacement length is √40, which is shorter because the legs are not parallel in the same direction."
+  },
+  "dot": {
+    "ask": "For two nonzero vectors, what does a negative dot product tell you about the angle between them?",
+    "choices": [
+      "It exceeds a right angle.",
+      "It is exactly a right angle.",
+      "The vectors have identical lengths."
+    ],
+    "correct": 0,
+    "explain": "The dot product equals the product of the lengths times the cosine of the angle. Lengths are positive, so the sign comes from the cosine. Opposite directions give the most negative case for fixed lengths.",
+    "walkthrough": "Rotate (3, 4) a quarter turn to get (−4, 3), then divide both components by 5 to normalize. The two answers are (−4/5, 3/5) and (4/5, −3/5). The squared lengths are 16/25 + 9/25 and both dot products with (3, 4) are zero."
+  },
+  "matrices": {
+    "ask": "A two-dimensional linear map sends the horizontal unit vector to (3, 1). Where does it send (2, 0)?",
+    "choices": ["(3, 2)", "(6, 2)", "(5, 1)"],
+    "correct": 1,
+    "explain": "The input is twice the horizontal basis vector. Linearity scales its image by exactly the same factor. No second column contributes.",
+    "walkthrough": "With columns (2, 0) and (1, 1), the corners (0, 0), (1, 0), (1, 1), (0, 1) go to (0, 0), (2, 0), (3, 1), (1, 1). The base doubles and the top edge slides one unit to the right relative to the base."
+  },
+  "composition": {
+    "ask": "Two planar transformations each preserve area. What must be true about their composition?",
+    "choices": [
+      "It preserves area as well.",
+      "It cannot move any point.",
+      "It must be independent of order."
+    ],
+    "correct": 0,
+    "explain": "The determinant of a product equals the product of the determinants. Preserving the magnitude of area constrains a scale factor without forcing the same shape or final orientation.",
+    "walkthrough": "Use the shear S(x, y) = (x + y, y) and quarter turn R(x, y) = (−y, x). Both determinants are 1. R after S sends (1, 0) to (0, 1). S after R sends the same input to (1, 1)."
+  },
+  "inverse": {
+    "ask": "Which transformation guarantees that no unique inverse exists on the entire plane?",
+    "choices": [
+      "Multiplying both coordinates by −1",
+      "Swapping the two coordinates",
+      "Replacing (x, y) with (x, 0)"
+    ],
+    "correct": 2,
+    "explain": "Flattening the plane discards all differences in y. The other two operations are their own inverses, so applying either twice restores the input.",
+    "walkthrough": "Name the output (u, v). Since v = y, solve u = x + 2v for x. The inverse is (u − 2v, v). The horizontal basis vector passes through unchanged. The vertical basis vector becomes (2, 1), then returns to (0, 1)."
+  },
+  "projection": {
+    "ask": "The direction vector for a line is multiplied by three. What changes about an orthogonal projection onto that line through the origin?",
+    "choices": [
+      "The projected point moves three times farther away.",
+      "The projected point rotates by a quarter turn.",
+      "The scalar coefficient changes but the projected point stays fixed."
+    ],
+    "correct": 2,
+    "explain": "The dot product with the direction triples and its squared length grows by nine. The coefficient becomes a third as large, canceling the longer direction vector.",
+    "walkthrough": "Project (4, 2) onto (2, 2). The dot product is 12 and the squared direction length is 8. The coefficient 1.5 times (2, 2) yields (3, 3), just as the coefficient 3 times (1, 1) did."
+  },
+  "outcomes": {
+    "ask": "For two fair dice, why can counting unordered pairs as equally likely produce an error?",
+    "choices": [
+      "Different pairs can have different numbers of orders.",
+      "The two dice must have different numbers of sides.",
+      "The sum of two dice is uniformly distributed."
+    ],
+    "correct": 0,
+    "explain": "The unordered pair {2, 5} represents (2, 5) and (5, 2). The pair {2, 2} has only one ordering. Counting ordered outcomes avoids that imbalance.",
+    "walkthrough": "For sums 2 to 12, draw bars with heights 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1. They sum to 36. Only (1, 1) makes two. Six ordered pairs make seven, so seven is six times as likely."
+  },
+  "conditional": {
+    "ask": "To estimate the chance that a request came from a phone given that it failed, which requests go in the denominator?",
+    "choices": ["All phone requests", "All failed requests", "All successful requests"],
+    "correct": 1,
+    "explain": "The condition is “failed”. First restrict the population to failures. Within that group count the phone requests. Reversing the condition changes the denominator.",
+    "walkthrough": "In each table use 20 phone requests with 5 failures and 80 other requests. In table A none of the other requests fail. In B, 45 do. Phone failure rate stays 25 percent in both. Phone share among failures falls from 100 percent to 10 percent."
+  },
+  "expectation": {
+    "ask": "A task takes either 1 ms or 11 ms. Its expected time is 2 ms. Which interpretation is justified?",
+    "choices": [
+      "Exactly one fifth of the runs must finish in 2 ms.",
+      "A typical observed duration must lie strictly between the outcomes.",
+      "A long-run average can approach a time no single run attains."
+    ],
+    "correct": 2,
+    "explain": "A weighted average is a property of a distribution. It does not have to be one of the possible observations.",
+    "walkthrough": "Read addresses 0 through 7 at stride one in the cache lab. Two misses at 11 ms and six hits at 1 ms total 28 ms. The 75 percent hit rate gives 0.75 × 1 + 0.25 × 11 = 3.5 ms per read, also 28 ms over eight reads."
+  },
+  "sampling": {
+    "ask": "Which change would a larger sample from the same biased survey list leave unresolved?",
+    "choices": [
+      "Random variation in an independent sample mean",
+      "Missing groups outside the list",
+      "The number of recorded observations"
+    ],
+    "correct": 1,
+    "explain": "More independent draws can make the estimate more precise for the population represented by the list. They cannot supply evidence about groups that have no chance to be selected.",
+    "walkthrough": "Use independent fair six-sided rolls. The population mean is 3.5. Compare a few hundred means of 4 rolls with the same number of means of 64. The second distribution should be about one quarter as wide in standard deviation because √(4/64) = 1/4."
+  },
+  "variance": {
+    "ask": "Every wait time in a dataset increases by five milliseconds. What happens to its variance?",
+    "choices": ["It stays the same.", "It increases by five.", "It is multiplied by twenty-five."],
+    "correct": 0,
+    "explain": "The mean increases by the same five as each observation. Subtracting this new mean restores every original deviation, so the squared deviations do not change.",
+    "walkthrough": "Use [4, 4, 4, 4] and [1, 1, 7, 7]. Both have mean 4. The first population variance is 0 and the second is 9. With a deadline of 6, the second population misses it half the time while the first never does."
+  },
+  "bayes": {
+    "ask": "A filter’s sensitivity and positive false-alarm rate stay fixed. The event it detects becomes rarer. What usually happens to the fraction of valid alerts?",
+    "choices": ["It decreases.", "It stays equal to sensitivity.", "It grows to one."],
+    "correct": 0,
+    "explain": "Fewer real events generate fewer true alerts while the larger ordinary population supplies more false alerts. A flag by itself therefore gives less evidence of a real event.",
+    "walkthrough": "The table has 30 flagged urgent, 10 missed urgent, 20 flagged ordinary and 440 unflagged ordinary. For a smaller urgent share, use 4 urgent and 460 ordinary. At the same conditional rates the table has 3 true flags and 20 false flags. Precision falls from 60 percent to about 13 percent."
+  },
+  "period": {
+    "ask": "On a time plot, which interval is one full period of a cosine wave?",
+    "choices": [
+      "Between a peak and the following trough",
+      "Between consecutive positive peaks",
+      "Between any two adjacent zero crossings"
+    ],
+    "correct": 1,
+    "explain": "A full cycle must return to the same phase. Adjacent zero crossings have opposite directions, and a peak and trough have opposite heights.",
+    "walkthrough": "If one period spans 20 pixels, a one-pixel error in the measured span is 5 percent. Ten periods span 200 pixels, so the same total one-pixel error becomes 0.5 percent. Divide the longer span by ten to estimate one period."
+  },
+  "alias": {
+    "ask": "At a fixed sample rate, two different cosines produce identical sample values. What can those samples alone establish?",
+    "choices": [
+      "The lower frequency must have been the original.",
+      "The higher frequency must have been the original.",
+      "Neither frequency can be uniquely identified without an extra assumption."
+    ],
+    "correct": 2,
+    "explain": "The sample sequence supports both explanations. A known frequency band or an additional measurement can rule one out. Drawing a smooth line through the samples is itself a modeling choice.",
+    "walkthrough": "At 10 samples per second compare cosine pairs 1 and 9 Hz, 2 and 8 Hz, and 3 and 7 Hz. A zero-phase 5 Hz sine gives sin(πn) at integer samples, always zero. That is why equality at the sampling boundary can fail."
+  },
+  "quantize": {
+    "ask": "A recorder clips peaks above its input range. What does adding more amplitude bits alone do?",
+    "choices": [
+      "It refines in-range spacing but still clips those peaks.",
+      "It reconstructs the original height of every clipped peak.",
+      "It raises the sampling rate automatically."
+    ],
+    "correct": 0,
+    "explain": "The voltage range and the count of digital levels are separate settings. Different excessive amplitudes can still produce the same maximum code.",
+    "walkthrough": "Divide [0, 4] into unit bins and return their centers 0.5, 1.5, 2.5 and 3.5. Clamp the bin index to 0 through 3. The input 2.2 becomes 2.5. An input of 6 still yields 3.5, so the error outside the range exceeds half a bin."
+  },
+  "filter": {
+    "ask": "A sequence becomes constant. After the entire averaging window contains that constant, what is the output?",
+    "choices": [
+      "Zero for any window longer than one",
+      "The constant multiplied by the width",
+      "The same constant"
+    ],
+    "correct": 2,
+    "explain": "A window of length k contains k copies of the value. Their sum divided by k returns the value, so this filter preserves a constant signal.",
+    "walkthrough": "Start with all zeros in both windows and count the first 1 as step one. Width three gives 1/3, 2/3, 1 and stays there. Width seven gives n/7 through sample seven. The wider filter reaches the final level four samples later."
+  },
+  "convolution": {
+    "ask": "A filter takes the current sample minus the previous one. What is its output on an established constant input?",
+    "choices": ["The original constant", "Zero", "Twice the original constant"],
+    "correct": 1,
+    "explain": "Equal successive values cancel. A change at the start of the recording can still produce a nonzero output if the implicit previous sample differs.",
+    "walkthrough": "For the [1, 2, 1] filter, send [1, 0, 0, 0] after zeros. The lone one starts under coefficient 1, then shifts under 2, then 1 and finally leaves. The outputs are [1, 2, 1, 0], which reveal the impulse response."
+  },
+  "spectra": {
+    "ask": "At the same sampling rate, you collect twice as many real samples before transforming. What happens to adjacent frequency-bin spacing?",
+    "choices": ["It doubles.", "It halves.", "It stays fixed because the sampling rate is unchanged."],
+    "correct": 1,
+    "explain": "Spacing equals sampling rate divided by record length. Collecting more samples increases observation time. Merely padding with zeros would place more sample points on the same underlying spectrum without adding observed information.",
+    "walkthrough": "Ten cycles per second over 0.5 seconds gives five full cycles. Over 0.45 seconds it gives 4.5 cycles. For a rectangular window the second case usually spreads energy across several bins because the repeated window does not match a single periodic bin."
+  },
+  "automata": {
+    "ask": "A machine only needs to remember whether it has seen an even or odd number of ones. Which two prefixes can share a state?",
+    "choices": ["11 and 10", "00 and 01", "11 and 00"],
+    "correct": 2,
+    "explain": "Both 11 and 00 leave the machine in Even. Every possible continuation will affect their parity in exactly the same way. The other pairs differ already on the empty continuation.",
+    "walkthrough": "Use states Start, Ends0 and Ends01. Any 0 leads to Ends0. A 1 from Ends0 leads to Ends01. Every other 1 leads to Start. Accept only Ends01. Through length four the accepted strings are 01, 001, 101, 0001, 0101, 1001 and 1101."
+  },
+  "tokens": {
+    "ask": "A scanner has read the character 4 and the next character is 2. In an ordinary integer literal, what should it do?",
+    "choices": [
+      "Emit two unrelated number tokens.",
+      "Multiply 4 by 2 during scanning.",
+      "Keep scanning digits into the same token."
+    ],
+    "correct": 2,
+    "explain": "A run of decimal digits forms one integer token in this grammar. Tokenization separates the symbols. Computing the expression comes later.",
+    "walkthrough": "Walk left to right. Skip whitespace, emit plus signs and start a number on a digit. Consume digits, allow one dot followed by more digits, and stop on the next delimiter. On 12.3.4 report the second dot at zero-based position 4. Reject 2. followed by no digits under this grammar."
+  },
+  "parsing": {
+    "ask": "What must change when parentheses turn 2 + 3 × 4 into (2 + 3) × 4?",
+    "choices": [
+      "The shape of the expression tree",
+      "The values of the three number tokens",
+      "The implementation of multiplication"
+    ],
+    "correct": 0,
+    "explain": "Grouping changes which operation consumes which result. The same values and arithmetic operations can produce different answers under a different tree.",
+    "walkthrough": "The tree with subtraction of 2 at the root computes (8 − 3) − 2 = 3. The other subtracts the subtree (3 − 2) from 8 and gives 7. Ordinary left associativity selects the first tree."
+  },
+  "scope": {
+    "ask": "Two functions are created by separate calls to a counter factory. Each call declares its own local count. What state do those functions normally share?",
+    "choices": [
+      "A single counter because both use the same variable name",
+      "Neither call’s private count",
+      "Only the most recent count"
+    ],
+    "correct": 1,
+    "explain": "A function closes over the environment of the call that created it. Calling the factory again creates another environment even if the source uses identical names.",
+    "walkthrough": "Let each factory start count at 0 and return a function that increments and returns it. For calls A(), A(), B(), A(), B() expect 1, 2, 1, 3, 2. Draw two boxes with counts 3 and 2, one reached from A and one from B."
+  },
+  "types-language": {
+    "ask": "A function declared to return a number produces the wrong numeric fare. Which check can expose that particular error?",
+    "choices": [
+      "Check only the return type.",
+      "Check only the number of arguments.",
+      "Compare a known trip count with its expected fare."
+    ],
+    "correct": 2,
+    "explain": "The defect lies within the permitted type. A test can supply a specific relationship between an input and the correct result that the return type alone does not express.",
+    "walkthrough": "Define feeA(x) to return 0 for x >= 20 and 4 otherwise. Let feeB use x > 20. Both map a number to a number. An input of 20 should give 0. Only feeB returns 4."
+  },
+  "bytecode": {
+    "ask": "A stack contains [10, 3] with 3 on top. What must SUB do to preserve left-to-right subtraction?",
+    "choices": [
+      "Subtract the second popped value from the first.",
+      "Pop the right value first and subtract it from the next value.",
+      "Reverse the stack and add both values."
+    ],
+    "correct": 1,
+    "explain": "Postorder evaluation pushed the left operand first, so it is below the right one. Naming both operands makes the order unambiguous even when an operation is not commutative.",
+    "walkthrough": "PUSH 9 gives [9], PUSH 2 gives [9, 2], SUB gives [7], PUSH 3 gives [7, 3], and MUL gives [21]. Peak depth is 2, one less than evaluating 9 − 2 × 3 in the example."
+  },
+  "interleave": {
+    "ask": "Two workers both read a counter before either writes. Which change prevents a lost increment in this example?",
+    "choices": [
+      "Use one indivisible increment for each worker.",
+      "Make each write individually indivisible but leave the read separate.",
+      "Have both workers wait after reading."
+    ],
+    "correct": 0,
+    "explain": "The whole read-modify-write operation must be protected. An indivisible write can still overwrite a newer value with a result based on an older read.",
+    "walkthrough": "Let a and b be reads, A and B their corresponding writes. aAbB and bBaA are serial and add two. abAB, abBA, baAB and baBA complete both reads before either write and add only one. These six orders preserve each worker’s own read-before-write rule."
+  },
+  "deadlock": {
+    "ask": "Which rule prevents a circular wait among tasks taking several exclusive locks?",
+    "choices": [
+      "Assign a common order and acquire only in increasing order.",
+      "Let each worker decide its own preferred order.",
+      "Sleep briefly while holding the first lock."
+    ],
+    "correct": 0,
+    "explain": "A cycle would mean the final lock in a strictly increasing sequence must come before the first. An ordering shared by all workers makes that impossible in this acquisition model.",
+    "walkthrough": "Draw A → B → C → A with D → C. Number locks 1, 2 and 3. A worker holding 3 cannot now request 1 while continuing to hold 3. Requiring the common order removes a necessary edge of the cycle. D was waiting on the cycle without belonging to it."
+  },
+  "clocks": {
+    "ask": "Event X has logical time 4 and Y has time 7. What does that prove by itself?",
+    "choices": [
+      "X must have sent a message to Y.",
+      "Y cannot causally precede X under the clock rules.",
+      "X happened exactly three seconds before Y."
+    ],
+    "correct": 1,
+    "explain": "Causally earlier events receive smaller logical timestamps. The converse does not hold. The timestamps can order unrelated events and have no fixed duration in seconds.",
+    "walkthrough": "Draw two separate process lines and no messages. Mark a fourth local event on one and a seventh on the other. They have ordered timestamps but no chain of local steps and messages connects them."
+  },
+  "retries": {
+    "ask": "Which request has the same resulting value when repeated in isolation?",
+    "choices": [
+      "Increase the counter by 12.",
+      "Append the number 12 to the history.",
+      "Set the counter to 12."
+    ],
+    "correct": 2,
+    "explain": "Setting the same value twice leaves the stored value unchanged after the first application. The other operations create a fresh effect on every execution.",
+    "walkthrough": "Commit the updated balance and the completed request ID together. Lose the reply and restart the receiver. On retry, look up the same ID and return the recorded outcome without changing the balance. If only the update survived, the receiver could mistakenly apply it twice."
+  },
+  "quorum": {
+    "ask": "A five-replica store writes to three and reads from two. Is overlap guaranteed for every choice of those sets?",
+    "choices": [
+      "No, their sizes add to exactly five.",
+      "Yes, the write alone reached a majority.",
+      "Yes, every read includes at least one written replica by definition."
+    ],
+    "correct": 0,
+    "explain": "The three written replicas could be A, B and C while the read uses D and E. The sum must exceed the universe size to guarantee overlap.",
+    "walkthrough": "In seven replicas use write {A,B,C,D,E} and read {D,E,F,G}. The intersection has two members. A three-replica write {A,B,C} can be missed entirely by a read of {D,E,F} or even all four remaining replicas."
+  },
+  "backpressure": {
+    "ask": "A producer pauses at a high threshold. Why wait for a lower threshold before restarting?",
+    "choices": [
+      "To increase the permanent input rate",
+      "To eliminate the need for a maximum queue size",
+      "To avoid rapid switching near one boundary"
+    ],
+    "correct": 2,
+    "explain": "Separating thresholds leaves room for small fluctuations and delayed reactions. It does not guarantee sufficient capacity if the producer cannot react promptly.",
+    "walkthrough": "Pause at eight entries and resume at three in a ten-entry buffer. After reaching eight, a single completion lowers the count to seven but does not trigger a restart. Resume only after five completions. With one threshold at eight, a single arrival and departure can repeatedly toggle the producer."
+  },
+  "prediction": {
+    "ask": "A model’s slope stays fixed while its intercept increases by two. Which predictions change?",
+    "choices": [
+      "Only predictions for positive inputs increase.",
+      "Every prediction increases by two.",
+      "Every prediction doubles."
+    ],
+    "correct": 1,
+    "explain": "The intercept is added once, independently of the feature value. The line shifts vertically and its angle stays fixed.",
+    "walkthrough": "The points (1, 5) and (3, 11) give slope 3 and intercept 2. Increasing the intercept to 4 raises every prediction by two. Each signed residual, observed minus predicted, falls by two. Its magnitude may grow or shrink depending on its original sign."
+  },
+  "loss": {
+    "ask": "A few observations have extremely large errors. Which loss gives their magnitude disproportionately more influence?",
+    "choices": ["Mean absolute error", "Mean squared error", "The fraction of errors that are positive"],
+    "correct": 1,
+    "explain": "Squaring changes a tenfold increase in magnitude into a hundredfold cost for that observation. Absolute loss increases by the same factor as the magnitude.",
+    "walkthrough": "For errors −1, 1 and 4 the mean absolute and squared errors are 2 and 6. Replacing 4 with 40 makes the means 14 and 534. The first rises sevenfold while the second rises eighty-ninefold."
+  },
+  "descent": {
+    "ask": "For the loss (w − 3)², which constant rate places any starting value exactly at 3 after one gradient step in exact arithmetic?",
+    "choices": ["1", "0", "0.5"],
+    "correct": 2,
+    "explain": "The gradient is 2(w − 3). Multiplying by one half and subtracting removes the entire displacement. This convenient rate depends on this particular quadratic.",
+    "walkthrough": "From w = 1, rate 0.1 gives 1.4, 1.72, 1.976, 2.1808, 2.34464. The loss is 4 × 0.64 to the power of the step number. Rate 0.5 reaches 3 and stays there with loss 0. Rate 1 alternates between 5 and 1 with loss 4."
+  },
+  "evaluation": {
+    "ask": "Which split best measures prediction on devices the training process has never observed?",
+    "choices": [
+      "Assign entire devices to one split each.",
+      "Shuffle all readings and split individual rows.",
+      "Put one reading from every device into training."
+    ],
+    "correct": 0,
+    "explain": "Recordings of the same device can share quirks that make them easy to recognize. A device-level split matches the intended deployment on different hardware.",
+    "walkthrough": "Train using months 1–8, choose features and settings on months 9–10 and reserve months 11–12 for the final evaluation. Fit preprocessing using past data only. Randomly mixing dates can teach a model about future timetable changes that were unknown at prediction time."
+  },
+  "classification": {
+    "ask": "A threshold change keeps only the highest-scoring alerts and discards at least one real positive. With the same labeled cases, what must happen to recall?",
+    "choices": ["It increases.", "It decreases.", "It stays fixed because the labels are fixed."],
+    "correct": 1,
+    "explain": "The number of actual positives is unchanged while the number detected falls. Precision could improve if the discarded group contained proportionally more false alerts.",
+    "walkthrough": "The original recall is 18 ÷ 24 = 75 percent. Try true cases scored 0.95 and 0.60 and a false case at 0.65. From a threshold of 0.5 to 0.9, precision goes from 2/3 to 1 while recall drops from 1 to 1/2."
+  },
+  "regularization": {
+    "ask": "Two copies of a feature use meters and centimeters. Why can the same penalty weight change the fitted prediction?",
+    "choices": [
+      "The same physical effect needs coefficients of different magnitudes.",
+      "Changing units changes the number of examples.",
+      "A squared penalty always ignores coefficient size."
+    ],
+    "correct": 0,
+    "explain": "A feature scaled by 100 can use a coefficient one hundredth as large for the same prediction. That changes a raw squared penalty. Scaling with training statistics helps compare features.",
+    "walkthrough": "Set 5 + 36λ equal to 8 + 4λ. The difference in unpenalized loss is 3 and the difference in squared slopes is 32. The tie is λ = 3/32 = 0.09375. Above this value the second model wins the penalized comparison."
+  }
+}

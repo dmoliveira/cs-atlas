@@ -1,0 +1,346 @@
+{
+  "values": {
+    "ask": "A program runs let a = 4, let b = a, then a = 9. What happened to b?",
+    "choices": ["It now holds 9.", "It still holds 4.", "It has no value until read."],
+    "correct": 1,
+    "explain": "The assignment copies a number. The name b keeps that number even after a is given a new one. A later lesson explores what changes when the copied value is a reference to an object.",
+    "walkthrough": "Start with let seats = 12. Sell 5 with seats = seats - 5, then refund 2 with seats = seats + 2. The trace is 12 → 7 → 9. Count the net three sales separately to check the final nine seats."
+  },
+  "branches": {
+    "ask": "A discount applies from 10 items upward. Which pair most directly tests whether equality was included?",
+    "choices": ["8 and 9", "11 and 12", "9 and 10"],
+    "correct": 2,
+    "explain": "The program should change behavior between 9 and 10. The other pairs both stay on one side and can pass even if the comparison is off by one.",
+    "walkthrough": "Suppose standard delivery costs 4 below 20 and is free from 20. Add an express surcharge of 3 below 50. Express costs at 19, 20, 21, 49, 50 and 51 are 7, 3, 3, 3, 0 and 0. A separate surcharge calculation keeps the cutoffs independent."
+  },
+  "loops": {
+    "ask": "You want to multiply the numbers 1 through n in a loop. What starting value works even for an empty product?",
+    "choices": ["1", "0", "The value of n"],
+    "correct": 0,
+    "explain": "One leaves the first factor unchanged. Zero destroys the product. Starting at n counts that factor twice if the loop also reaches n.",
+    "walkthrough": "Start product at 1. At each pass multiply by the next integer. After factors 1, 2, 3, 4 the stored values are 1, 2, 6, 24. A useful invariant is that after pass i the value equals the product from 1 through i."
+  },
+  "functions": {
+    "ask": "A JavaScript function prints its result but reaches the end without returning a value. What does a caller receive?",
+    "choices": ["The last printed number", "The original argument", "undefined"],
+    "correct": 2,
+    "explain": "Printing changes the console. Passing a value back to the caller requires return. The caller may want to use a result without displaying it.",
+    "walkthrough": "Choose a policy that rejects low > high. For valid bounds, return Math.min(high, Math.max(low, value)). With bounds 2 and 8, inputs −3, 5 and 9 yield 2, 5 and 8. Equal bounds should always yield that shared bound."
+  },
+  "types": {
+    "ask": "A blank input must mean “no response” while 0 is a valid quantity. Which first step preserves this distinction?",
+    "choices": [
+      "Convert to a number and compare with zero.",
+      "Trim the text and test for an empty string.",
+      "Supply zero whenever the field is empty."
+    ],
+    "correct": 1,
+    "explain": "Both Number(\"\") and Number(\"0\") give 0. Once those values have collapsed to the same number, a later numeric comparison cannot reconstruct what was typed.",
+    "walkthrough": "Trim with text.trim(). Reject an empty result before conversion. Convert the remaining text with Number and require Number.isInteger(n) and n >= 0. The two valid entries yield 0 and 3. The fraction fails the integer check, and converting ten gives NaN."
+  },
+  "debugging": {
+    "ask": "A counter first diverges from the expected trace in pass 4. Where should the next observation go?",
+    "choices": [
+      "Only after the final pass",
+      "Across the update in pass 4",
+      "At a different input chosen at random"
+    ],
+    "correct": 1,
+    "explain": "Start from the last known agreement. Comparing the operands and result of the first wrong update separates a bad input to that step from a bad operation inside it.",
+    "walkthrough": "For a cap of 12, an incorrect branch that returns 9 only when the uncapped fare equals 12 passes trips 0 through 3 and 5 upward. Four trips expose it. Replace the branch with Math.min(3 * trips, 12) after validation. Keep both 4 and 5 as tests."
+  },
+  "sets": {
+    "ask": "A new club list repeats a name already in the union. What changes in the union of student IDs?",
+    "choices": [
+      "Its size increases by one.",
+      "The existing student is removed.",
+      "Its size stays unchanged."
+    ],
+    "correct": 2,
+    "explain": "The union records membership, so another occurrence of an existing identifier contributes nothing. A list that counts registrations would answer a different question.",
+    "walkthrough": "Use one name in each of the three club-only regions, one in each of the three pair-only regions and one in all three. Each club has four people. Compute 4 + 4 + 4 − 2 − 2 − 2 + 1 = 7. The last addition restores the person in all three."
+  },
+  "logic": {
+    "ask": "Which observation is enough to disprove “every bus that stops at A also stops at B”?",
+    "choices": [
+      "A bus that stops at A and skips B",
+      "A bus that stops at B but skips A",
+      "A bus that skips both A and B"
+    ],
+    "correct": 0,
+    "explain": "Only a true premise paired with a false conclusion violates the implication. A route skipping A makes no promise about B.",
+    "walkthrough": "Write odd numbers as 2m + 1 and 2n + 1 for integers m and n. Their sum is 2(m + n + 1). The expression in parentheses is an integer, which proves the sum is even."
+  },
+  "counting": {
+    "ask": "You already counted ordered teams of three distinct students. Why divide by six to count unordered teams?",
+    "choices": [
+      "Each team contains six students.",
+      "Each team appears in 3 × 2 × 1 orders.",
+      "Every role has exactly six candidates."
+    ],
+    "correct": 1,
+    "explain": "Once the three members are fixed, any one of them can be first, either remaining member second and the last third. The six permutations describe one team.",
+    "walkthrough": "The six orders of A, B and C are ABC, ACB, BAC, BCA, CAB and CBA. Apply that factor to the ordered count. The number of teams is 6 × 5 × 4 ÷ 6 = 20."
+  },
+  "graphs": {
+    "ask": "Every vertex of an undirected graph has degree two. Must every vertex be reachable from every other?",
+    "choices": [
+      "No, separate cycles can share the same degree pattern.",
+      "Yes, two neighbors always give a route to every vertex.",
+      "No, such a graph cannot contain any cycle."
+    ],
+    "correct": 0,
+    "explain": "Degree is local information. It can tell you how many edges touch a vertex without revealing how many connected components exist.",
+    "walkthrough": "Draw a hexagon and label its vertices A through F. For another graph draw the triangles A–B–C–A and D–E–F–D. Both have six edges and degree two everywhere, but only the hexagon connects all six vertices."
+  },
+  "relations": {
+    "ask": "Two buildings are assigned to the same stop. Does this violate the definition of a function from buildings to stops?",
+    "choices": [
+      "Yes, every stop must have exactly one building.",
+      "Yes, a function requires equally sized sets.",
+      "No, each building may still have exactly one output."
+    ],
+    "correct": 2,
+    "explain": "The condition applies to the input. Sharing an output prevents a unique inverse for that stop, but the forward assignment remains a function.",
+    "walkthrough": "Name the stops 0 and 1 and list the three choices as a string. All eight functions are 000, 001, 010, 011, 100, 101, 110 and 111. Remove 000 and 111. The other six use both stops."
+  },
+  "induction": {
+    "ask": "A proof checks n = 1 and shows that a true claim at n implies the claim at n + 2. What has it established for positive integers?",
+    "choices": ["The claim for every size", "The claim for even sizes", "The claim for odd sizes"],
+    "correct": 2,
+    "explain": "Steps of two from one reach 1, 3, 5 and so on. A second base case at two would start the missing chain.",
+    "walkthrough": "At n = 1 the sum is 1. Assume the sum of the first n odd numbers is n². The next odd number is 2n + 1, so the total becomes n² + 2n + 1 = (n + 1)². In the drawing, add a row of n squares, a column of n squares and the corner square."
+  },
+  "binary": {
+    "ask": "Appending a zero on the right of a nonnegative binary integer does what, if storage is unbounded?",
+    "choices": ["Doubles the value", "Adds one to the value", "Leaves all weights unchanged"],
+    "correct": 0,
+    "explain": "Each original bit moves one position toward a weight twice as large. The appended zero adds no contribution. A fixed width could discard the leading bit.",
+    "walkthrough": "From 0 to 15 the rows are 0000, 0001, 0010, 0011, 0100, 0101, 0110, 0111, 1000, 1001, 1010, 1011, 1100, 1101, 1110 and 1111. The move from 7 to 8 flips all four positions."
+  },
+  "boolean": {
+    "ask": "A warning light should turn on when exactly one switch is on. Which gate should drive it?",
+    "choices": ["OR", "XOR", "AND"],
+    "correct": 1,
+    "explain": "The two switches being on together must produce zero. OR would still produce one, and AND would respond only to that excluded case.",
+    "walkthrough": "For 00, 01, 10 and 11 the equality detector gives 1, 0, 0 and 1. Invert the XOR output to get that column. An alternative is to OR two cases together, both high and both low."
+  },
+  "adder": {
+    "ask": "A full adder receives three input bits. When does it send a carry to the next column?",
+    "choices": [
+      "Only when all three are 1",
+      "Whenever an odd number are 1",
+      "When at least two inputs are 1"
+    ],
+    "correct": 2,
+    "explain": "A carry represents two units at the current weight. Both totals 2 and 3 need that extra position. Odd parity alone controls the low bit.",
+    "walkthrough": "Write outputs as carry followed by sum. The rows are 000→00, 001→01, 010→01, 011→10, 100→01, 101→10, 110→10 and 111→11. The carry is high in the four rows with at least two ones."
+  },
+  "registers": {
+    "ask": "A rising-edge register has input 6 when the clock rises. The input becomes 3 before the next edge. What value does the output hold in between?",
+    "choices": ["3", "6", "9"],
+    "correct": 1,
+    "explain": "The register samples on the rising edge. A change to its input alone does not trigger a new capture in this model.",
+    "walkthrough": "Start at 6 with a three-bit register. Enable increments at edges 1, 3 and 5 and hold at 2, 4 and 6. The six outputs are 7, 7, 0, 0, 1, 1. The wrap occurs only on the enabled edge after 7."
+  },
+  "multiplexers": {
+    "ask": "A selector chooses A when s is zero. If B changes while s stays zero, what happens to the ideal output?",
+    "choices": [
+      "It continues to equal A.",
+      "It becomes the opposite of B.",
+      "It changes whenever B changes."
+    ],
+    "correct": 0,
+    "explain": "The B path includes an AND with s. That forces the path to zero while s is zero, regardless of the input B.",
+    "walkthrough": "Feed inputs 0 and 1 into one selector and 2 and 3 into another. Both use the low selection bit. Feed their outputs to a third selector controlled by the high bit. Selection 10 chooses the second pair and then its first input, number 2."
+  },
+  "state-circuit": {
+    "ask": "A turnstile must remember whether it has zero, one or two credits. What is the smallest register width sufficient to encode all states?",
+    "choices": ["Two bits", "One bit", "Three bits"],
+    "correct": 0,
+    "explain": "One bit distinguishes two states. Two bits distinguish four, enough for three credit counts and one unused pattern.",
+    "walkthrough": "Use states 0, 1 and 2. A coin advances by one up to 2. Return any extra coin. A push opens only when the count is positive and consumes one credit. Define the unused 11 pattern to return safely to the locked state on the next clock."
+  },
+  "arrays": {
+    "ask": "An array already has room for another element. Which insertion moves the fewest existing entries?",
+    "choices": [
+      "Insert at index zero.",
+      "Append at the end.",
+      "Insert halfway along the occupied prefix."
+    ],
+    "correct": 1,
+    "explain": "Appending uses the free slot. An interior insertion must first open a gap to preserve order. Capacity and the number of shifted elements are independent costs.",
+    "walkthrough": "Start with [A, B, C, D, E, _]. Move E, D, C and B one place right in that order, then write X at index 1. The final state is [A, X, B, C, D, E]. Moving left to right would overwrite unread entries."
+  },
+  "stacks": {
+    "ask": "Why is a stack useful when checking nested brackets of several types?",
+    "choices": [
+      "Every closing symbol matches the oldest opener.",
+      "The latest unmatched opener must close first.",
+      "It keeps every opener sorted by bracket type."
+    ],
+    "correct": 1,
+    "explain": "The top of the stack identifies the only opener that can legally close next. A simple count would miss crossed pairs such as ([)].",
+    "walkthrough": "Scan from left to right. Push each left parenthesis. On a right parenthesis, reject if the stack is empty and otherwise pop. Accept only if empty at the end. The string )( fails on its first character even though its final counts balance."
+  },
+  "queues": {
+    "ask": "A five-slot ring has equal read and write indices. What additional fact could distinguish full from empty?",
+    "choices": [
+      "The value of the oldest item",
+      "The byte address of the first slot",
+      "The number of occupied slots"
+    ],
+    "correct": 2,
+    "explain": "After a full lap the index returns to its starting position. An occupancy count distinguishes zero entries from five without inspecting old contents.",
+    "walkthrough": "With a capacity of three, enqueue A and B, remove A, then enqueue C and D. The queue holds B, C, D in that order. Rejecting arrival E preserves all earlier items. An overwrite policy would instead discard B, so document the intended behavior."
+  },
+  "trees": {
+    "ask": "Which insertion order makes a plain binary search tree with distinct keys most like a linked list?",
+    "choices": [
+      "Strictly increasing keys",
+      "Middle key first, then the two medians",
+      "Random keys with periodic rebalancing"
+    ],
+    "correct": 0,
+    "explain": "Every new maximum follows the entire right spine in an unbalanced tree. A search for the last key then visits every node.",
+    "walkthrough": "The original order 6, 3, 9, 1, 4 has three levels. Sorted insertion 1, 3, 4, 6, 9 gives a chain of five nodes. The longest successful search grows from three comparisons to five."
+  },
+  "links": {
+    "ask": "You know the node immediately before a target in a singly linked list. What change removes the target from the chain?",
+    "choices": [
+      "Copy the target pointer into its own next field.",
+      "Point the predecessor at the target’s successor.",
+      "Clear the predecessor’s next field unconditionally."
+    ],
+    "correct": 1,
+    "explain": "The successor must remain reachable. Clearing the link drops the suffix as well unless the target was the final node.",
+    "walkthrough": "Save B as a temporary reference. Set A.next to B.next, which is C. Then set B.next to the current head A and make B the new head. The final traversal is B → A → C."
+  },
+  "maps": {
+    "ask": "Two different keys are assigned to the same bucket. Which fact tells you whether to update or add a record?",
+    "choices": [
+      "Equality of the full keys",
+      "Equality of bucket numbers",
+      "Equality of the stored values"
+    ],
+    "correct": 0,
+    "explain": "A bucket narrows the candidates. Different keys can be neighbors there. Compare their identities before overwriting a record.",
+    "walkthrough": "Read the words in order. Counts change to one=1, two=1, two=2, one=2 and two=3. A missing key and a present key with value 0 both look false in a truthiness test. Map.has(key) asks about membership directly."
+  },
+  "growth": {
+    "ask": "A nested loop visits only pairs where the second index exceeds the first. What is the growth rate with n?",
+    "choices": ["Linear", "Logarithmic", "Quadratic"],
+    "correct": 2,
+    "explain": "Halving the leading count changes its constant factor. The number of distinct unordered pairs still grows proportionally to n² for large n.",
+    "walkthrough": "The inner counts are n − 1, n − 2, down to 0. Their sum is n(n − 1) ÷ 2. The ordered version visits n(n − 1) pairs because it includes both orders of each distinct pair."
+  },
+  "bisection": {
+    "ask": "With inclusive bounds, the middle value is smaller than the target. Which update guarantees progress?",
+    "choices": ["Set low to middle.", "Set high to middle − 1.", "Set low to middle + 1."],
+    "correct": 2,
+    "explain": "The inspected index is already known to be too small. Keeping it can repeat the very same comparison in a one- or two-item interval.",
+    "walkthrough": "Search for 8 in [2, 4, 7, 9, 12]. The first midpoint gives 7, so low becomes 3. The next gives 9, so high becomes 2. The condition low > high means no index remains."
+  },
+  "sorting": {
+    "ask": "A record with key 5 appears after another record with key 5. How should insertion sort handle the tie to stay stable?",
+    "choices": [
+      "Keep the earlier record before the later one.",
+      "Shift the earlier record right on equality.",
+      "Place the later record at the start of the prefix."
+    ],
+    "correct": 0,
+    "explain": "Stability preserves the order of equal keys. Only shifting strictly larger keys keeps the earlier 5 in front.",
+    "walkthrough": "Call the earlier record 5A and the later one 5B. Inserting 5B into [2, 5A] with a greater-than-or-equal test moves 5A right, yielding [2, 5B, 5A]. A strict greater-than test leaves the original order intact."
+  },
+  "bfs": {
+    "ask": "Why mark a vertex when adding it to the search queue?",
+    "choices": [
+      "To guarantee every route has identical cost",
+      "To stop a second parent from enqueueing it again",
+      "To remove the need to store visited vertices"
+    ],
+    "correct": 1,
+    "explain": "Two vertices in the same layer may both reach a new neighbor. Marking at discovery records its first parent immediately and avoids duplicate work.",
+    "walkthrough": "After adding C–E, the first layer from A is B, C. Discover E from C and record its parent. Walk backward E → C → A, then reverse. A different neighbor order may select a different parent when several routes are equally short."
+  },
+  "recursion": {
+    "ask": "A recursive function subtracts two until the argument equals zero. Which input reveals a missing base case?",
+    "choices": ["A positive even number", "Zero itself", "A positive odd number"],
+    "correct": 2,
+    "explain": "An odd number remains odd when decreased by two, so a test for exactly zero will never succeed. The measure must lead to a reachable stopping case.",
+    "walkthrough": "For sum(4), push 4, 3, 2, 1. Start with base result 0 and pop to obtain 1, 3, 6, 10. Starting at −1 and repeatedly subtracting one moves farther from zero. Reject negative inputs or define another terminating rule."
+  },
+  "merge": {
+    "ask": "When equal keys appear at both list heads, which choice preserves the original order after a contiguous split?",
+    "choices": [
+      "Choose from the right half.",
+      "Choose from the left half.",
+      "Alternate the tie winner each time."
+    ],
+    "correct": 1,
+    "explain": "All original positions in the left half preceded all positions in the right half. Choosing left on ties preserves their order across the split.",
+    "walkthrough": "Merge [2A, 4] and [2B, 5] by taking 2A first. The result is [2A, 2B, 4, 5]. Taking 2B first leaves the keys sorted yet reverses their original labels."
+  },
+  "markup": {
+    "ask": "Which element is the simplest choice for an action that clears a filter?",
+    "choices": [
+      "A button with a descriptive label",
+      "A styled span with a click listener",
+      "A heading with a pointer cursor"
+    ],
+    "correct": 0,
+    "explain": "A native button comes with keyboard operation and focus semantics. Styling a span like a button does not add these behaviors.",
+    "walkthrough": "Use a list of tasks. Give each action a distinct name such as “Complete reading” and “Complete report”. Tab between the buttons, press Space and verify focus stays on a sensible control after the item changes."
+  },
+  "layout": {
+    "ask": "Three equal columns fit at a specific minimum width. If both gaps grow by 8 pixels, how much wider must the container be to keep those same column widths?",
+    "choices": ["16 pixels", "8 pixels", "24 pixels"],
+    "correct": 0,
+    "explain": "Three tracks have only two internal gaps. Outer padding, if present, is a separate part of the calculation.",
+    "walkthrough": "The threshold is 3 × 260 + 2 × 16 = 812 pixels of available content width. Try 811 and 812 pixels. A grid using repeat(auto-fit, minmax(260px, 1fr)) with 16px gaps should change from two tracks to three at this boundary."
+  },
+  "events": {
+    "ask": "A list has both a count label and a completed-items view. What prevents them drifting apart?",
+    "choices": [
+      "Maintain one independent counter per view.",
+      "Derive both from the same task records.",
+      "Rebuild the records by reading label text."
+    ],
+    "correct": 1,
+    "explain": "Updating one representation of the state gives both views the same evidence. Independent counters need to stay synchronized through every possible event.",
+    "walkthrough": "Before a change push the old count onto a stack. An undo event pops the last count. Disable undo when the stack is empty. After two increments and one undo the count is 1 and one earlier value remains."
+  },
+  "async": {
+    "ask": "Two searches run in sequence but the older response arrives last. Which policy preserves the latest intent?",
+    "choices": [
+      "Display whichever request finishes most recently.",
+      "Assume the first request always completes first.",
+      "Apply a result only if it belongs to the latest request."
+    ],
+    "correct": 2,
+    "explain": "Request order and completion order are independent. Store an increasing identifier and compare it when either success or failure arrives.",
+    "walkthrough": "Give A ticket 1 and B ticket 2. Resolve B after 60 ms and A after 200 ms. Only ticket 2 may update the list. Apply the same check before setting an error or stopping the loading indicator, so an old failure cannot replace B."
+  },
+  "http": {
+    "ask": "A successful network exchange returns an error document. What should the planner check before parsing a list?",
+    "choices": [
+      "The response status and expected body format",
+      "Whether a request was successfully started",
+      "Whether the address contains a question mark"
+    ],
+    "correct": 0,
+    "explain": "Transport success only tells you a response arrived. Status and content determine whether the body matches the application’s expectations.",
+    "walkthrough": "Use a loading indicator while fetching. On success show rows, or a clear “No tasks yet” message for an empty list. On failure keep any previous rows labeled as older data and offer a retry. A successful retry replaces the stale view."
+  },
+  "forms": {
+    "ask": "A date is invalid. Which response best supports correction?",
+    "choices": [
+      "Clear the form and display a red border.",
+      "Move focus to the top with a generic message.",
+      "Keep the data and associate an error with the date field."
+    ],
+    "correct": 2,
+    "explain": "The reader needs to know which field failed and how to correct it. Preserving the other entries avoids repeating work.",
+    "walkthrough": "Give each field a visible label. Try a blank title and reversed dates. Move focus to the first error, fix it, then the dates. Check that message text remains attached to the faulty field and that a valid title survives the second submission."
+  }
+}

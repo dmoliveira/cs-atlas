@@ -1,0 +1,366 @@
+{
+  "greedy": {
+    "ask": "Why does replacing the first selected talk with an earlier-finishing talk preserve feasibility in ordinary interval scheduling?",
+    "choices": [
+      "Every later start that fit before still fits.",
+      "Every talk has exactly the same duration.",
+      "The replacement must have a higher monetary value."
+    ],
+    "correct": 0,
+    "explain": "The replacement ends no later than the original first talk. This leaves the remaining schedule valid and keeps the same count. A proof about count alone says nothing about the value of the replacement.",
+    "walkthrough": "Let one talk run from 0 to 3 with value 10. Three one-hour talks fill the same span and each pays 2. Earliest finish takes the three short talks for total value 6. Replacing the long talk preserves feasibility but loses value, which breaks the weighted exchange argument."
+  },
+  "dynamic": {
+    "ask": "A staircase recurrence allows jumps of 1, 2 and 3. How should the three groups of routes be distinguished to avoid double counting?",
+    "choices": [
+      "By whether a one-step jump occurs anywhere",
+      "By the first landing that any two routes share",
+      "By the length of the final jump"
+    ],
+    "correct": 2,
+    "explain": "Every nonempty route has one final jump. Those three possibilities are disjoint and exhaustive. Grouping by jumps that may appear anywhere can place one route into several groups.",
+    "walkthrough": "Set f(0) = 1 and f(n) = 0 for negative n. Then f(n) = f(n − 1) + f(n − 2) + f(n − 3) for n > 0. The first values are 1, 1, 2, 4, 7, 13. For n = 3 list 111, 12, 21 and 3 to check the table."
+  },
+  "shortest": {
+    "ask": "A negative edge is introduced into a weighted graph. Which assumption of ordinary Dijkstra search is lost?",
+    "choices": [
+      "Every vertex can have a predecessor.",
+      "A path cost can be computed by adding its edge weights.",
+      "An unsettled path cannot later improve a finalized distance."
+    ],
+    "correct": 2,
+    "explain": "Adding a negative edge can lower the cost of an unfinished path after a vertex was finalized. The usual proof relies on extending a path never reducing its cost.",
+    "walkthrough": "Use A–B and A–C with weight 1, then B–D and C–D with weight 2. Distances from A are 0, 1, 1 and 3. Taking B first can give D parent B. Taking C first can give parent C. The length remains 3."
+  },
+  "amortized": {
+    "ask": "What does constant amortized append cost guarantee for a doubling array?",
+    "choices": [
+      "The total work for n appends from empty grows linearly.",
+      "Every individual append must finish in constant time.",
+      "All items will be copied the same number of times."
+    ],
+    "correct": 0,
+    "explain": "An occasional append copies a large array. The geometric total of copies over the sequence remains bounded by a constant multiple of the number of insertions.",
+    "walkthrough": "Growing by one slot copies 1 + 2 + … + (n − 1) = n(n − 1)/2 elements. For 16 appends that means 120 copies, compared with 15 for doubling from one. Include the same 16 initial writes in both totals if measuring total writes."
+  },
+  "knapsack": {
+    "ask": "A one-row zero-one knapsack implementation updates capacities from small to large. What can go wrong?",
+    "choices": [
+      "Every item is necessarily skipped.",
+      "It may reuse an item already included in the current pass.",
+      "The capacity limit stops mattering completely."
+    ],
+    "correct": 1,
+    "explain": "An upward sweep reads entries already updated for this item. The zero-one recurrence needs the previous row, which a descending sweep preserves at all smaller capacities.",
+    "walkthrough": "For each item of weight w and value v, visit capacities c from the budget down to w. Set best[c] = max(best[c], v + best[c − w]). With one weight-2 item worth 5 and capacity 4, an upward sweep would use the new best[2] to claim 10 instead of 5."
+  },
+  "dag": {
+    "ask": "Two parallel branches take 6 and 8 days. Which isolated change can shorten the earliest finish, assuming enough workers?",
+    "choices": [
+      "Reduce the six-day branch by a day.",
+      "List the six-day branch first in the schedule.",
+      "Reduce the eight-day branch by a day."
+    ],
+    "correct": 2,
+    "explain": "The join waits for the larger duration. Changing the shorter branch alone cannot reduce that maximum. Topological order specifies feasibility, while durations determine the critical path.",
+    "walkthrough": "With preparation 4 and review 3, branch durations of 8, 7, 6 and 5 against the fixed 6 yield total times 15, 14, 13 and 13. At six days the paths tie. Further improvement needs attention to both paths or their shared tasks."
+  },
+  "spaces": {
+    "ask": "A camera moves one unit to the right without turning. How does the view-space x of a fixed world point change?",
+    "choices": [
+      "It increases by one.",
+      "It decreases by one.",
+      "It remains unchanged in every coordinate system."
+    ],
+    "correct": 1,
+    "explain": "An aligned view uses world position minus camera position. The object stays fixed in the world while its position relative to the observer changes.",
+    "walkthrough": "Take a local point (1, 0) and a translation (3, 0). Rotate a quarter turn first and translate to get (3, 1). Translate first and rotate around the world origin to get (0, 4). The second operation swings the object’s center around the origin too."
+  },
+  "perspective": {
+    "ask": "Two equal squares face a camera at different depths. Under which model do they keep the same screen width when depth alone changes?",
+    "choices": [
+      "Orthographic projection",
+      "Perspective projection",
+      "A model with width proportional to inverse depth"
+    ],
+    "correct": 0,
+    "explain": "Orthographic projection uses the same horizontal scale for all depths. Perspective divides by depth, causing the farther square to appear smaller.",
+    "walkthrough": "Use yaw and pitch zero. For a cube of side 2 centered at distances 4, 6 and 10, the front face depths are 3, 5 and 9. In the lab’s 800-unit drawing, perspective widths are approximately 206.7, 124 and 68.9. Orthographic width stays 170. On a smaller canvas multiply by its displayed width divided by 800."
+  },
+  "raster": {
+    "ask": "Two opaque fragments have the same depth. With a strict smaller-is-nearer test, which one remains at that pixel if both are nearer than the initial value?",
+    "choices": ["The first to arrive", "The last to arrive", "An average of their colors"],
+    "correct": 0,
+    "explain": "After the first write, the stored depth equals the second depth. Strict comparison rejects equality. A different tie policy can produce a different color.",
+    "walkthrough": "Reverse the example 0.7, 0.3, 0.6 to get 0.6, 0.3, 0.7. Both orders finish at 0.3 with two writes. For the five-item check, reversing puts 0.2 first, so only one write passes. Equal-depth surfaces still need a consistent tie policy."
+  },
+  "lighting": {
+    "ask": "A normal vector accidentally doubles in length without changing direction. What should a directional diffuse shader do before the dot product?",
+    "choices": ["Double the light intensity.", "Normalize the normal.", "Negate the camera position."],
+    "correct": 1,
+    "explain": "The cosine relationship requires unit vectors. A longer normal could make the surface twice as bright even though its orientation did not change.",
+    "walkthrough": "For angles 0°, 60°, 90°, 120° and 180°, the clamped cosine gives factors 1, 0.5, 0, 0 and 0. Past 90° the light lies behind the surface. This model omits indirect light and reflections."
+  },
+  "barycentric": {
+    "ask": "A point lies halfway along the edge from A to B. What are its barycentric weights in order A, B, C?",
+    "choices": ["0.5, 0, 0.5", "1, 1, 0", "0.5, 0.5, 0"],
+    "correct": 2,
+    "explain": "A and B contribute equally and C contributes nothing. The weights must also sum to one, so using two ones would double the result.",
+    "walkthrough": "Use A = (0, 0), B = (6, 0), C = (0, 3). Averaging their coordinates gives centroid (2, 1). Averaging A and B gives (3, 0) with weights (1/2, 1/2, 0). The edge has no contribution from C."
+  },
+  "clipping": {
+    "ask": "One triangle vertex is behind the near plane and the other two are strictly in front. What polygon usually remains after clipping against just that plane?",
+    "choices": ["A quadrilateral", "A single point", "The original triangle unchanged"],
+    "correct": 0,
+    "explain": "Two edges cross the plane. The clipped polygon keeps the two visible vertices and gains two intersection points. A renderer can triangulate that quadrilateral.",
+    "walkthrough": "Take A = (0, 0, 1), B = (4, 0, 3), C = (0, 4, 3) with near depth 2. Crossings are P = (2, 0, 2) and Q = (0, 2, 2). Keep polygon P, B, C, Q. Split along P–C to form PBC and PCQ."
+  },
+  "timers": {
+    "ask": "A timer counts from 0 through 99 inclusive and then restarts. How many ticks does a full cycle contain?",
+    "choices": ["99", "101", "100"],
+    "correct": 2,
+    "explain": "Include both endpoints of the sequence. The reload comparison uses a terminal count one smaller than the desired number of ticks in this model.",
+    "walkthrough": "At 1 MHz, 1000 ticks give 1 ms exactly. At 32768 Hz, 1 ms needs 32.768 ticks. Using 33 ticks gives about 1.00708 ms, an error of about +7.08 microseconds per period. Alternating counts can reduce long-term drift."
+  },
+  "debounce": {
+    "ask": "An accepted low input requires three consecutive high samples before changing. A low sample arrives after two highs. What happens to the candidate run?",
+    "choices": [
+      "It is immediately accepted as high.",
+      "It resets to zero.",
+      "It retains two highs indefinitely."
+    ],
+    "correct": 1,
+    "explain": "The rule is about consecutive observations. A contradictory sample interrupts that sequence even when most recent samples were high.",
+    "walkthrough": "Keep accepted state, candidate and run length. A reading equal to the accepted state clears the pending change. Otherwise count matching candidate readings and switch at three. From first differing sample to third is two sample intervals, 20 ms at 100 Hz or 2 ms at 1 kHz, plus any wait to the first sample."
+  },
+  "duty": {
+    "ask": "Two ideal pulses use the same high and low levels and the same duty cycle but different frequencies. What is equal when averaged over whole periods?",
+    "choices": [
+      "Their number of rising edges per second",
+      "Their mean output level",
+      "Their high time per cycle"
+    ],
+    "correct": 1,
+    "explain": "The whole-period mean depends on the fraction of time at each level. Changing frequency changes the duration of each pulse and the spacing of the edges.",
+    "walkthrough": "Use levels 0 and 4. One signal is high for 2 ms out of 8, another for 5 ms out of 20. Each averages 1. A sensor averaging over many complete periods sees the same mean, although shorter observations can resolve different ripple."
+  },
+  "hysteresis": {
+    "ask": "Two controllers see the same temperature between their thresholds. Can the remembered fan states be different?",
+    "choices": [
+      "No, the current reading always determines the state.",
+      "Only if a timer has overflowed.",
+      "Yes, the most recent threshold crossing matters."
+    ],
+    "correct": 2,
+    "explain": "The middle band preserves the previous output. That memory allows the controller to avoid changing its output on every small reversal of the input.",
+    "walkthrough": "Start off and compare [31, 28] with [25, 28]. At a start threshold of 30 and stop threshold of 26 the first trace ends on and the second ends off. A plot of state against temperature shows two possible outputs inside the band."
+  },
+  "interrupts": {
+    "ask": "A long computation in an interrupt handler delays later events. Which change most directly shortens the time inside the handler?",
+    "choices": [
+      "Record minimal data and defer the long computation.",
+      "Repeat the calculation in every handler.",
+      "Keep interrupts disabled during all normal work."
+    ],
+    "correct": 0,
+    "explain": "Keeping the handler short gives later events an earlier opportunity to be recorded. The deferred queue still needs enough capacity and its own timing analysis.",
+    "walkthrough": "Suppose each calculation takes 5 ms and events arrive at 0, 1 and 2 ms. Immediate processing starts them at 0, 5 and 10 ms if queued. A 0.1 ms capture step can log each near its arrival while a worker runs the longer calculations. Two items may wait, and a smaller queue could lose an event."
+  },
+  "calibration": {
+    "ask": "Which observation is most useful for checking whether a straight line through two calibration points describes the whole interval?",
+    "choices": [
+      "The first fitted point repeated in the formula",
+      "A separate reference in the middle",
+      "The number of digits on the display"
+    ],
+    "correct": 1,
+    "explain": "The chosen line passes through both fitted points by construction. An independent point can reveal curvature or an offset under different conditions.",
+    "walkthrough": "At 300 counts the fitted line predicts 20 degrees. If the reference is 18, the residual observed minus predicted is −2. Repeat the measurement, check reference accuracy and record several points on either side before choosing a new curve."
+  },
+  "throughput": {
+    "ask": "Why does the area under the occupancy curve equal total time spent by jobs?",
+    "choices": [
+      "Only completed jobs ever count as present",
+      "Each job contributes one unit of height for its whole stay",
+      "Parallel jobs cancel one another out"
+    ],
+    "correct": 1,
+    "explain": "Stack one rectangle per job between arrival and departure. Adding their areas counts exactly the time spent in the system if the observation covers every stay.",
+    "walkthrough": "Let jobs 0 through 9 arrive at their index in seconds and stay for 2 seconds each. Occupancy is 1 for the first second, 2 for the next nine and 1 for the last. The area is 1 + 18 + 1 = 20 job-seconds, matching ten stays of 2 seconds."
+  },
+  "tails": {
+    "ask": "A single slowest request gets even slower. Which statistic must increase?",
+    "choices": [
+      "The median of 101 values",
+      "The nearest rank 90th percentile of 101 values",
+      "The mean"
+    ],
+    "correct": 2,
+    "explain": "Changing the largest observation changes the sum. The values at ranks 51 and 91 can stay exactly where they were.",
+    "walkthrough": "Start with times 1 to 10 ms. Replace only 9 and 10 with 90 and 100. Both medians are 5.5 ms. The 90th percentiles are 9 and 90 ms. The means are 5.5 and 22.6 ms, so the second mean conceals the gap between the fast majority and the tail."
+  },
+  "speedup": {
+    "ask": "Why can doubling the worker count eventually make a job slower?",
+    "choices": [
+      "Every worker always duplicates all computation",
+      "Startup and coordination can outweigh the saved computation",
+      "Adding a worker shrinks the serial fraction to zero"
+    ],
+    "correct": 1,
+    "explain": "The serial part persists. As parallel work per worker shrinks, a growing coordination cost can dominate.",
+    "walkthrough": "For p workers use time 0.2 + 0.8/p and baseline time 1. For 1, 2, 4, 8, 16 workers the speedups are 1, 1.67, 2.5, 3.33 and 4. Add 0.01 × (p − 1) time for startup. Speedups become 1, 1.64, 2.33, 2.70 and 2.50. The last doubling hurts."
+  },
+  "capacity": {
+    "ask": "A queue grows by 20 jobs each second. What can you conclude during that period if there is no loss and space to grow?",
+    "choices": [
+      "Arrivals exceed departures by 20 per second",
+      "Exactly 20 jobs arrive per second",
+      "No job finishes during the burst"
+    ],
+    "correct": 0,
+    "explain": "Conservation of jobs gives backlog change as arrivals minus departures. Many pairs of rates produce the same change.",
+    "walkthrough": "Use 5-second bursts at 80 jobs/s and 4 seconds at 40 jobs/s, with constant capacity 60 jobs/s. Each burst adds 100 and each quiet interval removes at most 80. The residual queue grows by 20 each cycle. A quiet interval of 5 seconds just clears a single burst from empty."
+  },
+  "warmup": {
+    "ask": "Why alternate which program runs first in a benchmark?",
+    "choices": [
+      "Order can change cache state or device temperature",
+      "It guarantees identical hardware on all machines",
+      "It removes the need for repeated measurements"
+    ],
+    "correct": 0,
+    "explain": "Balancing the order helps separate an implementation effect from a systematic advantage of running second.",
+    "walkthrough": "Use the same input files and machine settings. For each input run A then B and B then A in separate fresh processes. Record startup separately, repeat a fixed number of warmed calls, and compare paired differences for each phase. Keep failed and unusually slow trials visible."
+  },
+  "batching": {
+    "ask": "Which request usually waits longest for a batch to fill?",
+    "choices": [
+      "The last arrival in the batch",
+      "The first arrival in the batch",
+      "All arrivals always wait equally"
+    ],
+    "correct": 1,
+    "explain": "All items share one service start time. Earlier items spend longer waiting for the batch to be assembled.",
+    "walkthrough": "Let arrivals be 0, 10, 20 and 30 ms. Immediate service takes 10 ms per item and finishes at 10, 20, 30 and 40. A batch starts at 30 and finishes at 46, so waits through completion are 46, 36, 26 and 16. The first pays the highest cost despite lower total service work."
+  },
+  "state": {
+    "ask": "When can two histories safely share a planning state?",
+    "choices": [
+      "Whenever they end in the same place",
+      "Whenever their elapsed times are equal",
+      "When the information kept determines all future options and costs"
+    ],
+    "correct": 2,
+    "explain": "A useful state keeps everything that affects what can happen next. A cheaper past path may then dominate a more expensive one to that same state.",
+    "walkthrough": "Use a hallway H, a key room K and a locked exit E. The only path is H without key → K with key → H with key → E. A search that marks H visited forever rejects the necessary second visit. Store the key flag at H."
+  },
+  "heuristics": {
+    "ask": "A grid now allows diagonal moves at unit cost. Which distance is a safe lower bound on the remaining steps?",
+    "choices": ["The larger of the two coordinate gaps", "The sum of both gaps", "Twice the larger gap"],
+    "correct": 0,
+    "explain": "One move can reduce both gaps at once, but it can shrink either individual gap by at most one. The larger gap cannot be erased any faster.",
+    "walkthrough": "From (0, 0) to (3, 3), three diagonals suffice while Manhattan distance predicts six. In an open grid take diagonals until the smaller gap vanishes, then finish along one axis. This needs max(dx, dy) moves. Obstacles can only add constraints."
+  },
+  "minimax": {
+    "ask": "What does a minimizing node return when payoffs measure the maximizer’s outcome?",
+    "choices": ["The mean child value", "The largest child value", "The smallest child value"],
+    "correct": 2,
+    "explain": "The minimizing player chooses a move that gives the other player the worst available outcome. An average would require a model of random choices.",
+    "walkthrough": "For left [3, 9] and right [4, 5], a maximizing root over minimizing children picks right for 4. A minimizing root over maximizing children also picks right, for 5. Try left [1, 3] and right [2, 9]. Max first picks right for 2 while min first picks left for 3."
+  },
+  "returns": {
+    "ask": "What happens to a reward two steps away when the discount is halved?",
+    "choices": [
+      "Its contribution halves",
+      "Its contribution falls to one quarter",
+      "Its contribution stays fixed"
+    ],
+    "correct": 1,
+    "explain": "A reward k steps away is multiplied by the discount to power k. Halving the discount multiplies a two-step contribution by one half squared.",
+    "walkthrough": "Write 5 = 12 × γ². For discounts between zero and one the crossover is √(5/12), about 0.6455. Below that choose five now. Above it choose twelve later. At the threshold the discounted values tie."
+  },
+  "uncertainty": {
+    "ask": "Why might a route with the lowest average duration be rejected?",
+    "choices": [
+      "Its times cannot be measured",
+      "It can miss a deadline too often",
+      "Its expected time must exceed every other time"
+    ],
+    "correct": 1,
+    "explain": "An expected duration and a probability of meeting a deadline answer different questions. Test any reliability constraint before optimizing the average.",
+    "walkthrough": "Accept a route only if P(time ≤ 12) ≥ 0.90. The 5 or 15 minute route meets the deadline with probability 0.60. The 8 or 20 minute route does so with probability 0.75. Both fail. The fixed 10 minute route meets the limit every time in this model."
+  },
+  "bellman": {
+    "ask": "Why does a reward two transitions away take two synchronous updates to affect the starting state?",
+    "choices": [
+      "The discount must be greater than one",
+      "Every update chooses actions randomly",
+      "Each round reads only the previous round’s values"
+    ],
+    "correct": 2,
+    "explain": "The immediate predecessor learns about the final reward first. The next round then uses that new estimate one step further back.",
+    "walkthrough": "Let A go to B for 0, and B go to terminal G for 8. Discount future value by 0.5 and start with all values zero. After one update A = 0, B = 8, G = 0. After two, A = 4 and B = 8. Keep G at zero since the reward is paid on entry."
+  },
+  "requirements": {
+    "ask": "Which claim can be checked without guessing what the author meant?",
+    "choices": [
+      "Every route control can be reached and operated with the keyboard alone",
+      "The interface is very intuitive",
+      "The route finder is fast enough"
+    ],
+    "correct": 0,
+    "explain": "A testable requirement names a behavior and an observable condition that would contradict it.",
+    "walkthrough": "Run 100 fixed searches on the reference device, timing from submit to rendered result. Require 95 within 200 ms. Six slower searches refute it. Require keyboard access to every result and filter. A transfer filter reachable only by mouse refutes that requirement."
+  },
+  "model": {
+    "ask": "Which omitted factor deserves attention first?",
+    "choices": [
+      "One with the longest technical name",
+      "One that can reverse the decision within its plausible range",
+      "One that is constant across every option and cancels out"
+    ],
+    "correct": 1,
+    "explain": "Sensitivity depends on the decision. A large addition shared by both routes can matter less to their ranking than a small difference near a tie.",
+    "walkthrough": "Compare a 12 minute shuttle with eight stops to an 18 minute walk. Investigate dwell time, traffic and boarding delay in that order if dwell is most uncertain. Sweep dwell from 0 to 60 seconds. The shuttle takes 12 + 8d/60 minutes. The routes tie at 45 seconds per stop."
+  },
+  "experiments": {
+    "ask": "A method times out on a difficult workload. Why keep this row?",
+    "choices": [
+      "Dropping it can make the method seem faster by losing hard cases",
+      "A timeout always means zero elapsed time",
+      "The other method must have timed out too"
+    ],
+    "correct": 0,
+    "explain": "Completion and speed among completed jobs measure different things. Preserve failures and state the cutoff used.",
+    "walkthrough": "Record rows such as seed 7, campus map, method A, found, 41 ms and seed 7, campus map, method B, timeout, 500 ms cutoff. Report completion rates on all rows and timed comparisons on matched successes. A cutoff is a lower bound on unfinished work."
+  },
+  "communication": {
+    "ask": "What lets a reader regenerate a chart without rerunning an expensive experiment?",
+    "choices": [
+      "A screenshot of the chart",
+      "Only the title and publication date",
+      "Stored raw results and a versioned plotting command"
+    ],
+    "correct": 2,
+    "explain": "The plotting step needs its exact input and procedure. A screenshot can help compare the final appearance but cannot reproduce the calculation.",
+    "walkthrough": "A sample release note could read, “The campus planner now records transfers. On map R7 a closed bridge still produces a detour through a blocked stop. Run node plot.mjs results/R7.json to redraw the chart from the attached results. Should we show a partial route when no complete route exists?” Include both files in the release."
+  },
+  "tradeoffs": {
+    "ask": "When does one feasible design dominate another on memory and latency?",
+    "choices": [
+      "It has the shorter name",
+      "It is faster regardless of its memory use",
+      "It uses no more of either and strictly less of at least one"
+    ],
+    "correct": 2,
+    "explain": "A dominated option can be replaced without worsening either objective. A tradeoff remains if each option wins on a different measure.",
+    "walkthrough": "Assign times of 30, 18, 12 and 9 ms to designs using 32, 48, 64 and 80 MB. Under 64 MB inclusive the last design is infeasible. The 48 MB option leaves room for another process. The 64 MB option is faster. Neither dominates the other."
+  },
+  "user-study": {
+    "ask": "A learner succeeds after the facilitator points to a control. How should this be recorded?",
+    "choices": ["A success with assistance", "An unassisted success", "An observation to discard"],
+    "correct": 0,
+    "explain": "An intervention changes the task. Reporting assistance separately preserves evidence about the design and about the help people need.",
+    "walkthrough": "Try “Find a trip to the library with at most one transfer” and “Find a trip that gets to the lab before nine.” Use fictional stops. Count a correct itinerary selected without hints within two minutes as unassisted. Stop at the limit or on request. Rehearse one success, one assisted attempt and one timeout."
+  }
+}
