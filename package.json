@@ -13,16 +13,18 @@
     "format": "prettier --write src scripts/*.js tests index.html package.json"
   },
   "dependencies": {
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "lucide-react": "1.96.0",
     "@fontsource-variable/dm-sans": "6.0.0",
-    "@fontsource-variable/manrope": "6.0.0"
+    "@fontsource-variable/manrope": "6.0.0",
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "lucide-react": "1.96.0",
+    "quickjs-emscripten-core": "0.32.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "vite": "8.4.6",
+    "@axe-core/playwright": "4.14.1",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
-    "@axe-core/playwright": "4.14.1"
+    "vite": "8.4.6"
   }
 }
