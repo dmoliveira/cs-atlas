@@ -59,7 +59,7 @@ function Plot({ chart }) {
     x: [xmin, xmax],
     y: [ymin, ymax],
   } = chart
-  const X = (v) => 36 + (292 * (v - xmin)) / (xmax - xmin)
+  const X = (v) => 40 + (280 * (v - xmin)) / (xmax - xmin)
   const Y = (v) => 164 - (140 * (v - ymin)) / (ymax - ymin)
   return (
     <svg aria-hidden="true" viewBox="0 0 360 194">
@@ -68,11 +68,11 @@ function Plot({ chart }) {
           key={i}
           stroke="#dcdce9"
           strokeDasharray="2 3"
-          d={'M36 ' + (24 + i * 35) + 'h292 M' + (36 + i * 73) + ' 24v140'}
+          d={'M40 ' + (24 + i * 35) + 'h280 M' + (40 + i * 70) + ' 24v140'}
         />
       ))}
       <path
-        d={'M36 ' + Y(Math.max(0, ymin)) + 'h292 M' + X(Math.max(0, xmin)) + ' 24v140'}
+        d={'M40 ' + Y(Math.max(0, ymin)) + 'h280 M' + X(Math.max(0, xmin)) + ' 24v140'}
         fill="none"
         stroke="#87879c"
         strokeWidth={1.4}
@@ -83,10 +83,10 @@ function Plot({ chart }) {
       <text x="15" y="164">
         {ymin}
       </text>
-      <text x="36" y="182">
+      <text x="40" y="182">
         {xmin}
       </text>
-      <text x="328" y="182">
+      <text x="320" y="182">
         {xmax}
       </text>
       {chart.lines.map(([pts, tone = 'purple', dashed = false], i) => (

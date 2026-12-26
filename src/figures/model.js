@@ -1,18 +1,20 @@
 // Input values are whole steps or option indices. Each model is pure so that
 // the print edition, accessible description and live view use the same numbers.
-export const range = (label, min, max, start, unit = '', step = 1) => ({
+export const range = (label, min, max, start, unit = '', step = 1, divisor = 1) => ({
   label,
   min,
   max,
   start,
   unit,
   step,
+  divisor,
 })
 export const choice = (label, options, start = 0) => ({
   ...range(label, 0, options.length - 1, start),
   options,
 })
-export const showValue = (control, value) => control.options?.[value] ?? value + control.unit
+export const showValue = (control, value) =>
+  control.options?.[value] ?? value / control.divisor + control.unit
 export const num = (x, digits = 2) => Number(x.toFixed(digits))
 export const sequence = (n, f) => Array.from({ length: n }, (_, i) => f(i))
 

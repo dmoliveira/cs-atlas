@@ -168,3 +168,68 @@ test('Network delays, queue outcomes, joined rows and release routing match inde
   assert.match(run('delivery', 0, 1).headline, /missing/)
   assert.match(run('delivery', 1, 1).headline, /found/)
 })
+
+test('A projection minimizes distance, both composite triangles preserve relative area and the aliased samples coincide', () => {
+  const run = (id, ...args) => figures[id].compute(...args)
+  for (const order of [0, 1])
+    for (const s of [1, 2, 3]) {
+      const [a, b] = run('composition', order, s).chart.dots
+      assert.equal((a[0] * b[1] - a[1] * b[0]) / 2, s)
+    }
+  assert.match(run('inverse', 3, 1).headline, /30$/)
+  const distances = Array.from({ length: 31 }, (_, i) => run('projection', i).chart.dots[1]).map(
+    ([x, y]) => Math.hypot(x - 6, y - 2),
+  )
+  assert.equal(distances.indexOf(Math.min(...distances)), 20)
+  assert.match(run('period', 4, 25).headline, /1200 rpm/)
+  assert.match(run('alias', 8).headline, /5 of 5/)
+  assert.match(run('alias', 10).headline, /2 of 6/)
+})
+
+test('Conditioning, expectation, variance, independent repeats and base rates use their own denominators', () => {
+  const run = (id, ...args) => figures[id].compute(...args)
+  for (const [d, count] of [3, 4, 2].entries())
+    assert.match(run('outcomes', d).headline, new RegExp(count + '/9'))
+  assert.match(run('conditional', 0, 36).headline, /40%/)
+  assert.match(run('conditional', 1, 36).headline, /60%/)
+  assert.match(run('expectation', 60).headline, /2\.5 ms/)
+  assert.equal(run('sampling', 3, 0).chart.rows[0][1], 2)
+  assert.match(run('variance', 10, 0).headline, /9 s²/)
+  assert.match(run('variance', 10, 1).headline, /12 s²/)
+  assert.deepEqual(
+    run('bayes', 1, 3).chart.rows.map((row) => row[1]),
+    [90, 297],
+  )
+})
+
+test('Every reservation schedule, wait cycle, quorum boundary, pause, fit and penalty crossover agree with the exercises', () => {
+  const run = (id, ...args) => figures[id].compute(...args)
+  assert.match(run('parsing', 1).headline, /20$/)
+  const oversold = (mode) =>
+    Array.from({ length: 6 }, (_, i) => run('interleave', i, mode)).filter((r) =>
+      r.headline.endsWith('= 2'),
+    )
+  assert.equal(oversold(0).length, 4)
+  assert.equal(oversold(1).length, 0)
+  assert.match(run('deadlock', 3).headline, /Circular wait/)
+  assert.match(run('retries', 2, 0).headline, /1 print job/)
+  assert.match(run('retries', 2, 1).headline, /3 print jobs/)
+  for (let w = 1; w <= 5; w++)
+    for (let r = 1; r <= 5; r++) {
+      const shared = run('quorum', w, r)
+        .chart.rows[3].slice(1)
+        .filter((c) => c[0] === 'Yes').length
+      assert.equal(shared, Math.max(0, w + r - 5))
+    }
+  assert.deepEqual(
+    run('backpressure', 0, 7)
+      .chart.rows[2].slice(1)
+      .map((c) => c[0]),
+    [4, 8, 12, 4, 8, 12, 4],
+  )
+  assert.match(run('prediction', 5, 25).headline, /1\.5$/)
+  assert.deepEqual(
+    run('regularization', 3).chart.rows.map((r) => r[1]),
+    [1.75, 1.75],
+  )
+})
