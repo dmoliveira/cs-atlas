@@ -32,7 +32,7 @@ const goto = async (path, title) => {
 async function audit() {
   const { violations } = await new AxeBuilder({ page }).analyze()
   assert.deepEqual(
-    violations.map((v) => [page.url(), v.id, v.nodes[0].target]),
+    violations.map((v) => [page.url(), v.id, v.nodes[0].target, v.nodes[0].failureSummary]),
     [],
   )
 }

@@ -135,6 +135,10 @@
   color: #d4d1e9;
   font-size: 13px;
 }
+/* Run and Stop swap light and dark themes in place. Keep text and background in sync. */
+.runBar .btn {
+  transition: transform 0.2s;
+}
 .runBar .primary {
   background: #6847e4;
   min-height: 43px;
