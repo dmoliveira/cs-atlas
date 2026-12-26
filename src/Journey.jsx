@@ -263,7 +263,8 @@ export function LessonStatus({ c, l }) {
 }
 export function ResultArt({ item }) {
   const [kind, id] = item.split('/')
-  const c = kind === 'lesson' ? lessonById[id]?.course : courses.find((v) => v.id === id)
+  const c =
+    kind === 'lesson' || kind === 'glossary' ? lessonById[id]?.course : courses.find((v) => v.id === id)
   if (c)
     return (
       <div className={'thumb tone' + tones[c.art]}>

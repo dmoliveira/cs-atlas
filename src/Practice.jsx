@@ -242,7 +242,12 @@ export default function Practice({ scope }) {
         title="Practice"
         tag="Study sessions"
         desc="Test your understanding, one question at a time. New questions come first, followed by ones you missed."
-      />
+      >
+        <a href="#/glossary" className="btn secondary">
+          <BookOpen />
+          Flashcards
+        </a>
+      </Heading>
       <div className="columns practiceSetup">
         <section className={'panel setup tone' + tones[art.art]}>
           <div className="setupTitle">

@@ -1,0 +1,236 @@
+.wordTools {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(230px, 0.86fr) auto;
+  gap: 14px;
+}
+.wordTools label,
+.wordTools select {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #d9d6e7;
+  background: #fff;
+  min-height: 48px;
+}
+.wordTools input {
+  border: 0;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+}
+.wordTools label:focus-within {
+  outline: 3px solid #815eff;
+  outline-offset: 2px;
+}
+.wordTools button:disabled {
+  background: #eae9f4;
+  color: #625f75;
+  transform: none;
+  cursor: default;
+  box-shadow: none;
+}
+.wordCount {
+  margin: 24px 0 18px;
+}
+.wordCount p {
+  font-weight: 650;
+  font-size: 15px;
+}
+.wordGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.word {
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 2px 5px #20104a05;
+}
+.word:hover {
+  border-color: #cac6e3;
+}
+.word .split {
+  gap: 14px;
+}
+.word .thumb,
+.word .thumb .art {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+}
+.wordTitle {
+  flex: 1;
+}
+.wordTitle small,
+.flash small {
+  color: var(--fg);
+  font-size: 13px;
+}
+.wordTitle h2 {
+  font-size: 23px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.wordTitle a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.definition {
+  font-size: 17px;
+  color: #303147;
+}
+.word .textLink {
+  margin-top: auto;
+}
+.wordExample {
+  background: #f7f7fb;
+  border-radius: 13px;
+  padding: 14px 17px;
+  font-size: 15px;
+  color: #46475e;
+}
+.wordExample b {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.wordDetail .definition {
+  font-size: 21px;
+  color: var(--ink);
+  margin-top: 0;
+}
+.wordDetail .wordExample {
+  font-size: 17px;
+  margin-top: 22px;
+}
+.deck {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.deck .split span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 650;
+}
+.deck progress {
+  margin: 22px 0;
+}
+.flash {
+  padding: 26px 36px 40px;
+  border-radius: 24px;
+  border: 1px solid #e5e3ed;
+  box-shadow:
+    0 7px 0 white,
+    0 8px 0 #dbd9ed,
+    0 16px 0 -1px white,
+    0 17px 0 -1px #dbd9ed,
+    0 25px 40px -22px #29204433;
+  text-align: center;
+  background: linear-gradient(var(--bg), white 285px);
+}
+.flashTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+}
+.flash .art {
+  height: 140px;
+  margin: auto;
+}
+.flash h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  margin: 12px 0 18px;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.flash .definition {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+.flash .wordExample {
+  text-align: left;
+  font-size: 17px;
+}
+.flash .textLink {
+  margin: 20px auto 0;
+}
+.flash p {
+  margin: auto;
+  max-width: 500px;
+  font-size: 18px;
+}
+.flash .actions,
+.flash > .btn {
+  margin: 28px auto 0;
+  justify-content: center;
+}
+@media (max-width: 870px) {
+  .wordTools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wordTools button {
+    grid-column: 1 / -1;
+  }
+  .wordGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 580px) {
+  .wordTools {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .word {
+    padding: 18px;
+    gap: 13px;
+  }
+  .word .split {
+    gap: 10px;
+  }
+  .word .thumb,
+  .word .thumb .art {
+    width: 49px;
+    height: 49px;
+    border-radius: 11px;
+  }
+  .wordTitle small {
+    font-size: 12px;
+  }
+  .wordTitle h2 {
+    font-size: 20px;
+  }
+  .word .save {
+    width: 34px;
+    height: 34px;
+  }
+  .flash {
+    padding: 18px 19px 24px;
+  }
+  .flash .art {
+    height: 92px;
+  }
+  .flash .definition,
+  .flash p {
+    font-size: 17px;
+  }
+  .flash .actions {
+    display: grid;
+  }
+  .deck .split {
+    gap: 6px;
+  }
+  .deck .split span,
+  .deck .split button {
+    font-size: 13px;
+  }
+}

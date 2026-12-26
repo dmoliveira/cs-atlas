@@ -1499,3 +1499,25 @@ body:has(dialog[open]) {
     font-size: 10px;
   }
 }
+
+.searchTypes {
+  margin: 0 0 14px;
+  padding: 0 3px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.searchTypes select {
+  cursor: pointer;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+}
+.heading .btn {
+  flex: none;
+}
+@media (max-width: 680px) {
+  .heading:has(> .btn) {
+    flex-direction: column;
+  }
+}

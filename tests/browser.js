@@ -171,6 +171,32 @@ try {
   await click('Run input', 'button')
   await page.getByText('Returned 9').waitFor()
   await audit()
+  await goto('glossary?scope=programming', 'Glossary')
+  assert.equal(await page.locator('.word').count(), 3)
+  await page.getByLabel('Find a term').fill('variables')
+  await click('Bookmark Variable', 'button')
+  await click('Study flashcards (1)', 'button')
+  await page.getByRole('heading', { name: 'Variable', exact: true }).waitFor()
+  await click('Show definition', 'button')
+  await page.getByText(/After let seats = 8/).waitFor()
+  await audit()
+  await click('Review again', 'button')
+  await click('Review marked cards (1)', 'button')
+  await click('Show definition', 'button')
+  await click('Got it', 'button')
+  await page.getByText(/You recalled 1 of 1/).waitFor()
+  await click('Choose another set', 'button')
+  await click('Clear filters', 'button')
+  await page.getByLabel('Filter terms').selectOption('saved')
+  assert.equal(await page.locator('.word').count(), 1)
+  await click('Variable')
+  await page.getByRole('heading', { level: 1, name: 'Variable' }).waitFor()
+  await page.keyboard.press('Control+k')
+  await page.getByLabel('Result type').selectOption('Glossary')
+  await page.getByLabel('Search the atlas').fill('binary search tree')
+  await page.keyboard.press('Enter')
+  await page.getByRole('heading', { level: 1, name: 'Binary search tree', exact: true }).waitFor()
+  await audit()
   const term = terms[0]
   await goto('term/1', term.title)
   const downloadCase = page.waitForEvent('download')
@@ -205,8 +231,10 @@ try {
   await restored.getByText(/Could not read/).waitFor()
   await upload.setInputFiles({ name: 'test.json', mimeType: 'application/json', buffer: data })
   await restored.getByText('1 / ' + lessons.length + ' lessons').waitFor()
-  await restored.getByText(/1 \/ 72 project milestones · 2 bookmarks/).waitFor()
+  await restored.getByText(/1 \/ 72 project milestones · 3 bookmarks/).waitFor()
   await restored.getByText('1 of 24 checks passed').waitFor()
+  await restored.goto(base + '#/glossary?scope=saved')
+  await restored.getByRole('link', { name: 'Variable', exact: true }).waitFor()
   await restored.goto(base + '#/lesson/values')
   assert.equal(await restored.locator('textarea').inputValue(), 'My trace: 6 → 10 → 20')
   await restored.goto(base + '#/code/programming')
@@ -225,6 +253,8 @@ try {
     ['labs', 'Labs'],
     ['code', 'Coding exercises'],
     ['code/programming', challenges.programming.title],
+    ['glossary', 'Glossary'],
+    ['glossary/values', 'Variable'],
     ['practice', 'Practice'],
     ['practice/missed', 'Practice'],
     ['community', 'Community'],

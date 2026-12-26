@@ -63,6 +63,8 @@ import { challenges } from './challenges.js'
 const Code = lazy(() => import('./Code.jsx'))
 
 import { Study, useStudy, href, Back, Heading, Art, tones } from './shared.jsx'
+import { glossary, prepareSearch } from './reference.js'
+const Glossary = lazy(() => import('./Glossary.jsx'))
 const Practice = lazy(() => import('./Practice.jsx'))
 const LessonPractice = lazy(() => import('./Practice.jsx').then((m) => ({ default: m.LessonPractice })))
 const discussions = repo + '/discussions'
@@ -103,7 +105,10 @@ const index = [
     kind: 'Project',
     body: c.name + ' ' + c.project.build,
   })),
+  ...glossary,
 ]
+const search = prepareSearch(index)
+const kinds = [...new Set(index.map((i) => i.kind))]
 function Results({ items }) {
   const { s } = useStudy()
   return (
@@ -131,20 +136,13 @@ function Results({ items }) {
 function SearchBox({ close }) {
   const dialog = useRef(null)
   const [q, set] = useState('')
+  const [kind, filter] = useState('')
   useEffect(() => {
     dialog.current.showModal()
     dialog.current.querySelector('input').focus()
   }, [])
-  const terms = q.trim().toLowerCase().split(/\s+/)
-  const result = q.trim()
-    ? index
-        .filter((i) => terms.every((t) => (i.title + ' ' + i.body).toLowerCase().includes(t)))
-        .sort(
-          (a, b) =>
-            Number(b.title.toLowerCase().includes(terms[0])) -
-            Number(a.title.toLowerCase().includes(terms[0])),
-        )
-    : index.slice(0, 6)
+  const active = q.trim() || kind
+  const result = active ? search(q, kind) : index.slice(0, 6)
   return (
     <dialog
       aria-label="Search CS Atlas"
@@ -159,7 +157,7 @@ function SearchBox({ close }) {
           <Search />
           <input
             aria-label="Search the atlas"
-            placeholder="Search courses, lessons, labs and projects"
+            placeholder="Search topics and activities"
             value={q}
             onChange={(e) => set(e.target.value)}
             onKeyDown={(e) => {
@@ -174,7 +172,20 @@ function SearchBox({ close }) {
           </button>
         </div>
         <div className="scroll">
-          <p role="status">{q ? result.length + ' matches' : 'Year 1 courses'}</p>
+          <div className="split searchTypes">
+            <p role="status">
+              {active ? result.length + (result.length === 1 ? ' match' : ' matches') : 'Year 1 courses'}
+            </p>
+            <select value={kind} onChange={(e) => filter(e.target.value)} aria-label="Result type">
+              <option value="">All results</option>
+              {kinds.map((k) => (
+                <option key={k} value={k}>
+                  {k}
+                </option>
+              ))}
+            </select>
+          </div>
+          {!result.length && <p>Try a shorter search or select All results.</p>}
           <Results items={result} />
         </div>
       </div>
@@ -197,6 +208,8 @@ function Header({ section }) {
     {
       course: 'curriculum',
       term: 'curriculum',
+      terms: 'curriculum',
+      glossary: 'practice',
       lesson: 'curriculum',
       lab: 'labs',
       project: 'projects',
@@ -413,7 +426,14 @@ function Curriculum({ projects, year }) {
               courses.length +
               ' projects. Follow the sequence or jump to any subject.'
         }
-      />
+      >
+        {!projects && (
+          <a className="btn secondary" href="#/glossary">
+            <BookOpen />
+            Glossary
+          </a>
+        )}
+      </Heading>
       {projects && (
         <a className="codeInvite" href="#/code">
           <span className="square">
@@ -550,6 +570,9 @@ function Course({ c }) {
             </p>
             <a className="textLink" href={href('practice/' + c.id)}>
               Practice this course <ArrowRight />
+            </a>
+            <a className="textLink" href={href('glossary?scope=' + c.id)}>
+              Course flashcards <ArrowRight />
             </a>
           </div>
           <div className="panel">
@@ -756,6 +779,9 @@ function Lesson({ l }) {
             <a className="outlineLink" href={href('practice/' + c.id)}>
               <ListChecks size={17} /> Course practice
             </a>
+            <a className="outlineLink" href={href('glossary?scope=' + c.id)}>
+              <BookOpen size={17} /> Course flashcards
+            </a>
             <a className="outlineLink" href={href('project/' + c.id)}>
               <FolderKanban size={17} />
               Project
@@ -911,10 +937,7 @@ function Saved() {
   const { s } = useStudy()
   return (
     <>
-      <Heading
-        title="Bookmarks"
-        desc="Your saved courses, lessons, labs, coding exercises and projects."
-      />
+      <Heading title="Bookmarks" desc="Return to saved lessons, exercises, terms and projects." />
       {s.saved.length ? (
         <Results
           items={s.saved
@@ -1102,6 +1125,17 @@ function route(path) {
       break
     case 'labs':
       return [<Labs />, 'Labs']
+    case 'glossary': {
+      const entry = glossary.find((g) => g.key === 'glossary/' + id)
+      const scope = new URLSearchParams(query).get('scope')
+      const initial =
+        scope && (courses.some((c) => c.id === scope) || ['1', '2', '3', '4', 'saved'].includes(scope))
+          ? scope
+          : 'all'
+      if (!id || entry)
+        return [<Glossary entry={entry} initial={initial} Save={Save} />, entry?.title || 'Glossary']
+      break
+    }
     case 'practice':
       if (!id || c || ['missed', 'saved', 'all', 'studied', '1', '2', '3', '4'].includes(id))
         return [<Practice scope={id || ''} />, 'Practice']
@@ -1248,6 +1282,10 @@ function App() {
       <footer>
         <div className="wrap">
           <Brand />
+          <a href="#/glossary">
+            <BookOpen />
+            Glossary
+          </a>
           <a href={repo}>
             <CodeXml /> GitHub
           </a>

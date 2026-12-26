@@ -1,3 +1,4 @@
+import { glossary } from './reference.js'
 import { terms } from './data/terms.js'
 import { courses, lessons, lessonById } from './catalog.js'
 import { labs } from './models.js'
@@ -34,6 +35,7 @@ export const projectSteps = ['build', 'verify', 'extend']
 const courseIds = new Set(courses.map((c) => c.id))
 const termKeys = new Set(terms.flatMap((t) => t.checks.map((_, i) => t.number + '/' + i)))
 const validSaves = new Set([
+  ...glossary.map((g) => g.key),
   ...terms.map((t) => 'term/' + t.number),
   ...labs.map((a) => 'lab/' + a.id),
   ...courses.map((c) => 'code/' + c.id),
