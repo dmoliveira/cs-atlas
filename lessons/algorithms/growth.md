@@ -54,15 +54,15 @@ Going from n to n + 1 adds n new pairs and only three units to the prepared meth
 
 A reviewer sees two loops, one after the other. The first examines each of n records twice, and the second examines each record once. No operation inside either loop depends on the other records.
 
-1. The first loop performs 2n examinations.
-2. The second loop multiplies this by n because it also runs over every record.
-3. The combined cost is quadratic.
+1. The first loop makes 2n examinations.
+2. By the end of both loops, each record has been examined three times.
+3. With two loops over the same input, the total must grow quadratically.
 
 ### Feedback
 
-1. Two visits per record across n records gives 2n. The constant describes real work even though it will disappear from the growth class.
-2. **First error.** The second loop runs once after the first. Its n visits add to the earlier total. Multiplication would describe a complete second scan inside each earlier iteration.
-3. The exact count is 2n + n = 3n. Doubling n doubles this measure, so a tight bound is Θ(n).
+1. Two visits per record give two times the number of records.
+2. The second scan adds one examination per record, bringing the total to three per record.
+3. **First error.** The visits add to 2n + n = 3n. Doubling n doubles the work. A quadratic total would arise if each record triggered a fresh scan of all n records.
 
 ## Count an inner loop that keeps shrinking
 

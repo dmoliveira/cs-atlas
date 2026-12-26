@@ -44,15 +44,15 @@ Find the last moment at which B could have obtained the new one from A. Its only
 
 A developer adds a lock only around each final store. The two workers may still both read zero and calculate one before reaching that lock.
 
-1. Only one worker can hold the lock while storing.
-2. Therefore the second worker must have read the value written by the first.
-3. The counter is guaranteed to reach two.
+1. Each worker reads zero and prepares to write one.
+2. The lock makes the workers perform their stores one at a time.
+3. Two serialized stores guarantee that the final counter equals two.
 
 ### Feedback
 
-1. With the same lock, the two protected stores occur separately. Their input values may already have been computed.
-2. **First error.** The reads happen outside the protected region. Both workers can prepare the same value before either store starts.
-3. Two serialized stores of one still leave one. Move the read and calculation inside the same critical section or use an indivisible increment operation.
+1. The model allows both loads before either store. Each worker can retain a private copy of the incremented value.
+2. A worker must release the lock before the other can enter the protected store. Neither is required to load the value again.
+3. **First error.** The writes can be 1 followed by 1. The lock must protect the read, increment and store together, or the implementation must perform one atomic increment.
 
 ## Combine progress reports that may be repeated
 

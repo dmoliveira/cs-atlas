@@ -42,15 +42,15 @@ Check by reading the lit weights, 16 + 8 + 1. The method works without knowing h
 
 A team is choosing the size of a counter that has to display every integer from 0 through 64, inclusive.
 
-1. Six bits give 64 distinct patterns.
-2. Six bits therefore include the value 64.
-3. The largest reading can be stored as 111111.
+1. Six bits give 2⁶ = 64 distinct patterns.
+2. One pattern, 000000, is reserved for the reading zero.
+3. Since the largest required reading equals the pattern count, six bits cover the entire range.
 
 ### Feedback
 
-1. Six independent two-way choices give 2⁶ = 64 possibilities. Keep track of the first value in the range.
-2. **First error.** Zero consumes one pattern. There are 65 required readings, and six bits can represent at most 63 in ordinary unsigned binary.
-3. The sum of those six weights is 32 + 16 + 8 + 4 + 2 + 1 = 63. The next value is 1000000.
+1. Each bit doubles the number of possibilities, so the count is correct.
+2. Zero is a required reading, so we have 63 other patterns left.
+3. **First error.** There are 64 positive readings in addition to zero. The pattern 111111 means 63. The next integer requires 1000000, so even a reader that stops at 64 needs seven bits.
 
 ## Design a compact workshop message
 

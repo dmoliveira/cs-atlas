@@ -67,15 +67,15 @@ To verify the diagram in a console, compare `x === y` and `x[0] === y[0]` immedi
 
 A teammate reviews newPalette and predicts the caller’s behavior.
 
-1. The caller cannot access the function’s local name colors directly.
-2. The array must therefore be destroyed as soon as newPalette returns.
-3. Reading left[0] is necessarily invalid.
+1. After the call, the caller cannot directly use the function’s local name `colors`.
+2. The value returned by `newPalette()` is a reference to the array it created.
+3. Once the local name goes out of scope the array is destroyed, making `left[0]` invalid.
 
 ### Feedback
 
-1. The declaration appears inside the function’s lexical scope. Calling the function does not introduce its local variable into the caller.
-2. **First error.** Returning the reference provides a new route to the object. The array remains reachable after the call ends.
-3. The caller can use its own binding left to access the returned array. The original name is unnecessary.
+1. The declaration lies inside the function. That determines where its spelling resolves to this binding.
+2. Returning the reference gives `left` a way to reach the very array the function created.
+3. **First error.** The caller still holds the reference. `left` and `right` reach one array, so the write through `right` also makes `left[0]` read gold. Scope alone does not determine object lifetime.
 
 ## Make an independent editing draft
 

@@ -64,15 +64,15 @@ At the end the visible history is AB again. Earlier, the same visible history al
 
 A parser checks the characters `([)]`. It pushes opening brackets and should match each closing bracket to the latest unmatched opening one.
 
-1. After the first two characters the stack contains an opening parenthesis below an opening square bracket.
-2. The closing parenthesis can remove the matching opener from the bottom.
-3. The square brackets then cancel, so the sequence is valid.
+1. A closing bracket may match any earlier unmatched opener of its own shape.
+2. On the third character, remove the opening parenthesis beneath the square bracket.
+3. The last square bracket empties the collection, proving correct nesting.
 
 ### Feedback
 
-1. The first open bracket is pushed first and the second becomes the top. The order matters.
-2. **First error.** Only the top is eligible. A closing parenthesis meets a square bracket here, so the nesting is already invalid. Removing a deeper match would allow crossed pairs.
-3. The counts balance, yet the pairs cross. A valid order for those four characters would be `([])`.
+1. **First error.** Matching requires the most recent unmatched opener. After the first two characters the square bracket sits above the parenthesis and must close first.
+2. Removing a deeper opener applies the earlier mistaken rule. A stack exposes only its top, so the parser must reject the third character.
+3. Both shapes have equal opening and closing counts, yet their pairs cross. Compare with `([])`, which empties a stack using only legal pops.
 
 ## Evaluate a calculation without parentheses
 

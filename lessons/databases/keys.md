@@ -53,15 +53,15 @@ There are three registrations, two students and two scheduled occurrences. Group
 
 A developer replaces the composite primary key with an automatically assigned booking_id. The two foreign keys remain required, but there is no uniqueness constraint on their pair.
 
-1. Each inserted row now receives its own distinct booking identifier.
-2. This guarantees that one student cannot book the same session twice.
-3. A double tap will be rejected as a duplicate primary key.
+1. A retry can receive a different booking ID from the first request.
+2. In both rows the student ID and session ID can point to existing records.
+3. The primary key on booking ID therefore prevents a second reservation by that student for that session.
 
 ### Feedback
 
-1. A fresh unique identifier distinguishes two stored rows. It can be useful when other tables need to reference a booking.
-2. **First error.** Different identifiers can label the same student-session pair. Add a unique constraint on that pair to enforce the business rule.
-3. The second tap can receive another identifier and pass the primary key check. Reject duplicates using the values that actually define a repeated registration.
+1. The ID generator allocates a fresh identity for each inserted row.
+2. Each foreign key checks that its referenced row exists. Both requests can pass both checks.
+3. **First error.** Rows (101, 7, 21) and (102, 7, 21) have distinct booking IDs but repeat the same booking. A unique constraint on the required student and session columns rules out that pair.
 
 ## Keep cancellation history without blocking rebooking
 

@@ -63,15 +63,15 @@ The failed attempt must leave both indices and data intact. Check the final coun
 
 A second implementation uses head = 1, count = 4 and capacity = 4.
 
-1. The computed next insertion index is (1 + 4) % 4 = 1.
-2. Because that equals head, the queue is empty.
-3. A new job may be written into slot 1 immediately.
+1. The next insertion index is (1 + 4) % 4 = 1.
+2. That index coincides with the oldest entry at head.
+3. Equal indices mean the queue is empty, so the next job may overwrite slot 1.
 
 ### Feedback
 
-1. The modulo calculation is correct. An index formula can yield a legal index even when the operation is forbidden.
-2. **First error.** The count is four. The insertion position has wrapped all the way back to the oldest entry because the queue is full.
-3. Writing there would discard the oldest waiting job. Reject the arrival or explicitly choose and document another overflow policy.
+1. Four steps around a four-slot array return to the starting slot. The arithmetic tells you where an insertion would land.
+2. Correct. Four live jobs occupy slots 1, 2, 3 and 0 in that order.
+3. **First error.** Both count = 0 and count = 4 give the same pair of indices. Here count equals capacity. Wait for a removal or reject this job to protect the oldest entry.
 
 ## Grow a wrapped queue
 

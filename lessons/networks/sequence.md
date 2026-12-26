@@ -58,15 +58,15 @@ The fourth segment overlaps the earlier I and J, so only two additional byte pos
 
 A classmate tracks only the greatest received ending position. The receiver has received [0, 5) and [9, 13).
 
-1. The greatest exclusive end seen is 13.
-2. The receiver has enough information to acknowledge all bytes before 13.
-3. The sender may discard its retained copy of positions 5 through 8.
+1. The cumulative acknowledgment is the largest exclusive end of any received block.
+2. The two ranges end at 5 and 13, so their maximum is 13.
+3. The sender may discard the retained copy of positions 5 through 8.
 
 ### Feedback
 
-1. The second segment ends immediately before 13. This is a high-water mark for arrival.
-2. **First error.** The gap [5, 9) prevents delivery beyond position 4. The cumulative acknowledgment remains 5.
-3. The four missing bytes are exactly the ones still needed. A cumulative ACK of 5 does not release them from the sender’s responsibility.
+1. **First error.** It names the first missing byte in a prefix starting at zero. Five is missing, even though a later block has already arrived.
+2. That maximum is correct for the ends you observed. It cannot establish that the bytes between them arrived.
+3. Discarding that range would lose the bytes needed to close the gap. Acknowledge 5 now. Once the gap is filled, the buffered suffix lets the acknowledgment jump to 13.
 
 ## Respect a small receiving window
 

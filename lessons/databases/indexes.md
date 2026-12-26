@@ -47,15 +47,15 @@ The first descent visits the cached root, one internal page and one leaf. Follow
 
 A reviewer studies the original index ordered by student_id, then session_id.
 
-1. Every entry contains the session number somewhere in its key.
-2. All bookings for a particular session therefore occupy one continuous region of the index.
-3. Finding the first occurrence is enough to read all its bookings by scanning until the next different session.
+1. The index puts all rows with session 21 together because session ID is in the key.
+2. After finding a first match, stop at the first different session.
+3. A scan from that first match will therefore find every booking of session 21 before it stops.
 
 ### Feedback
 
-1. The field is present, so an index entry can reveal its session. Position in the ordering is a different issue.
-2. **First error.** Student id is compared first. Session 21 for student 7 can be followed by session 24 for the same student before session 21 for student 8.
-3. Stopping after that first change would omit later students. Put session first for a contiguous roster range or use a plan that checks all relevant regions.
+1. **First error.** The first comparison is by student. In order, (7, 21), (7, 24) and (8, 21) separate two bookings of session 21. The second key groups values only within equal first keys.
+2. This stopping rule depends on the earlier grouping claim. It would stop at (7, 24) and miss (8, 21).
+3. To scan one continuous run, use an index beginning with session ID. The existing order still supports a query for all bookings by student 7.
 
 ## Compare two proposed page sizes
 

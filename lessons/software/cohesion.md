@@ -64,15 +64,15 @@ A printing failure can occur after a correct selection and formatting step. The 
 
 A student passes a fixed clock into the coordinator but leaves a call to the system clock inside the selection function.
 
-1. The coordinator now receives the same day every time the test runs.
-2. This guarantees that every decision in the report uses that fixed day.
-3. The selection test can no longer change at midnight.
+1. On repeated runs, the coordinator receives the same test day.
+2. The selection function can still see a different day when it reads the system clock.
+3. With the coordinator frozen, the selected set of loans must be identical on every run.
 
 ### Feedback
 
-1. The injected clock controls the value read at that boundary. Check for other reads in the call chain.
-2. **First error.** A hidden clock read inside selection bypasses the supplied value. Pass the chosen day to the calculation and use only that argument.
-3. A real clock still influences membership. Test the rule using explicit days immediately before, on and after a due date.
+1. The injected clock can always return day 4 for the test. That controls one source of time.
+2. An internal call to the real clock bypasses the coordinator’s value. These two readings can disagree in a single report.
+3. **First error.** A loan due on day 4 becomes overdue when selection reads day 5, even if the report still says day 4. Pass the same chosen day to the calculation and remove its clock read.
 
 ## Add a grace period without changing the printer
 

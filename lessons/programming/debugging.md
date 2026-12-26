@@ -50,15 +50,15 @@ The first update succeeds under both rules. Only a second booking separates them
 
 A classmate fixes the original sum by adding 5 immediately before returning the result. Review their argument.
 
-1. At n = 5 the patched result is 10 + 5, which equals 15.
-2. Since the observed example now passes, the patch fixes the summation rule for every allowed input.
-3. The release can omit tests at zero and one.
+1. For every allowed n, the loop always misses the same amount, 5.
+2. At n = 5 the patch gives 10 + 5 = 15.
+3. The example passes, so we can skip the tests for n = 0 and n = 1.
 
 ### Feedback
 
-1. This calculation is true. It shows that the patch handles one particular input.
-2. **First error.** A single success cannot justify a claim about every allowed input. At zero the patch returns 5. The omitted term depends on n, so a fixed correction cannot work.
-3. Removing boundary tests makes the false generalization harder to detect. The unsupported claim came first.
+1. **First error.** The missing term is n. For n = 1 the missing term is 1, while for n = 0 the sum should already be zero. The observed gap of five belongs to one input.
+2. This calculation is correct. An example can support a bad generalization by coincidence. Try a value with a different last term.
+3. Those cases would return 5 and 5 instead of 0 and 1. They expose the earlier assumption. Repair the loop boundary and keep both tests.
 
 ## Catch the first bad maximum
 

@@ -51,15 +51,15 @@ The user made four gestures and the application performed fifteen mutations. Eac
 
 A delete button has a record id in `data-id`. Its child is an icon with no id. A listener attached directly to the button runs after a click on the icon.
 
-1. The click can reach the button listener by bubbling.
-2. Because that listener is running, event.target must be the button.
-3. Reading event.target.dataset.id will always identify the record.
+1. The icon is the original target of the click.
+2. The event bubbles up to the listener attached to the button.
+3. By the time the listener runs, `event.target.dataset.id` must contain the button’s record ID.
 
 ### Feedback
 
-1. Clicks on a descendant can reach an ancestor’s listener. The event keeps information about where it began.
-2. **First error.** The target can remain the icon. In this directly attached listener, currentTarget gives the button that owns the handler.
-3. The icon carries no record id. Read the button’s dataset through currentTarget during the callback, or locate the proper button explicitly in a delegated listener.
+1. The icon received the click in this example. Its parent button contains the record ID.
+2. Bubbling lets the button handle a click that started inside it. The handler can read `currentTarget` to identify the button.
+3. **First error.** The original target remains the icon, which has no record ID. Bubbling changes where the listener runs. In this directly attached handler use `event.currentTarget.dataset.id`.
 
 ## Keep two views in agreement
 

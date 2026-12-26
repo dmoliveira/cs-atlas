@@ -47,17 +47,17 @@ The four rows cover every pairing of carry and signed overflow. In the last row 
 
 ## A larger register changes the temperature
 
-A student copies four-bit signed 1101 into an eight-bit register.
+A student wants to preserve the signed value of four-bit 1101 when copying it into an eight-bit register.
 
-1. The original weights give −8 + 4 + 1 = −3.
-2. Adding four leading zeros always preserves the represented number.
-3. Reading 00001101 in the wider register should still give −3.
+1. The high positions added during widening always get zeros.
+2. Using that extension gives 00001101.
+3. The eight-bit signed value is still −3.
 
 ### Feedback
 
-1. The most significant position in a four-bit signed value has weight −8. The lower active positions add five.
-2. **First error.** Zero extension preserves the unsigned reading. For a signed value, copy the original sign bit into the new high positions.
-3. The zero-extended byte is positive 13. Sign extension gives 11111101, whose unsigned reading 253 becomes −3 after subtracting 256.
+1. **First error.** That rule preserves an unsigned value. In two’s complement an added leading position must repeat the sign bit. Here the sign bit is 1.
+2. That is the result of the proposed operation. Its leading bit is zero, so check whether a negative value could have survived.
+3. 00001101 means 13. Correct extension gives 11111101. Its signed value is −128 + 64 + 32 + 16 + 8 + 4 + 1 = −3.
 
 ## Choose a width for an exact total
 

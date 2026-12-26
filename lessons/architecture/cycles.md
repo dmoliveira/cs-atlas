@@ -42,15 +42,15 @@ Build B executes two million more instructions but saves three million cycles. T
 
 Machine P runs at 3 GHz with CPI 2. Machine Q runs at 2 GHz with CPI 1. Both execute exactly six million instructions for this comparison.
 
-1. The clock period of P is shorter than the clock period of Q.
-2. Equal instruction counts therefore imply that P must finish first.
-3. The expected time ratio can be calculated from the two frequencies alone.
+1. A cycle on P takes one third of a nanosecond. On Q it takes one half.
+2. An instruction on P takes two of its cycles on average, while one on Q takes one cycle.
+3. Because the instruction count is the same and P has the shorter cycle, P wins.
 
 ### Feedback
 
-1. The period is one divided by frequency. A 3 GHz clock ticks more often than a 2 GHz clock.
-2. **First error.** P requires twelve million cycles while Q requires six million. Their times are four milliseconds and three milliseconds respectively.
-3. The CPI ratio matters alongside frequency. Equal dynamic counts remove only one factor from the comparison.
+1. Taking the reciprocal of each frequency gives those periods. One GHz means a billion cycles per second.
+2. The given CPI values describe precisely that work. Multiply the cycle period by CPI before comparing times per instruction.
+3. **First error.** P needs 12 million cycles at 3 GHz, or 4 ms. Q needs six million at 2 GHz, or 3 ms. P’s cycle advantage cannot offset its higher cycle count.
 
 ## Set a performance target for a new memory design
 

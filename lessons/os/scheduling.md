@@ -37,15 +37,15 @@ Responses are 0, 2 and 4 ms. Turnarounds are 9, 8 and 5 ms. Subtracting service 
 
 A reviewer calculates the waiting time for C in the trace.
 
-1. C first receives the processor at time 4.
-2. Since C finishes within its first turn, its total waiting time is zero.
-3. Its turnaround therefore equals its one millisecond of service.
+1. C arrives at zero and first receives the processor at time 4.
+2. C finishes at 5 and never goes back into the ready queue.
+3. Because C was never requeued, its total waiting time is zero.
 
 ### Feedback
 
-1. A and B each consume two milliseconds before C can begin. The first start is correctly located.
-2. **First error.** The initial interval from arrival at zero to the first turn at four counts as waiting. Finishing in that turn prevents further waiting.
-3. Completion is at five and arrival at zero. Turnaround is five milliseconds, composed of four waiting and one running.
+1. A and B each receive two milliseconds before C starts.
+2. One millisecond of service fits within its first turn. There is no wait after that turn.
+3. **First error.** C waited from 0 to 4 before its first turn. The same four milliseconds follow from turnaround minus service, (5 − 0) − 1.
 
 ## Put a price on each switch
 

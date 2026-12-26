@@ -67,15 +67,15 @@ After the large third read, eleven bytes have arrived, ten have been emitted and
 
 A programmer processes each chunk separately, using a five-byte format. The first two chunks have lengths seven and three.
 
-1. The first chunk contains a complete record followed by two bytes.
-2. Since fewer than five bytes remain, discard those two before reading again.
-3. The following three-byte chunk cannot form another complete record, so only one reading arrived.
+1. Only records contained entirely inside one chunk can be real readings.
+2. Decode the first five bytes, then throw away the last two bytes of the first chunk.
+3. The three-byte chunk is short too, so only one record arrived.
 
 ### Feedback
 
-1. Seven divided by five yields one record and remainder two. The remainder is the beginning of the next record.
-2. **First error.** Preserve the two bytes between calls. A short suffix is expected during normal streaming.
-3. Joining the saved two bytes with the following three gives exactly five. The correct total is two records and no suffix.
+1. **First error.** A read can stop at any byte boundary in this stream. Draw two five-byte records in a line and mark a cut after byte seven. The cut falls inside the second record.
+2. Decoding the first record is fine. Discarding the two-byte prefix applies the earlier bad assumption. Buffer it instead.
+3. Join the two retained bytes with the new three. Ten bytes have arrived in total and both records are complete. A leftover suffix at the end of the entire stream would be a different problem.
 
 ## Test every split of a small message
 

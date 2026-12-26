@@ -59,15 +59,15 @@ The two fives survive in the requested order. Check the output by crossing off e
 
 A developer sees 5A and 5B at the heads and tries to save output space.
 
-1. The two timestamps compare equal.
-2. Because their sort keys agree, the clips are interchangeable and one may be discarded.
-3. Advance both inputs and write only 5A.
+1. A timestamp uniquely identifies a clip, so 5A and 5B represent the same record.
+2. After writing 5A, advance both input pointers.
+3. The output remains ordered, so the merge is correct.
 
 ### Feedback
 
-1. The timestamp equality is real. The key provides a position in the ordering.
-2. **First error.** Equal keys can describe distinct records. The output contract includes every clip. Keep both even when the ordering key cannot distinguish them.
-3. Advancing both after writing one loses 5B. Advance only A and let B’s clip participate in the next comparison, including against another A clip at time five.
+1. **First error.** The timestamp is the sort key. The labels A and B distinguish clips that happen to start together. A sort key need not be a unique identifier.
+2. Advancing the second pointer consumes 5B without writing it. This follows from the earlier mistaken identity claim.
+3. Order alone cannot detect a dropped record. Also compare the total count and the multiplicity of every input record.
 
 ## Merge four streams under a memory limit
 

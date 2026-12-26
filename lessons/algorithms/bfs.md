@@ -64,15 +64,15 @@ Follow F to D, then B, then A. Reverse that sequence for the visitor, A → B �
 
 A student replaces the queue with a stack, still marking each station at discovery. The graph has rides S–X, S–A, A–B, B–T and X–T. The student pushes X first and A second.
 
-1. The stack processes A before X, then B before X.
-2. Discovering T from B at distance three proves three is the shortest route.
-3. The later route through X can be ignored because T is already marked.
+1. Even with the stack, all one-ride stations will be processed before any two-ride station.
+2. B is processed before X and discovers T at distance three.
+3. The first discovery of T therefore gives the minimum ride count.
 
 ### Feedback
 
-1. The stack serves the newest item first. That explains why the search goes deeper while X is still waiting.
-2. **First error.** The proof relied on finishing the earlier layer first. X is only one ride away and offers S → X → T in two rides.
-3. The mark now preserves a longer route. Restore queue order to make the first discovery a trustworthy distance.
+1. **First error.** The stack pops A first and puts its neighbor B above X. B is two rides away, but X is only one ride away. Reversing the removal rule loses the layer order.
+2. That is exactly the stack’s trace. It provides a counterexample to the earlier claim about layer order.
+3. A path through X reaches T in two rides. Marking at discovery is safe for this shortest-path claim only when the frontier ensures the required ordering.
 
 ## Find the nearest help desk for every station
 

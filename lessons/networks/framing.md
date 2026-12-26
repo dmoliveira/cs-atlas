@@ -49,15 +49,15 @@ The final overhead is 126 bytes, which also equals three times the combined 42 b
 
 A packet may occupy 500 bytes including a 20-byte header. A student has 980 bytes of message data.
 
-1. Two packets have room for 1000 total bytes including headers.
-2. Since 980 is below 1000, the complete message fits in two packets.
-3. The wire count will be 980 + 40 = 1020 bytes.
+1. Two packets provide 2 × 500 = 1000 bytes on the wire.
+2. The two required headers together take 40 bytes.
+3. The message is smaller than 1000 bytes, so two packets suffice.
 
 ### Feedback
 
-1. The two full packets together have a total capacity of 1000 bytes. This includes space committed to their headers.
-2. **First error.** Two headers leave room for 960 payload bytes. The last twenty message bytes need a third packet.
-3. A total of 1020 would already exceed the proposed capacity. Three headers give a real transmission size of 1040 bytes.
+1. That is the maximum for two packets when the budget includes headers.
+2. Every packet has its own 20-byte header. Subtract header bytes before comparing with the message length.
+3. **First error.** The payload budget is 1000 − 40 = 960. Split the 980 bytes into 480, 480 and 20. With three headers the packet sizes are 500, 500 and 40 bytes.
 
 ## Compare batching with a deadline
 

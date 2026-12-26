@@ -42,15 +42,15 @@ No instruction writes back in cycle 6. The four-instruction run takes nine cycle
 
 Two independent instructions run through an ideal five-stage pipeline. Compare with sequential use of the same five one-cycle stages without overlap.
 
-1. The sequential machine needs ten cycles.
-2. The pipeline reaches one completion per cycle, so the two instructions finish in two cycles from a cold start.
-3. This gives a speedup of exactly five for the pair.
+1. Two instructions without overlap occupy ten cycles.
+2. Once filled, the pipeline can finish one independent instruction per cycle.
+3. Starting empty, it therefore finishes the pair in two cycles, a fivefold speedup.
 
 ### Feedback
 
-1. With no overlap each instruction uses five cycles before the next starts. The total is ten.
-2. **First error.** The first useful completion arrives in cycle five. The next arrives in cycle six. A steady rate cannot remove the initial fill time.
-3. With equal clock periods the ratio is 10/6, about 1.67. Five is approached only for much longer streams under these ideal assumptions.
+1. There are two instructions and five one-cycle stages per instruction. The comparison uses the same clock for both.
+2. The stages can all work on different instructions at the same time. This rate describes the gap between successive completions.
+3. **First error.** The first instruction leaves in cycle 5 and the next in cycle 6. The speedup is 10/6. For n instructions it becomes 5n/(n + 4), which approaches five as the stream grows.
 
 ## Decide whether to split a slow stage
 
