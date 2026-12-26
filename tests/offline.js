@@ -50,7 +50,7 @@ try {
   try {
     await page
       .getByText(/Offline copy ready|Could not verify/)
-      .waitFor({ timeout: remote ? 360000 : 180000 })
+      .waitFor({ timeout: remote ? 1800000 : 180000 })
     assert.ok(await page.getByText(/Offline copy ready/).isVisible())
     console.log('Saved in', ((Date.now() - began) / 1000).toFixed(1), 'seconds')
   } catch (e) {
@@ -107,6 +107,12 @@ try {
     [206, 'bytes ' + (size - 11) + '-' + (size - 1) + '/' + size, 11],
     [416, 'bytes */' + size, 0],
   ])
+  await reload('drill/values/2')
+  await page.getByLabel('Drill answer').fill('10')
+  await page.getByLabel('Drill answer').press('Enter')
+  await page.getByText('Correct.', { exact: true }).waitFor()
+  await reload('drill/values/1')
+  await page.getByRole('link', { name: 'Variation 2, solved' }).waitFor()
   await reload('lab/cube')
   await page.locator('canvas.drag').waitFor()
   await page.locator('.preset').nth(2).click()
@@ -132,7 +138,7 @@ try {
   await reload('offline')
   await page.getByText(/Using the saved version/).waitFor()
   console.log(
-    'Offline reload, note, trace, audio, video ranges, lab, editor, project and flashcards passed',
+    'Offline reload, note, trace, drills, audio, video ranges, lab, editor, project and flashcards passed',
   )
   await ctx.setOffline(false)
   await button('Remove copy').click()

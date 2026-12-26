@@ -107,8 +107,8 @@ export default function Offline() {
             <div className="offlineProgress">
               <progress aria-label="Offline download" value={progress.bytes} max={pack.total} />
               <p role="status">
-                Saving {progress.done} of {pack.files.length} files · {mb(progress.bytes)} of{' '}
-                {mb(pack.total)}
+                {mb(progress.bytes)} of {mb(pack.total)} received · {progress.done} of{' '}
+                {pack.files.length} files verified
               </p>
               <button className="btn secondary" onClick={() => active.current?.abort()}>
                 Cancel download

@@ -1,3 +1,4 @@
+import { readBundle } from './download.js'
 // Keep the active copy separate from a download in progress, even after an interrupted update.
 const root = new URL('./', location.href)
 const prefix = 'cs-atlas:offline:v1:' + root.pathname + ':'
@@ -44,20 +45,14 @@ export async function currentCopy() {
   return info
 }
 
-async function verified(group, signal) {
+async function verified(group, signal, received) {
   const size = group.reduce((total, f) => total + f.size, 0)
   for (let attempt = 0; attempt < 3; attempt++) {
     signal.throwIfAborted()
     try {
       const resource = new URL('offline/' + group[0].bundle + '.bin', root)
       if (attempt) resource.searchParams.set('retry', String(attempt))
-      const r = await fetch(resource, {
-        cache: 'no-store',
-        signal: AbortSignal.any([signal, AbortSignal.timeout(60000)]),
-      })
-      if (!r.ok) continue
-      const data = await r.arrayBuffer()
-      if (data.byteLength !== size) continue
+      const data = await readBundle(resource, size, signal, received)
       let offset = 0
       const responses = []
       for (const file of group) {
@@ -108,16 +103,26 @@ export function saveCopy(pack, signal, progress) {
     let next = 0,
       done = 0,
       bytes = 0,
+      reported = 0,
       failed
     async function worker() {
       while (!failed && next < groups.length) {
         const group = groups[next++]
         try {
-          const responses = await verified(group, signal)
+          // Retries cover a prefix already shown, so only count new bytes.
+          let high = 0
+          const responses = await verified(group, signal, (received) => {
+            if (received <= high) return
+            bytes += received - high
+            high = received
+            if (bytes - reported >= 65536 || bytes === pack.total) {
+              reported = bytes
+              progress({ done, bytes })
+            }
+          })
           for (const [i, file] of group.entries()) {
             signal.throwIfAborted()
             await cache.put(urlFor(file.path), responses[i])
-            bytes += file.size
             progress({ done: ++done, bytes })
           }
         } catch (error) {
