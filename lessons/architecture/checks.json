@@ -1,0 +1,56 @@
+{
+  "instructions": {
+    "hint": "Label address 40 as the first instruction’s starting location. Move the counter by a full instruction width after every instruction, including the fifth.",
+    "retry": {
+      "45": "That would work for one-byte instructions. The addresses here count bytes, so a single instruction occupies several positions.",
+      "56": "That is the address where the fifth instruction begins. Advance through its four bytes too."
+    },
+    "followUp": "Now let the first two instructions be four bytes each and the next three be two bytes each. Can a debugger still recover the instruction number just by dividing the byte offset by four?",
+    "explanation": "The next address is 40 + 8 + 6 = 54. Its offset of 14 bytes is inconsistent with five uniform four-byte steps. A debugger needs instruction boundaries or a decoder when instruction lengths differ."
+  },
+  "signed": {
+    "hint": "Give the leftmost bit weight −8, then use the ordinary positive weights for the other three places. Include the minus sign in the entry.",
+    "retry": {
+      "14": "That is the unsigned interpretation. Two’s complement changes the weight of the leftmost position when its bit is one.",
+      "-6": "Using the leading one as a separate minus sign leaves 110 as a magnitude. Instead add the leading bit’s negative weight to the remaining positive contributions."
+    },
+    "followUp": "Extend the same pattern to eight bits while preserving its signed value. Why does filling the extra places with zeros change the result?",
+    "explanation": "Copy the sign bit to obtain 11111110. The high place contributes −128 and the other set bits add 126, giving −2. Filling with zeros produces 00001110 and gives positive 14. Preserve the interpretation whenever you widen the field."
+  },
+  "cache-lines": {
+    "hint": "Group each address by its quotient after integer division by four. Mark the first visit to each group.",
+    "retry": {
+      "2": "The first access to an empty cache also misses. Count the initial block as well as the changes to new blocks.",
+      "5": "Five distinct byte addresses need not trigger five block transfers. After reading byte 0, determine which other bytes arrived with it."
+    },
+    "followUp": "With capacity for only one block, repeat the same five reads twice. Does the first pass get any worse? How many misses occur in the second pass?",
+    "explanation": "The first pass still has three misses because no evicted block is reused. At the end only the block containing 8 remains. The second pass starts at 0 and repeats all three misses. A cache holding all three blocks would miss zero times on the second pass."
+  },
+  "pipelines": {
+    "hint": "Draw the first completion at the end of stage four. Each later instruction can finish one cycle after the preceding one.",
+    "retry": {
+      "14": "The first completion is already included in the fill time. How many of the ten instructions are left to finish after that?",
+      "40": "This pays the entire latency for each instruction in sequence. Count the stage work that can overlap once the pipeline is full."
+    },
+    "followUp": "A designer doubles the stages to eight and halves the cycle time. Under the same ideal assumptions, when does the deeper design first finish a batch sooner?",
+    "explanation": "Measure time in old cycles. For n instructions the original takes n + 3 and the new design takes (n + 7) / 2. They tie at n = 1. At n = 2 the new design takes 4.5 old cycles versus 5, and its advantage grows thereafter."
+  },
+  "branches-cpu": {
+    "hint": "Calculate the sequential next address first. Then express the displacement in bytes using the machine’s instruction width.",
+    "retry": {
+      "209": "That adds five individual bytes to the updated counter. Each displacement unit names a whole instruction.",
+      "220": "This counts the displacement from the branch’s own address. Check which counter value the machine uses as its reference point."
+    },
+    "followUp": "What signed displacement at byte 200 would cause the processor to fetch the branch itself again? Why would zero fail?",
+    "explanation": "The reference point is 204. Returning to 200 requires a four-byte move backward, which is −1 instruction. A displacement of zero would keep the sequential address 204 and leave the branch."
+  },
+  "cycles": {
+    "hint": "Write units beside instruction count, cycles per instruction and cycles per second. After cancellation, convert the time to the requested unit.",
+    "retry": {
+      "4": "This would be the time at exactly one cycle per instruction. Include the measured average cost of an instruction before dividing by the clock rate.",
+      "0.006": "This number is in seconds. There are a thousand milliseconds in each second."
+    },
+    "followUp": "An optimization reduces the instruction count by one quarter but raises the average to two cycles each. Is it faster with the same clock?",
+    "explanation": "The optimized program executes six million instructions at two cycles each. That is the same twelve million cycles as before, so both take six milliseconds. A smaller instruction count alone does not establish a speedup."
+  }
+}

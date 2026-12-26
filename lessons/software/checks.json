@@ -1,0 +1,56 @@
+{
+  "contracts": {
+    "hint": "Calculate how much free capacity the list starts with. For each attempt, increase the length only if a slot is available.",
+    "retry": {
+      "3": "That is the number of successful additions. The original elements remain in the list too.",
+      "9": "This assumes that all four appends succeed. Compare the proposed length with the capacity before committing the last append."
+    },
+    "followUp": "A second implementation silently overwrites the last item when the list is full. Would checking length alone detect that it violates the contract?",
+    "explanation": "Both implementations can finish at length eight. Save a copy of the full contents before the extra append. Require a rejection result and identical contents afterward. The overwrite fails this check when the incoming item differs from the last item."
+  },
+  "tests": {
+    "hint": "Draw a line segment with solid dots at both endpoints. Mark each of the six candidate values on that drawing.",
+    "retry": {
+      "2": "This counts only the strictly interior test values. The word inclusive is important at both edges.",
+      "11": "There are eleven integers in the full range. Only the six supplied test inputs are being run."
+    },
+    "followUp": "A faulty rule accepts 10 through 20 except for 15. Will the six boundary tests catch it? What extra strategy is affordable here?",
+    "explanation": "All six tests still pass, because none uses 15. The interval is small enough to enumerate every integer from 9 through 21 and compare with an independent list of the accepted values. Keep the boundary tests as named examples of the contract."
+  },
+  "cohesion": {
+    "hint": "Draw one row per format and one column per device. Each cell represents a possible delivery route.",
+    "retry": {
+      "4": "Trying each format on one device leaves the other devices untested. Count every cell in one format’s row.",
+      "7": "Adding the two counts measures the separate choices. Each format has to be paired with every available device."
+    },
+    "followUp": "A new format and a new device arrive together. How many additional tests cover all new pairs without repetition?",
+    "explanation": "The new format on the original three devices contributes three tests. The new device needs all five formats, including the new one. That makes eight more tests, matching the increase from 12 to 20. The intersection is counted just once."
+  },
+  "delivery": {
+    "hint": "Draw both check bars beginning at the instant the build ends. Release requires the later of their two finishing times.",
+    "retry": {
+      "6": "Six minutes measures the longer check alone. Neither check can start until its build is available.",
+      "13": "This is the schedule on a single worker with no overlap. The premise gives two independent checks running in parallel."
+    },
+    "followUp": "You have enough engineering time to remove two minutes from exactly one step. Which choices reduce the end-to-end time, and by how much?",
+    "explanation": "Reducing the build to one minute gives seven minutes overall. Reducing the six-minute check to four also gives seven because the checks then tie. Shortening the four-minute check has no effect while the six-minute one still controls the finish."
+  },
+  "invariants": {
+    "hint": "Draw three slots. List the choices available to the last slot even after the first two slots have been filled.",
+    "retry": {
+      "6": "This counts arrangements with no repeated value. A list such as [1, 1, 1] is allowed here.",
+      "9": "This could count the first two slots. For each such prefix, how many ways are there to finish the third slot?"
+    },
+    "followUp": "A property under test only applies to lists with at least one repeated entry. How many generated inputs actually exercise it? What should the test report?",
+    "explanation": "Exactly six lists have all three values distinct because the successive choices then number three, two and one. Subtract six from 27 to obtain 21 relevant inputs. Report both the number generated and the number that reach the assertion so a restrictive precondition is visible."
+  },
+  "dependencies": {
+    "hint": "Trace arrows backward from the library toward consumers. Maintain a set of component names so that a second route to the same name adds nothing.",
+    "retry": {
+      "2": "This reaches only direct clients. Ask which other component uses either client and can therefore be affected indirectly.",
+      "4": "The view has two routes to the library but is a single component. Also exclude the library itself from the set."
+    },
+    "followUp": "If the planner replaces its date dependency with a local implementation, does the view cease to depend on the date library? What is the smallest remaining set of affected components in this example?",
+    "explanation": "The route through the formatter survives. The formatter and the view are still affected, while the planner has lost its direct route. Removing a single edge can reduce the number of paths without isolating the consumer that had two paths."
+  }
+}

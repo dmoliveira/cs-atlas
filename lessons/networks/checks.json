@@ -1,0 +1,56 @@
+{
+  "delay": {
+    "hint": "Convert bytes to bits before dividing by bits per second. The last bit still has to cross the link after it leaves the sender.",
+    "retry": {
+      "4": "This is the time needed to put the data on the link. Include the time the last bit spends traveling to the receiver.",
+      "5.5": "An extra half millisecond treats the byte count as a bit count. How many individual bits are in each of the 2000 bytes?"
+    },
+    "followUp": "A second identical packet follows immediately on the same idle link. At what time does its last bit reach the far end? Why is the answer less than twice the original delay?",
+    "explanation": "The sender finishes the packets at 4 and 8 ms. Adding five milliseconds of travel gives arrivals at 9 and 13 ms. The second transmission overlaps the first packet’s propagation. The sender has no rule requiring it to wait for an acknowledgment here."
+  },
+  "paths": {
+    "hint": "Add the costs along each path separately. Compare totals, keeping the unit in milliseconds throughout.",
+    "retry": {
+      "10": "This is the cost of the one-edge option. A route can use more links and still have a lower sum.",
+      "11": "That is one valid path cost. Compare it with the sum of all three edges in the other multi-edge option."
+    },
+    "followUp": "Only the first edge of the three-edge path becomes slower. At what extra delay does the choice stop being unique, and what happens above it?",
+    "explanation": "An extra millisecond raises the three-edge total from 9 to 10 and ties the direct path. Above one extra millisecond, the direct route wins outright because the remaining path costs 11. A tie needs a policy if the system must return a single route."
+  },
+  "sequence": {
+    "hint": "Mark the bytes in order from zero. Find the first blank cell, even if many later cells already contain data.",
+    "retry": {
+      "5": "That byte has already arrived. The receiver is asking for the first missing byte immediately after the contiguous prefix.",
+      "13": "This is just past the largest number seen. In-order delivery cannot pass the gap between the two received ranges."
+    },
+    "followUp": "Bytes 7 and 8 arrive, followed by byte 6. How far can the request for the next missing byte jump on that final one-byte arrival?",
+    "explanation": "The request stays at 6 while 7 and 8 wait in the buffer. Once 6 arrives, the whole range through 12 is contiguous. The request jumps to 13, advancing seven positions on a single new byte because six later bytes were already present."
+  },
+  "windows": {
+    "hint": "Convert one round trip from milliseconds to seconds. How many such intervals fit in one second, and how many bytes fit in each?",
+    "retry": {
+      "100": "That rate is measured in bytes per millisecond. The requested interval is a full second.",
+      "800000": "This looks like a rate in bits per second. The window and the requested rate both count bytes."
+    },
+    "followUp": "The round trip doubles while the link can carry only 75000 bytes per second. What is the smallest window that could keep that link busy in the ideal model?",
+    "explanation": "At 0.1 seconds per round trip the sender needs 75000 × 0.1 = 7500 bytes in flight. A smaller window limits the rate first. A larger one cannot raise the ideal useful rate beyond the link capacity."
+  },
+  "framing": {
+    "hint": "Split the payload into full groups and a possible final fragment. Add a header for each group, including any short one.",
+    "retry": {
+      "3061": "This accounts for three headers. Place the one byte left over after the three full payloads.",
+      "4080": "Four packets are available, but a maximum payload is a limit. Fill the final packet only with the message bytes still needed."
+    },
+    "followUp": "A lossless encoding removes one data byte. By how many bytes does the total transmission shrink in this model? Why is the change larger than the data saving?",
+    "explanation": "A 3000-byte message needs exactly three packets, so it uses 3060 bytes including headers. The saved byte also removes a complete 20-byte header. The result is 21 bytes less, assuming the encoding adds no other overhead."
+  },
+  "queues-network": {
+    "hint": "Draw five consecutive service intervals. Waiting ends at the left edge of the fifth interval.",
+    "retry": {
+      "3": "One service interval clears only the first packet. How many packets must be fully served before the fifth can start?",
+      "15": "This includes the fifth packet’s own transmission. Mark when it first gains access to the transmitter."
+    },
+    "followUp": "Keep the same service time but let the five arrivals occur at times 0, 2, 4, 6 and 8 ms. How much does the fifth packet wait now?",
+    "explanation": "After the first arrival the transmitter stays busy. Start times are 0, 3, 6, 9 and 12. Packet five arrives at 8, so it waits four milliseconds. The same absolute start time can correspond to a very different waiting time."
+  }
+}

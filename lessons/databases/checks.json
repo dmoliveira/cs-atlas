@@ -1,0 +1,56 @@
+{
+  "keys": {
+    "hint": "Hold the book identifier fixed and pair it with each different author identifier. Count the distinct pairs.",
+    "retry": {
+      "1": "One row describes the book itself. The requested table records the associations between that book and individual authors.",
+      "5": "Adding one row for the book mixes the entity table with the relation table. Count only rows containing a book-author pair."
+    },
+    "followUp": "One of those authors edits the book as well. Can a key made from only book ID and author ID store both roles as separate rows?",
+    "explanation": "Both role rows would repeat the same pair, violating its uniqueness. If a person can have multiple roles, include the role in the association key or link roles to an association in another table. Decide whether one row means a credit or a person’s involvement."
+  },
+  "joins": {
+    "hint": "Give every reader at least one output row. Replace that placeholder with the actual matches when any exist.",
+    "retry": {
+      "4": "Four counts each reader once. A reader with multiple matching loans expands into multiple rows before grouping.",
+      "5": "This counts the successful loan matches. A left join also carries readers for whom no matching loan exists."
+    },
+    "followUp": "The left join now includes a second one-to-many relation. The first reader has two phone numbers and everyone else has one. What happens to the loan count if you count non-null loan IDs after both joins?",
+    "explanation": "The first reader’s three loans pair with two phone numbers, producing six non-null entries. The fourth reader contributes two more, so the count rises from five to eight. Aggregate loans per reader before joining phone numbers, or count distinct loan identifiers when they are unique."
+  },
+  "indexes": {
+    "hint": "Sketch eight child pages below the root. Put sixteen entry slots in each child and count only the storage for entries.",
+    "retry": {
+      "16": "This fills one leaf. Follow each of the root’s pointers to see how many more leaves can hold data.",
+      "24": "Adding the number of leaves to the size of one leaf mixes different units. Each leaf has the same number of entry slots."
+    },
+    "followUp": "A 129th entry arrives. Assume every leaf is full, every internal node can point to at most eight children and all leaves have equal depth. Can the tree keep two levels?",
+    "explanation": "No. At least nine leaves are required and a root can point to only eight. Another internal level allows the root to distribute pointers across multiple parents. Splitting can increase the lookup path even though only one new record arrived."
+  },
+  "transactions": {
+    "hint": "Write the two balances before and after the transfer. Record the withdrawal and the deposit with opposite signs.",
+    "retry": {
+      "17": "This is the combined balance immediately after a withdrawal alone. Identify where the withdrawn stock ends up when the operation commits.",
+      "29": "This would create six units overall. Pair the deposit into one bin with the matching withdrawal from the other."
+    },
+    "followUp": "A defective system transfers six units twice from the bin with 14 to the bin with 9. Would checking the combined total catch the defect? What else should a test assert?",
+    "explanation": "The final balances would be 2 and 21, which still sum to 23. Conservation catches one-sided updates but misses duplicates. Check the intended balances of 8 and 15 and verify that a repeated request with the same transfer identifier has no further effect."
+  },
+  "normalization": {
+    "hint": "Compute the number of stored email fields touched in the old design and the new design separately. The question asks for the reduction.",
+    "retry": {
+      "1": "One is the new write count. Compare it with the old count to find how many updates were saved.",
+      "17": "This removes every old copy from the calculation. The current email in the reader record still has to be changed once."
+    },
+    "followUp": "A library must retain the actual address used for each past notice. Should those historical addresses be replaced by a lookup of the current reader email?",
+    "explanation": "A notice records a fact at send time. Looking up the current address would silently rewrite the history after a change. Store the delivery address with the notice, or reference a versioned address. The current contact address still belongs with the reader."
+  },
+  "grouping": {
+    "hint": "Write one tally per reader with open loans. Apply the threshold to each tally and count how many readers pass.",
+    "retry": {
+      "1": "A strict comparison would keep only a tally larger than two. The stated condition also accepts the boundary.",
+      "9": "This adds the loans belonging to the qualifying readers. Count the qualifying groups themselves."
+    },
+    "followUp": "A developer rewrites the query as a left join from readers and wants to select groups with at least one open loan. Why can COUNT(*) give a wrong answer?",
+    "explanation": "An unmatched reader still produces one joined row containing nulls for the loan columns. COUNT(*) sees it and includes all five readers. Count a non-null loan identifier after filtering for open loans in the join to retain just the four readers with matches."
+  }
+}

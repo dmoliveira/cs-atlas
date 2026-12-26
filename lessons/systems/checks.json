@@ -1,0 +1,56 @@
+{
+  "bytes": {
+    "hint": "Separate the accented letters from the ASCII letters. Attach a byte cost to one character of each kind before multiplying by their counts.",
+    "retry": {
+      "5": "That counts the visible letters. The precomposed accented character requires more than a single byte in UTF-8.",
+      "10": "That gives every character a two-byte encoding. The two ASCII letters have a shorter UTF-8 representation."
+    },
+    "followUp": "The string has to fit in an eight-byte field that also stores a trailing zero byte. How much of the text fits if you must keep a complete prefix?",
+    "explanation": "Seven bytes remain for content. The three accented characters use six bytes, so the first ASCII letter also fits. The last byte holds the terminator. The second ASCII letter would require a ninth byte."
+  },
+  "endian": {
+    "hint": "Mark the first byte as the units digit in base 256. Which byte supplies the number of full groups of 256?",
+    "retry": {
+      "39": "Writing 3 beside 9 treats them as decimal digits. A byte has 256 possible values, so use a place value of 256.",
+      "2307": "This gives the first byte the larger weight. Little-endian order stores the least significant byte first."
+    },
+    "followUp": "Which two-byte inputs would let a reader with reversed byte order pass a round-trip check against the expected numeric value?",
+    "explanation": "If the bytes are a and b, the decodings are a + 256b and b + 256a. They agree exactly when 255a = 255b, or a = b. A test set containing only equal-byte patterns can hide the bug."
+  },
+  "lifetime": {
+    "hint": "Draw the three variable names with arrows to one array. Erase only the arrow whose variable is reassigned and draw its new target.",
+    "retry": {
+      "1": "There is one original array, but more than one name can still lead to it. Count the references into that object.",
+      "3": "The reassigned name has a new target. Count the arrows still arriving at the first array."
+    },
+    "followUp": "One of the remaining variables replaces an element of the original array. Then the other remaining variable is reassigned to a new array. Does this prove the original array can be reclaimed?",
+    "explanation": "Changing an element leaves the containing array’s references intact. Reassigning one of the two names still leaves the other pointing at the original. Even with both names gone, a reference in a different reachable object could keep it alive."
+  },
+  "streams": {
+    "hint": "Keep the remainder of the first read and prepend it to the second. Form as many groups of six as possible and count only the unused bytes.",
+    "retry": {
+      "0": "The second read divides evenly by six on its own. Remember the partial record left behind by the first read.",
+      "3": "That counts complete records. Calculate how many bytes those records consumed and subtract them from the total supplied."
+    },
+    "followUp": "After those reads the input stream ends. How should a parser distinguish a clean end from a truncated final record, and what if one more five-byte read arrives first?",
+    "explanation": "At end of input, the remaining byte cannot complete its record. Report truncation while retaining the three complete records. With five additional bytes the partial record reaches six, so the parser emits a fourth record and ends with an empty buffer."
+  },
+  "alignment": {
+    "hint": "Mark the first byte just past the last field. Round that offset up to a multiple of the record’s strictest alignment.",
+    "retry": {
+      "6": "This is the payload length. Check the address of the next record’s four-byte count if records were placed six bytes apart.",
+      "12": "Reordering puts the four-byte field first. There is no internal gap before it, and the one-byte fields can sit side by side."
+    },
+    "followUp": "Can another one-byte field be added to each reordered record without increasing its array stride? How many such fields fit in all?",
+    "explanation": "The payload ends at offset 5, leaving offsets 6 and 7 unused. Up to two extra one-byte fields fit in the eight-byte stride. A third makes the payload nine bytes, which rounds up to twelve under the same rule."
+  },
+  "ownership": {
+    "hint": "Pair one acquisition with one matching release. Count the acquisitions left without a partner after the final job.",
+    "retry": {
+      "12": "Those jobs already released their handles. Only the remaining jobs contribute to the leak.",
+      "17": "This counts every handle ever acquired. Subtract the releases that have already occurred."
+    },
+    "followUp": "The importer repeats the same batch with no cleanup between runs. Seven handles are permanently reserved for other work. After how many complete batches will there be 32 open handles in total, assuming enough capacity?",
+    "explanation": "Each batch leaves five additional handles. The end-of-batch count after k batches is 7 + 5k, so batch five ends at 32. Peak use during a batch could be higher. That depends on the order and overlap of jobs."
+  }
+}

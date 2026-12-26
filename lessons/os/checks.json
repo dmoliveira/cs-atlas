@@ -1,0 +1,56 @@
+{
+  "scheduling": {
+    "hint": "Draw time in two-unit slices. Give B its turn before A can use a second slice. Stop the clock as soon as A has received all four units.",
+    "retry": {
+      "4": "A needs four units of CPU work. The elapsed time also includes the slice spent running B.",
+      "7": "This is when all seven units of work can be complete. Locate the end of A’s last slice, even if B still has work left."
+    },
+    "followUp": "Introduce a switching cost of half a time unit each time the CPU changes jobs. When does A finish now, if starting the first job is free?",
+    "explanation": "A runs to 2. Switching to B takes until 2.5, and B runs until 4.5. The switch back ends at 5, then A uses its last two units and finishes at 7. The switch after A finishes cannot delay A itself."
+  },
+  "virtual": {
+    "hint": "Divide the byte address into a whole number of page lengths and a leftover distance. The requested value is the distance from the start of that page.",
+    "retry": {
+      "3": "This is the virtual page number. Subtract that many complete page lengths from the address.",
+      "384": "This is the base address of the containing page. How many bytes farther along is the requested address?"
+    },
+    "followUp": "If this page is mapped to frame 11, what is the physical address? Which parts of the calculation survive remapping to frame 20?",
+    "explanation": "Frame 11 starts at 11 × 128 = 1408, so the byte is at 1414. In frame 20 the address becomes 2566. Both translations retain offset 6. Only the frame number changes."
+  },
+  "replacement": {
+    "hint": "Keep two slots ordered by time of last use. Move a page to the recent end on a hit, even when it stays in memory.",
+    "retry": {
+      "3": "This would fit loading each distinct page only once. When C arrives, check which resident page the second A has just made older.",
+      "5": "A repeated reference can be a hit. On the third request the cache still holds both pages loaded by the first two requests."
+    },
+    "followUp": "Repeat the five-request sequence immediately with the same two slots. Does the warm start reduce misses? Which request first makes the answer surprising?",
+    "explanation": "After the first pass the slots hold C and B, with B most recent. A evicts C and B then hits. A hits too, then C evicts B and B misses again. The warm pass costs three misses. It is the second reference, B, that first saves a load."
+  },
+  "storage": {
+    "hint": "Find the capacity of four blocks and compare it with the file length. A partly filled final block still occupies a complete allocation unit.",
+    "retry": {
+      "4": "Four blocks stop one byte short. Decide where the last byte can be placed.",
+      "4.0009765625": "The quotient is the capacity expressed as a fraction of a block. Allocation here must choose a whole number of blocks large enough for all bytes."
+    },
+    "followUp": "How many more bytes can the file grow before a sixth data block is needed? What is the smallest file size that would require six?",
+    "explanation": "Five blocks supply 5120 bytes, leaving 1023 free in the last block. The file can grow by that amount. At 5121 bytes the first byte of a sixth block is necessary."
+  },
+  "processes": {
+    "hint": "Give each process its own column, starting at 4. Fill in local increments only in their owner’s column. Read the first column.",
+    "retry": {
+      "10": "This adds all six increments to one counter. The processes have separate copies, so trace just the writes that reach the first copy.",
+      "18": "That is the total of the three final counters. The first process reads only one of the three values."
+    },
+    "followUp": "A supervisor receives one final value from each process. Can it reconstruct the number of increments by summing those values?",
+    "explanation": "The sum is 18, which includes three initial balances of 4. Subtracting 12 recovers six increments if every change adds one and each process reports exactly once. A duplicate or missing report would break this inference."
+  },
+  "io-wait": {
+    "hint": "Draw a device lane and a CPU lane. The last piece of A needs both the completed device request and a free CPU. Choose the later readiness time.",
+    "retry": {
+      "9": "This is B’s finishing time. The device has finished, but A still needs its last millisecond on the CPU.",
+      "15": "This puts the device wait and B’s entire run one after another. Both start at time 2 and make progress together."
+    },
+    "followUp": "How long could B run from time 2 without delaying A’s original finish at time 8? Write the finishing time as a function of B’s duration d.",
+    "explanation": "The device finishes at 7. B can occupy all five milliseconds of the wait. A resumes at the later of 7 and 2 + d, then runs for one more millisecond. The finish is max(7, 2 + d) + 1, flat until d exceeds five."
+  }
+}
