@@ -1,0 +1,56 @@
+{
+  "throughput": {
+    "hint": "Choose the operation that leaves jobs as the unit. Write the rate in jobs per second and the time in seconds, then cancel the matching units.",
+    "retry": {
+      "40": "This is the number that arrive in one second. Each job remains for only a fraction of a second on average.",
+      "0.3": "This is the mean stay measured in seconds. How many arrivals would fit into a period of that length at the observed rate?"
+    },
+    "followUp": "A new measurement shows eight jobs waiting on average and four in service. Is that consistent with the original prediction? What is the mean wait before service?",
+    "explanation": "Together they give the predicted twelve jobs inside the system. Applying the same occupancy relation just to the queue gives 8/40 = 0.2 seconds of waiting per arrival. This assumes steady flow and counts zero waiting for arrivals served immediately."
+  },
+  "tails": {
+    "hint": "Sort the observations and count from one. Multiply the sample size by the percentile as a fraction and take the smallest integer at least that large.",
+    "retry": {
+      "37": "That would be the array index if the first entry were numbered zero. The question asks for a rank starting at one.",
+      "39": "Rounding up leaves an integer unchanged. Check whether the product already lands exactly on a whole rank."
+    },
+    "followUp": "A 41st measurement arrives and exceeds every previous value. Could the reported percentile change even though the new extreme is far from the relevant rank?",
+    "explanation": "The new rank is the ceiling of 0.95 × 41, which is 39. Because the new observation is last, the old 39th value becomes the reported percentile. It can differ from the old 38th value, although a tie may keep it unchanged."
+  },
+  "speedup": {
+    "hint": "Imagine a 100-second baseline. After the improvable work becomes negligible, divide the original time by the time that remains.",
+    "retry": {
+      "25": "This is a percentage of time that stays fixed. Speedup is a ratio of the two elapsed times.",
+      "0.25": "This gives remaining time as a fraction of the original. Reverse the ratio to express how many times faster the new run is."
+    },
+    "followUp": "A team measures a fivefold speedup. Does that immediately invalidate the measurement? Which assumption should they investigate first?",
+    "explanation": "With a genuinely unchanged quarter of the baseline, the total cannot drop to a fifth. Recheck the workload, timing boundaries and attribution of the supposedly fixed part. If the optimization also improved that part, the original bound describes a different model."
+  },
+  "capacity": {
+    "hint": "Each second uses some service slots for new work. Compute the slots left over to reduce old work, then divide backlog by that spare rate.",
+    "retry": {
+      "20": "This is the number of jobs by which the total queue shrinks each second. Convert that rate to a duration for the full backlog.",
+      "2.5": "Dividing by the new arrival rate treats incoming jobs as departures. New arrivals consume some of the available service capacity."
+    },
+    "followUp": "Under first-in first-out service, when does the last of the original hundred jobs leave? Why is this earlier than the time when the entire queue empties?",
+    "explanation": "All original work is ahead of the new arrivals. At 60 jobs per second it clears in 100/60, about 1.67 seconds, in the fluid model. During that time new work has accumulated behind it. The total backlog reaches zero only at five seconds."
+  },
+  "warmup": {
+    "hint": "Make one row for the cold run and four rows for the later runs. Give each observed run the same weight.",
+    "retry": {
+      "20": "This is the steady-state cost. Include the first observation when reporting a mean over the entire session.",
+      "60": "This gives a single warm run the same total weight as the cold run. There are four observations at the warm duration."
+    },
+    "followUp": "If each new process pays exactly one cold start, how many total runs per process are needed to bring the mean down to at most 25 ms?",
+    "explanation": "The first run adds 80 ms beyond the ordinary 20. Over n runs the mean is 20 + 80/n. Requiring 80/n ≤ 5 gives n ≥ 16. That is one cold run and fifteen warm runs."
+  },
+  "batching": {
+    "hint": "Calculate the setup and the cost of processing all six items before sharing that total equally among the items.",
+    "retry": {
+      "15": "This charges the entire setup cost to one item. Spread the common setup across all six items and keep the individual processing cost.",
+      "30": "This is the total service cost for the batch. The question asks for an average attributable to a single item."
+    },
+    "followUp": "All six items arrive together and the server releases every result at the end of the batch. Is the mean response time also five milliseconds?",
+    "explanation": "Every item waits for the full 30 ms before receiving a result. The mean response time is therefore 30 ms even though mean service cost per item is 5 ms. Sharing setup improves work per result without guaranteeing low individual latency."
+  }
+}

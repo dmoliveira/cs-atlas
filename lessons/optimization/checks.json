@@ -1,0 +1,56 @@
+{
+  "greedy": {
+    "hint": "Sort the intervals by when they end. After picking the earliest finisher, cross out only later talks that start before that finish.",
+    "retry": {
+      "2": "A talk beginning exactly when the preceding one ends is allowed. The right endpoint is excluded from each interval.",
+      "4": "Check the first two intervals against each other. Both occupy some of the time between 1 and 2, so a single room cannot host both."
+    },
+    "followUp": "A room now requires one full unit of cleanup between talks. Can the earliest-finish rule still be used? What count does it give here?",
+    "explanation": "Extend every finish by one unit when deciding compatibility. The order of finishes stays the same. Take [1,2), wait until 3 and then choose [4,5). Two talks fit. The usual exchange argument uses the earliest time at which the room becomes free."
+  },
+  "dynamic": {
+    "hint": "Split the routes by their final move. A one-step ending comes from step 5 and a two-step ending from step 4. Count both sets without overlap.",
+    "retry": {
+      "8": "This reaches step 5, counting only the routes that can finish with a one-step move. Include arrivals that skip step 5.",
+      "12": "Check the starting entry for step zero. The empty route is one legitimate prefix, and the path of three two-step moves also counts."
+    },
+    "followUp": "Step 3 is closed, but moving over it is legal. How many routes to step 6 survive? Check with a second counting argument.",
+    "explanation": "Use counts 1, 1, 2, 0, 2, 2, 4 for steps zero through six. Alternatively, three prefixes reach step 3 and each has three ways to complete the last three steps. Those nine paths are forbidden, leaving 13 − 9 = 4."
+  },
+  "shortest": {
+    "hint": "For each candidate add the whole path to its last edge. Keep an estimate only if it improves on the best complete cost seen so far.",
+    "retry": {
+      "9": "The first candidate cannot improve the stored estimate. Check the second candidate independently before stopping.",
+      "10": "The first route costs ten, which would make the existing estimate worse. Relaxation keeps the smaller cost and continues to the next edge."
+    },
+    "followUp": "If every local relaxation can only lower an estimate, why does that alone not prove that processing each vertex once is enough?",
+    "explanation": "A successor may have been processed before its predecessor received a better estimate. If a one-cost edge leaves this vertex, an earlier estimate of 9 may have propagated 10. The new 7 could propagate 8. Revisit the edge or use an ordering that finalizes the prefix first."
+  },
+  "amortized": {
+    "hint": "Write down each old capacity at the instant an insertion would exceed it. Only those old entries move into new storage.",
+    "retry": {
+      "16": "This counts the new items written. Copy work occurs only at the growth boundaries. Filling the last slot itself does not require growth.",
+      "31": "This can count all sixteen initial writes alongside the copies, or one extra growth. Stop as soon as sixteen entries fit and keep only relocation work."
+    },
+    "followUp": "How much does the seventeenth append alone cost in copies? What happens to the average over all seventeen appends?",
+    "explanation": "The seventeenth append grows capacity from 16 to 32 and copies 16 entries. The total rises from 15 to 31, still under two copies per append on average. A small average can coexist with one expensive operation."
+  },
+  "knapsack": {
+    "hint": "Separate solutions that buy the first item from those that skip it. Test each remaining combination against the six-unit budget.",
+    "retry": {
+      "7": "The first item has the largest individual value. Test the best combination available when you leave that item out entirely.",
+      "12": "The first item and a value-five item would reach this value. Add their costs before accepting that combination."
+    },
+    "followUp": "If fractions were allowed and value scaled with fraction, what would be optimal? Explain why this solution cannot be used for the original problem.",
+    "explanation": "The first item gives 7/4 per unit, more than 5/3. Take all four units of it and two thirds of either smaller item. The total is 7 + 10/3 = 31/3. It exceeds the indivisible optimum because the two remaining units can now buy part of an item."
+  },
+  "dag": {
+    "hint": "Mark the end of preparation. Both branches may begin there. Review starts as soon as the last required predecessor is complete.",
+    "retry": {
+      "12": "This reaches the end of the slower branch. The review still has to run after both branches are available.",
+      "21": "That is the sum of all task durations. Draw the two independent tasks on different rows starting on the same day."
+    },
+    "followUp": "If one person must now perform both middle tasks and cannot multitask, does the longest path in the original graph still predict completion?",
+    "explanation": "The person must spend 6 + 8 = 14 days in the middle. With preparation and review, total time is 21 days. The old path length is a lower bound. Add a resource-ordering edge between the middle tasks to represent a chosen feasible schedule."
+  }
+}

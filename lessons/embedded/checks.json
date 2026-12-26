@@ -1,0 +1,56 @@
+{
+  "timers": {
+    "hint": "Compute how many ticks arrive in one millisecond before scaling to the requested duration. A second contains 1000 milliseconds.",
+    "retry": {
+      "20": "That is the number of ticks during a single millisecond. Extend the interval to all eight milliseconds.",
+      "160000": "Multiplying by eight whole seconds would give that count. Convert the interval from milliseconds to seconds first."
+    },
+    "followUp": "A timer starts at zero, visits every integer through its compare value and restarts after that final tick. Which compare value produces the requested interval? What if the register were set to 160?",
+    "explanation": "There are 160 tick positions numbered 0 through 159, so the compare value is 159 under this counting convention. A value of 160 gives 161 ticks or 8.05 ms. A repeated off-by-one setting accumulates timing error."
+  },
+  "debounce": {
+    "hint": "Write a running streak length below each sample. A zero erases the streak. Use sample numbers beginning at one.",
+    "retry": {
+      "4": "There have been three high samples in total by position four. The zero at position two interrupted the first streak.",
+      "7": "Check the reset at position five and count the highs that follow it. Also check that the very first sample is numbered one."
+    },
+    "followUp": "Samples are taken every 2 ms with the first one at time zero. When is the transition reported? What can you infer about the exact instant of the physical change?",
+    "explanation": "Sample eight occurs at 14 ms. The first high in the accepted streak occurs at 10 ms. If the input changed only once after the preceding low, the transition occurred after 8 and by 10 ms. Unobserved changes between samples cannot be ruled out by this trace."
+  },
+  "duty": {
+    "hint": "Use the high duration as the numerator and the entire period as the denominator. Convert the resulting fraction to a percentage.",
+    "retry": {
+      "65": "This is the fraction of time spent low, expressed as a percentage. Check which state contributes to the numerator.",
+      "0.35": "This is the fraction of the period spent high. Express that same share on the per-hundred scale."
+    },
+    "followUp": "A higher-frequency design restricts each cycle to ten whole ticks. Can every cycle retain the original duty? Can two cycles together retain it?",
+    "explanation": "Each ten-tick cycle would need 3.5 high ticks, which is impossible with integer counts. Alternating three and four high ticks gives seven of twenty over two cycles. The long-run average matches even though individual cycles differ."
+  },
+  "hysteresis": {
+    "hint": "Write the fan state after each sample. Inside the band copy the previous state. Count only transitions between off and on.",
+    "retry": {
+      "2": "Check the final reading after the earlier stop. A value above the upper threshold can trigger a fresh start.",
+      "4": "Readings inside the band may keep the fan running for several samples in a row. Count a switch only when the stored state changes."
+    },
+    "followUp": "What is the smallest change in the lower threshold, in whole degrees, that prevents the fan from stopping anywhere in this trace?",
+    "explanation": "The lowest reading after the start is 26. Stopping at or below 26 catches it. Lowering the cutoff by one degree to 25 avoids every stop in the trace. The fan then switches on only once. This reasoning applies to the stated simulated controller and readings."
+  },
+  "interrupts": {
+    "hint": "Mark the deadline on a timeline and place dispatch, entry and recording before it in order. Measure the unused interval.",
+    "retry": {
+      "22": "This is the time remaining immediately after dispatch delay. Entry and recording must still fit inside that gap.",
+      "29": "This is the time already used. The required quantity is the gap between completion and the deadline."
+    },
+    "followUp": "A second simulated source can delay the first one by eight additional microseconds. Can the model still promise a finish by 40 if the recording step may take four microseconds longer as well?",
+    "explanation": "If both delays can coincide, the upper bound becomes 29 + 8 + 4 = 41 microseconds. Each increase alone fits the original margin. A guarantee for the combined model needs a tighter bound or evidence that the two delays cannot coincide."
+  },
+  "calibration": {
+    "hint": "Use the count difference from the first calibration point. Convert that difference to degrees and then restore the reference temperature.",
+    "retry": {
+      "16": "This is the temperature change from the lower reference. Add the temperature at that reference to obtain an absolute reading.",
+      "21": "This passes the full count through the slope as though zero counts meant zero degrees. Use the given reference pair to determine the offset."
+    },
+    "followUp": "A sensor interface starts adding 20 counts to every reading, including future reference measurements. What happens with the old calibration, and what changes after fitting the shifted references?",
+    "explanation": "The slope of one degree per 20 counts turns the shift into a one-degree overestimate. After recalibration the reference counts also move by 20. Their difference stays the same, so the slope is unchanged and the new offset cancels the shift."
+  }
+}

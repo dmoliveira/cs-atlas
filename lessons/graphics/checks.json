@@ -1,0 +1,56 @@
+{
+  "spaces": {
+    "hint": "First locate the point relative to the world origin. Next measure how far it lies to the right of the camera’s origin.",
+    "retry": {
+      "7": "This gives the point’s world coordinate. Place the camera at its own x position before converting to view space.",
+      "9": "This adds the camera motion to the scene. Move the coordinate origin to the camera by subtracting its position."
+    },
+    "followUp": "The object and camera both move five units to the right with no rotation. Does this point move on the screen? Which quantities change?",
+    "explanation": "The object translation becomes 13 and the camera x becomes 7. The point has world x = 12 and still has view x = 5. With depth and projection fixed, its screen x is unchanged. World motion can be invisible to a co-moving observer."
+  },
+  "perspective": {
+    "hint": "Form the product of focal length and horizontal position. Divide that fixed numerator by the new positive depth.",
+    "retry": {
+      "100": "This is the previous displacement at the shallower depth. Compare the two distances to determine the new scale.",
+      "200": "The depth doubled. Check whether depth is above or below the division bar in the projection formula."
+    },
+    "followUp": "Two distinct points at different depths land on the same screen pixel. How can this happen, and what information prevents the farther point from drawing over the nearer one?",
+    "explanation": "At fixed focal length, (x, depth) pairs (3, 12) and (1.5, 6) have the same ratio. With equal projected y they coincide. A depth buffer stores a depth value per sample, so the closer opaque surface wins even if it is drawn first."
+  },
+  "raster": {
+    "hint": "Maintain the smallest stored depth so far. Count a write only when a candidate strictly lowers the stored value.",
+    "retry": {
+      "4": "Inspect the two adjacent samples at depth 0.6. Strict comparison treats equality differently from a less-than-or-equal rule.",
+      "5": "Each candidate is tested against the current stored depth. The starting value 1 is replaced after a successful write."
+    },
+    "followUp": "The two depth-0.6 samples have different colors. If drawing stops just after the second one, which color is visible? Does switching to a non-strict test change the stored depth?",
+    "explanation": "The first 0.6 sample wins a strict test. Under a less-than-or-equal test the second overwrites its color. Both leave depth 0.6, so inspecting depth alone would conceal the difference. A later closer fragment might hide both colors."
+  },
+  "lighting": {
+    "hint": "Multiply matching coordinates and add. Apply the lower bound of zero, then convert the resulting fraction to a percentage.",
+    "retry": {
+      "80": "The light’s largest component points along z. The surface normal in this question points along y, so select the component aligned with that axis.",
+      "0.6": "That is the brightness expressed on a scale from zero to one. The answer field uses a scale from zero to one hundred."
+    },
+    "followUp": "A programmer sends (0, 3, 4) to the same shader as a direction. What happens if the shader skips normalization? Will clamping the brightness to one fix the result?",
+    "explanation": "The unnormalized dot product is 3. Clamping makes the face fully bright, even though the direction has not changed. The vector’s length is five, so dividing by five restores (0, 0.6, 0.8) and the intended brightness of 60 percent."
+  },
+  "barycentric": {
+    "hint": "Multiply each attribute by its own weight before summing. Check that the weights add to one, so there is no second averaging step.",
+    "retry": {
+      "7": "A quarter of the sum gives all three values equal quarter-weights. The last vertex has twice that weight.",
+      "8": "The largest vertex contributes this much by itself. Include the two smaller contributions too."
+    },
+    "followUp": "If all three attributes increase by 10, must the interpolated result also increase by 10? Which part of the formula guarantees it?",
+    "explanation": "Expanding the new weighted sum gives the old result plus 10 times the sum of the weights. Here that sum is one, so the result is 21. Weights adding to one preserve constant offsets. Without that property, translating all values would distort the offset."
+  },
+  "clipping": {
+    "hint": "Find how far the desired depth lies between the endpoint depths as a fraction. Apply that same fraction to the x displacement starting from the first endpoint.",
+    "retry": {
+      "4": "This identifies the depth of the clipping plane. Interpolate the separate horizontal coordinate at that depth.",
+      "6": "This is the change in x halfway along the edge. Include the starting x coordinate to obtain the actual position."
+    },
+    "followUp": "Reverse the endpoints of the edge. How should the intersection change? What special case prevents solving for a crossing with a unique fraction?",
+    "explanation": "The same geometric point must result. Reversal replaces a fraction t by 1 − t, which is still one half here. If the two endpoint depths are equal, the depth difference is zero. Either the entire edge lies in the plane or it never reaches it."
+  }
+}

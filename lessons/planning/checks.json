@@ -1,0 +1,56 @@
+{
+  "state": {
+    "hint": "Stand in one cell and list all the flag pairs possible there. Repeat that same set of descriptions for every cell.",
+    "retry": {
+      "15": "This counts positions alone. At a single position, changing either flag can change which actions are possible.",
+      "30": "This allows two flag combinations per cell. Since each flag can vary independently, include both mixed pairs as well as the two matching pairs."
+    },
+    "followUp": "The two flags now mean carrying the key and having consumed the key. If there is only one key and it cannot be replaced, how many descriptions remain after removing just this inconsistency?",
+    "explanation": "Carrying and having consumed the only key cannot both be true. Three flag pairs remain per cell, or 45 descriptions. Other constraints such as walls and the starting location can make still more of those descriptions unreachable."
+  },
+  "heuristics": {
+    "hint": "Draw the remaining horizontal and vertical moves separately. Combine this estimated distance with the actual cost already paid.",
+    "retry": {
+      "7": "This is the estimated remaining distance. The A* queue ranks the whole proposed path, including cost incurred so far.",
+      "11": "Using only the larger coordinate difference would count some horizontal and vertical progress at once. Manhattan distance charges each axis separately."
+    },
+    "followUp": "Another queued state has cost so far 9 and estimated distance 4. Must A* pick the original state first? What might a tie change?",
+    "explanation": "Both priorities are 13. A tie breaker may prefer either state, altering expansion order and sometimes which equally cheap solution is returned. In a finite graph with nonnegative costs, a consistent estimate and the usual goal-on-removal rule, the tie alone does not change the optimal cost."
+  },
+  "minimax": {
+    "hint": "Evaluate the two children first. Each chooses the worse outcome for the root. The root chooses between those guaranteed outcomes.",
+    "retry": {
+      "2": "This is the guaranteed outcome of the left branch. Compare it with what the root can guarantee by choosing the right branch.",
+      "8": "That leaf is attractive to the maximizing player, but the next player gets to choose within the selected pair. Check the other leaf on its branch."
+    },
+    "followUp": "Assume the opponent selects uniformly at random within each branch. Is either action strictly better in expectation? Would the worst-case recommendation change?",
+    "explanation": "Both pairs average to 5, so a decision based only on expected value is indifferent. The worst outcomes remain 2 and 4. The right branch still provides the better guarantee when the opponent may choose adversely."
+  },
+  "returns": {
+    "hint": "Write the discount powers above the three rewards starting at power zero. Each extra step adds another factor of one half.",
+    "retry": {
+      "4": "This can result from discounting the whole sequence once too often. The first reward is immediate, so its multiplier is one.",
+      "18": "That is the sum when every reward has equal weight. The later two rewards are delayed by different numbers of steps."
+    },
+    "followUp": "An alternative produces a single reward of 8 immediately. Which plan wins at discount 0.75, and can the preference be reversed with a smaller discount?",
+    "explanation": "At 0.75 the sequence gives 4 + 1.5 + 6.75 = 12.25 and wins. At 0.25 it gives 4 + 0.5 + 0.75 = 5.25, so the immediate eight wins. At the original discount of 0.5 the plans tie."
+  },
+  "uncertainty": {
+    "hint": "Imagine ten trips in the stated proportions. Add their travel times and divide by the total number of trips.",
+    "retry": {
+      "3": "This is the contribution of the faster trips only. Include the time spent on the remaining trips as well.",
+      "10": "A plain midpoint assumes equal frequencies. The shorter route time occurs more often, so it has more weight."
+    },
+    "followUp": "A penalty of p minutes is added to any trip over 12 minutes. At what penalty does a guaranteed 10-minute route tie the uncertain route in expected adjusted cost?",
+    "explanation": "Only the 15-minute outcome attracts the penalty, with probability 0.4. The uncertain route costs 9 + 0.4p on average. Setting this equal to 10 gives p = 2.5 minutes. Larger penalties favor the fixed route."
+  },
+  "bellman": {
+    "hint": "For each action, keep the immediate reward in full and discount only its successor value. Compare the two resulting totals.",
+    "retry": {
+      "7": "This is the score of the first action. A larger future value can still be outweighed by a difference in immediate reward.",
+      "13": "This adds the first reward to the whole successor value. That successor is one step in the future and must be discounted."
+    },
+    "followUp": "At what discount do the actions tie? Which choice is favored by a decision maker who cares more about the distant future?",
+    "explanation": "The scores tie when 1 + 12γ = 5 + 6γ. The six-unit difference in future values must compensate for a four-unit immediate disadvantage, giving γ = 2/3. Above that value the first action wins. Below it the second wins."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "requirements": {
+    "hint": "Divide the hundred runs into two disjoint groups, those at or below the limit and those above it. Allow the smallest passing group that meets the requirement.",
+    "retry": {
+      "4": "If only four runs are slow, the requirement is satisfied with room to spare. Check whether exactly 95 timely searches are allowed.",
+      "95": "That is the minimum number of searches that must meet the time limit. Count the runs that can remain outside it."
+    },
+    "followUp": "Does passing this requirement imply a mean of at most 200 ms? Construct a set of measurements to support your answer.",
+    "explanation": "Let 95 searches take exactly 200 ms and five take 1200 ms each. The required 95 pass, but the total is 25000 ms, giving a mean of 250 ms. A count below a threshold leaves the magnitudes of the slow cases unconstrained."
+  },
+  "model": {
+    "hint": "First find the total dwell in seconds for all stops, then group seconds into complete minutes.",
+    "retry": {
+      "360": "This is the total in seconds. Convert the combined duration to minutes for the answer box.",
+      "0.75": "This is the duration of one stop in minutes. Include all eight stops on the trip."
+    },
+    "followUp": "A new timetable allows six minutes total for eight stops. Two busy stops now take 75 seconds each. How long can each other stop take on average without exceeding the allowance?",
+    "explanation": "The allowance is 360 seconds. Two busy stops use 150, leaving 210 seconds for six. Their average must be at most 35 seconds. A route-level average can hide the need to budget for particular bottlenecks."
+  },
+  "experiments": {
+    "hint": "Pair the times by position. Subtract the second method from the first within each pair before averaging the savings.",
+    "retry": {
+      "9": "This is the accumulated saving over all pairs. The unit of comparison is one matched trial.",
+      "-3": "This reverses the sign of the saving. When the second method is quicker, report how much time the first would have spent beyond it."
+    },
+    "followUp": "Reorder the second sequence to [19, 12, 5]. What summary stays fixed, and what evidence about consistency is lost?",
+    "explanation": "The paired savings become −11, 3 and 17, still averaging 3. The original savings were identical. Equal sample sizes make the mean difference independent of order, while the variation and the claim that every case improved depend on matching the right trials."
+  },
+  "communication": {
+    "hint": "Count the distinct map and seed combinations first. Each method needs one run for every combination.",
+    "retry": {
+      "10": "This covers both methods on one map. The manifest needs a separate block of runs for each map.",
+      "15": "This covers one method across all map and seed pairs. Include the other method for a matched comparison."
+    },
+    "followUp": "A manifest has the right row count but repeats one successful run in place of a missing failure. What check would detect the substitution?",
+    "explanation": "Build the expected set of (method, map, seed) triples independently. Compare that set with the observed keys and also flag repeated keys. A missing triple and a duplicate now appear even when the row counts agree. Retain a status field for failed attempts."
+  },
+  "tradeoffs": {
+    "hint": "Compare each design separately with the cap. A design that exactly uses the allowance is still feasible.",
+    "retry": {
+      "1": "Only one design exceeds the memory limit. The question asks for the designs on the permitted side of the limit.",
+      "2": "This excludes the design on the boundary. Translate the word inclusive into a comparison that accepts equality."
+    },
+    "followUp": "A library adds 8 MB of overhead to every design. Can a design previously chosen for having the lowest latency among feasible options now be disqualified?",
+    "explanation": "The totals become 40, 56, 72 and 88 MB. The previously eligible 64 MB design now exceeds the cap. If it had the lowest latency among the original three, the choice must be reconsidered among the first two. Account for common overhead before ranking."
+  },
+  "user-study": {
+    "hint": "Count only tasks finished independently in the numerator. Keep every attempted task, including the failure, in the denominator. Report a percentage.",
+    "retry": {
+      "87.5": "This credits the two assisted successes. The definition of this measure requires completion without a hint.",
+      "0.625": "This is the proportion of attempts solved independently. Convert the proportion to a value per hundred."
+    },
+    "followUp": "A reviewer proposes dropping the failed task from the denominator because the participant stopped early. What new question would that percentage answer, and why keep the failure in the original report?",
+    "explanation": "The new fraction is 5/7, about 71.4 percent. It measures independence among completed tasks. The original 5/8 measures independent completion among attempts. Excluding the failure changes the population and would conceal one unsuccessful attempt if the denominator went unreported."
+  }
+}
