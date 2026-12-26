@@ -38,6 +38,7 @@ async function layout() {
 try {
   const seen = []
   for (const l of lessons) {
+    if (process.env.YEAR && Number(process.env.YEAR) !== l.course.year) continue
     if (process.env.COURSE && process.env.COURSE !== l.course.id) continue
     const file = 'lessons/' + l.course.id + '/' + l.slug + '.md'
     if (!existsSync(file)) continue
