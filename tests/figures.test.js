@@ -233,3 +233,90 @@ test('Every reservation schedule, wait cycle, quorum boundary, pause, fit and pe
     [1.75, 1.75],
   )
 })
+
+test('Every reading has its own editable example or adjustable diagram', () => {
+  for (const l of lessons) {
+    const content = readFileSync('lessons/' + l.course.id + '/' + l.slug + '.md', 'utf8')
+    assert.equal(!!figures[l.slug], !content.includes('~~~try'), l.slug)
+  }
+  assert.equal(Object.keys(figures).length, 68)
+})
+
+test('Graph costs, aggregate writes and simulated timer intervals include the equality cases', () => {
+  const run = (id, ...args) => figures[id].compute(...args)
+  assert.match(run('shortest', -6).headline, /-1$/)
+  assert.match(run('shortest', -3).explanation, /Both paths/)
+  assert.match(run('shortest', -2).headline, /2$/)
+  assert.deepEqual(
+    run('amortized', 9).chart.rows.map((row) => row[1]),
+    [24, 45],
+  )
+  assert.match(run('dag', 4, 3).headline, /day 9 · A → B/)
+  assert.match(run('dag', 3, 3).headline, /two critical paths/)
+  assert.match(run('dag', 1, 6).headline, /day 11 · A → C/)
+  assert.match(run('timers', 1, 750).headline, /187 · period = 752/)
+  assert.match(run('timers', 0, 750).headline, /Outside/)
+  assert.match(run('interrupts', 12).headline, /30 µs · within/)
+  assert.match(run('interrupts', 14).headline, /38 µs · within/)
+  assert.match(run('interrupts', 16).headline, /40 µs · deadline unproven/)
+})
+
+test('Whole-session measurements, queue bounds, planning states and the value of information match the case data', () => {
+  const run = (id, ...args) => figures[id].compute(...args)
+  assert.deepEqual(
+    run('throughput', 6)
+      .chart.rows.at(-1)
+      .slice(1)
+      .map((x) => x[0]),
+    [1, 2, 3, 2, 1, 1],
+  )
+  assert.match(run('throughput', 6).headline, /^10 job-seconds/)
+  for (const [r, n] of [
+    [30, 0],
+    [50, 0],
+    [60, 100],
+    [70, 200],
+  ])
+    assert.equal(parseInt(run('capacity', r).headline), n)
+  assert.match(run('warmup', 8).headline, /B saves 30/)
+  assert.match(run('warmup', 9).headline, /Equal/)
+  assert.match(run('warmup', 10).headline, /A saves 30/)
+  assert.deepEqual(
+    run('batching', 15)
+      .chart.rows.at(-1)
+      .slice(1)
+      .map((c) => c[0]),
+    [28, 24, 20, 16],
+  )
+  assert.match(run('batching', 10).explanation, /meets/)
+  assert.match(run('batching', 11).explanation, /misses/)
+  assert.match(run('state', 0, 5).headline, /pruned/)
+  assert.match(run('state', 1, 5).headline, /Goal/)
+  for (const [i, n] of [7, 3 + 2 * Math.SQRT2, 5].entries())
+    assert.equal(run('heuristics', i).chart.rows[1][1], n)
+  assert.match(run('uncertainty', 25, 90).headline, /saves 0.5/)
+  assert.match(run('uncertainty', 25, 120).headline, /Equal/)
+})
+
+test('The capstone distinguishes paired effects, inclusive limits, assistance, stopping and timeouts', () => {
+  const run = (id, ...args) => figures[id].compute(...args)
+  for (let n = 90; n < 100; n++)
+    for (let finding = 0; finding < 4; finding++)
+      assert.equal(run('requirements', n, finding).headline.startsWith('Meets'), n >= 95 && !finding)
+  assert.match(run('experiments', 11, 0).headline, /2 min · 1 negative/)
+  assert.match(run('experiments', 11, 1).headline, /2 min · 0 negative/)
+  for (const [limit, list] of [
+    [32, 'P'],
+    [40, 'P'],
+    [48, 'P, R'],
+    [64, 'P, R, S'],
+    [80, 'P, R, S, T'],
+  ])
+    assert.equal(run('tradeoffs', limit).headline, 'Frontier · ' + list)
+  assert.equal(run('user-study', 0, 64, 1).headline, 'Unassisted success')
+  assert.equal(run('user-study', 0, 81, 1).headline, 'Assisted success')
+  assert.equal(run('user-study', 0, 120, 0).headline, 'Unassisted success')
+  assert.equal(run('user-study', 0, 121, 0).headline, 'Timeout')
+  assert.equal(run('user-study', 1, 110, 1).headline, 'Incorrect selection')
+  assert.equal(run('user-study', 2, 80, 0).headline, 'Voluntary stop')
+})
