@@ -38,6 +38,18 @@ The original ends at 10 available and 2 missing. Four returns leave 13 available
 
 **Keeping a copy.** The download icon in a lesson gives you the original chapter with its exercises and answers. The printer icon reveals all rows, the initial diagram, hints and solutions. On any course page, **Download course notes** provides all six lessons, the project and a separate answer key in Markdown. These public study copies omit personal notes and editor changes. Use **My progress → Export** for a private backup. Save any temporary lesson code you want to keep before navigating away.
 
+## Study from a printed chapter
+
+In [Curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum), select a year and download its book. Each course and lesson also shows the matching PDF page. If your viewer opens at the cover, enter that number in the page box. The printed numbers match the PDF pages.
+
+For a first session, print [Year 1, pages 4–7](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-1.pdf#page=4). Keep [the solution on page 156](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-1.pdf#page=156) out of sight until you have written down your reasoning.
+
+1. On the first two pages, underline the question. Record your prediction beside the code or diagram. Scan the QR code on the opening page to change the input in the browser.
+2. Cover the table on the third page. Reveal one row at a time and compare it with your prediction. Circle the earliest incorrect step in the argument below the table.
+3. Work through the fourth page on paper. Compare your approach with the answer key, then change one assumption and solve the problem again. Return to the online knowledge check to record completion.
+
+Page 2 lists the six courses. Each course opens with a project and links to its six chapters. The term cases are on pages 78 and 154. The answer index starts on page 155, with one solution page per lesson and both case solutions on page 192. [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) saves all four books along with the interactive material. Marks on paper or in your PDF viewer stay separate from browser progress.
+
 ## Following a project through the years
 
 Choose a [guided path](https://dmoliveira.github.io/cs-atlas/#/paths) and download the [workbook](https://dmoliveira.github.io/cs-atlas/workbook.pdf). Each four-page section follows one project. Fill in the boxes in a PDF viewer with form support and save your own copy, or print the pages and sketch on the grid. Use **Get worksheet** for an editable Markdown version of just your path. Neither file sends your answers to the site.

@@ -33,12 +33,14 @@ Use **Ctrl/⌘ K** and select **Lesson section** to search the text of all 864 s
 
 ## 🧭 Pick a starting point
 
-| Year | What you study | A project to try |
-| --- | --- | --- |
-| 1 · Foundations | Programming, discrete math, logic, data structures, algorithms and the web | [Build a four-bit adder](https://dmoliveira.github.io/cs-atlas/#/project/logic-design) |
-| 2 · Core systems | Architecture, systems programming, operating systems, networks, databases and software design | [Simulate a tiny processor](https://dmoliveira.github.io/cs-atlas/#/project/architecture) |
-| 3 · Applied computing | Linear algebra, statistics, signals, languages, concurrent systems and machine learning | [Write an expression interpreter](https://dmoliveira.github.io/cs-atlas/#/project/languages) |
-| 4 · Advanced engineering | Optimization, graphics, embedded systems, performance, planning and experimental design | [Deliver a campus transit lab](https://dmoliveira.github.io/cs-atlas/#/project/capstone) |
+| Year | What you study | A project to try | Print edition |
+| --- | --- | --- | --- |
+| 1 · Foundations | Programming, discrete math, logic, data structures, algorithms and the web | [Build a four-bit adder](https://dmoliveira.github.io/cs-atlas/#/project/logic-design) | [Year 1 PDF](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-1.pdf) |
+| 2 · Core systems | Architecture, systems programming, operating systems, networks, databases and software design | [Simulate a tiny processor](https://dmoliveira.github.io/cs-atlas/#/project/architecture) | [Year 2 PDF](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-2.pdf) |
+| 3 · Applied computing | Linear algebra, statistics, signals, languages, concurrent systems and machine learning | [Write an expression interpreter](https://dmoliveira.github.io/cs-atlas/#/project/languages) | [Year 3 PDF](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-3.pdf) |
+| 4 · Advanced engineering | Optimization, graphics, embedded systems, performance, planning and experimental design | [Deliver a campus transit lab](https://dmoliveira.github.io/cs-atlas/#/project/capstone) | [Year 4 PDF](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-4.pdf) |
+
+**Each book has 192 A4 pages** (about 4.6 MB). Every chapter takes four pages. Work through the explanation and example, cover the next row in the trace, then try the problems. Scan the chapter QR code to open the live lesson. Projects, two term cases and a separate answer key come with each book. To try one session, print [Year 1, pages 4–7](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-1.pdf#page=4) and check your work on page 156.
 
 The four years are a suggested pace for independent study. Each of the [eight terms](https://dmoliveira.github.io/cs-atlas/#/terms) brings three courses together in a case study. Study two lessons per week for three weeks, build a project during week four and reserve week five for verification, extension and peer review. The [study guide](docs/study-guide.md) includes a sample week and a rubric.
 
@@ -86,7 +88,7 @@ The coding exercises and editable examples run synchronous JavaScript inside Qui
 
 ## 📥 Study offline
 
-Open [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) on the device you want to use. Select **Save offline** and leave the page open until the download finishes. The complete copy includes the lessons, interactive diagrams, coding engine, glossary, workbook, audio and videos. Budget about 41 MB. The page shows the exact size before downloading.
+Open [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) on the device you want to use. Select **Save offline** and leave the page open until the download finishes. The complete copy includes the lessons, interactive diagrams, coding engine, glossary, four PDF books, workbook, audio and videos. Budget about 59 MB. The page shows the exact size before downloading.
 
 Use a regular browser window. Private sessions can discard offline files. Reopen the same address in the same browser. Return to **Study offline** while connected to check for updates or remove the copy. Updates reuse verified groups of files from this browser. Failed downloads leave the previous copy in place. Linked readings, GitHub Discussions and donations need a connection. A browser may reclaim local storage, so keep an exported progress backup.
 

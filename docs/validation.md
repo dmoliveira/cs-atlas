@@ -34,9 +34,9 @@ ENGINE=webkit npm run test:offline
 | `npm run test:browser` | A learner can take a lesson, solve checks, use the editor, hear audio, save work, manipulate a 3D scene, search and transfer progress. Local checks visit every lesson, course, project and lab, opening all 144 key terms and checking their glossary links. Selected screens also pass automated axe checks. |
 | `npm run test:reader` | At 320 px every chapter opens at the requested section. The test reveals rows, diagnoses an incorrect argument, opens hints and solutions, adjusts and resets all diagrams and checks all 24 course downloads. A separate progress record tracks solved diagnoses. The print and download checks exclude private edits. |
 | `npm run test:paths` | At a 320 px viewport, all six projects connect to their 48 lessons and 24 lab presets. The learner can return to the right stage, answer each prediction and download each worksheet. |
-| `npm run test:offline` | A new profile can cancel, install, open a fresh tab with networking disabled, search full chapters, adjust a diagram, download course notes and the workbook, use media, run code and remove the copy without losing a note or another cache. Local tests change a byte of a cached page and check that only its bundle downloads again. Chromium also simulates a failed upgrade. |
+| `npm run test:offline` | A new profile can cancel, install, open a fresh tab with networking disabled, search full chapters, adjust a diagram, download course notes, all four books and the workbook, use media, run code and remove the copy without losing a note or another cache. Local tests change a byte of a cached page and check that only its bundle downloads again. Chromium also simulates a failed upgrade. |
 
-To test the public version, set `ATLAS_URL=https://dmoliveira.github.io/cs-atlas/` before each browser command. Use the revision on Pages so local expected data matches. Public checks skip simulated damage and the additional course navigation in `test:browser`. The reader suite still visits all 144 lessons. The offline test downloads about 41 MB into an isolated profile.
+To test the public version, set `ATLAS_URL=https://dmoliveira.github.io/cs-atlas/` before each browser command. Use the revision on Pages so local expected data matches. Public checks skip simulated damage and the additional course navigation in `test:browser`. The reader suite still visits all 144 lessons. The offline test downloads about 59 MB into an isolated profile.
 
 ## Check the complete readings
 
@@ -50,6 +50,12 @@ ENGINE=webkit ALL_EXAMPLES=1 AUDIT_FIGURES=1 npm run test:reader
 ```
 
 Set `YEAR=3` or `COURSE=signals` to narrow the check. The browser tests use new profiles. No saved student work is needed.
+
+## Printed editions
+
+The standard test suite compares the source data and published files to the recorded hashes for all four editions. The reader checks the PDF page links on 144 lessons and 24 courses. In the offline test each year book must come from the service worker and match the original file byte for byte.
+
+Follow the [book build instructions](../CONTRIBUTING.md#rebuild-the-four-year-books) to run `.work/workbook/bin/python tests/books.py`. This separate check reads the 768 A4 pages with Poppler and pypdf. It compares lesson text, code, exercises, explanations, project checks and solutions to the sources. It renders each chapter opening and decodes all 144 QR codes. The four books include 1,828 internal and 1,264 external link targets when repeated destinations on a page are counted once. The check validates the internal page references and expected lesson, experiment and drill URLs. It does not test the availability of third-party websites.
 
 ## Additional release checks
 

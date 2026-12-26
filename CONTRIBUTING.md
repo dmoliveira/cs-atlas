@@ -28,7 +28,25 @@ Use plain paragraphs, inline code and bold text. Fence code with three tildes an
 
 For a reading illustrated by a diagram, register a pure model under its lesson slug in [src/figures](src/figures). Use labeled choices or ranges. Return a chart, an observation and an explanation that answers the question. Provide a text equivalent for every plot. The starting values also supply the printable diagram and the downloadable result. Add independent worked and boundary cases in `tests/figures.test.js`.
 
-Run `npm test`, then `npm run build`. For a focused browser pass, use `COURSE=programming ALL_EXAMPLES=1 AUDIT_FIGURES=1 npm run test:reader` with the appropriate course ID. Check the chapter at phone width and in print. Preserve URLs, progress keys and distinct explanations when revising problems.
+[Rebuild the affected year books](#rebuild-the-four-year-books) after changing material they contain. Run `npm test`, then `npm run build`. For a focused browser pass, use `COURSE=programming ALL_EXAMPLES=1 AUDIT_FIGURES=1 npm run test:reader` with the appropriate course ID. Check the chapter at phone width and in print. Preserve URLs, progress keys and distinct explanations when revising problems.
+
+### Rebuild the four year books
+
+The website serves committed PDFs. The regular build needs no Python installation. When you change a printed chapter, exercise, starting diagram, course project, term case or answer, regenerate that year and its entry in `scripts/books/editions.json`. The standard tests flag outdated book data or files.
+
+Install Node.js dependencies, Playwright Chromium, Python 3.12 or newer and Poppler with `pdftoppm` and `pdftotext`. The renderer embeds DM Sans from the site and uses system fonts for symbols, Greek and CJK characters such as 水. You can reuse the workbook environment.
+
+```sh
+npm ci
+npx playwright install chromium --only-shell
+python3 -m venv .work/workbook
+.work/workbook/bin/python -m pip install -r scripts/requirements-workbook.txt
+PYTHON=.work/workbook/bin/python node scripts/books/render.js
+.work/workbook/bin/python tests/books.py
+npm test
+```
+
+Append year numbers to the render command to limit the rebuild. For example, `PYTHON=.work/workbook/bin/python node scripts/books/render.js 1 3` updates Years 1 and 3. Rebuild all four when you change the shared layout or the host in `scripts/books/data.js`. Review affected pages visually for readable tables, symbols and code. The Python test checks text, internal destinations and printed QR codes in all four books. Commit the changed PDFs under `public/output/pdf/` together with `scripts/books/editions.json`.
 
 ## Add calculation practice
 
@@ -85,7 +103,7 @@ Update `tests/progressStore.test.js` when changes affect persistence. The browse
 
 Run `npm run build` and `npm run preview` to try downloads locally. The development server has no production inventory. Keep the service worker scoped to this project and registration optional. The build generates `dist/offline-pack.json` from the files Vite actually produced. The build groups files into bundles of at most 4 MiB, except when a single file exceeds that size. All bundles are generated in the build directory. The browser verifies every file’s size and digest before activating a copy. On update, each group of local files is checked against the new inventory. Only incomplete or changed groups need to be fetched. The “Download again” control deliberately refreshes the whole library. Changing the app mark also requires rendering the two home-screen icons with `node scripts/icons.js`.
 
-Use `npm run test:offline` to check cancellation, installation, a failed upgrade, a one-byte repair, media ranges, workbook download, a cold reload, running code without a connection and removal in an isolated profile. Keep progress and unrelated caches intact.
+Use `npm run test:offline` to check cancellation, installation, a failed upgrade, a one-byte repair, media ranges, workbook and year book downloads, a cold reload, running code without a connection and removal in an isolated profile. Keep progress and unrelated caches intact.
 
 ## Media production
 
