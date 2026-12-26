@@ -47,11 +47,15 @@ export default function Offline() {
     active.current = job
     tell('')
     ask(false)
-    advance({ done: 0, bytes: 0 })
+    advance({ done: 0, bytes: 0, reused: 0 })
     try {
       const copy = await saveCopy(pack, job.signal, advance)
       setSaved(copy)
-      tell('Offline copy ready. You can now reopen this address without a connection.')
+      tell(
+        'Offline copy ready. ' +
+          (copy.reused ? 'Reused ' + mb(copy.reused) + ' from this browser. ' : '') +
+          'You can now reopen this address without a connection.',
+      )
     } catch (e) {
       const message = job.signal.aborted
         ? 'Download cancelled.'
@@ -107,7 +111,7 @@ export default function Offline() {
             <div className="offlineProgress">
               <progress aria-label="Offline download" value={progress.bytes} max={pack.total} />
               <p role="status">
-                {mb(progress.bytes)} of {mb(pack.total)} received · {progress.done} of{' '}
+                {mb(progress.bytes)} of {mb(pack.total)} processed · {progress.done} of{' '}
                 {pack.files.length} files verified
               </p>
               <button className="btn secondary" onClick={() => active.current?.abort()}>
@@ -138,7 +142,7 @@ export default function Offline() {
                   {current
                     ? 'Your offline copy is up to date.'
                     : saved && pack
-                      ? 'An updated version is available. Keep this page open while downloading.'
+                      ? 'Keep this page open while updating. Unchanged files are verified and reused where possible.'
                       : !saved
                         ? 'Keep this page open during the download. You can cancel at any time.'
                         : null}
@@ -147,7 +151,7 @@ export default function Offline() {
                   {pack && !current && (
                     <button className="btn primary" onClick={save}>
                       <Download />
-                      {saved ? 'Update copy' : 'Save offline'} · {mb(pack.total)}
+                      {saved ? 'Update copy' : 'Save offline · ' + mb(pack.total)}
                     </button>
                   )}
                   {saved && (
@@ -191,8 +195,9 @@ export default function Offline() {
         <aside className="panel">
           <h2>Before you go</h2>
           <p>
-            Bookmark this site. To check the copy, disconnect and reload a lesson. External readings,
-            Discussions and donations still need a connection.
+            Use a regular browser window. Private windows may discard saved files. Bookmark this site,
+            disconnect and reload one lesson to check your copy. External readings, Discussions and
+            donations still need a connection.
           </p>
           <p>Your browser can reclaim storage. Keep a separate progress backup for your own work.</p>
           <a href="#/progress" className="textLink">

@@ -49,12 +49,21 @@ function flush() {
   group = []
   size = 0
 }
-for (const file of files) {
-  if (size + file.size > 4 * 1024 * 1024) flush()
-  group.push(file)
-  size += file.size
+// Changes to the site code should not force a fresh download of the lesson media.
+function category({ path }) {
+  if (path.startsWith('video/')) return 'video'
+  if (path.startsWith('audio/')) return 'audio'
+  if (path.startsWith('art/') || path === 'workbook.pdf') return 'illustrations'
+  return 'site'
 }
-flush()
+for (const entries of Object.values(Object.groupBy(files, category))) {
+  for (const file of entries) {
+    if (size + file.size > 4 * 1024 * 1024) flush()
+    group.push(file)
+    size += file.size
+  }
+  flush()
+}
 const total = files.reduce((n, f) => n + f.size, 0)
 const version = hash(JSON.stringify(files)).slice(0, 20)
 writeFileSync('dist/offline-pack.json', JSON.stringify({ version, total, files }) + '\n')

@@ -45,6 +45,38 @@ export async function currentCopy() {
   return info
 }
 
+async function checkedFile(file, bytes) {
+  if (bytes.byteLength !== file.size) return null
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+  const hash = Array.from(digest, (n) => n.toString(16).padStart(2, '0')).join('')
+  return hash === file.hash
+    ? new Response(bytes, {
+        headers: { 'Content-Type': file.type, 'Content-Length': String(file.size) },
+      })
+    : null
+}
+
+// Reuse only complete, freshly verified groups. A miss falls back to a network
+// fetch, so deleted or damaged files can be repaired without losing the old copy.
+async function reuse(group, previous, signal) {
+  if (!previous) return null
+  try {
+    const responses = []
+    for (const file of group) {
+      signal.throwIfAborted()
+      const saved = await previous.match(urlFor(file.path))
+      if (!saved) return null
+      const checked = await checkedFile(file, await saved.arrayBuffer())
+      if (!checked) return null
+      responses.push(checked)
+    }
+    return responses
+  } catch {
+    signal.throwIfAborted()
+    return null
+  }
+}
+
 async function verified(group, signal, received) {
   const size = group.reduce((total, f) => total + f.size, 0)
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -59,14 +91,9 @@ async function verified(group, signal, received) {
         signal.throwIfAborted()
         const bytes = new Uint8Array(data, offset, file.size)
         offset += file.size
-        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
-        const hash = Array.from(digest, (n) => n.toString(16).padStart(2, '0')).join('')
-        if (hash !== file.hash) break
-        responses.push(
-          new Response(bytes, {
-            headers: { 'Content-Type': file.type, 'Content-Length': String(file.size) },
-          }),
-        )
+        const response = await checkedFile(file, bytes)
+        if (!response) break
+        responses.push(response)
       }
       if (responses.length === group.length) return responses
     } catch {
@@ -93,6 +120,8 @@ function exclusive(action) {
 export function saveCopy(pack, signal, progress) {
   return exclusive(async () => {
     const name = prefix + 'copy-' + pack.version + '-' + crypto.randomUUID()
+    const active = await currentCopy()
+    const previous = active && active.version !== pack.version ? await caches.open(active.name) : null
     const cache = await caches.open(name)
     const bundles = new Map()
     for (const file of pack.files) {
@@ -103,6 +132,7 @@ export function saveCopy(pack, signal, progress) {
     let next = 0,
       done = 0,
       bytes = 0,
+      reused = 0,
       reported = 0,
       failed
     async function worker() {
@@ -111,19 +141,27 @@ export function saveCopy(pack, signal, progress) {
         try {
           // Retries cover a prefix already shown, so only count new bytes.
           let high = 0
-          const responses = await verified(group, signal, (received) => {
-            if (received <= high) return
-            bytes += received - high
-            high = received
-            if (bytes - reported >= 65536 || bytes === pack.total) {
-              reported = bytes
-              progress({ done, bytes })
-            }
-          })
+          const saved = await reuse(group, previous, signal)
+          if (saved) {
+            const local = group.reduce((n, f) => n + f.size, 0)
+            bytes += local
+            reused += local
+          }
+          const responses =
+            saved ||
+            (await verified(group, signal, (received) => {
+              if (received <= high) return
+              bytes += received - high
+              high = received
+              if (bytes - reported >= 65536 || bytes === pack.total) {
+                reported = bytes
+                progress({ done, bytes, reused })
+              }
+            }))
           for (const [i, file] of group.entries()) {
             signal.throwIfAborted()
             await cache.put(urlFor(file.path), responses[i])
-            progress({ done: ++done, bytes })
+            progress({ done: ++done, bytes, reused })
           }
         } catch (error) {
           failed = error
@@ -141,7 +179,7 @@ export function saveCopy(pack, signal, progress) {
       if (ready.scope !== registration.scope || ready.scope !== root.href)
         throw Error('Could not activate offline study at this address.')
       signal.throwIfAborted()
-      const info = { version: pack.version, name, total: bytes, files: done, date: Date.now() }
+      const info = { version: pack.version, name, total: bytes, reused, files: done, date: Date.now() }
       const state = await caches.open(stateCache)
       await state.put(pointer, Response.json(info))
       await cleanExcept(name).catch(() => {})

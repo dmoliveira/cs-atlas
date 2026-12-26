@@ -10,8 +10,10 @@ const server = remote
   ? null
   : await preview({ base: '/cs-atlas/', preview: { host: '127.0.0.1', port: 0 } })
 const base = remote || server.resolvedUrls.local[0]
-const browser = await (process.env.ENGINE === 'webkit' ? webkit : chromium).launch()
-const ctx = await browser.newContext({ viewport: { width: 360, height: 845 } })
+// A unique temporary profile models a regular browser window. WebKit's private
+// in-memory profile can discard Cache API entries on an online navigation.
+const engine = process.env.ENGINE === 'webkit' ? webkit : chromium
+const ctx = await engine.launchPersistentContext('', { viewport: { width: 360, height: 845 } })
 const page = await ctx.newPage()
 const errors = []
 page.on('pageerror', (err) => errors.push(err.message))
@@ -76,10 +78,64 @@ try {
     await page.unroute('**/offline-pack.json')
     console.log('A mismatched update left the saved version available')
   }
+  if (!remote) {
+    // Simulate an update with one changed byte, keeping the file length identical.
+    // Only the site bundle should be downloaded. All original media must verify locally.
+    const expected = await page.evaluate(async () => {
+      const manifest = await (await fetch('./offline-pack.json', { cache: 'no-store' })).json()
+      const root = new URL('./', location.href)
+      const pointer = new URL('offline-active', root)
+      const store = await caches.open('cs-atlas:offline:v1:' + root.pathname + ':state')
+      const active = await (await store.match(pointer)).json()
+      const cache = await caches.open(active.name)
+      const index = new URL('index.html', root)
+      const bytes = new Uint8Array(await (await cache.match(index)).arrayBuffer())
+      bytes[0] ^= 1
+      await cache.put(index, new Response(bytes))
+      active.version = '1'.repeat(20)
+      await store.put(pointer, Response.json(active))
+      const id = manifest.files.find((f) => f.path === 'index.html').bundle
+      const entries = manifest.files.filter((f) => f.bundle === id)
+      return {
+        url: new URL('offline/' + id + '.bin', root).href,
+        size: entries.reduce((n, f) => n + f.size, 0),
+        total: manifest.total,
+        media: entries.some((f) => /^(audio|video)\//.test(f.path)),
+      }
+    })
+    assert.equal(expected.media, false)
+    const bundles = []
+    const capture = (req) => {
+      if (req.url().includes('/offline/') && req.url().includes('.bin')) bundles.push(req.url())
+    }
+    page.on('request', capture)
+    await page.reload()
+    await button(/Update copy/).click()
+    await page.getByText(/Offline copy ready. Reused/).waitFor()
+    page.off('request', capture)
+    assert.deepEqual(bundles, [expected.url])
+    assert.ok(expected.size < expected.total * 0.1)
+    console.log(
+      'Repaired a one-byte change with',
+      expected.size,
+      'downloaded bytes and',
+      expected.total - expected.size,
+      'verified local bytes',
+    )
+    await audit()
+  }
   await ctx.setOffline(true)
+  const reopened = await ctx.newPage()
+  const fresh = await reopened.goto(base + '#/paths')
+  assert.ok(fresh.fromServiceWorker())
+  await reopened.getByRole('heading', { name: 'Guided paths', level: 1 }).waitFor()
+  await reopened.close()
+  console.log('Opened the library in a fresh offline tab')
   const reload = async (path) => {
     await page.evaluate((path) => {
-      location.hash = '#/' + path
+      // Set the next cold-start address without starting a lazy route and
+      // immediately cancelling its pending imports with the reload.
+      history.replaceState(null, '', '#/' + path)
     }, path)
     const r = await page.reload({ waitUntil: 'domcontentloaded' })
     assert.ok(r.fromServiceWorker(), path)
@@ -175,6 +231,6 @@ try {
   assert.deepEqual(errors, [])
   console.log('Removal preserved local study data and an unrelated cache')
 } finally {
-  await browser.close()
+  await ctx.close()
   await server?.close()
 }
