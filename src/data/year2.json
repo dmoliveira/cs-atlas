@@ -1,0 +1,337 @@
+[
+  {
+    "id": "architecture",
+    "name": "Computer Architecture",
+    "art": 2,
+    "summary": "Follow instructions from memory through a processor.",
+    "project": {
+      "title": "Simulate a tiny processor",
+      "build": "Create a machine with an accumulator, a program counter and 16 memory cells. Implement LOAD, ADD, STORE and HALT. Trace a program that sums three values.",
+      "verify": "Show the counter and accumulator after each step. Verify that an invalid address stops execution with a useful message.",
+      "extend": "Add a branch instruction and a step limit. Compare the memory traffic of two programs that compute the same sum."
+    },
+    "lessons": [
+      {
+        "slug": "instructions",
+        "title": "Fetch, decode, execute",
+        "idea": "A processor fetches the instruction identified by its program counter. Decoding selects an operation and its operands. Execution updates registers or memory. A branch can change which instruction comes next.",
+        "example": "On a toy machine with 4-byte instructions the counter starts at 100. LOAD places 7 in a register, ADD adds 2, and STORE writes 9 to memory. The next address is 112.",
+        "question": "Starting at address 40, where is the counter after five sequential 4-byte instructions?",
+        "answer": 60,
+        "why": "Each instruction advances the counter by 4. Five advances cover 20 bytes.",
+        "task": "Draw the registers before and after a branch that jumps back to address 40.",
+        "lab": "trace"
+      },
+      {
+        "slug": "signed",
+        "title": "Signed integers",
+        "idea": "In two’s complement the highest bit carries a negative weight. The other bits keep their positive weights. This arrangement lets the same fixed width adder handle negative and positive integers, provided you interpret overflow correctly.",
+        "example": "With four bits, 1011 contributes −8 + 2 + 1 = −5. The smallest possible value is −8, while the largest is 7.",
+        "question": "As a four-bit two’s complement integer, what does 1110 mean?",
+        "answer": -2,
+        "why": "Add −8, 4 and 2. The final bit contributes zero.",
+        "task": "List the four-bit patterns for −1, 0 and 1. Explain why the bit pattern for 7 plus 1 changes sign.",
+        "lab": "bits"
+      },
+      {
+        "slug": "cache-lines",
+        "title": "Locality and caches",
+        "idea": "A cache keeps recent blocks close to the processor. Accessing another byte in a resident block can avoid a slower memory access. Nearby addresses often travel together, but two blocks competing for one slot can evict each other.",
+        "example": "With 4-byte blocks, addresses 0 through 3 share block 0. Reading 1, 2, 4 from a cold cache gives a miss, a hit and a miss.",
+        "question": "Read 0, 3, 4, 7, 8 from an empty cache with 4-byte blocks and room for all three blocks. How many misses occur?",
+        "answer": 3,
+        "why": "Addresses 0, 4 and 8 each enter a new block. Their neighbors reuse it.",
+        "task": "Find a stride that repeatedly maps to the same slot in a cache with four slots. Compare misses with sequential reads.",
+        "lab": "cache"
+      },
+      {
+        "slug": "pipelines",
+        "title": "Pipeline throughput",
+        "idea": "A pipeline overlaps stages of different instructions. The first result still travels through every stage. In an ideal balanced pipeline each later result can then appear one cycle after the previous one.",
+        "example": "A five-stage pipeline takes 5 cycles for the first result and 3 more for the next three. Four independent instructions finish in 8 cycles.",
+        "question": "How many cycles do ten independent instructions need in a four-stage pipeline without stalls?",
+        "answer": 13,
+        "why": "Fill four stages and then count nine more completions.",
+        "task": "Draw the schedule as a grid. Add one two-cycle stall and report both latency and throughput."
+      }
+    ]
+  },
+  {
+    "id": "systems",
+    "name": "Systems Programming",
+    "art": 0,
+    "summary": "Understand memory layouts, lifetime and byte streams.",
+    "project": {
+      "title": "Write a binary record reader",
+      "build": "Design records with a two-byte little-endian length followed by that many bytes of text. Implement a decoder using a byte array and a cursor.",
+      "verify": "Test empty text, two consecutive records and a truncated final record. Report the position where decoding stops.",
+      "extend": "Feed the decoder one byte at a time. Document the maximum amount of buffered data it needs."
+    },
+    "lessons": [
+      {
+        "slug": "bytes",
+        "title": "Bytes and text",
+        "idea": "A byte has eight bits. An encoding defines how sequences of bytes represent characters. In a variable length encoding, counting bytes answers a different question from counting the symbols a reader sees.",
+        "example": "In UTF-8 a plain Latin A uses one byte. A precomposed é uses two. The string AéA therefore occupies four bytes without a terminator.",
+        "question": "How many UTF-8 bytes store three precomposed é characters followed by two ASCII letters?",
+        "answer": 8,
+        "why": "Three two-byte symbols use six bytes. The two ASCII letters add two.",
+        "task": "Compare the byte counts of precomposed é and an e followed by a combining accent using TextEncoder.",
+        "lab": "bits"
+      },
+      {
+        "slug": "endian",
+        "title": "Byte order",
+        "idea": "A value wider than one byte needs an agreed order in memory. Little endian stores the least significant byte at the lowest address. Recover the number by giving each successive byte a weight two hundred and fifty six times larger.",
+        "example": "Bytes [5, 2] represent 5 + 2 × 256 = 517 as a little-endian unsigned integer. Read in big-endian order the same bytes mean 1282.",
+        "question": "Decode bytes [9, 3] as an unsigned little-endian integer.",
+        "answer": 777,
+        "why": "The upper byte contributes 768 and the lower byte adds 9.",
+        "task": "Write a pair of functions that split and reassemble all values between 0 and 65535. Test both endpoints."
+      },
+      {
+        "slug": "lifetime",
+        "title": "Scope and lifetime",
+        "idea": "Scope describes where a name can be used. Lifetime describes when the underlying storage is valid. A local name can disappear while an object it referenced remains reachable through another name.",
+        "example": "A function creates an array and returns it. The local name disappears when the call ends. The caller can still use the array through the returned reference.",
+        "question": "Three variables refer to the same array. After one is reassigned to a new array, how many still refer to the original?",
+        "answer": 2,
+        "why": "Reassigning a variable changes one reference. The other two continue to share the same object.",
+        "task": "Compare returning a shared array with returning a copy. Mutate one element and predict which clients observe it."
+      },
+      {
+        "slug": "streams",
+        "title": "Streams and partial reads",
+        "idea": "A stream delivers bytes in chunks. Chunk boundaries may split a record or combine several. Keep a cursor and retain any incomplete suffix until more bytes arrive or the stream ends.",
+        "example": "A fixed record uses 5 bytes. A read of 12 bytes yields two complete records and two leftover bytes. The next read of 3 bytes completes a third.",
+        "question": "Starting empty, after reads of 7 and 12 bytes with 6-byte records, how many bytes remain unconsumed after parsing all complete records?",
+        "answer": 1,
+        "why": "Nineteen bytes hold three full records and one byte of the next.",
+        "task": "Enumerate every way to split two three-byte records across two nonempty reads. Require identical output for every split.",
+        "lab": "buffer"
+      }
+    ]
+  },
+  {
+    "id": "os",
+    "name": "Operating Systems",
+    "art": 3,
+    "summary": "Allocate processor time, memory and durable storage.",
+    "project": {
+      "title": "Make a scheduling simulator",
+      "build": "Represent a job by arrival time and required CPU ticks. Implement first come first served and round robin. Output a timeline of job names including idle ticks.",
+      "verify": "For two jobs arriving at zero with lengths 5 and 1, compare completion times under both policies. Use quantum 1 and put the long job first.",
+      "extend": "Add a context switch cost. Find a workload where reducing the quantum increases average turnaround time."
+    },
+    "lessons": [
+      {
+        "slug": "scheduling",
+        "title": "Sharing a processor",
+        "idea": "A scheduler decides which ready task runs next. Round robin gives each task a fixed slice and moves unfinished tasks to the back of a queue. A short slice can improve responsiveness while increasing time spent switching tasks.",
+        "example": "With quantum 2 and jobs A of length 5 and B of length 2, both ready, the order is AA BB AA A. B completes at time 4 when switches are free.",
+        "question": "A and B arrive at zero in that order with lengths 4 and 3. With quantum 2 and no switch cost, when does A finish?",
+        "answer": 6,
+        "why": "A runs from 0 to 2, B from 2 to 4 and A again from 4 to 6.",
+        "task": "Compare a quantum of one with running to completion. Report each job’s first response and completion time.",
+        "lab": "buffer"
+      },
+      {
+        "slug": "virtual",
+        "title": "Virtual addresses",
+        "idea": "A virtual address identifies a page and a position within that page. A page table maps the virtual page to a physical frame. The position within the page stays unchanged during translation.",
+        "example": "With pages of 256 bytes, virtual address 600 is page 2 with offset 88. If page 2 maps to frame 5, the physical address is 5 × 256 + 88 = 1368.",
+        "question": "With 128-byte pages, what is the offset of address 390?",
+        "answer": 6,
+        "why": "Three whole pages consume 384 bytes. Six remain.",
+        "task": "Map consecutive virtual pages to widely separated frames. Translate the two addresses on either side of their boundary."
+      },
+      {
+        "slug": "replacement",
+        "title": "Page replacement",
+        "idea": "When memory is full, admitting a page requires choosing a victim. Least recently used replacement evicts the page whose last access is oldest. A hit changes the order even when nothing enters or leaves memory.",
+        "example": "With room for two pages, requests A, B, A, C leave A and C. The second access to A makes B the older page.",
+        "question": "For that same two-page policy starting empty, how many misses occur on A, B, A, C, B?",
+        "answer": 4,
+        "why": "Only the second A is a hit. C evicts B, so the final B must return.",
+        "task": "Compare this sequence with first in first out replacement. Explain the difference using the time of the hit."
+      },
+      {
+        "slug": "storage",
+        "title": "Files and blocks",
+        "idea": "A file system allocates space in units called blocks. For a simple file with no holes, the last block may be only partly filled. Metadata and allocation policies can add costs beyond the payload.",
+        "example": "With 4 KiB blocks a file of 4097 bytes occupies two data blocks. Its unused space is 8192 − 4097 = 4095 bytes.",
+        "question": "How many 1024-byte data blocks are needed for 4097 bytes without compression or holes?",
+        "answer": 5,
+        "why": "Four blocks store 4096 bytes. Even one additional byte requires a fifth.",
+        "task": "Compare storing a thousand single-byte files with storing one thousand-byte file. State your assumptions about metadata."
+      }
+    ]
+  },
+  {
+    "id": "networks",
+    "name": "Computer Networks",
+    "art": 1,
+    "summary": "Model delay, packet delivery and routing decisions.",
+    "project": {
+      "title": "Design a packet delivery simulator",
+      "build": "Create a graph of five routers with delays on each link. Pass numbered messages across a chosen path. Log send, arrival and delivery times.",
+      "verify": "Reorder two messages and drop one. Show how a receiver distinguishes missing data from data waiting in its reorder buffer.",
+      "extend": "Give a link a capacity and a queue. Measure when a path with more hops delivers earlier."
+    },
+    "lessons": [
+      {
+        "slug": "delay",
+        "title": "Transmission and travel",
+        "idea": "Putting bits onto a link takes time proportional to message size. The signal then needs time to travel to its destination. On an idle link the last bit arrives after both of these delays.",
+        "example": "At 2 million bits per second a 1000 byte packet takes 8000 ÷ 2000000 seconds, or 4 ms, to transmit. With 3 ms of travel the total is 7 ms.",
+        "question": "Send 2000 bytes at 4 million bits per second with 5 ms of propagation. What is total delay in milliseconds?",
+        "answer": 9,
+        "why": "Sixteen thousand bits take four milliseconds to serialize. Add five for travel.",
+        "task": "Plot delay against packet size for two rates. Explain the intercept."
+      },
+      {
+        "slug": "paths",
+        "title": "Weighted paths",
+        "idea": "A route with fewer links can take longer if those links are slow. Represent each delay by a nonnegative edge weight and add the weights along a route. Compare complete route costs before choosing.",
+        "example": "A direct link costs 12 ms. A route through B costs 4 + 5 = 9 ms. The extra hop saves 3 ms under this fixed delay model.",
+        "question": "Three paths cost 3 + 8, 5 + 2 + 2 and 10 ms. What is the smallest cost?",
+        "answer": 9,
+        "why": "The totals are 11, 9 and 10. The three-edge route wins.",
+        "task": "Draw a graph where the fewest-hop route has the highest delay. Compare a queue-based traversal with distance-based selection.",
+        "lab": "graph"
+      },
+      {
+        "slug": "sequence",
+        "title": "Reassembling a stream",
+        "idea": "Sequence numbers let a receiver detect gaps and duplicates. A cumulative acknowledgment reports the next position still needed. Bytes beyond a gap can wait in a buffer while earlier data is in transit.",
+        "example": "Starting at byte 0, receive bytes 0 through 3 and then 8 through 11. The next missing byte is 4. Once 4 through 7 arrive the expected position jumps to 12.",
+        "question": "If bytes 0 through 5 and 9 through 12 have arrived, which byte is expected next?",
+        "answer": 6,
+        "why": "Contiguous delivery stops after byte 5 even though later data is buffered.",
+        "task": "Build a receiver for ten numbered chunks. Deliver them in reverse and record peak buffer size.",
+        "lab": "buffer"
+      },
+      {
+        "slug": "windows",
+        "title": "Data in flight",
+        "idea": "A sender that waits for every reply may leave a fast link idle. A window lets several messages travel before the earliest acknowledgment returns. Its size can limit throughput even when the link has spare capacity.",
+        "example": "A window of 6000 bytes replenished every 30 ms permits at most 6000 ÷ 0.03 = 200000 bytes per second in steady state.",
+        "question": "Ignoring losses and other limits, how many bytes per second can a 5000-byte window support at a 50 ms round trip?",
+        "answer": 100000,
+        "why": "Divide 5000 by 0.05 seconds.",
+        "task": "Sketch three round trips with a one-packet window and a four-packet window. Add a slower link as a second limit."
+      }
+    ]
+  },
+  {
+    "id": "databases",
+    "name": "Database Systems",
+    "art": 4,
+    "summary": "Model relationships, query tables and preserve consistency.",
+    "project": {
+      "title": "Design a lending library",
+      "build": "Create tables for books, copies, readers and loans in SQLite. Track each physical copy separately. Write queries for available copies and overdue loans.",
+      "verify": "Use two copies of one book. Return only one. Show how a transaction and a constraint stop two open loans for the same copy.",
+      "extend": "Generate a larger dataset. Compare query plans before and after indexing due dates. Include write costs."
+    },
+    "lessons": [
+      {
+        "slug": "keys",
+        "title": "Keys and relationships",
+        "idea": "A primary key identifies one row. A foreign key points to an existing row when the reference is required and enforced. Separate tables let several related records share one source of information.",
+        "example": "One author writes three books. Store the author once and include the author identifier in each book. A spelling correction then changes just one author row.",
+        "question": "A book has four authors and each relation gets one row in a book-author table. How many relation rows represent this book?",
+        "answer": 4,
+        "why": "Every distinct book and author pair appears once.",
+        "task": "Draw the tables for students enrolled in many courses. Choose a key that rules out duplicate enrollments."
+      },
+      {
+        "slug": "joins",
+        "title": "Joining tables",
+        "idea": "A join forms a row for every pair that meets its condition. An inner join drops rows without a match. A left join preserves unmatched left rows by filling the missing right columns with nulls.",
+        "example": "Readers A, B and C have two, zero and one loans. An inner join on reader identity yields three rows. A left join starting with readers yields four.",
+        "question": "Readers have 3, 0, 0 and 2 loans. How many rows result from a left join starting with readers?",
+        "answer": 7,
+        "why": "Each zero contributes one unmatched row, so the counts are 3 + 1 + 1 + 2.",
+        "task": "Write both joins. Compare counting all joined rows with counting only non-null loan identifiers."
+      },
+      {
+        "slug": "indexes",
+        "title": "Indexes and fan-out",
+        "idea": "An ordered index groups keys into pages. A high branching factor lets a lookup narrow many choices in one page read. Extra indexes take space and must be maintained whenever indexed values change.",
+        "example": "A root with four child pages, each holding eight entries, covers 32 entries. When the root is already cached only the chosen child needs a read in this model.",
+        "question": "A full root points to eight leaves of sixteen entries each. How many entries fit?",
+        "answer": 128,
+        "why": "Multiply the eight leaf pages by their capacity of sixteen.",
+        "task": "Estimate page reads for one lookup and for a scan returning most rows. Include reads of the actual records.",
+        "lab": "search"
+      },
+      {
+        "slug": "transactions",
+        "title": "Atomic updates",
+        "idea": "A transaction groups changes so they either commit together or roll back together. Isolation controls what overlapping transactions can observe. Both properties matter when multiple writers update related rows.",
+        "example": "Moving seven units from a bin of 20 to a bin of 5 should produce 13 and 12. If the second write fails, a rollback restores 20 and 5.",
+        "question": "After a correct transfer of 6 units between bins initially holding 14 and 9, what is their combined count?",
+        "answer": 23,
+        "why": "Moving units conserves the total. A partial change would violate this invariant.",
+        "task": "List two concurrent updates that each read the same old stock. Show the lost update and propose an atomic decrement."
+      }
+    ]
+  },
+  {
+    "id": "software",
+    "name": "Software Design",
+    "art": 5,
+    "summary": "Turn requirements into tested, maintainable components.",
+    "project": {
+      "title": "Deliver a reusable date planner",
+      "build": "Define a module for adding and moving events on a numbered timeline. Isolate storage and display. Document how intervals touch, overlap and fail.",
+      "verify": "Test equal start times, zero lengths, touching events and a move that fails. Verify that a failed move leaves the original state intact.",
+      "extend": "Swap in a second storage implementation and run the same contract tests. Write a migration note."
+    },
+    "lessons": [
+      {
+        "slug": "contracts",
+        "title": "Interfaces and invariants",
+        "idea": "An interface says what clients can rely on. Preconditions describe acceptable inputs. Postconditions describe the result. An invariant is a property the implementation must preserve across every public operation.",
+        "example": "A bounded list promises a length from 0 through 5. Appending to a full list returns a failure and keeps every existing entry intact.",
+        "question": "A list of capacity 8 starts with 5 elements. After four append attempts with rejection on overflow, how many elements remain?",
+        "answer": 8,
+        "why": "Only three more items fit. Rejection leaves the state unchanged.",
+        "task": "Write a contract for removing an entry. Compare returning an empty result with reporting an error.",
+        "lab": "buffer"
+      },
+      {
+        "slug": "tests",
+        "title": "Boundary testing",
+        "idea": "Group inputs that should behave alike. Test a representative from each group and add cases where the behavior changes. An independent prediction gives each test a clear way to detect an error.",
+        "example": "For an accepted interval from 3 through 8, useful integer cases include 2, 3, 4 and 7, 8, 9. They expose strict versus inclusive comparisons.",
+        "question": "For an inclusive range 10 through 20, how many of 9, 10, 11, 19, 20, 21 should be accepted?",
+        "answer": 4,
+        "why": "Both endpoints and the two interior values are accepted.",
+        "task": "Change one comparison in your code deliberately. Identify which test catches the change and add a missing case."
+      },
+      {
+        "slug": "cohesion",
+        "title": "Separating responsibilities",
+        "idea": "A module is easier to change when its operations serve one purpose. Dependencies become easier to replace when the caller asks for a small behavior instead of constructing a particular service itself.",
+        "example": "A report takes a function that returns the current time. A test supplies a constant function, so a change of day cannot change the expected result.",
+        "question": "Four independent report formats support three output devices. How many format-device pairs should a full integration matrix cover?",
+        "answer": 12,
+        "why": "Each of four formats can reach each of three devices.",
+        "task": "Sketch a formatter and a writer with one shared interface. Count how many implementations change to add a new device."
+      },
+      {
+        "slug": "delivery",
+        "title": "Small releases",
+        "idea": "Small changes make reviews easier to reason about. A useful release includes a reproducible build, a check for important behavior and a way to restore the last working version. Record the version alongside every result.",
+        "example": "A change passes unit tests but fails a browser test. Holding the release at the previous version keeps the failing change isolated for review.",
+        "question": "A build takes 3 minutes. Then two independent checks take 4 and 6 minutes in parallel. What is the shortest total time in minutes?",
+        "answer": 9,
+        "why": "The build must finish first. The longer check determines the remaining six minutes.",
+        "task": "Draw a dependency graph of your release. Identify a step that can run concurrently and write a rollback rehearsal.",
+        "lab": "graph"
+      }
+    ]
+  }
+]

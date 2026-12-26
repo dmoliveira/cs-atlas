@@ -1,0 +1,339 @@
+[
+  {
+    "id": "programming",
+    "name": "Programming Foundations",
+    "art": 0,
+    "summary": "Turn an idea into a program, one instruction at a time.",
+    "project": {
+      "title": "Build a fare calculator",
+      "build": "Write a JavaScript function fare(trips) that charges 3 credits per trip and caps the day at 12. Reject negative or fractional trip counts. Print a table for an entire week.",
+      "verify": "Check 0, 3, 4 and 5 trips against 0, 9, 12 and 12 credits. Explain why a weekly cap would change the state you store.",
+      "extend": "Read weekly counts from an array. Introduce a weekend rate and test the day boundary."
+    },
+    "lessons": [
+      {
+        "slug": "values",
+        "title": "Values and variables",
+        "idea": "A program is a list of instructions. A variable gives a name to a value you want to use again. When an instruction changes that value, the next instruction reads the new one. Trace the names on paper to see what the machine remembers.",
+        "example": "In JavaScript, let seats = 8 creates a variable. Next, seats = seats - 3 reads 8, subtracts 3 and stores 5. The equals sign here means assignment. A second subtraction of 3 leaves 2.",
+        "question": "After let x = 6, then x = x + 4, then x = 2 * x, what is x?",
+        "answer": 20,
+        "why": "The addition stores 10 before the multiplication reads x. Multiplying the original 6 would lose the update.",
+        "task": "Write a three-line ticket counter. Record the value before and after every sale, including a refund.",
+        "lab": "trace"
+      },
+      {
+        "slug": "branches",
+        "title": "Making decisions",
+        "idea": "A condition asks a yes or no question. A branch chooses which instructions to run based on that answer. Check the exact point where the answer flips. Small mistakes at that boundary can change the price of every order at the threshold.",
+        "example": "With let fee = 4 and if (total >= 20) fee = 0, totals of 19, 20 and 21 produce fees of 4, 0 and 0. The equality case distinguishes >= from >.",
+        "question": "If the rule becomes total > 20, what fee applies at 20?",
+        "answer": 4,
+        "why": "Twenty is equal to the threshold. The strict comparison is false, so the initial fee survives.",
+        "task": "Add a second threshold for expedited delivery. List the result just below, at and above each cutoff."
+      },
+      {
+        "slug": "loops",
+        "title": "Loops and accumulators",
+        "idea": "A loop repeats a block while a condition holds. An accumulator carries the result from one repetition to the next. Write down what the accumulator should mean after each step, and make sure each step brings the loop closer to stopping.",
+        "example": "let sum = 0. Run for (let i = 1; i <= 3; i++) { sum += i }. The running totals are 1, 3, 6. After each update, sum includes every integer from 1 through i.",
+        "question": "Change the condition to i < 5 with the same start. What is the final sum?",
+        "answer": 10,
+        "why": "The loop visits 1, 2, 3 and 4. The check fails before it can add 5.",
+        "task": "Start with 1 and multiply instead of adding. Predict the result after four passes and verify it with a trace.",
+        "lab": "trace"
+      },
+      {
+        "slug": "functions",
+        "title": "Functions and contracts",
+        "idea": "A function packages a computation behind a name. Its parameters describe the inputs and a return statement hands a result to the caller. A useful contract describes what inputs are allowed and what the result promises.",
+        "example": "function double(n) { return n * 2 } takes a number. In double(3) + 1 the call gives 6, and the surrounding expression adds 1. Printing 6 inside the function would not by itself return a result.",
+        "question": "What number does double(double(3) + 1) return?",
+        "answer": 14,
+        "why": "Replace the inner call with 6. The outer call receives 7 and returns twice that.",
+        "task": "Write a clamp function that keeps a value within two bounds. Decide how to handle reversed bounds."
+      }
+    ]
+  },
+  {
+    "id": "discrete",
+    "name": "Discrete Mathematics",
+    "art": 1,
+    "summary": "Reason about sets, logical statements and networks.",
+    "project": {
+      "title": "Plan a campus shuttle",
+      "build": "Draw six stops and seven two-way links. Encode the links as a set of unordered pairs. Write a rule that checks whether two stops can share a shuttle route with at most one change.",
+      "verify": "Check the rule by hand for all 15 distinct stop pairs. Find a pair that loses its connection when a link closes.",
+      "extend": "Find a smallest set of new links that makes every pair reachable in two hops. Argue why fewer cannot work."
+    },
+    "lessons": [
+      {
+        "slug": "sets",
+        "title": "Sets and overlap",
+        "idea": "A set records membership. Repeating an item adds nothing. The union keeps anything in either set, while the intersection keeps only shared items. Counting the two groups separately counts each shared member twice.",
+        "example": "Of 8 students in robotics and 5 in music, 3 attend both. The union contains 8 + 5 − 3 = 10 people. Robotics alone has 8 − 3 = 5.",
+        "question": "Of 14 cyclists and 9 runners, 4 do both. How many distinct people participate?",
+        "answer": 19,
+        "why": "Subtract the four duplicate memberships from 23.",
+        "task": "Draw three overlapping clubs. Use one name per region and recover the union without double counting."
+      },
+      {
+        "slug": "logic",
+        "title": "Implication and proof",
+        "idea": "An implication promises a conclusion whenever its premise holds. One case where the premise is true and the conclusion is false breaks that promise. A successful example alone cannot prove a universal rule.",
+        "example": "If an integer is divisible by 4 then it is even. Write it as 4k = 2(2k). The converse fails because 6 is even but 4 does not divide 6.",
+        "question": "Among 2, 4, 6, 8 and 10, how many counterexamples refute “even implies divisible by 4”?",
+        "answer": 3,
+        "why": "The values 2, 6 and 10 satisfy the premise and violate the conclusion.",
+        "task": "Prove that the sum of two odd integers is even. Write each odd input as twice an integer plus one.",
+        "lab": "gates"
+      },
+      {
+        "slug": "counting",
+        "title": "Counting choices",
+        "idea": "To count a sequence of choices, multiply the number of possibilities at each step when each earlier path offers that many options. If you cannot reuse an item, the number of options shrinks after each choice.",
+        "example": "Choose a chair and a secretary from five different people. There are 5 choices followed by 4, giving 20. For an unordered pair of delegates each pair appears twice, leaving 10 pairs.",
+        "question": "How many ordered podiums of three different runners can six finishers form?",
+        "answer": 120,
+        "why": "Choose a winner in 6 ways, second in 5 and third in 4. The order matters.",
+        "task": "Count unordered teams of three from six people. Explain the factor of six using one named team."
+      },
+      {
+        "slug": "graphs",
+        "title": "Vertices and edges",
+        "idea": "A graph represents objects as vertices and relationships as edges. In an undirected graph each ordinary edge touches two vertices. Summing the number of incident edges at every vertex counts every edge twice.",
+        "example": "A triangle has three vertices of degree 2. Attach a new vertex to one corner and the degrees become 3, 2, 2 and 1. Their sum of 8 represents four edges.",
+        "question": "An undirected graph has degrees 3, 3, 2, 2, 2. How many edges does it have?",
+        "answer": 6,
+        "why": "The degree sum is 12. Dividing by two gives the number of edges.",
+        "task": "Draw two different graphs with six vertices of degree two. Can one be disconnected?",
+        "lab": "graph"
+      }
+    ]
+  },
+  {
+    "id": "logic-design",
+    "name": "Digital Logic",
+    "art": 2,
+    "summary": "Build numbers, decisions and memory from bits.",
+    "project": {
+      "title": "Make a four-bit adding machine",
+      "build": "Draw four full adders in a row. Wire each carry to its left neighbor. Build a simulator with four switches for each input and five output lights.",
+      "verify": "Try all 256 pairs. Convert the five lights to an integer and compare with ordinary unsigned addition. Include 15 + 1 in your report.",
+      "extend": "Add a signed overflow indicator. Find a pair that sets the unsigned carry while the signed result still fits."
+    },
+    "lessons": [
+      {
+        "slug": "binary",
+        "title": "Reading binary",
+        "idea": "A bit is a choice between zero and one. Each position in a binary number has twice the weight of its neighbor to the right. Add the weights of the active positions to recover the ordinary decimal value.",
+        "example": "The weights of 1011 are 8, 4, 2 and 1. The active positions contribute 8 + 2 + 1 = 11. Four bits give sixteen patterns, one of which represents zero.",
+        "question": "What unsigned decimal value does 1101 represent?",
+        "answer": 13,
+        "why": "The 8, 4 and 1 positions are on. The 2 position is off.",
+        "task": "Make a table from 0 to 15. Mark the positions that flip when you move from 7 to 8.",
+        "lab": "bits"
+      },
+      {
+        "slug": "boolean",
+        "title": "Boolean gates",
+        "idea": "A logic gate maps input bits to an output bit. AND requires both inputs. OR accepts either or both. Exclusive OR accepts exactly one. A truth table tests every input pattern so you can compare two circuits.",
+        "example": "In the order 00, 01, 10, 11 the AND column reads 0, 0, 0, 1. The exclusive OR column reads 0, 1, 1, 0.",
+        "question": "For how many two-bit input patterns do OR and exclusive OR disagree?",
+        "answer": 1,
+        "why": "Only 11 makes OR true and exclusive OR false.",
+        "task": "Draw a circuit that detects equal inputs. Compare its table with the opposite of exclusive OR.",
+        "lab": "gates"
+      },
+      {
+        "slug": "adder",
+        "title": "Carry and addition",
+        "idea": "Adding two bits can produce a result that needs two positions. A half adder uses exclusive OR for the low bit and AND for the carry. A full adder also accepts the carry arriving from the previous column.",
+        "example": "Add 011 and 001 from right to left. The first pair makes 10. Carry 1 into the next pair to get 10 again. The last column receives 1, giving 100.",
+        "question": "For a full adder with inputs 1, 1 and carry-in 1, what is the low output bit?",
+        "answer": 1,
+        "why": "Three ones sum to binary 11. Both the carry and low bit are one.",
+        "task": "Write all eight rows of a full adder. Circle the rows where at least two inputs are high.",
+        "lab": "gates"
+      },
+      {
+        "slug": "registers",
+        "title": "Clocked memory",
+        "idea": "A register stores a group of bits. In a simple clocked circuit it captures its input at a rising edge and keeps that value until another edge. Feedback from the output through an incrementer makes a counter.",
+        "example": "A 3-bit register starts at 110. Adding one at each edge moves it to 111, then 000 because the carry is discarded. There are eight possible states.",
+        "question": "Starting at 6 in a 3-bit counter, what decimal value appears after five increments?",
+        "answer": 3,
+        "why": "Compute 6 + 5 = 11, then remove one full cycle of 8.",
+        "task": "Add an enable input. Plot the next six states when alternate clock edges are disabled.",
+        "lab": "bits"
+      }
+    ]
+  },
+  {
+    "id": "structures",
+    "name": "Data Structures",
+    "art": 3,
+    "summary": "Choose a layout for fast access, removal and search.",
+    "project": {
+      "title": "Build a browser history",
+      "build": "Model the current page and two stacks for back and forward. Implement visit, back and forward, then add a queue for pages waiting to load.",
+      "verify": "Visit A, B, C. Go back twice, forward once, then visit D. Explain why going forward now does nothing.",
+      "extend": "Limit the history to 50 entries. Compare removing the oldest element in an array with a circular buffer."
+    },
+    "lessons": [
+      {
+        "slug": "arrays",
+        "title": "Arrays and indexing",
+        "idea": "An array stores a sequence in numbered positions. With fixed size elements laid out consecutively, the computer can calculate an address directly from an index. Inserting near the front may still require many moves.",
+        "example": "A zero-based array of 4-byte values begins at address 100. Index 3 starts at 100 + 3 × 4 = 112. There are three earlier slots.",
+        "question": "With base address 120 and 8-byte slots, what address starts index 5?",
+        "answer": 160,
+        "why": "Skip five slots for 40 bytes, then add the base.",
+        "task": "Draw six slots. Insert a value at index 1 of a five-item sequence and count the shifted entries."
+      },
+      {
+        "slug": "stacks",
+        "title": "Stacks and undo",
+        "idea": "A stack removes the most recent item first. Push adds an item to the top. Pop removes that item. This order mirrors a set of nested tasks where the innermost task must finish first.",
+        "example": "Push 4, push 7, pop, push 2. The pop returns 7. The top is now 2 and 4 waits underneath.",
+        "question": "Push 3, 6, 9 in that order. Pop twice. Which value is returned by the second pop?",
+        "answer": 6,
+        "why": "The first removal takes 9. The second reaches 6.",
+        "task": "Use a stack to check paired parentheses. Give an invalid string that empties the stack too early.",
+        "lab": "buffer"
+      },
+      {
+        "slug": "queues",
+        "title": "Queues and waiting",
+        "idea": "A queue serves the oldest waiting item first. One end receives arrivals and the other handles departures. A circular array can reuse freed positions by wrapping an index back to zero.",
+        "example": "With five slots numbered 0 to 4, a head at 4 moves to (4 + 1) mod 5 = 0 after a removal. A separate count can distinguish full from empty.",
+        "question": "In a seven-slot ring with head at 5, where is the head after four successful removals?",
+        "answer": 2,
+        "why": "The head visits 6, 0, 1, 2. Wrap each position modulo seven.",
+        "task": "Simulate five arrivals into a three-slot queue with one departure after the second arrival. Decide how to handle overflow.",
+        "lab": "buffer"
+      },
+      {
+        "slug": "trees",
+        "title": "Binary search trees",
+        "idea": "A search tree stores smaller keys to the left and larger keys to the right, using a fixed rule for duplicates. Each comparison chooses a whole subtree to explore. A long thin tree can take as many steps as a list.",
+        "example": "Insert 5, 2, 8, 7. The root is 5. The 7 goes right at 5 and left at 8. Finding it compares three keys.",
+        "question": "Insert 6, 3, 9, 1, 4 into an empty search tree. How many keys do you compare to find 4?",
+        "answer": 3,
+        "why": "Visit 6, then 3, then 4. The sibling 1 is never inspected.",
+        "task": "Insert the same keys in sorted order. Compare the longest successful search in the two trees."
+      }
+    ]
+  },
+  {
+    "id": "algorithms",
+    "name": "Algorithm Design",
+    "art": 4,
+    "summary": "Measure growth, shrink search spaces and traverse graphs.",
+    "project": {
+      "title": "Compare two search strategies",
+      "build": "Implement linear and binary search with counters for key inspections. Generate sorted arrays of lengths 8 through 4096. Check first, last, middle and missing targets.",
+      "verify": "Plot worst observed inspections against size. Include sorting cost in a separate scenario with a single query on unsorted data.",
+      "extend": "Find the number of repeated queries where sorting first pays off for your implementation. State the distribution of targets."
+    },
+    "lessons": [
+      {
+        "slug": "growth",
+        "title": "How work grows",
+        "idea": "Running time depends on the input and the machine. Counting a repeated operation separates the shape of the work from clock speed. Doubling the input roughly quadruples a quadratic count, while a linear count only doubles.",
+        "example": "Two independent loops over all n items, one inside the other, visit n² ordered pairs. At n = 10 that gives 100 visits. Skipping self-pairs leaves 90.",
+        "question": "How many ordered pairs of distinct positions exist in a list of length 12?",
+        "answer": 132,
+        "why": "Each of 12 first positions has 11 possible partners.",
+        "task": "Count the iterations when the inner loop begins just after the outer index. Compare with all ordered pairs."
+      },
+      {
+        "slug": "bisection",
+        "title": "Binary search",
+        "idea": "Binary search starts with a sorted sequence. Compare the target with the middle value and discard the half that cannot contain it. Keep the remaining interval precise so that every miss makes it shorter.",
+        "example": "In [2, 4, 7, 9, 12], target 9 is greater than 7. Keep indices 3 and 4. Rounding the middle index down gives index 3 and value 9.",
+        "question": "With inclusive bounds 2 and 7, what is the next middle index rounded down?",
+        "answer": 4,
+        "why": "The average of 2 and 7 is 4.5. Rounding down selects index 4.",
+        "task": "Trace a missing value between two neighbors. Write the condition that signals an empty interval.",
+        "lab": "search"
+      },
+      {
+        "slug": "sorting",
+        "title": "Insertion sort",
+        "idea": "Insertion sort grows a sorted prefix. Hold the next value aside, shift larger neighbors one place to the right and place the value in the gap. Equal neighbors can keep their original order.",
+        "example": "In [2, 5, 8, 3] the prefix [2, 5, 8] is sorted. Hold 3. Shift 8 and 5, then put 3 after 2. This pass takes two shifts.",
+        "question": "How many shifts insert 4 into the sorted prefix [1, 3, 5, 7, 9]?",
+        "answer": 3,
+        "why": "Only 5, 7 and 9 exceed the held value.",
+        "task": "Label two equal values A and B. Show what happens to their order if the loop shifts on equality."
+      },
+      {
+        "slug": "bfs",
+        "title": "Breadth-first search",
+        "idea": "Breadth first search explores a graph in layers. Put the start in a queue and mark each new neighbor when it enters the queue. In an unweighted graph the first discovery gives the fewest edges from the start.",
+        "example": "With edges A–B, A–C, B–D and D–E, the layers from A are {A}, {B,C}, {D}, {E}. Reaching E costs three hops.",
+        "question": "Add a direct edge C–E. What is the new minimum hop count from A to E?",
+        "answer": 2,
+        "why": "A to C to E uses two edges. No single edge connects A and E.",
+        "task": "Record a parent at first discovery and reconstruct a route backwards. Try swapping the order of neighbors.",
+        "lab": "graph"
+      }
+    ]
+  },
+  {
+    "id": "web",
+    "name": "Web Engineering",
+    "art": 5,
+    "summary": "Connect semantic pages, events and data into an app.",
+    "project": {
+      "title": "Publish a study planner",
+      "build": "Build a small page that adds named tasks, marks them complete and filters pending work. Use a form, a list and native buttons. Store the array as JSON.",
+      "verify": "Reload with a mix of completed and pending tasks. Complete a task using only the keyboard. Enter text containing angle brackets and confirm it remains text.",
+      "extend": "Add a downloadable backup and handle an invalid import without losing the current list."
+    },
+    "lessons": [
+      {
+        "slug": "markup",
+        "title": "Semantic HTML",
+        "idea": "A browser turns markup into a tree of elements. Choosing an element for its meaning gives people predictable ways to navigate. A native button already supports focus and activation from a keyboard.",
+        "example": "A main element contains one heading and a list. Three list items each contain a button. The list has three direct element children, even though six elements live below it.",
+        "question": "A list contains five items with two buttons each. How many buttons can a user reach if all are enabled and visible?",
+        "answer": 10,
+        "why": "Five groups of two give ten controls.",
+        "task": "Build the list. Move through the buttons using Tab and activate them with Space. Check that every name describes its action."
+      },
+      {
+        "slug": "layout",
+        "title": "Responsive layout",
+        "idea": "A flexible layout shares available space between items after accounting for gaps. Choose a minimum readable width and reduce the column count when the available width can no longer support it.",
+        "example": "In a 760 pixel content area with three equal columns and two 20 pixel gaps, the tracks share 720 pixels. Each gets 240.",
+        "question": "How wide is each of three equal columns in 940 pixels with 20 pixel gaps?",
+        "answer": 300,
+        "why": "Two gaps consume 40 pixels. Divide the remaining 900 by three.",
+        "task": "Build a wrapping grid. Predict the narrowest container that fits three 260 pixel tracks and two 16 pixel gaps."
+      },
+      {
+        "slug": "events",
+        "title": "Events and state",
+        "idea": "An event reports a change such as a click. A handler updates the data and a render step shows the new state. Keeping one source of truth helps different views of the same data agree.",
+        "example": "A counter starts at 0. A click handler adds 1. Two clicks produce 2, even when the label is drawn again from scratch after each click.",
+        "question": "Starting at 2, process add 3, reset to 0, then add 4. What value should both views show?",
+        "answer": 4,
+        "why": "Reset discards the earlier updates. Only the last addition affects the final value.",
+        "task": "Build a counter with undo. Keep the previous values in a stack and derive the disabled state of the undo button.",
+        "lab": "buffer"
+      },
+      {
+        "slug": "async",
+        "title": "Asynchronous requests",
+        "idea": "A network request may finish long after the click that started it. The page can show a loading state while other work continues. Responses can arrive out of order, so check that a result still belongs to the latest request.",
+        "example": "Search A starts at 0 ms and takes 200 ms. Search B starts at 50 ms and takes 60 ms. B finishes at 110 ms. A finishes later, but its result is already stale.",
+        "question": "A request starts at 80 ms and takes 140 ms. At what time in milliseconds does it finish?",
+        "answer": 220,
+        "why": "Add elapsed time to the start time.",
+        "task": "Simulate two requests with timers. Assign increasing request numbers and ignore stale completions. Include a visible error state."
+      }
+    ]
+  }
+]
