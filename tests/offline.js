@@ -194,7 +194,13 @@ try {
     const top = document.querySelector('#read-method')?.getBoundingClientRect().top
     return top >= 0 && top < 135
   })
-  console.log('Downloaded the six-lesson course and found a proof by its text offline')
+  const result = page.locator('.figureScreen .observation strong')
+  assert.equal(await result.textContent(), 'Manhattan is exact')
+  await page.getByLabel('Diagonal moves').selectOption('2')
+  assert.equal(await result.textContent(), 'Manhattan overestimates')
+  await button('Reset diagram').click()
+  assert.equal(await result.textContent(), 'Manhattan is exact')
+  console.log('Downloaded the six-lesson course, located a proof and tested its diagram offline')
   await reload('drill/values/2')
   await page.getByLabel('Drill answer').fill('10')
   await page.getByLabel('Drill answer').press('Enter')

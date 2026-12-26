@@ -107,6 +107,23 @@ try {
     assert.equal(await rows.count(), 1)
     await btn('Next row').press('Enter')
     assert.equal(await rows.count(), 2)
+    if (!seen.length) {
+      // Read the entire table forwards and backwards using just the keyboard.
+      const nearRow = async () => {
+        const footer = page.locator('.walkTable .rowControls').last()
+        const bounds = await footer.boundingBox()
+        assert.ok(bounds.y >= 57 && bounds.y + bounds.height <= 781, JSON.stringify(bounds))
+      }
+      for (let i = 2; i < c.walk.rows.length; i++) {
+        await btn('Next row').press('Enter')
+        await nearRow()
+      }
+      for (let i = 1; i < c.walk.rows.length; i++) {
+        await btn('Previous row').press('Enter')
+        await nearRow()
+      }
+      assert.equal(await rows.count(), 1)
+    }
     await btn('Show all rows').click()
     assert.equal(await rows.count(), c.walk.rows.length)
     await page.getByLabel('Jump to lesson section').selectOption('diagnosis')
@@ -144,6 +161,24 @@ try {
         values[i] = values[i] === control.max ? control.min : control.max
         if (control.options) await field.selectOption(String(values[i]))
         else await field.press(values[i] === control.min ? 'Home' : 'End')
+        await verify(values)
+      }
+      if (!diagrams) {
+        // Handouts use the original experiment even after changing a control.
+        const original = figure.compute(...figure.initial)
+        const file = await download('Download lesson notes')
+        assert.ok(file.includes(original.headline) && file.includes(original.chart.alt))
+        assert.equal(file, chapterFile(l, c, guides[l.slug]))
+        await page.emulateMedia({ media: 'print' })
+        try {
+          const paper = page.locator('.conceptFigure .paperAnswer')
+          assert.ok(!(await panel.isVisible()))
+          assert.ok(await paper.isVisible())
+          assert.equal(await paper.locator('.observation strong').textContent(), original.headline)
+          assert.equal(await paper.getByRole('img').getAttribute('aria-label'), original.chart.alt)
+        } finally {
+          await page.emulateMedia({ media: 'screen' })
+        }
         await verify(values)
       }
       if (!diagrams || process.env.AUDIT_FIGURES) {

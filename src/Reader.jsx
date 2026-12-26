@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import {
   BookOpen,
   ChevronLeft,
@@ -243,13 +243,33 @@ function Part({ name, label, icon: Icon, title, children }) {
 function Walkthrough({ walk }) {
   const [n, set] = useState(1)
   const length = walk.rows.length
+  const stepping = useRef(null)
+  function step(event, delta) {
+    stepping.current = event.currentTarget.parentElement
+    set(n + delta)
+  }
+  // On a narrow screen each row stacks vertically. Keep the controls beside
+  // the new row in view without moving the page on "Show all" or first load.
+  useLayoutEffect(() => {
+    const footer = stepping.current
+    if (!footer) return
+    stepping.current = null
+    const row = footer.parentElement.querySelector('.activeRow')
+    const top = row.getBoundingClientRect().top
+    const bottom = footer.getBoundingClientRect().bottom
+    if (bottom > innerHeight - 10) scrollBy(0, bottom - innerHeight + 10)
+    else if (top < 74) scrollBy(0, top - 74)
+  }, [n])
   return (
     <Part name="walkthrough" icon={ListOrdered} label="Step by step" title={walk.title}>
       <Prose blocks={walk.before} />
       <div className="walkTable">
         <div className="rowControls">
-          <span role="status">
+          <span role="status" aria-atomic="true">
             {n} of {length} rows
+            <span className="visuallyHidden">
+              {walk.rows[n - 1].map((cell, i) => walk.columns[i] + ' ' + cell).join('. ')}
+            </span>
           </span>
           <button onClick={() => set(n === length ? 1 : length)}>
             {n === length ? 'Start over' : 'Show all rows'}
@@ -288,11 +308,11 @@ function Walkthrough({ walk }) {
           </tbody>
         </table>
         <div className="rowControls">
-          <button onClick={() => set(n - 1)} disabled={n === 1}>
+          <button onClick={(event) => step(event, -1)} disabled={n === 1}>
             <ChevronLeft size={16} />
             Previous row
           </button>
-          <button onClick={() => set(n + 1)} disabled={n === length}>
+          <button onClick={(event) => step(event, 1)} disabled={n === length}>
             Next row
             <ChevronRight size={16} />
           </button>
