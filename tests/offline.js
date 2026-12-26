@@ -113,6 +113,13 @@ try {
   await page.getByText('Correct.', { exact: true }).waitFor()
   await reload('drill/values/1')
   await page.getByRole('link', { name: 'Variation 2, solved' }).waitFor()
+  await reload('path/weather/3')
+  await page.getByRole('link', { name: 'Open lab with these settings' }).click()
+  await page.locator('.readout:not(:empty)').waitFor()
+  await page.getByRole('link', { name: 'Build a weather station · Stage 3' }).click()
+  await page.getByLabel('Prediction', { exact: true }).fill('2')
+  await page.getByLabel('Prediction', { exact: true }).press('Enter')
+  await page.getByText('Correct.', { exact: true }).waitFor()
   await reload('lab/cube')
   await page.locator('canvas.drag').waitFor()
   await page.locator('.preset').nth(2).click()
@@ -138,7 +145,7 @@ try {
   await reload('offline')
   await page.getByText(/Using the saved version/).waitFor()
   console.log(
-    'Offline reload, note, trace, drills, audio, video ranges, lab, editor, project and flashcards passed',
+    'Offline reload, note, trace, drills, paths, audio, video ranges, lab, editor, project and flashcards passed',
   )
   await ctx.setOffline(false)
   await button('Remove copy').click()

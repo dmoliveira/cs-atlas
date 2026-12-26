@@ -250,6 +250,30 @@ try {
   await page.keyboard.press('Enter')
   await page.getByRole('heading', { level: 1, name: 'Binary search tree', exact: true }).waitFor()
   await audit()
+  await goto('paths', 'Guided paths')
+  await click('Bookmark Build a weather station', 'button')
+  await click('Build a weather station')
+  await page.getByText('Update a sensor reading', { exact: true }).last().waitFor()
+  await audit()
+  assert.equal(await page.getByLabel('Path checks passed').getAttribute('value'), '1')
+  const worksheetDownload = page.waitForEvent('download')
+  await click('Get worksheet', 'button')
+  const sheet = await readFile(await (await worksheetDownload).path(), 'utf8')
+  assert.ok(sheet.includes('#/lab/trace?set=4,3,8&path=weather'))
+  assert.ok(!sheet.includes('My trace:'))
+  await click('Open lab with these settings')
+  await page.locator('.readout:not(:empty)').waitFor()
+  assert.deepEqual(
+    await page.locator('.controls input').evaluateAll((els) => els.map((el) => el.value)),
+    ['4', '3', '8'],
+  )
+  await click('Build a weather station · Stage 1')
+  await page.getByLabel('Prediction', { exact: true }).fill('2')
+  await page.getByLabel('Prediction', { exact: true }).press('Enter')
+  await page.getByText('Correct.', { exact: true }).waitFor()
+  assert.equal(await page.getByLabel('Path checks passed').getAttribute('value'), '2')
+  await click('Next stage')
+  await page.locator('.stageBody h2').first().filter({ hasText: 'Decode the wire format' }).waitFor()
   const term = terms[0]
   await goto('term/1', term.title)
   const downloadCase = page.waitForEvent('download')
@@ -284,8 +308,9 @@ try {
   await restored.getByText(/Could not read/).waitFor()
   await upload.setInputFiles({ name: 'test.json', mimeType: 'application/json', buffer: data })
   await restored.getByText('1 / ' + lessons.length + ' lessons').waitFor()
-  await restored.getByText(/1 \/ 72 project milestones · 4 bookmarks/).waitFor()
+  await restored.getByText(/1 \/ 72 project milestones · 5 bookmarks/).waitFor()
   await restored.getByText('1 of 24 checks passed').waitFor()
+  await restored.getByText('1 of 24 predictions verified').waitFor()
   await restored.getByRole('link', { name: 'Programming Foundations', exact: true }).click()
   assert.equal(await restored.getByLabel(/Prediction/).inputValue(), 'Saturday costs 12')
   await restored.goto(base + '#/saved')
@@ -315,6 +340,8 @@ try {
     ['glossary/values', 'Variable'],
     ['practice', 'Practice'],
     ['practice/missed', 'Practice'],
+    ['paths', 'Guided paths'],
+    ['path/viewer/3', 'Create a 3D viewer'],
     ['drills/4', 'Calculation drills'],
     ['drill/values/1', 'Values and variables'],
     ['community', 'Community'],
@@ -329,6 +356,17 @@ try {
     ['saved', 'Bookmarks'],
   ]) {
     await goto(path, title)
+    if (path === 'path/viewer/3') {
+      const stages = page.getByRole('navigation', { name: 'Path stages' }).getByRole('link')
+      assert.equal(await stages.count(), 4)
+      for (const link of await stages.all()) assert.ok(await link.isVisible())
+      await stages.last().click()
+      await page
+        .locator('.stageBody h2')
+        .first()
+        .filter({ hasText: 'Project onto the screen' })
+        .waitFor()
+    }
     await width()
     await audit()
   }
