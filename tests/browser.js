@@ -89,7 +89,7 @@ try {
   await page.getByText(/Next review/).waitFor()
   await audit()
   await page.locator('.solution summary').click()
-  await page.getByText(guides.values.walkthrough, { exact: true }).waitFor()
+  await page.locator('.solution').getByText(guides.values.walkthrough, { exact: true }).waitFor()
   const answers = page.locator('.choice')
   await answers.nth(0).click()
   await page.locator('.choice.wrong').waitFor()

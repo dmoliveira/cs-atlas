@@ -15,6 +15,7 @@ export function blank() {
     drills: [],
     pathChecks: [],
     termChecks: [],
+    diagnosed: [],
     saved: [],
     completed: {},
     notes: {},
@@ -115,6 +116,10 @@ export function parseBackup(text) {
       clean.journals[id] = fields
     }
   }
+  if (Object.hasOwn(data, 'diagnosed')) {
+    requireValue(Array.isArray(data.diagnosed) && data.diagnosed.every(known))
+    clean.diagnosed = [...new Set(data.diagnosed)]
+  }
   if (Object.hasOwn(data, 'termChecks')) {
     requireValue(Array.isArray(data.termChecks) && data.termChecks.every((k) => termKeys.has(k)))
     clean.termChecks = [...new Set(data.termChecks)]
@@ -159,6 +164,7 @@ export function merge(a, b) {
     journals,
     last: a.last || b.last,
     drafts: { ...b.drafts, ...a.drafts },
+    diagnosed: [...new Set([...a.diagnosed, ...b.diagnosed])],
     termChecks: [...new Set([...a.termChecks, ...b.termChecks])],
     pathChecks: [...new Set([...a.pathChecks, ...b.pathChecks])],
     drills: [...new Set([...a.drills, ...b.drills])],

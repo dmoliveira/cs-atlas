@@ -1,0 +1,501 @@
+.readerBar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 8px 0;
+  margin: -8px 0 22px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.readerActions,
+.jumpSelect,
+.readerActions button,
+.rowControls,
+.rowControls button,
+.readerAnswer button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.readerActions {
+  gap: 6px;
+}
+.readerActions button,
+.rowControls button {
+  color: var(--purple);
+  border: 1px solid var(--line);
+  background: white;
+  font-weight: 700;
+  border-radius: 10px;
+  min-height: 40px;
+  padding: 0 12px;
+  justify-content: center;
+}
+.readerActions button {
+  width: 40px;
+  padding: 0;
+  flex: none;
+}
+.readerActions button:hover,
+.rowControls button:enabled:hover,
+.readerAnswer button:hover,
+.claims button:hover {
+  background: var(--wash);
+}
+.readerActions button svg {
+  width: 18px;
+}
+.jumpSelect {
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--purple);
+  background: var(--wash);
+}
+.jumpSelect select {
+  width: 100%;
+  padding: 0 3px 0 0;
+  border: 0;
+  font-size: 15px;
+  height: 40px;
+  font-weight: 720;
+  color: inherit;
+  background: transparent;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.readingTime {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 7px;
+}
+.copyStatus {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 14px;
+  padding: 12px 16px;
+  max-width: 100%;
+  z-index: 1;
+}
+.copyStatus input {
+  width: 26ch;
+  max-width: 100%;
+  color: var(--ink);
+}
+.readerTarget {
+  scroll-margin-top: 76px;
+}
+.readerTarget:focus {
+  outline: none;
+}
+.chapter {
+  margin-top: 34px;
+}
+.chapter .readerTarget h2 {
+  margin: 0 0 14px;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.chapter .readerTarget small {
+  margin-bottom: 10px;
+}
+.chapter .readerTarget + p {
+  margin-top: 0;
+}
+.chapter p {
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.chapter :not(pre) > code {
+  font-size: 0.92em;
+  background: #f3f0ff;
+  color: #45289e;
+  border-radius: 5px;
+  padding: 0.08em 0.25em;
+  overflow-wrap: anywhere;
+}
+.chapter pre {
+  background: #24213e;
+  color: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  font-size: 15px;
+  tab-size: 2;
+}
+.chapter pre code {
+  font-family: ui-monospace, monospace;
+}
+.chapter strong {
+  color: var(--ink);
+}
+.part-walkthrough,
+.part-challenge,
+.part-diagnosis {
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.part-diagnosis .readerTarget small {
+  color: #854009;
+}
+.part-challenge .readerTarget small,
+.conclusion p {
+  color: #126257;
+}
+.walkTable {
+  margin: 18px 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.walkTable table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #3c3c54;
+}
+.walkTable :is(th, td) {
+  padding: 13px;
+  border-block: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.walkTable th {
+  font-weight: 700;
+  color: var(--ink);
+}
+.walkTable thead {
+  background: #f7f7fc;
+}
+.walkTable .activeRow {
+  background: #f0faf7;
+}
+.rowControls {
+  padding: 12px;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 650;
+}
+.rowControls button {
+  font-size: 14px;
+  gap: 4px;
+}
+.rowControls button:disabled {
+  cursor: default;
+  color: #696879;
+  background: #f7f7fa;
+}
+.rowControls:first-child button {
+  border: 0;
+  min-height: 32px;
+}
+.rowControls:last-child button:last-child:enabled {
+  background: var(--purple);
+  color: white;
+}
+.rowControls:last-child button:last-child:enabled:hover {
+  background: #4926bb;
+}
+.laterRow,
+.paperAnswer {
+  display: none;
+}
+.chapter .decisionPrompt {
+  font-size: 16px;
+  color: var(--muted);
+}
+.claims {
+  display: grid;
+  gap: 10px;
+}
+.claims button {
+  display: flex;
+  gap: 14px;
+  border: 1px solid #dcdcec;
+  border-radius: 14px;
+  text-align: left;
+  font-size: 17px;
+  padding: 16px;
+  line-height: 1.55;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+.claims button b {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex: none;
+  font-size: 15px;
+  color: var(--purple);
+  background: var(--wash);
+  border-radius: 9px;
+}
+.claims button[aria-disabled='true'] {
+  cursor: default;
+}
+.claims button[aria-disabled='true']:hover {
+  background: white;
+}
+.claims .valid,
+.claims .valid[aria-disabled='true']:hover {
+  border-color: #0d8469;
+  background: #ecfcf6;
+}
+.claims .invalid {
+  border-color: #b14d26;
+  background: #fff6f2;
+}
+.claims .valid b {
+  color: #fff;
+  background: #096752;
+}
+.claims .invalid b {
+  color: #fff;
+  background: #953816;
+}
+.diagnosticFeedback p,
+.readerAnswer p,
+.conclusion p {
+  font-size: 17px;
+  line-height: 1.65;
+}
+.diagnosticFeedback small {
+  margin-top: 14px;
+}
+.readerAnswer {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+.readerAnswer button {
+  width: 100%;
+  padding: 15px 18px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  color: #5331b4;
+  background: #faf9ff;
+}
+.readerAnswer button svg:last-child {
+  margin-left: auto;
+}
+.readerAnswer button[aria-expanded='true'] svg:last-child {
+  transform: rotate(90deg);
+}
+.readerAnswer button:focus-visible {
+  outline-offset: -4px;
+}
+.revealedText {
+  padding: 0 18px 2px;
+}
+@media (max-width: 670px) {
+  .readingTime {
+    display: none;
+  }
+  .readerActions {
+    gap: 5px;
+  }
+  .jumpSelect {
+    padding: 0 7px;
+    gap: 5px;
+  }
+  .jumpSelect select {
+    font-size: 14px;
+  }
+  .chapter .readerTarget h2 {
+    font-size: 22px;
+  }
+  .chapter pre {
+    font-size: 14px;
+    padding: 15px;
+  }
+  .claims button {
+    font-size: 16px;
+    padding: 13px;
+    gap: 10px;
+  }
+  .rowControls {
+    gap: 5px;
+    padding: 9px;
+  }
+  .rowControls button {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+  .walkTable table,
+  .walkTable tbody,
+  .walkTable tr:not(.laterRow) {
+    display: block;
+  }
+  .walkTable thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .walkTable tr {
+    padding: 10px 13px;
+    border-top: 1px solid var(--line);
+  }
+  .walkTable tr:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .walkTable tbody :is(th, td) {
+    display: grid;
+    grid-template-columns: minmax(60px, 33%) minmax(0, 1fr);
+    padding: 4px 0;
+    border: 0;
+    gap: 12px;
+  }
+  .walkTable tbody :is(th, td)::before {
+    content: attr(data-column);
+    color: #57556c;
+    font-weight: 650;
+    font-size: 14px;
+  }
+}
+@media (max-width: 390px) {
+  .jumpSelect svg {
+    display: none;
+  }
+  .readerActions button {
+    width: 37px;
+  }
+}
+@media print {
+  body:has(.readerBar)
+    :is(
+      header,
+      footer,
+      .skip,
+      .back,
+      aside,
+      .save,
+      .readerBar,
+      .lessonTools,
+      .note,
+      .rowControls,
+      .readerAnswer button,
+      .diagnosticFeedback,
+      .resetDiagnosis,
+      .labLink,
+      .reviewItems,
+      .reading > .split
+    ) {
+    display: none !important;
+  }
+  body:has(.readerBar) .illustrated .art {
+    display: none;
+  }
+  body:has(.readerBar) .wrap {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+  body:has(.readerBar) .columns,
+  body:has(.readerBar) .reading {
+    display: block;
+  }
+  .reading:has(.readerBar) :is(p, .lead, .claims button) {
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #111;
+  }
+  .reading:has(.readerBar) h2 {
+    font-size: 15pt;
+    break-after: avoid;
+    margin: 12pt 0 5pt;
+  }
+  .readerTarget {
+    break-after: avoid;
+  }
+  .paperAnswer,
+  .conclusion.laterRow {
+    display: block;
+  }
+  .paperAnswer {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .readerAnswer {
+    padding: 0 12pt;
+    overflow: visible;
+    break-inside: avoid;
+  }
+  .readerAnswer::before {
+    content: attr(data-label);
+    font-weight: 700;
+  }
+  .walkTable {
+    overflow: visible;
+  }
+  .walkTable table {
+    display: table;
+    font-size: 10pt;
+  }
+  .walkTable tbody {
+    display: table-row-group;
+  }
+  .walkTable thead {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+  .walkTable tr:not(.laterRow),
+  .walkTable tr.laterRow {
+    display: table-row;
+    break-inside: avoid;
+  }
+  .walkTable tbody :is(th, td) {
+    display: table-cell;
+    padding: 6pt;
+    border: 1px solid #888;
+  }
+  .walkTable tbody :is(th, td)::before {
+    content: none;
+  }
+  .chapter pre {
+    break-inside: avoid;
+    color: #111;
+    background: #f8f8f8;
+    padding: 8pt;
+    font-size: 10pt;
+  }
+  .chapter pre span {
+    color: #111;
+  }
+  .claims button {
+    break-inside: avoid;
+    background: #fff !important;
+    border-color: #aaa !important;
+    padding: 5pt;
+  }
+  .claims button b {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .part-walkthrough,
+  .part-diagnosis,
+  .part-challenge {
+    padding-top: 6pt;
+  }
+  .chapter {
+    margin-top: 10pt;
+  }
+}

@@ -1,5 +1,7 @@
 import { downloadFile } from './files.js'
-import React, { useState, useEffect, Suspense, lazy, useRef, useSyncExternalStore } from 'react'
+import { Chapter, PrintReview, ReaderBar } from './Reader.jsx'
+import { hasChapter, readChapter } from './library.js'
+import React, { use, useState, useEffect, Suspense, lazy, useRef, useSyncExternalStore } from 'react'
 import { createProgressStore } from './progressStore.js'
 import { createRoot } from 'react-dom/client'
 import {
@@ -766,7 +768,8 @@ function LessonTerm({ lesson }) {
     </details>
   )
 }
-function Lesson({ l, via }) {
+function Lesson({ l, via, initial }) {
+  const chapter = hasChapter(l) ? use(readChapter(l)) : null
   const pathPage = via && 'path/' + via.step.key
   const second =
     via?.step.lessons[0] === l ? 'lesson/' + via.step.lessons[1].slug + '?path=' + via.path.id : null
@@ -796,7 +799,16 @@ function Lesson({ l, via }) {
       </IllustratedHeading>
       <div className="columns">
         <div className="reading">
-          <p className="lead">{l.idea}</p>
+          {chapter && <ReaderBar l={l} chapter={chapter} initial={initial} />}
+          {hasChapter(l) && !chapter && (
+            <p role="alert">
+              The full reading could not load. Reopen this lesson while connected to get the latest
+              version. The short review is available below.
+            </p>
+          )}
+          <p id="read-start" tabIndex={-1} className="lead readerTarget">
+            {l.idea}
+          </p>
           <div className="lessonTools">
             <div className="listen">
               <span>
@@ -812,31 +824,35 @@ function Lesson({ l, via }) {
             </div>
             <LessonTerm lesson={l} />
           </div>
-          <div className="example">
+          {chapter && <Chapter chapter={chapter} l={l} />}
+          <div id="read-checks" tabIndex={-1} className="example readerTarget">
             <h2>
               <Lightbulb size={22} /> Worked example
             </h2>
             <p>{l.example}</p>
           </div>
-          {c.id === 'programming' && (
-            <Suspense fallback={<p role="status">Loading the example…</p>}>
-              <Trace id={l.slug} />
+          <div className="reviewItems">
+            {c.id === 'programming' && (
+              <Suspense fallback={<p role="status">Loading the example…</p>}>
+                <Trace id={l.slug} />
+              </Suspense>
+            )}
+            {l.lab && (
+              <a
+                className="labLink"
+                href={href('lab/' + l.lab + (via?.step.lab === l.lab ? '?path=' + via.path.id : ''))}
+              >
+                <FlaskConical />
+                Try the {labs.find((a) => a.id === l.lab).title} lab <ArrowRight />
+              </a>
+            )}
+            <Checkpoint l={l} />
+            <Suspense fallback={<p role="status">Opening practice…</p>}>
+              <LessonPractice l={l} />
             </Suspense>
-          )}
-          {l.lab && (
-            <a
-              className="labLink"
-              href={href('lab/' + l.lab + (via?.step.lab === l.lab ? '?path=' + via.path.id : ''))}
-            >
-              <FlaskConical />
-              Try the {labs.find((a) => a.id === l.lab).title} lab <ArrowRight />
-            </a>
-          )}
-          <Checkpoint l={l} />
-          <Suspense fallback={<p role="status">Opening practice…</p>}>
-            <LessonPractice l={l} />
-          </Suspense>
-          <label className="note">
+          </div>
+          {chapter && <PrintReview l={l} />}
+          <label id="read-notes" tabIndex={-1} className="note readerTarget">
             <NotebookPen size={18} />
             My notes
             <textarea
@@ -1036,6 +1052,23 @@ function Backup() {
     </section>
   )
 }
+function DiagnosisProgress() {
+  const { s } = useStudy()
+  const available = lessons.filter(hasChapter)
+  const next = available.find((l) => !s.diagnosed.includes(l.slug))
+  if (!available.length) return null
+  return (
+    <>
+      <p>
+        {available.filter((l) => s.diagnosed.includes(l.slug)).length} of {available.length} mistakes
+        diagnosed
+      </p>
+      <a className="textLink" href={href('lesson/' + (next || available[0]).slug + '?part=diagnosis')}>
+        {next ? 'Find the next mistake' : 'Review first mistakes'} <ArrowRight />
+      </a>
+    </>
+  )
+}
 function Progress() {
   const { s } = useStudy()
   const due = dueLessons(s)
@@ -1140,6 +1173,7 @@ function Progress() {
             <a className="textLink" href="#/drills">
               Calculation drills <ArrowRight />
             </a>
+            <DiagnosisProgress />
           </section>
           <section className="panel">
             <small>
@@ -1267,7 +1301,15 @@ function route(path) {
       if (c) return [<Course c={c} />, c.name]
       break
     case 'lesson':
-      if (l) return [<Lesson l={l} via={pathContext(query, 'lesson', id)} />, l.title]
+      if (l)
+        return [
+          <Lesson
+            l={l}
+            initial={new URLSearchParams(query).get('part')}
+            via={pathContext(query, 'lesson', id)}
+          />,
+          l.title,
+        ]
       break
     case 'project': {
       const section = new URLSearchParams(query).get('view')

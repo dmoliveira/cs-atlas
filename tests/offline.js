@@ -143,6 +143,16 @@ try {
   }
   await reload('lesson/values')
   assert.equal(await page.locator('textarea').inputValue(), 'offline note')
+  await page.getByRole('heading', { name: 'Transfer supplies between two rooms' }).waitFor()
+  await button('Show all rows').click()
+  await page.locator('.conclusion:not(.laterRow)').waitFor()
+  await page.locator('.claims button').nth(2).click()
+  await page.getByText('You found it.', { exact: true }).waitFor()
+  await button('Show model solution').click()
+  await page
+    .locator('.revealedText')
+    .getByText(/Equal starting scores/)
+    .waitFor()
   await button('Next step').click()
   await page.locator('.bindings').getByText('seats = 5', { exact: true }).waitFor()
   await page.locator('audio').evaluate(async (a) => {

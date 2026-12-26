@@ -1,0 +1,129 @@
+// The same Markdown is readable in the repository and on the site. Only a
+// small set of blocks is needed. The reader renders plain text and React nodes.
+function blocks(text) {
+  const result = []
+  const prose = (part) => {
+    if (part.includes('~~~')) throw Error('Check code fences and language labels')
+    if (part.trim())
+      result.push(
+        ...part
+          .trim()
+          .split(/\n\s*\n/)
+          .map((p) => p.replace(/\s*\n\s*/g, ' ')),
+      )
+  }
+  let start = 0
+  for (const match of text.matchAll(/^~~~([\w-]+)\n([\s\S]+?)\n~~~$/gm)) {
+    prose(text.slice(start, match.index))
+    result.push({ language: match[1], code: match[2] })
+    start = match.index + match[0].length
+  }
+  prose(text.slice(start))
+  return result
+}
+function ordered(text) {
+  const lines = text.trim().split('\n').filter(Boolean)
+  if (lines.length !== 3 || lines.some((line, i) => !line.startsWith(i + 1 + '. ')))
+    throw Error('Expected three numbered lines')
+  return lines.map((line) => line.slice(3))
+}
+function split(text, separator) {
+  const pieces = text.split(separator)
+  if (pieces.length !== 2) throw Error('Expected one ' + separator.trim())
+  return pieces.map((x) => x.trim())
+}
+export function parseChapter(source) {
+  const markdown = source.replaceAll('\r\n', '\n').trim()
+  const sections = markdown
+    .split(/^#{1,2} /m)
+    .slice(1)
+    .map((part) => {
+      const [title, ...rest] = part.split('\n')
+      return { title: title.trim(), body: rest.join('\n').trim() }
+    })
+  if (sections.length !== 6 || sections.some((part) => !part.title || !part.body))
+    throw Error('Expected an opening question and five titled sections')
+  const [opening, first, second, walk, diagnosis, challenge] = sections
+  const table = walk.body.match(/^\|.+\|$/gm)
+  if (!table || table.length < 5) throw Error('A worked problem needs a table of at least three rows')
+  const [before, after] = split(walk.body, table.join('\n'))
+  const [columns, separator, ...rows] = table.map((line) =>
+    line
+      .slice(1, -1)
+      .split('|')
+      .map((cell) => cell.trim()),
+  )
+  if (
+    columns.length < 2 ||
+    columns.length > 5 ||
+    separator.some((x) => !/^:?-{3,}:?$/.test(x)) ||
+    [separator, ...rows].some((row) => row.length !== columns.length || row.some((x) => !x))
+  )
+    throw Error('Check table columns')
+  const [problem, answers] = split(diagnosis.body, '### Feedback')
+  const [prompt, orderedLines] = split(problem, '\n\n1. ')
+  const statements = ordered('1. ' + orderedLines)
+  const responses = ordered(answers)
+  const prefix = '**First error.** '
+  if (responses.filter((line) => line.startsWith(prefix)).length !== 1)
+    throw Error('Mark exactly one first error')
+  const [task, rest] = split(challenge.body, '### Hint')
+  const [hint, solution] = split(rest, '### Solution')
+  if (![prompt, task, hint, solution, before, after].every(Boolean)) throw Error('Incomplete problem')
+  return {
+    question: opening.title,
+    intro: blocks(opening.body),
+    topics: [first, second].map(({ title, body }) => ({ title, content: blocks(body) })),
+    walk: { title: walk.title, before: blocks(before), after: blocks(after), columns, rows },
+    diagnosis: {
+      title: diagnosis.title,
+      prompt: blocks(prompt),
+      statements,
+      correct: responses.findIndex((line) => line.startsWith(prefix)),
+      feedback: responses.map((line) => line.replace(prefix, '')),
+    },
+    challenge: {
+      title: challenge.title,
+      task: blocks(task),
+      hint: blocks(hint),
+      solution: blocks(solution),
+    },
+    words: markdown.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu).length,
+    markdown,
+  }
+}
+
+export const parts = [
+  'start',
+  'idea',
+  'reasoning',
+  'method',
+  'walkthrough',
+  'diagnosis',
+  'challenge',
+  'checks',
+  'notes',
+]
+export function chapterFile(l, chapter, guide) {
+  return (
+    [
+      '# ' + l.title,
+      l.idea,
+      chapter.markdown.replace(/^(#{1,3}) /gm, '#$1 '),
+      '## Worked example',
+      l.example,
+      '## Knowledge check',
+      l.question,
+      '## Concept check',
+      guide.ask,
+      guide.choices.map((text, i) => String.fromCharCode(65 + i) + '. ' + text).join('  \n'),
+      '## Practice on your own',
+      l.task,
+      '## Check your work',
+      '**Knowledge check**  ' + l.answer + '. ' + l.why,
+      '**Concept check**  ' + String.fromCharCode(65 + guide.correct) + '. ' + guide.explain,
+      '**Independent practice**  ' + guide.walkthrough,
+      '[Open this lesson](https://dmoliveira.github.io/cs-atlas/#/lesson/' + l.slug + ')',
+    ].join('\n\n') + '\n'
+  )
+}

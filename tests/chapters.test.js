@@ -1,0 +1,127 @@
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
+import test from 'node:test'
+import { courses, lessons, lessonById } from '../src/catalog.js'
+import { chapterFile, parseChapter } from '../src/chapters.js'
+import { guides } from '../src/practice.js'
+import { blank, merge, parseBackup } from '../src/study.js'
+import { Script } from 'node:vm'
+
+const chapters = new Map()
+for (const lesson of lessons) {
+  const file = 'lessons/' + lesson.course.id + '/' + lesson.slug + '.md'
+  if (existsSync(file)) {
+    try {
+      chapters.set(lesson.slug, parseChapter(readFileSync(file, 'utf8')))
+    } catch (e) {
+      throw new Error('Cannot parse ' + file, { cause: e })
+    }
+  }
+}
+
+test('Each expanded course contains six distinct, complete chapters', () => {
+  const texts = new Set()
+  let words = 0,
+    rows = 0,
+    examples = 0
+  const checkText = (value, id) => {
+    assert.ok(value.trim(), id)
+    assert.ok(!/[§]|\b(?:TODO|FIXME|TBD)\b/.test(value), id)
+    assert.equal((value.match(/`/g) || []).length % 2, 0, id + ' unmatched code marker')
+    assert.equal((value.match(/\*\*/g) || []).length % 2, 0, id + ' unmatched emphasis')
+  }
+  assert.ok(chapters.size >= 6)
+  assert.equal(
+    readdirSync('lessons', { recursive: true }).filter((n) => n.endsWith('.md')).length,
+    chapters.size,
+  )
+  for (const course of courses) {
+    const ids = course.lessons.filter((l) => chapters.has(l.slug))
+    assert.ok(ids.length === 0 || ids.length === course.lessons.length, course.id)
+  }
+  for (const [slug, c] of chapters) {
+    const l = lessonById[slug]
+    const { walk, diagnosis, challenge } = c
+    words += c.words
+    rows += walk.rows.length
+    assert.ok(!texts.has(c.question), slug)
+    texts.add(c.question)
+    assert.ok(walk.rows.length >= 3)
+    const sections = [
+      c.intro,
+      ...c.topics.map((t) => t.content),
+      walk.before,
+      walk.after,
+      diagnosis.prompt,
+      challenge.task,
+      challenge.hint,
+      challenge.solution,
+    ]
+    for (const group of sections) {
+      assert.ok(group.length, slug)
+      for (const block of group) {
+        if (typeof block === 'string') {
+          checkText(block, slug)
+          continue
+        }
+        assert.ok(block.language && block.code.trim(), slug)
+        if (block.language === 'js') {
+          new Script(block.code, { filename: slug + '.js' })
+          examples++
+        }
+      }
+    }
+    for (const value of [...walk.rows.flat(), ...diagnosis.statements, ...diagnosis.feedback])
+      checkText(value, slug)
+    assert.equal(new Set(diagnosis.statements).size, 3, slug)
+    assert.equal(new Set(diagnosis.feedback).size, 3, slug)
+    assert.ok([0, 1, 2].includes(diagnosis.correct), slug)
+    const notes = chapterFile(l, c, guides[slug])
+    for (const item of [
+      l.title,
+      l.idea,
+      l.example,
+      l.question,
+      l.why,
+      l.task,
+      diagnosis.feedback[diagnosis.correct],
+      guides[slug].walkthrough,
+    ])
+      assert.ok(notes.includes(item), slug)
+  }
+  console.log(
+    chapters.size,
+    'chapters,',
+    words,
+    'words,',
+    rows,
+    'walkthrough rows,',
+    examples,
+    'JavaScript blocks',
+  )
+})
+
+test('Chapter parser rejects ambiguous answers and incomplete tables', () => {
+  const { markdown } = chapters.get('values')
+  for (const damaged of [
+    markdown.replace('**First error.** ', ''),
+    markdown.replace('1. The literal', '1. **First error.** The literal'),
+    markdown.replace('| 9 | 4 |', '| 9 |'),
+    markdown.replace('### Hint', '### Guess'),
+    markdown.replace('~~~js', '~~~'),
+  ])
+    assert.throws(() => parseChapter(damaged))
+})
+
+test('An error diagnosis is portable and independent of scheduled lesson reviews', () => {
+  const prior = blank()
+  delete prior.diagnosed
+  const loaded = parseBackup(JSON.stringify(prior))
+  assert.deepEqual(loaded.diagnosed, [])
+  const remote = parseBackup(JSON.stringify({ ...loaded, diagnosed: ['values', 'loops', 'loops'] }))
+  const combined = merge({ ...loaded, diagnosed: ['branches', 'values'] }, remote)
+  assert.deepEqual(combined.diagnosed, ['branches', 'values', 'loops'])
+  assert.deepEqual(combined.completed, {})
+  for (const diagnosed of [['bad-slug'], 'values', ['toString']])
+    assert.throws(() => parseBackup(JSON.stringify({ ...blank(), diagnosed })))
+})
