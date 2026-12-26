@@ -196,7 +196,7 @@ try {
   })
   const result = page.locator('.figureScreen .observation strong')
   assert.equal(await result.textContent(), 'Manhattan is exact')
-  await page.getByLabel('Diagonal moves').selectOption('2')
+  await page.getByLabel('Diagonal moves', { exact: true }).selectOption('2')
   assert.equal(await result.textContent(), 'Manhattan overestimates')
   await button('Reset diagram').click()
   assert.equal(await result.textContent(), 'Manhattan is exact')

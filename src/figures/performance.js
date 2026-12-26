@@ -35,7 +35,7 @@ export default {
       return result(
         `${end} jobs left after 10 seconds`,
         spare > 0
-          ? `There are ${spare} spare completions per second. Recovery takes 100 / ${spare} ≈ ${num(100 / spare)} seconds if the rates persist.`
+          ? `Spare capacity is ${spare} per second. Recovery takes 100 / ${spare} ${100 % spare === 0 ? '=' : '≈'} ${num(100 / spare)} seconds if the rates persist.`
           : spare === 0
             ? 'All service goes to new arrivals. The old backlog never shrinks.'
             : `Arrivals exceed service by ${-spare} per second. The queue continues growing.`,
@@ -61,7 +61,7 @@ export default {
         b = 180 + (n - 1) * 90
       return result(
         a === b ? 'Equal total time' : `${a < b ? 'A' : 'B'} saves ${Math.abs(a - b)} ms per session`,
-        `A spends 240 ms more on the first export and saves 30 ms on each of the ${n - 1} later exports. The total difference, A minus B, is ${a - b} ms.`,
+        `A spends 240 ms more on the first export. The saving on later exports is ${n - 1} × 30 = ${(n - 1) * 30} ms. The total difference, A minus B, is ${a - b} ms.`,
         bars([
           ['Version A', a, 'purple', a + ' ms'],
           ['Version B', b, 'mint', b + ' ms'],

@@ -13,8 +13,17 @@ export const choice = (label, options, start = 0) => ({
   ...range(label, 0, options.length - 1, start),
   options,
 })
-export const showValue = (control, value) =>
-  control.options?.[value] ?? value / control.divisor + control.unit
+export const quantity = (n, noun, plural = noun + 's') => n + ' ' + (n === 1 ? noun : plural)
+export function showValue(control, value) {
+  if (control.options) return control.options[value]
+  const n = value / control.divisor
+  return (
+    n +
+    (n === 1 && [' days', ' bytes', ' ticks'].includes(control.unit)
+      ? control.unit.slice(0, -1)
+      : control.unit)
+  )
+}
 export const num = (x, digits = 2) => Number(x.toFixed(digits))
 export const sequence = (n, f) => Array.from({ length: n }, (_, i) => f(i))
 

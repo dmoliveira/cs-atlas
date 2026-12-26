@@ -1,4 +1,4 @@
-import { figure, result, range, choice, grid, bars, network, num } from './model.js'
+import { quantity, figure, result, range, choice, grid, bars, network, num } from './model.js'
 
 export default {
   shortest: figure(
@@ -47,8 +47,8 @@ export default {
       }
       const slow = n + (n * (n - 1)) / 2
       return result(
-        `Doubling averages ${num((copies + n) / n)} writes per append`,
-        `Capacity is ${size}. The latest append costs ${last + 1} writes, including ${last} copies. The lifetime count is ${n} fresh writes + ${copies} copies. One-slot growth instead copies 0 + … + ${n - 1} items.`,
+        `Doubling averages ${quantity(num((copies + n) / n), 'write')} per append`,
+        `Capacity is ${size}. The latest append costs ${quantity(last + 1, 'write')}, including ${quantity(last, 'copy', 'copies')}. In total we made ${quantity(n, 'fresh write')} and ${quantity(copies, 'copy', 'copies')}. Growing by one slot each time would require ${quantity(slow - n, 'copy', 'copies')} for the same ${quantity(n, 'item')}.`,
         bars([
           ['Double capacity', copies + n, 'mint'],
           ['Add one slot', slow, 'gold'],

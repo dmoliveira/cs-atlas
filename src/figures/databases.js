@@ -1,4 +1,4 @@
-import { figure, result, range, choice, bars, grid, sequence } from './model.js'
+import { quantity, figure, result, range, choice, bars, grid, sequence } from './model.js'
 
 export default {
   keys: figure(
@@ -44,7 +44,7 @@ export default {
       })
       const count = roster.flat().length
       return result(
-        `${count} output ${count === 1 ? 'row' : 'rows'} · ${roster.filter((ids) => ids.length).length} sessions`,
+        `${quantity(count, 'output row')} · ${quantity(roster.filter((ids) => ids.length).length, 'session')}`,
         [
           'The inner join omits session 22 because no student matches it.',
           'The left join gives 22 a row with NULL on the student side.',

@@ -1,4 +1,16 @@
-import { figure, result, range, choice, bars, network, grid, plot, sequence, num } from './model.js'
+import {
+  quantity,
+  figure,
+  result,
+  range,
+  choice,
+  bars,
+  network,
+  grid,
+  plot,
+  sequence,
+  num,
+} from './model.js'
 
 export default {
   parsing: figure(
@@ -107,7 +119,7 @@ export default {
     (lost, fresh) => {
       const jobs = fresh ? lost + 1 : 1
       return result(
-        `${lost + 1} attempts · ${jobs} print ${jobs === 1 ? 'job' : 'jobs'}`,
+        `${quantity(lost + 1, 'attempt')} · ${quantity(jobs, 'print job')}`,
         lost === 0
           ? 'The first response arrived. Both policies look identical.'
           : fresh

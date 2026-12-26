@@ -145,7 +145,7 @@ export default {
   ),
   alias: figure(
     'Move the sample times between two waves',
-    'Over half a second, compare a 2 Hz cosine (solid) with a 6 Hz cosine (dashed). Green dots sample the first curve and orange dots the second. Which rates make every sample coincide?',
+    'Over half a second, compare a 2 Hz cosine (solid) with a 6 Hz cosine (dashed). Green dots mark the first wave’s samples. Orange dots appear where the second wave differs. Which rates make every sample coincide?',
     [range('Samples per second', 4, 20, 8, ' Hz', 2)],
     (rate) => {
       const value = (f, t) => Math.cos(2 * Math.PI * f * t)

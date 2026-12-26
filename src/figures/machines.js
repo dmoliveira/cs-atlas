@@ -1,4 +1,4 @@
-import { figure, result, range, choice, grid, bars, num, sequence } from './model.js'
+import { quantity, figure, result, range, choice, grid, bars, num, sequence } from './model.js'
 
 export default {
   instructions: figure(
@@ -134,7 +134,7 @@ export default {
     },
   ),
   bytes: figure(
-    'Fit a label into four bytes',
+    'Fit a label into a byte budget',
     'Compare the UTF-8 payloads. A combining accent can look the same as a precomposed letter. Does it occupy the same number of bytes?',
     [
       choice('Label', ['ABC', 'Aé', 'Aé水', 'A + e + combining accent', 'A + globe'], 2),
@@ -148,7 +148,7 @@ export default {
         `${encoded.length} bytes · ${encoded.length <= max ? 'fits' : 'too long'}`,
         `This label contains ${Array.from(text).length} Unicode code points and ${text.length} UTF-16 code units. ` +
           (encoded.length <= max
-            ? `${max - encoded.length} bytes of space remain.`
+            ? `Free space after encoding is ${quantity(max - encoded.length, 'byte')}.`
             : 'Truncating the payload can split an encoded character. Reject the label or shorten it at a valid boundary.'),
         grid([
           ['Offset', ...hex.map((_, j) => j)],
@@ -229,7 +229,7 @@ export default {
       const missing = frames.filter((f) => f === null).length
       return result(
         missing
-          ? `${missing} bytes on an absent page`
+          ? `${quantity(missing, 'byte')} on an absent page`
           : pages[0] !== pages[3]
             ? 'Two frames, one virtual span'
             : 'All four bytes share one frame',
@@ -255,12 +255,12 @@ export default {
       const length = n * (100 + 8 * index),
         blocks = Math.ceil(length / 4096)
       return result(
-        `${n - blocks} blocks saved`,
+        `${quantity(n - blocks, 'block')} saved`,
         `The archive stores ${length} bytes. Its last block has ${blocks * 4096 - length} unused bytes. The separate files waste ${n * 3996} bytes in total, excluding metadata.`,
         bars(
           [
-            ['Separate files', n, 'purple', n + ' blocks'],
-            ['Archive', blocks, 'mint', blocks + ' ' + (blocks === 1 ? 'block' : 'blocks')],
+            ['Separate files', n, 'purple', quantity(n, 'block')],
+            ['Archive', blocks, 'mint', quantity(blocks, 'block')],
           ],
           n,
         ),
