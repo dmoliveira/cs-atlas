@@ -1,0 +1,149 @@
+.inlineExample {
+  margin: 1.2em 0;
+  background: #24213e;
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+.chapter .inlineExample pre {
+  margin: 0;
+  border-radius: 0;
+}
+.inlineExample button,
+.tryPrompt,
+.trialButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.inlineExample button {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 720;
+  background: #f4f0ff;
+  color: #3f2396;
+  padding: 8px 12px;
+  border-radius: 9px;
+  min-height: 38px;
+  flex-shrink: 0;
+}
+.inlineExample button:hover:enabled {
+  background: #dfd5ff;
+}
+.inlineExample button:focus-visible {
+  outline: 3px solid #81eeea;
+  outline-offset: 2px;
+}
+.tryPrompt,
+.trialButtons {
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  justify-content: space-between;
+  background: #34304f;
+}
+.tryPrompt span {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #f3efff;
+  flex: 1 1 16em;
+  overflow-wrap: anywhere;
+}
+@media screen {
+  .editingExample .sourceListing {
+    display: none;
+  }
+}
+.trialEditor textarea {
+  display: block;
+  width: 100%;
+  min-height: 8em;
+  padding: 16px 18px;
+  font:
+    15px/1.55 ui-monospace,
+    monospace;
+  font-variant-ligatures: none;
+  tab-size: 2;
+  overflow-wrap: anywhere;
+  resize: vertical;
+  color: white;
+  border: none;
+  border-radius: 0;
+  background: #24213e;
+}
+.trialEditor textarea:focus-visible {
+  outline: 2px solid #81eeea;
+  outline-offset: -3px;
+}
+.trialButtons {
+  justify-content: flex-start;
+  border-top: 1px solid #534d72;
+  background: #24213e;
+}
+.trialButtons button:first-child {
+  color: #163730;
+  background: #9ceece;
+}
+.trialButtons button:first-child:enabled:hover {
+  background: #7be1b8;
+}
+.trialButtons button + button {
+  color: #eeeaff;
+  background: transparent;
+}
+.trialButtons button + button:enabled:hover {
+  background: #514971;
+}
+.trialButtons button:disabled {
+  color: #b8b3cf;
+  cursor: default;
+}
+.trialOutput {
+  background: #f4f6ff;
+  color: #494666;
+  padding: 13px 18px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.trialOutput b {
+  display: block;
+  margin-bottom: 4px;
+  color: #3c287e;
+}
+.chapter .trialOutput pre {
+  padding: 0;
+  background: none;
+  color: #182345;
+  font-size: 15px;
+}
+@media (max-width: 480px) {
+  .tryPrompt,
+  .trialButtons,
+  .trialOutput {
+    padding: 12px;
+  }
+  .trialEditor textarea {
+    font-size: 16px;
+    padding: 12px;
+  }
+  .inlineExample button {
+    padding: 8px;
+  }
+}
+@media print {
+  .trialEditor,
+  .tryPrompt button {
+    display: none;
+  }
+  .inlineExample {
+    overflow: visible;
+    background: none;
+  }
+  .tryPrompt {
+    background: none;
+    padding: 0;
+  }
+  .tryPrompt span {
+    color: #111;
+    font-size: 11pt;
+  }
+}

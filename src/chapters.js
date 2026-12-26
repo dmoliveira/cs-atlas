@@ -1,6 +1,6 @@
 // The same Markdown is readable in the repository and on the site. Only a
 // small set of blocks is needed. The reader renders plain text and React nodes.
-function blocks(text) {
+function readBlocks(text, firstListing) {
   const result = []
   const prose = (part) => {
     if (part.includes('~~~')) throw Error('Check code fences and language labels')
@@ -15,7 +15,26 @@ function blocks(text) {
   let start = 0
   for (const match of text.matchAll(/^~~~([\w-]+)\n([\s\S]+?)\n~~~$/gm)) {
     prose(text.slice(start, match.index))
-    result.push({ language: match[1], code: match[2] })
+    const [, language, code] = match
+    if (language === 'try' || language === 'try-with-first') {
+      const listing = result.at(-1)
+      const [prompt, ...sample] = code.split('\n')
+      if (
+        listing?.language !== 'js' ||
+        listing.trial ||
+        !prompt.startsWith('// ') ||
+        !prompt.slice(3).trim() ||
+        !sample.join('\n').includes('console.log(')
+      ) {
+        throw Error('Put a prediction prompt and console output directly after a JavaScript listing')
+      }
+      const setup = language === 'try-with-first' ? firstListing : ''
+      if (setup === listing.code) throw Error('Cannot include a listing twice')
+      listing.trial = {
+        prompt: prompt.slice(3).trim(),
+        source: [setup, listing.code, sample.join('\n')].filter(Boolean).join('\n\n'),
+      }
+    } else result.push({ language, code })
     start = match.index + match[0].length
   }
   prose(text.slice(start))
@@ -34,6 +53,8 @@ function split(text, separator) {
 }
 export function parseChapter(source) {
   const markdown = source.replaceAll('\r\n', '\n').trim()
+  const firstListing = markdown.match(/^~~~js\n([\s\S]*?)\n~~~$/m)?.[1]
+  const blocks = (text) => readBlocks(text, firstListing)
   const sections = markdown
     .split(/^#{1,2} /m)
     .slice(1)

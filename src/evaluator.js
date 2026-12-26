@@ -66,6 +66,10 @@ export function evaluate(vm, code, name, args, timeout = 300) {
     return { error: (e?.name ? String(e.name).slice(0, 48) + ': ' : '') + message }
   }
 }
+// All the code, including the sample call, stays inside the same QuickJS limits.
+export function lessonRun(source) {
+  return { code: 'function runLesson() {\n' + source + '\n}', name: 'runLesson', custom: [] }
+}
 export function runExamples(vm, { code, name, cases, custom }) {
   if (custom) return [evaluate(vm, code, name, custom)]
   const rows = []

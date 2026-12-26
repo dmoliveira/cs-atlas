@@ -1,3 +1,4 @@
+import { useRunner } from './useRunner.js'
 import Highlight from './Highlight.jsx'
 import { workshops } from './workshops.js'
 import { downloadFile } from './files.js'
@@ -172,25 +173,13 @@ function Workspace({ c, project, children }) {
   const [copied, setCopied] = useState('')
   const sample = project ? workshops[c.id].sample : e.cases[0]
   const [args, setArgs] = useState(JSON.stringify(sample[0]))
-  const [busy, setBusy] = useState(false)
+  const { start, stop, busy } = useRunner(c.id)
   const [result, setResult] = useState(null)
   const [trial, setTrial] = useState(null)
-  const worker = useRef(null),
-    timer = useRef(null)
   const passed = result?.rows?.filter((r) => r.ok).length
   const all = passed === e.cases.length
-  function stop() {
-    clearTimeout(timer.current)
-    worker.current?.terminate()
-    worker.current = null
-    setBusy(false)
-  }
   useEffect(() => {
     patch({ year: c.year })
-    return () => {
-      clearTimeout(timer.current)
-      worker.current?.terminate()
-    }
   }, [c.id])
   function change(text, keep = false) {
     if (!keep) saveOriginal(null)
@@ -211,7 +200,7 @@ function Workspace({ c, project, children }) {
     downloadFile(c.id + '.js', code + '\n', 'text/javascript')
   }
   function run(custom = false) {
-    if (worker.current) return
+    if (busy) return
     const show = custom ? setTrial : setResult
     let input
     if (custom) {
@@ -223,34 +212,12 @@ function Workspace({ c, project, children }) {
       }
     }
     show(null)
-    setBusy(true)
-    function fail(message) {
-      stop()
-      show({ error: message })
-    }
-    try {
-      const w = new Worker(new URL('./runner.worker.js', import.meta.url), { type: 'module' })
-      worker.current = w
-      timer.current = setTimeout(
-        () => fail('Run stopped. The engine or your program took too long. Try again.'),
-        12000,
-      )
-      w.onerror = (event) => {
-        event.preventDefault()
-        fail('Could not load the exercise engine. Reload this page and try again.')
+    start({ code, name: e.name, cases: e.cases, custom: input }, (data) => {
+      show(data)
+      if (!custom && data.rows?.length === e.cases.length && data.rows.every((r) => r.ok)) {
+        update((v) => (v.solved.includes(c.id) ? v : { ...v, solved: [...v.solved, c.id] }))
       }
-      w.onmessage = ({ data }) => {
-        if (worker.current !== w) return
-        stop()
-        show(data)
-        if (!custom && data.rows?.length === e.cases.length && data.rows.every((r) => r.ok)) {
-          update((v) => (v.solved.includes(c.id) ? v : { ...v, solved: [...v.solved, c.id] }))
-        }
-      }
-      w.postMessage({ code, name: e.name, cases: e.cases, custom: input })
-    } catch {
-      fail('This exercise requires a browser that supports workers and WebAssembly.')
-    }
+    })
   }
   const firstError = result?.error || result?.rows?.find((r) => r.error)?.error
   const output = trial?.rows?.[0]

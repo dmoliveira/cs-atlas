@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Link2,
 } from 'lucide-react'
+import Example from './Example.jsx'
 import Highlight from './Highlight.jsx'
 import { useStudy } from './shared.jsx'
 import { chapterFile, parts } from './chapters.js'
@@ -37,6 +38,8 @@ function Prose({ blocks }) {
       <p key={i}>
         <Inline text={block} />
       </p>
+    ) : block.trial ? (
+      <Example key={i} listing={block} />
     ) : (
       <pre key={i}>
         <code>{block.language === 'js' ? <Highlight code={block.code} /> : block.code}</code>
