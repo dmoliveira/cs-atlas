@@ -57,6 +57,12 @@ The parameter ranges and pure calculations live in `src/models.js` and `src/expe
 
 Run the [local checks](README.md) before submitting changes. The browser test uses a new profile and a local build. The optional command `ENGINE=webkit npm run test:browser` needs the matching Playwright WebKit installation.
 
+## Preserve student work
+
+The portable JSON format is defined in `src/study.js`. Keep older backups valid and add new fields to validation and merging. In the browser, `src/progressStore.js` reads an existing single-record save and applies per-item changes. Represent removals explicitly so deleted bookmarks or report fields stay deleted on the next visit. Never use a storage event to write a whole snapshot back to another tab.
+
+Update `tests/progressStore.test.js` when changes affect persistence. The browser suite checks concurrent typing, reload and export in two tabs. The path checks use the same exported file a learner would take to another device.
+
 ## Test offline study
 
 Run `npm run build` and `npm run preview` to try downloads locally. The development server has no production inventory. Keep the service worker scoped to this project and registration optional. The build generates `dist/offline-pack.json` from the files Vite actually produced. The build groups files into bundles of at most 4 MiB, except when a single file exceeds that size. All bundles are generated in the build directory. The browser verifies every file’s size and digest before activating a copy. On update, each group of local files is checked against the new inventory. Only incomplete or changed groups need to be fetched. The “Download again” control deliberately refreshes the whole library. Changing the app mark also requires rendering the two home-screen icons with `node scripts/icons.js`.

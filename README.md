@@ -63,7 +63,9 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 - **72 [glossary entries](https://dmoliveira.github.io/cs-atlas/#/glossary)** connect each definition to an example and a lesson. Filter flashcards by course or year, bookmark difficult terms and retry the ones you missed.
 - **Personal study tools** include search with Ctrl/⌘ K, bookmarks, notes and reviews after 1, 3, 7, 14 and then every 30 days. Solving the check records completion. Projects are self-assessed.
 
-Progress lives in this browser’s local storage. Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, term checks, path predictions, solved drill variations, latest concept answers and completion records, keeping existing notes, report fields and code drafts on conflicts. The backup contains your notes, reports and code. Keep it private.
+Progress lives in this browser’s local storage. You can keep different notes open side by side. If you edit the same field in two tabs, the last save wins. Update older offline copies before switching between online and offline study.
+
+Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, term checks, path predictions, solved drill variations, latest concept answers and completion records, keeping existing notes, report fields and code drafts on conflicts. The backup contains your notes, reports and code. Keep it private.
 
 The exercise editor runs synchronous JavaScript inside QuickJS in a Web Worker when you press Run. It has no browser or network APIs. Each case has an 8 MB memory limit and a 300 ms execution budget. Passing examples is feedback for self-study. Try additional inputs to test your reasoning.
 

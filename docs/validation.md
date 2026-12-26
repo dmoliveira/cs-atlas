@@ -37,11 +37,12 @@ To test the public version, set `ATLAS_URL=https://dmoliveira.github.io/cs-atlas
 
 ## Additional release checks
 
-For the illustrated workbook release, the local environment was macOS 26.4.1 on Apple silicon, Node.js 26.15.1, npm 11.21.3, Playwright 1.66.1, Chromium 161 and WebKit 27.2. The 50 automated unit and content tests passed. The browser checks also ran against the production build in both engines.
+For the illustrated workbook release, the local environment was macOS 26.4.1 on Apple silicon, Node.js 26.15.1, npm 11.21.3, Playwright 1.66.1, Chromium 161 and WebKit 27.2. The 53 automated unit and content tests passed. The browser checks also ran against the production build in both engines. All 24 external course readings returned a successful response at review time.
 
 - **Persistence.** After saving the library, we closed the browser and the preview server, then reopened the same temporary profile with networking off. Both engines recovered 268 files, the test note and playable audio. Use a regular window. Private browsing and device storage policies can discard data.
 - **Workbook.** Follow the [workbook instructions](../CONTRIBUTING.md#rebuild-the-printable-workbook) to install the Python dependencies and run `.work/workbook/bin/python tests/workbook.py`. With Python 3.15.3 and Poppler, all 24 printed QR codes decoded, 120 links matched their targets and 168 form values survived a save and reopen. The blank pages and a filled example were inspected after rendering.
 - **Media.** All 144 MP3 introductions and 32 MP4 demonstrations decoded with FFmpeg 9.1. Video and audio lengths were compared with chapter boundaries. The 128 lab presets were also replayed in the browser.
+- **Multiple tabs.** The browser suite starts from a previous single-record save, removes a bookmark, types simultaneously in two lessons, reloads both tabs and checks the exported backup. Separate tests preserve independent report fields and check the fallback when storage is full.
 - **Progress.** A separate walkthrough completed the 144 lessons, advanced the review clock and checked that answering a due lesson reduced the queue. The 576 drill variations were also completed in a narrow browser window.
 
 ## Scope of the checks
