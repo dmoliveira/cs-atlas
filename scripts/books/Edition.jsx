@@ -372,6 +372,7 @@ function Lesson({ book, c, l, qr }) {
         </div>
         <ol className="questions">
           <li>{l.question}</li>
+          <li>{l.followUp}</li>
           <li>
             {guide.ask}
             <ol type="A">
@@ -426,6 +427,7 @@ function Key({ l, book, c }) {
           <strong>{l.answer}. </strong>
           {l.why}
         </li>
+        <li>{l.explanation}</li>
         <li>
           <strong>{'ABC'[g.correct]}. </strong>
           {g.explain}

@@ -19,26 +19,31 @@ export { fileFor } from '../../src/editions.js'
 export function volume(year) {
   const subjects = courses
     .filter((c) => c.year === year)
-    .map((c, j) => ({
-      ...c,
-      page: bookPage(c),
-      reading: readings[c.id],
-      lessons: c.lessons.map((l, k) => {
-        const chapter = parseChapter(readFileSync('lessons/' + c.id + '/' + l.slug + '.md', 'utf8'))
-        const f = figures[l.slug]
-        const trial = f && { title: f.title, question: f.question, ...snapshot(f) }
-        const number = j * 6 + k + 1
-        return {
-          ...l,
-          number,
-          page: bookPage(c, k + 1),
-          keyPage: 155 + number,
-          chapter,
-          trial,
-          guide: guides[l.slug],
-        }
-      }),
-    }))
+    .map((c, j) => {
+      const checks = JSON.parse(readFileSync('lessons/' + c.id + '/checks.json', 'utf8'))
+      return {
+        ...c,
+        page: bookPage(c),
+        reading: readings[c.id],
+        lessons: c.lessons.map((l, k) => {
+          const chapter = parseChapter(readFileSync('lessons/' + c.id + '/' + l.slug + '.md', 'utf8'))
+          const f = figures[l.slug]
+          const trial = f && { title: f.title, question: f.question, ...snapshot(f) }
+          const number = j * 6 + k + 1
+          return {
+            ...l,
+            number,
+            page: bookPage(c, k + 1),
+            keyPage: 155 + number,
+            followUp: checks[l.slug].followUp,
+            explanation: checks[l.slug].explanation,
+            chapter,
+            trial,
+            guide: guides[l.slug],
+          }
+        }),
+      }
+    })
   const cases = terms
     .slice(2 * (year - 1), 2 * year)
     .map((t, i) => ({ ...t, number: year * 2 - 1 + i, page: 78 + 76 * i }))

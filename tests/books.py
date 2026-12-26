@@ -101,6 +101,8 @@ def check_volume(year):
             contains(n+2, w["title"], d["title"], *d["statements"])
             for group in [w["before"], w["after"], d["prompt"]]:
                 blocks(n+2, group)
+            contains(n+3, l["followUp"], l["example"])
+            contains(key, l["explanation"])
             contains(n+3, h["title"], l["question"], l["task"], guide["ask"], *guide["choices"])
             blocks(n+3, h["task"])
             blocks(n+3, h["hint"])

@@ -42,7 +42,7 @@
       "15": "This is the sum returned to the caller. Count how many times execution enters the function, independently of the value it returns."
     },
     "followUp": "If the base case instead returns 1 at n = 1, is the new program equivalent for all nonnegative inputs? What test reveals the difference?",
-    "explanation": "For positive n it saves a call and returns the same sum. On input zero, recursion steps away from 1 and never reaches the new base case. Keeping zero as a second base case restores the original input range."
+    "explanation": "Positive inputs save one call. Zero recurses to −1 and away from 1. Keep a base case at zero too."
   },
   "merge": {
     "hint": "Compare the first remaining values. Stop counting as soon as one list runs out, even if the output is incomplete.",
