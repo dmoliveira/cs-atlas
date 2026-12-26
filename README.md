@@ -1,0 +1,81 @@
+<p align="center">
+  <a href="https://dmoliveira.github.io/cs-atlas/"><img src="docs/banner.png" width="100%" alt="CS Atlas — Computer Science and Engineering. Four years, 24 courses and 12 interactive labs."></a>
+</p>
+
+<p align="center">
+  <a href="https://dmoliveira.github.io/cs-atlas/"><img alt="Study on GitHub Pages" src="https://img.shields.io/badge/Study_on-GitHub_Pages-603cdd?style=flat-square"></a>
+  <a href="https://github.com/dmoliveira/cs-atlas/actions/workflows/pages.yml"><img alt="Verify and publish" src="https://github.com/dmoliveira/cs-atlas/actions/workflows/pages.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-157866?style=flat-square"></a>
+  <a href="https://github.com/dmoliveira/cs-atlas/discussions"><img alt="Community discussions" src="https://img.shields.io/badge/Community-Discussions-50449c?style=flat-square"></a>
+  <a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00"><img alt="Support via Stripe" src="https://img.shields.io/badge/♥_Support-Stripe-b83970?style=flat-square"></a>
+</p>
+
+# CS Atlas
+
+**What happens when a program runs?** Start with a single variable, trace instructions through a processor, then build a simulator that moves people across a campus. CS Atlas is a free, self-paced study path for computer science and engineering students.
+
+[**Start the first lesson →**](https://dmoliveira.github.io/cs-atlas/#/lesson/values) · [Browse the curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum) · [Open the labs](https://dmoliveira.github.io/cs-atlas/#/labs) · [Track progress](https://dmoliveira.github.io/cs-atlas/#/progress)
+
+## 🧭 Pick a starting point
+
+| Year | What you study | A project to try |
+| --- | --- | --- |
+| 1 · Foundations | Programming, discrete math, logic, data structures, algorithms and the web | [Build a four-bit adder](https://dmoliveira.github.io/cs-atlas/#/project/logic-design) |
+| 2 · Core systems | Architecture, systems programming, operating systems, networks, databases and software design | [Simulate a tiny processor](https://dmoliveira.github.io/cs-atlas/#/project/architecture) |
+| 3 · Applied computing | Linear algebra, statistics, signals, languages, concurrent systems and machine learning | [Write an expression interpreter](https://dmoliveira.github.io/cs-atlas/#/project/languages) |
+| 4 · Advanced engineering | Optimization, graphics, embedded systems, performance, planning and experimental design | [Deliver a campus transit lab](https://dmoliveira.github.io/cs-atlas/#/project/capstone) |
+
+The four years are a suggested pace for independent study. Each of the eight terms pairs three courses with their projects. Allow four weeks per course for its lessons, reading and implementation, then one week for verification, extension and peer review. The [study guide](docs/study-guide.md) includes a sample week and a rubric.
+
+## 🧪 Try a ten-minute experiment
+
+1. Open the [signal sampler](https://dmoliveira.github.io/cs-atlas/#/lab/wave). Keep the sample rate at 10 Hz.
+2. Compare a 2 Hz wave with an 8 Hz wave. Look at the yellow dots before comparing the purple curves.
+3. Predict whether the dots will still agree at 11 samples per second. Change the rate, then [check your explanation](https://dmoliveira.github.io/cs-atlas/#/lesson/alias).
+
+Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/cube), switch to orthographic projection and move the camera. For algorithms, [trace binary search](https://dmoliveira.github.io/cs-atlas/#/lab/search) with a target that is missing.
+
+## 📚 Study, practice and return
+
+- **96 short lessons** include worked examples, numeric checks with explained solutions and open practice tasks. Each course links to a longer reading and a specific activity.
+- **24 projects** have build, verification and extension milestones. Bring your own editor for coding assignments.
+- **12 interactive labs** pair live 2D or 3D diagrams with silent MP4 walkthroughs. Each lesson has a synthetic spoken introduction and the corresponding text.
+- **Personal study tools** include search with Ctrl/⌘ K, bookmarks, notes and reviews after 1, 3, 7, 14 and then every 30 days. Solving the check records completion. Projects are self-assessed.
+
+Progress lives in this browser’s local storage. Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones and completion records, keeping existing notes on conflicts. The backup contains your notes. Keep it private.
+
+## 💬 Learn together
+
+[Ask a question](https://github.com/dmoliveira/cs-atlas/discussions/categories/q-a) · [Show your project](https://github.com/dmoliveira/cs-atlas/discussions/categories/show-and-tell) · [Suggest a lab](https://github.com/dmoliveira/cs-atlas/discussions/categories/ideas) · [Report a correction](https://github.com/dmoliveira/cs-atlas/issues/new)
+
+Read and study without an account. Sign in to GitHub to post. Include the lesson link, your prediction and what you observed. See [Contributing](CONTRIBUTING.md) for review and media instructions.
+
+## 🛠️ Run locally
+
+Use Node.js 24 and npm. The browser app is built with React, Vite and the Canvas API. Fonts, artwork and lesson media are served from the site.
+
+```sh
+git clone https://github.com/dmoliveira/cs-atlas.git
+cd cs-atlas
+npm ci
+npm run dev
+```
+
+To check the production build under the GitHub Pages subpath, run these commands.
+
+```sh
+npm test
+npm run build
+npx playwright install chromium --only-shell
+npm run test:browser
+```
+
+[GitHub Actions](.github/workflows/pages.yml) checks pull requests and deploys successful builds of `main` to Pages. The [commit history](https://github.com/dmoliveira/cs-atlas/commits/main/) separates curriculum, media, simulations, interface and release work.
+
+## 💜 Support the project
+
+The study material is free. Optional reader support helps me maintain lessons, build more experiments and publish open education projects.
+
+[**Donate via Stripe**](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00) · [Share CS Atlas](https://dmoliveira.github.io/cs-atlas/)
+
+[MIT license](LICENSE) · [Illustration prompts](docs/art.md) · [Third-party notices](public/licenses)
