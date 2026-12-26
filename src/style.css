@@ -829,7 +829,7 @@ p.status {
   font-weight: 650;
   font-size: 14px;
 }
-p.miss {
+.miss {
   color: #a74319;
 }
 .note {
@@ -1454,4 +1454,48 @@ body:has(dialog[open]) {
 }
 .art[data-sheet='3'] {
   background-image: url('/art/advanced.webp');
+}
+
+.codeInvite {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #dcd5fb;
+  background: #faf9ff;
+  border-radius: 16px;
+  margin: 0 0 25px;
+  width: 100%;
+}
+.codeInvite strong {
+  display: block;
+  font: 780 19px var(--title);
+  letter-spacing: -0.025em;
+}
+.codeInvite small {
+  margin-bottom: 6px;
+}
+.codeInvite p {
+  margin-top: 4px;
+}
+.codeInvite > svg {
+  margin-left: auto;
+  color: var(--purple);
+  width: 20px;
+}
+.codeInvite:hover {
+  border-color: #aa95f2;
+  background: #f6f3ff;
+}
+@media (max-width: 460px) {
+  .codeInvite {
+    padding: 15px;
+    gap: 10px;
+  }
+  .codeInvite strong {
+    font-size: 17px;
+  }
+  .codeInvite small {
+    font-size: 10px;
+  }
 }

@@ -50,6 +50,8 @@ import {
 import reading from './data/reading.json'
 import { labs } from './models.js'
 import { draw } from './draw.js'
+import { challenges } from './challenges.js'
+const Code = lazy(() => import('./Code.jsx'))
 
 import { Study, useStudy, href, Back, Heading, Art, tones } from './shared.jsx'
 const Practice = lazy(() => import('./Practice.jsx'))
@@ -72,6 +74,12 @@ const index = [
     title: l.title,
     kind: 'Lesson',
     body: l.course.name + ' ' + l.idea + ' ' + l.example,
+  })),
+  ...courses.map((c) => ({
+    key: 'code/' + c.id,
+    title: challenges[c.id].title,
+    kind: 'Code',
+    body: 'JavaScript coding exercise ' + c.name + ' ' + challenges[c.id].task,
   })),
   ...labs.map((a) => ({ key: 'lab/' + a.id, title: a.title, kind: 'Lab', body: a.summary })),
   ...courses.map((c) => ({
@@ -170,7 +178,9 @@ function Header({ section }) {
     [open, setOpen] = useState(false)
   const { s } = useStudy()
   const active =
-    { course: 'curriculum', lesson: 'curriculum', lab: 'labs', project: 'projects' }[section] ?? section
+    { course: 'curriculum', lesson: 'curriculum', lab: 'labs', project: 'projects', code: 'projects' }[
+      section
+    ] ?? section
   useEffect(() => {
     function handle(e) {
       if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) {
@@ -377,6 +387,21 @@ function Curriculum({ projects }) {
               ' projects. Follow the sequence or jump to any subject.'
         }
       />
+      {projects && (
+        <a className="codeInvite" href="#/code">
+          <span className="square">
+            <CodeXml />
+          </span>
+          <div>
+            <strong>JavaScript exercises</strong>
+            <p>
+              Try a smaller piece of each project in your browser. {s.solved.length} of {courses.length}{' '}
+              solved.
+            </p>
+          </div>
+          <ArrowRight />
+        </a>
+      )}
       <YearTabs />
       <h2 className="sectionTitle">{years[s.year - 1]}</h2>
       {!projects && (
@@ -493,6 +518,9 @@ function Course({ c }) {
             <p>{c.project.build}</p>
             <a className="textLink" href={href('project/' + c.id)}>
               Open project <ArrowRight />
+            </a>
+            <a className="textLink" href={href('code/' + c.id)}>
+              <CodeXml /> Try the coding exercise
             </a>
           </div>
           <div className="panel">
@@ -687,6 +715,9 @@ function Lesson({ l }) {
               <FolderKanban size={17} />
               Project
             </a>
+            <a className="outlineLink" href={href('code/' + c.id)}>
+              <CodeXml size={17} /> Coding exercise
+            </a>
           </div>
           <div className="panel">
             <h3>Stuck on a step?</h3>
@@ -711,6 +742,16 @@ function Project({ c }) {
       </Heading>
       <div className="columns">
         <div className="reading">
+          <a className="codeInvite" href={href('code/' + c.id)}>
+            <span className="square">
+              <CodeXml />
+            </span>
+            <div>
+              <small>{s.solved.includes(c.id) ? 'Exercise solved' : 'Try it in your browser'}</small>
+              <strong>{challenges[c.id].title}</strong>
+            </div>
+            <ArrowRight />
+          </a>
           {projectSteps.map((step, i) => {
             const key = c.id + '/' + step
             return (
@@ -849,7 +890,9 @@ function Lab({ a }) {
   return (
     <>
       <Back path="labs">All labs</Back>
-      <Heading tag={a.id === 'cube' ? '3D lab' : '2D lab'} title={a.title} desc={a.summary} />
+      <Heading tag={a.id === 'cube' ? '3D lab' : '2D lab'} title={a.title} desc={a.summary}>
+        <Save item={'lab/' + a.id} />
+      </Heading>
       <div className="columns">
         <div>
           <div className="panel simulation">
@@ -987,7 +1030,10 @@ function Saved() {
   const { s } = useStudy()
   return (
     <>
-      <Heading title="Bookmarks" desc="Your saved courses, lessons and projects." />
+      <Heading
+        title="Bookmarks"
+        desc="Your saved courses, lessons, labs, coding exercises and projects."
+      />
       {s.saved.length ? (
         <Results
           items={s.saved
@@ -999,7 +1045,7 @@ function Saved() {
         <div className="panel empty">
           <Bookmark />
           <h2>Save your first topic</h2>
-          <p>Use the bookmark icon on a course, lesson or project to return to it here.</p>
+          <p>Use the bookmark icon to keep a course, lesson, lab or project here.</p>
           <a className="btn primary" href="#/curriculum">
             Browse curriculum <ArrowRight />
           </a>
@@ -1026,7 +1072,7 @@ function Backup() {
       if (file.size > 6000000) throw Error()
       const incoming = parseBackup(await file.text())
       update((v) => merge(v, incoming))
-      setMessage('Backup merged. Existing notes were kept.')
+      setMessage('Backup merged. Existing notes and code drafts were kept.')
     } catch {
       setMessage('Could not read this CS Atlas backup. Your data is unchanged.')
     }
@@ -1036,7 +1082,7 @@ function Backup() {
       <h3>Take your progress with you</h3>
       <p>
         Data lives in this browser. Export before clearing site data or changing devices. Import combines
-        progress and bookmarks, keeping existing notes on conflicts.
+        progress and bookmarks, keeping existing notes and code drafts on conflicts.
       </p>
       <div className="actions">
         <button className="btn secondary" onClick={download}>
@@ -1155,6 +1201,17 @@ function Progress() {
               Open practice <ArrowRight />
             </a>
           </section>
+          <section className="panel">
+            <small>
+              <CodeXml size={18} /> JavaScript
+            </small>
+            <p>
+              {s.solved.length} of {courses.length} coding exercises solved
+            </p>
+            <a className="textLink" href="#/code">
+              Open coding exercises <ArrowRight />
+            </a>
+          </section>
           <Backup />
         </aside>
       </div>
@@ -1193,6 +1250,16 @@ function route(path) {
       break
     case 'project':
       if (c) return [<Project c={c} />, c.project.title]
+      break
+    case 'code':
+      if (!id) return [<Code />, 'Coding exercises']
+      if (c)
+        return [
+          <Code c={c}>
+            <Save item={'code/' + c.id} />
+          </Code>,
+          challenges[c.id].title,
+        ]
       break
     case 'lab':
       if (a) return [<Lab a={a} />, a.title]
@@ -1256,7 +1323,7 @@ function App() {
     main.current.focus({ preventScroll: true })
   }, [path])
   return (
-    <Study.Provider value={{ s, update, patch }}>
+    <Study.Provider value={{ s, update, patch, error }}>
       <a
         className="skip"
         href="#content"

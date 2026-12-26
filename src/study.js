@@ -1,10 +1,13 @@
 import { courses, lessons, lessonById } from './catalog.js'
+import { labs } from './models.js'
 export const storageKey = 'cs-atlas.v1'
 export const day = 86400000
 export function blank() {
   return {
     version: 1,
     concepts: {},
+    drafts: {},
+    solved: [],
     saved: [],
     completed: {},
     notes: {},
@@ -26,7 +29,10 @@ export function dueLessons(state, now = Date.now()) {
     .sort((a, b) => state.completed[a.slug].due - state.completed[b.slug].due)
 }
 export const projectSteps = ['build', 'verify', 'extend']
+const courseIds = new Set(courses.map((c) => c.id))
 const validSaves = new Set([
+  ...labs.map((a) => 'lab/' + a.id),
+  ...courses.map((c) => 'code/' + c.id),
   ...lessons.map((l) => 'lesson/' + l.slug),
   ...courses.map((c) => 'course/' + c.id),
   ...courses.map((c) => 'project/' + c.id),
@@ -67,6 +73,17 @@ export function parseBackup(text) {
       clean.concepts[id] = { at: entry.at, correct: entry.correct }
     }
   }
+  if (Object.hasOwn(data, 'drafts')) {
+    requireValue(isObject(data.drafts))
+    for (const [id, value] of Object.entries(data.drafts)) {
+      requireValue(courseIds.has(id) && typeof value === 'string' && value.length <= 16000)
+      clean.drafts[id] = value
+    }
+  }
+  if (Object.hasOwn(data, 'solved')) {
+    requireValue(Array.isArray(data.solved) && data.solved.every((id) => courseIds.has(id)))
+    clean.solved = [...new Set(data.solved)]
+  }
   for (const [id, note] of Object.entries(data.notes)) {
     requireValue(known(id) && typeof note === 'string' && note.length <= 8000)
     clean.notes[id] = note
@@ -91,6 +108,8 @@ export function merge(a, b) {
     completed,
     concepts,
     last: a.last || b.last,
+    drafts: { ...b.drafts, ...a.drafts },
+    solved: [...new Set([...a.solved, ...b.solved])],
     notes: { ...b.notes, ...a.notes },
     saved: [...new Set([...a.saved, ...b.saved])],
     milestones: [...new Set([...a.milestones, ...b.milestones])],

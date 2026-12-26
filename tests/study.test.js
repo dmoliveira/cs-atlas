@@ -56,3 +56,30 @@ test('Every course includes a reading and a concrete activity', () => {
     assert.ok(book.task && book.title)
   }
 })
+
+test('Drafts, passed exercises, lab and code bookmarks survive old backups and import conflicts', () => {
+  const s = blank()
+  delete s.drafts
+  delete s.solved
+  const old = parseBackup(JSON.stringify(s))
+  assert.deepEqual(old, blank())
+  const local = { ...old, drafts: { programming: 'keep me' }, solved: ['planning'] }
+  const other = {
+    ...blank(),
+    drafts: { programming: 'older', web: 'draft' },
+    solved: ['web', 'planning'],
+    saved: ['lab/cube', 'code/web'],
+  }
+  const m = merge(local, parseBackup(JSON.stringify(other)))
+  assert.deepEqual(m.drafts, { programming: 'keep me', web: 'draft' })
+  assert.deepEqual(m.solved, ['planning', 'web'])
+  assert.deepEqual(m.saved, other.saved)
+  for (const bad of [
+    { solved: ['constructor'] },
+    { drafts: { unknown: 'test' } },
+    { drafts: { web: 3 } },
+    { drafts: { web: 'x'.repeat(16001) } },
+    { saved: ['lab/fake'] },
+  ])
+    assert.throws(() => parseBackup(JSON.stringify({ ...s, ...bad })))
+})

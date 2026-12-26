@@ -39,11 +39,14 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 
 - **144 short lessons** include worked examples, numeric checks with explained solutions and open tasks with sample solutions. Each course links to a longer reading and a specific activity.
 - **144 concept questions** form [custom practice rounds](https://dmoliveira.github.io/cs-atlas/#/practice). Choose by year, course, bookmarks or completed lessons. Revisit misses until you can explain each answer.
-- **24 projects** have build, verification and extension milestones. Bring your own editor for coding assignments.
+- **24 [JavaScript exercises](https://dmoliveira.github.io/cs-atlas/#/code)** include starter code, hints, 141 test cases in total, custom inputs and explained solutions. [Try the fare calculator](https://dmoliveira.github.io/cs-atlas/#/code/programming). Use Ctrl/⌘ Enter to run, or download your draft as a JavaScript file.
+- **24 projects** have build, verification and extension milestones. Take your exercise into a local editor when you need a full project environment.
 - **12 interactive labs** pair live 2D or 3D diagrams with silent MP4 walkthroughs. Each lesson has a synthetic spoken introduction and the corresponding text.
 - **Personal study tools** include search with Ctrl/⌘ K, bookmarks, notes and reviews after 1, 3, 7, 14 and then every 30 days. Solving the check records completion. Projects are self-assessed.
 
-Progress lives in this browser’s local storage. Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, latest concept answers and completion records, keeping existing notes on conflicts. The backup contains your notes. Keep it private.
+Progress lives in this browser’s local storage. Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, latest concept answers and completion records, keeping existing notes and code drafts on conflicts. The backup contains your notes and code. Keep it private.
+
+The exercise editor runs synchronous JavaScript inside QuickJS in a Web Worker when you press Run. It has no browser or network APIs. Each case has an 8 MB memory limit and a 300 ms execution budget. Passing examples is feedback for self-study. Try additional inputs to test your reasoning.
 
 ## 💬 Learn together
 

@@ -1,0 +1,331 @@
+.coding {
+  grid-template-columns: minmax(0, 1.95fr) minmax(312px, 1fr);
+  gap: 25px;
+}
+.coding > *,
+.coding aside > *,
+.testList li > div {
+  min-width: 0;
+}
+.codeWindow,
+.reference {
+  background: #1e1c36;
+  color: #f6f4ff;
+  border-radius: 17px;
+  overflow: hidden;
+}
+.codeWindow {
+  box-shadow: 0 8px 22px #15143b12;
+}
+.editorTools,
+.editorTools span,
+.runBar,
+.codeDetail summary,
+.testList li,
+.report {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.editorTools,
+.runBar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: #282641;
+  padding: 9px 16px;
+  font-weight: 580;
+  font-size: 14px;
+}
+.editorTools span svg {
+  color: #c6b5ff;
+}
+.editorTools .actions {
+  gap: 0;
+}
+.editorTools button {
+  color: #e4dfff;
+  width: 34px;
+  height: 34px;
+}
+.editorTools button:hover {
+  background: #454161;
+  color: white;
+}
+.editorTools button svg,
+.codeDetail svg {
+  width: 18px;
+  height: 18px;
+}
+.coding button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.coding :is(code, pre, textarea) {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+.editor {
+  position: relative;
+  --indent: 52px;
+  height: calc(var(--lines) * 24px + 40px);
+}
+.editor:focus-within {
+  box-shadow: inset 0 0 0 2px #a995ff;
+}
+.editor :is(pre, textarea),
+.reference {
+  border: 0;
+  margin: 0;
+  padding: 17px;
+  font-size: 15px;
+  letter-spacing: normal;
+  font-variant-ligatures: none;
+  line-height: 24px;
+  tab-size: 2;
+  border-radius: 0;
+  white-space: pre;
+  word-wrap: normal;
+}
+.editor :is(pre, textarea) {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.editor .gutter {
+  color: #a59fbe;
+  width: var(--indent);
+  text-align: right;
+  padding-right: 10px;
+  background: #ffffff05;
+}
+.editor .paint,
+.editor textarea {
+  left: var(--indent);
+  width: calc(100% - var(--indent));
+}
+.editor textarea {
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: #ffffff;
+  overflow: auto;
+  -webkit-text-fill-color: transparent;
+}
+.editor textarea::selection {
+  background: #916fea66;
+}
+.token-comment {
+  color: #b0a9cf;
+}
+.token-value {
+  color: #ffd18b;
+}
+.token-string {
+  color: #93eac6;
+}
+.token-keyword {
+  color: #d7abff;
+}
+.token-call {
+  color: #8adffd;
+}
+.runBar {
+  padding: 14px 18px;
+  color: #d4d1e9;
+  font-size: 13px;
+}
+.runBar .primary {
+  background: #6847e4;
+  min-height: 43px;
+}
+.runBar .primary:hover {
+  background: #5a38d2;
+}
+.feedback,
+.report {
+  overflow-wrap: anywhere;
+}
+.report {
+  margin-top: 17px;
+  padding: 16px 18px;
+  border-radius: 13px;
+  line-height: 1.5;
+  align-items: flex-start;
+  gap: 13px;
+}
+.report p {
+  color: inherit;
+  font-size: 15px;
+  margin-top: 4px;
+}
+.report.success {
+  color: #095f47;
+  background: #e8fbf2;
+}
+.report.retry {
+  color: #8b4314;
+  background: #fff4e4;
+}
+.report a {
+  text-decoration: underline;
+  font-weight: 650;
+}
+.codeDetail {
+  margin-top: 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.codeDetail summary {
+  cursor: pointer;
+  background: #fcfcff;
+  padding: 17px 20px;
+  font-weight: 660;
+}
+.codeDetail summary::-webkit-details-marker {
+  display: none;
+}
+.codeDetail summary:focus-visible {
+  outline-offset: -3px;
+}
+.codeDetail summary svg {
+  color: var(--purple);
+}
+.codeDetail summary svg:last-child {
+  margin-left: auto;
+}
+.codeDetail[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.codeDetail p,
+.codeDetail form {
+  padding: 14px 20px 20px;
+}
+.codeDetail form label {
+  display: block;
+  font-weight: 650;
+}
+.codeDetail form textarea {
+  width: 100%;
+  margin-top: 13px;
+  display: block;
+  resize: vertical;
+}
+.codeDetail form p {
+  padding: 8px 0 15px;
+  font-size: 14px;
+}
+.reference {
+  overflow: auto;
+  font-size: 14px;
+}
+.limits {
+  font-size: 14px;
+  margin-top: 20px;
+}
+.exampleTests h2 {
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  margin: 14px 0 0;
+  font-size: 17px !important;
+  line-height: 1.4;
+}
+.testList {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.testList li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.55;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.testList li:last-child {
+  padding-bottom: 0;
+}
+.testList li > b,
+.testList li > svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.testList li > b {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: #584896;
+  background: #f3f1fc;
+  font-size: 12px;
+}
+.testList code {
+  font-size: 13px;
+}
+.testList summary {
+  cursor: pointer;
+  color: var(--purple);
+}
+.testList p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.logged {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 10px;
+  margin: 10px 0 0;
+  background: #f7f5ff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 7px;
+}
+@media (max-width: 840px) {
+  .coding {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .editor {
+    --indent: 34px;
+  }
+  .editor :is(pre, textarea),
+  .reference {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .editorTools,
+  .runBar {
+    padding: 10px 12px;
+  }
+  .runBar span {
+    max-width: 48%;
+    font-size: 12px;
+  }
+  .runBar .btn {
+    padding: 0 12px;
+    font-size: 14px;
+    gap: 7px;
+  }
+  .editorTools .icon {
+    width: 31px;
+  }
+  .editorTools span {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@media (forced-colors: active) {
+  .editor textarea {
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+    background: Canvas;
+    caret-color: CanvasText;
+  }
+  .editor .paint {
+    display: none;
+  }
+}

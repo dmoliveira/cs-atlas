@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { lessons, courses } from '../src/catalog.js'
+import { challenges } from '../src/challenges.js'
 import { guides } from '../src/practice.js'
 import { labs } from '../src/models.js'
 
@@ -15,7 +16,7 @@ const base = remote || server.resolvedUrls.local[0]
 const browser = await (process.env.ENGINE === 'webkit' ? webkit : chromium).launch()
 const context = await browser.newContext({ viewport: { width: 1360, height: 920 } })
 const page = await context.newPage()
-page.setDefaultTimeout(remote ? 20000 : 6500)
+page.setDefaultTimeout(remote ? 25000 : 15000)
 const errors = []
 page.on('pageerror', (err) => errors.push(err.message))
 page.on('response', (r) => {
@@ -114,6 +115,32 @@ try {
   await audit()
   await goto('project/programming', 'Build a fare calculator')
   await page.getByRole('checkbox').first().check()
+  await page.getByRole('link', { name: new RegExp(challenges.programming.title) }).click()
+  const editor = page.getByLabel('JavaScript editor')
+  await editor.waitFor()
+  await click('Run tests', 'button')
+  await page.locator('.report.retry').waitFor()
+  await page.getByText(/3 of 7 tests passed/).waitFor()
+  await audit()
+  await editor.fill('function fare(trips) { while(true) {} }')
+  await editor.press('Control+Enter')
+  await page.locator('.report').filter({ hasText: 'Time limit reached' }).waitFor()
+  const code = challenges.programming.solution
+  await editor.fill(code)
+  await page.reload()
+  assert.equal(await editor.inputValue(), code)
+  await click('Reset starter', 'button')
+  assert.equal(await editor.inputValue(), challenges.programming.starter)
+  await click('Undo reset', 'button')
+  assert.equal(await editor.inputValue(), code)
+  await editor.press('Control+Enter')
+  await page.locator('.report.success').waitFor()
+  await page.getByText('Try your own input').click()
+  const args = page.getByLabel('Custom arguments')
+  await args.fill('[3]')
+  await click('Run input', 'button')
+  await page.getByText('Returned 9').waitFor()
+  await audit()
   await click('My progress')
   await page.getByText('1 / ' + lessons.length + ' lessons').waitFor()
   await page.getByText(/1 \/ 72 project/).waitFor()
@@ -135,10 +162,12 @@ try {
   await restored.getByText(/1 \/ 72 project milestones · 2 bookmarks/).waitFor()
   await restored.goto(base + '#/lesson/values')
   assert.equal(await restored.locator('textarea').inputValue(), 'My trace: 6 → 10 → 20')
+  await restored.goto(base + '#/code/programming')
+  assert.equal(await restored.getByLabel('JavaScript editor').inputValue(), code)
+  assert.equal(await restored.locator('.report').count(), 0)
   await restored.close()
-  console.log(
-    'Completed quiz, audio, persistence, bookmarks, search, 3D controls, project and backup checks',
-  )
+  assert.deepEqual(JSON.parse(data).solved, ['programming'])
+  console.log('Passed lesson, practice, coding, audio, bookmark, search, 3D, project and backup checks')
   await page.setViewportSize({ width: 360, height: 780 })
   await click('Navigation menu', 'button')
   await click('Curriculum')
@@ -147,6 +176,8 @@ try {
   for (const [path, title] of [
     ['', 'Computer Science'],
     ['labs', 'Labs'],
+    ['code', 'Coding exercises'],
+    ['code/programming', challenges.programming.title],
     ['practice', 'Practice'],
     ['practice/missed', 'Practice'],
     ['community', 'Community'],
