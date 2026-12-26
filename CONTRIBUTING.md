@@ -28,7 +28,9 @@ Use plain paragraphs, inline code and bold text. Fence code with three tildes an
 
 For a reading illustrated by a diagram, register a pure model under its lesson slug in [src/figures](src/figures). Use labeled choices or ranges. Return a chart, an observation and an explanation that answers the question. Provide a text equivalent for every plot. The starting values also supply the printable diagram and the downloadable result. Add independent worked and boundary cases in `tests/figures.test.js`.
 
-[Rebuild the affected year books](#rebuild-the-four-year-books) after changing material they contain. Run `npm test`, then `npm run build`. For a focused browser pass, use `COURSE=programming ALL_EXAMPLES=1 AUDIT_FIGURES=1 npm run test:reader` with the appropriate course ID. Check the chapter at phone width and in print. Preserve URLs, progress keys and distinct explanations when revising problems.
+For the numeric check, edit `lessons/<course-id>/checks.json` under the matching lesson slug. Write a hint that identifies the next useful step without giving the answer. Include two distinct incorrect numbers in `retry` as ordinary decimal strings. Give each a concrete explanation of a calculation that could lead to it and a way to check that step. Avoid assuming you know how a student got there. Use `followUp` to change an assumption, ask for a counterexample or compare two designs. Include a worked `explanation` that shows how the result follows. These last two fields also appear on the printed practice and answer pages.
+
+[Rebuild the affected year books](#rebuild-the-four-year-books) after changing material they contain. Run `npm test`, then `npm run build`. For a focused browser pass, use `COURSE=programming ALL_EXAMPLES=1 AUDIT_FIGURES=1 ALL_FEEDBACK=1 npm run test:reader` with the appropriate course ID. Check the chapter at phone width and in print. Preserve URLs, progress keys and distinct explanations when revising problems.
 
 ### Rebuild the four year books
 

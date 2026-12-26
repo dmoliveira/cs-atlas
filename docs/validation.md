@@ -42,11 +42,13 @@ To test the public version, set `ATLAS_URL=https://dmoliveira.github.io/cs-atlas
 
 Each lesson has a Markdown chapter with a worked table, a three-step argument, feedback on each choice, and a challenge with a hint and model solution. The current 144 chapters have 746 walkthrough rows. The tests check the 102 JavaScript listings against expected behavior and exercise the database chapters with an in-memory SQLite database. All 95 editable examples run in both QuickJS and Node. Browser-specific and asynchronous examples stay in the reading. All 68 diagram models are evaluated over their full control ranges, 8,355 combinations in total. This checks numeric ranges, descriptions and chart structure. Selected cases have independent expected results.
 
-After building, run the extended browser pass to execute every editable example and audit each diagram with axe. Without those flags the reader suite tests one editor and audits one diagram while still exercising every chapter.
+Each knowledge check has a distinct hint, two targeted replies and a follow-up problem with a worked explanation. The tests check 288 numeric replies and verify that all 144 follow-up solutions appear in the answer key of the downloaded course notes. The browser test submits mistakes, opens hints and solutions and inspects the exported completion records to ensure those actions award no credit.
+
+After building, run the extended browser pass to execute every editable example, audit each diagram with axe and try both replies and the follow-up on every check. Without those flags the reader suite tests one editor, audits one diagram and tries the first lesson’s feedback while still exercising every chapter.
 
 ```sh
-ALL_EXAMPLES=1 AUDIT_FIGURES=1 npm run test:reader
-ENGINE=webkit ALL_EXAMPLES=1 AUDIT_FIGURES=1 npm run test:reader
+ALL_EXAMPLES=1 AUDIT_FIGURES=1 ALL_FEEDBACK=1 npm run test:reader
+ENGINE=webkit ALL_EXAMPLES=1 AUDIT_FIGURES=1 ALL_FEEDBACK=1 npm run test:reader
 ```
 
 Set `YEAR=3` or `COURSE=signals` to narrow the check. The browser tests use new profiles. No saved student work is needed.

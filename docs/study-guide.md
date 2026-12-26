@@ -25,7 +25,10 @@ Open [the charger inventory](https://dmoliveira.github.io/cs-atlas/#/lesson/valu
 2. **Try a different return.** Replace `available + 1` with `available + 4`. Would you still label the last number “missing”? Find a better label that makes sense for both signs.
 3. **Follow the cables.** In the [walkthrough](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=walkthrough), predict the next row before revealing it. Find the two moments when the rooms alone account for fewer than 13 cables. Explain where the rest are.
 4. **Check a classmate’s trace.** In [Find the first mistake](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=diagnosis), select the earliest unjustified step. Read the feedback, repair that step and see which later claims still hold.
-5. **Try a new problem.** Write down how you would swap two scores before opening the hint. Test equal scores as well as different ones. Check the solution, then solve the numeric knowledge check and write one question in **My notes**.
+5. **Try a new problem.** Write down how you would swap two scores before opening the hint. Test equal scores as well as different ones. Check the solution, then solve the [numeric knowledge check](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=checks).
+6. **Reason backward.** Try recovering the initial value from the final result. Decide whether replacing the middle instruction with a fixed assignment changes your answer. Open **Compare your reasoning** and write one remaining question in **My notes**.
+
+**When a calculation stalls.** Use **Show check hint** before revealing the answer. For instance, [the network delay check](https://dmoliveira.github.io/cs-atlas/#/lesson/delay?part=checks) distinguishes forgetting the trip across the link from using bytes where the link rate counts bits. Revise one step and try again. Opening a hint, viewing the solution or reading the follow-up leaves completion unchanged. A correct numeric submission records the lesson. The follow-up is for self-assessment.
 
 <details>
 <summary>Compare the two inventory runs</summary>
@@ -46,7 +49,7 @@ For a first session, print [Year 1, pages 4–7](https://dmoliveira.github.io/cs
 
 1. On the first two pages, underline the question. Record your prediction beside the code or diagram. Scan the QR code on the opening page to change the input in the browser.
 2. Cover the table on the third page. Reveal one row at a time and compare it with your prediction. Circle the earliest incorrect step in the argument below the table.
-3. Work through the fourth page on paper. Compare your approach with the answer key, then change one assumption and solve the problem again. Return to the online knowledge check to record completion.
+3. Work through the fourth page on paper. In the numbered review, question 2 asks you to extend or explain the result of question 1. Compare your approach with the answer key, then change one assumption and solve the problem again. Return to the online knowledge check to record completion.
 
 Page 2 lists the six courses. Each course opens with a project and links to its six chapters. The term cases are on pages 78 and 154. The answer index starts on page 155, with one solution page per lesson and both case solutions on page 192. [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) saves all four books along with the interactive material. Marks on paper or in your PDF viewer stay separate from browser progress.
 
