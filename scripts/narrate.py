@@ -1,20 +1,30 @@
-"""Generate original spoken introductions. Pass model directory and optional year."""
-from pathlib import Path
+"""Render the exact introductory text of chosen lessons with a local Kokoro model."""
+import argparse
 import json
+from pathlib import Path
 import subprocess
-import sys
-from kokoro_onnx import Kokoro
+from speech import load_voice
 
-root = Path(sys.argv[1])
-model = Kokoro(str(root / 'kokoro-v1.0.int8.onnx'), str(root / 'voices-v1.0.bin'))
-out = Path('public/audio')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("model_path", type=Path)
+parser.add_argument("year", nargs="?", choices="1234")
+parser.add_argument("--missing", action="store_true", help="skip previously rendered lessons")
+parser.add_argument("--only", nargs="+", help="render specific lesson slugs")
+args = parser.parse_args()
+root = args.model_path
+model = load_voice(root)
+out = Path("public/audio")
 out.mkdir(exist_ok=True, parents=True)
-for path in sorted(Path('src/data').glob('year' + (sys.argv[2] if len(sys.argv) > 2 else '*') + '.json')):
+for path in sorted(Path("src/data").glob("year" + (args.year or "*") + ".json")):
     for course in json.loads(path.read_text()):
-        for lesson in course['lessons']:
-            signal, rate = model.create(lesson['idea'], voice='af_heart', speed=1, lang='en-us')
-            target = out / (lesson['slug'] + '.mp3')
-            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(rate),
-                            '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '64k', str(target)],
-                           input=signal.astype('<f4').tobytes(), check=True)
-            print(target, round(len(signal)/rate, 1), flush=True)
+        for lesson in course["lessons"]:
+            slug = lesson["slug"]
+            target = out / (slug + ".mp3")
+            if (args.missing and target.is_file()) or (args.only and slug not in args.only):
+                continue
+            signal, rate = model.create(lesson["idea"], voice="af_heart", speed=1, lang="en-us")
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(rate),
+                "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", "64k", str(target)
+            ], input=signal.astype("<f4").tobytes(), check=True)
+            print(target, round(len(signal) / rate, 1), flush=True)

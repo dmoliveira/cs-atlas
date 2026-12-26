@@ -6,10 +6,13 @@ import { labs, search, bfs, cache, insert, schedule, mse, project } from '../src
 
 test('Every lesson and project has a stable link and complete study material', () => {
   assert.equal(courses.length, 24)
-  assert.equal(lessons.length, 96)
-  assert.equal(new Set([...courses.map((c) => c.id), ...lessons.map((l) => l.slug)]).size, 120)
+  assert.equal(lessons.length, 144)
+  assert.equal(
+    new Set([...courses.map((c) => c.id), ...lessons.map((l) => l.slug)]).size,
+    lessons.length + courses.length,
+  )
   for (const c of courses) {
-    assert.equal(c.lessons.length, 4)
+    assert.equal(c.lessons.length, 6)
     for (const key of ['title', 'build', 'verify', 'extend']) assert.ok(c.project[key])
   }
   for (const l of lessons) {

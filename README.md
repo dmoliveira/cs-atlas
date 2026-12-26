@@ -25,7 +25,7 @@
 | 3 · Applied computing | Linear algebra, statistics, signals, languages, concurrent systems and machine learning | [Write an expression interpreter](https://dmoliveira.github.io/cs-atlas/#/project/languages) |
 | 4 · Advanced engineering | Optimization, graphics, embedded systems, performance, planning and experimental design | [Deliver a campus transit lab](https://dmoliveira.github.io/cs-atlas/#/project/capstone) |
 
-The four years are a suggested pace for independent study. Each of the eight terms pairs three courses with their projects. Allow four weeks per course for its lessons, reading and implementation, then one week for verification, extension and peer review. The [study guide](docs/study-guide.md) includes a sample week and a rubric.
+The four years are a suggested pace for independent study. Each of the eight terms pairs three courses with their projects. Study two lessons per week for three weeks, build a project during week four and reserve week five for verification, extension and peer review. The [study guide](docs/study-guide.md) includes a sample week and a rubric.
 
 ## 🧪 Try a ten-minute experiment
 
@@ -37,7 +37,7 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 
 ## 📚 Study, practice and return
 
-- **96 short lessons** include worked examples, numeric checks with explained solutions and open practice tasks. Each course links to a longer reading and a specific activity.
+- **144 short lessons** include worked examples, numeric checks with explained solutions and open practice tasks. Each course links to a longer reading and a specific activity.
 - **24 projects** have build, verification and extension milestones. Bring your own editor for coding assignments.
 - **12 interactive labs** pair live 2D or 3D diagrams with silent MP4 walkthroughs. Each lesson has a synthetic spoken introduction and the corresponding text.
 - **Personal study tools** include search with Ctrl/⌘ K, bookmarks, notes and reviews after 1, 3, 7, 14 and then every 30 days. Solving the check records completion. Projects are self-assessed.

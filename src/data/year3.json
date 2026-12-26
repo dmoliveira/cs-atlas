@@ -52,6 +52,26 @@
         "why": "The scale factors multiply to 6, which multiplies the original area.",
         "task": "Find two transformations with determinant one that give different results when swapped. Test a single point.",
         "lab": "cube"
+      },
+      {
+        "slug": "inverse",
+        "title": "Undoing a transformation",
+        "idea": "An inverse returns a transformed point to its original position. If two different points land on the same output, no single rule can uniquely recover both. In two dimensions, a nonzero determinant tells you a square linear transformation is reversible. A small determinant alone does not measure numerical stability.",
+        "example": "Scale x by 2, then add 3 to x. The point x = 4 moves to 11. To get back, subtract 3 first and divide by 2 second. Reversing the steps in the wrong order would give 2.5. A scale of zero would lose x altogether.",
+        "question": "A map sends x to 4x + 2. If the output is 30, which input produced it?",
+        "answer": 7,
+        "why": "Undo the translation to recover 28, then divide by the scale factor of four.",
+        "task": "Write the inverse of a two-dimensional map that sends (x, y) to (x + 2y, y). Verify your formula on both coordinate axes."
+      },
+      {
+        "slug": "projection",
+        "title": "Projecting onto a line",
+        "idea": "To separate a vector into motion along a direction and motion across it, project it onto the direction. For a nonzero direction vector, divide the dot product by the squared length of that direction. Multiplying the result by the direction gives a vector on the line.",
+        "example": "Project (4, 2) onto the line through (1, 1) and the origin. The coefficient is (4 + 2) ÷ (1 + 1) = 3, so the projection is (3, 3). The residual (1, −1) is perpendicular to (1, 1).",
+        "question": "What is the x coordinate of the projection of (8, 4) onto the same diagonal line?",
+        "answer": 6,
+        "why": "The coefficient is 12 ÷ 2 = 6. Multiplying by (1, 1) gives (6, 6).",
+        "task": "Repeat the calculation using the direction (2, 2). Show why the coefficient changes while the projected point stays fixed."
       }
     ]
   },
@@ -107,6 +127,26 @@
         "answer": 1,
         "why": "The square root of 144 is 12. Divide 12 by 12.",
         "task": "Compare repeated samples of size 4 and 64 from the same distribution. Plot both sets of means and look for outliers."
+      },
+      {
+        "slug": "variance",
+        "title": "Measuring spread",
+        "idea": "Two services can have the same average wait and very different experiences for their users. Population variance averages the squared deviations from the population mean. Its square root, the standard deviation, puts the spread back in the original units. The denominator changes when estimating population variance from a sample.",
+        "example": "For the complete population of waits [2, 4, 6], the mean is 4. The deviations are −2, 0 and 2. Their squares add to 8, so the population variance is 8 ÷ 3. The constant population [4, 4, 4] has variance zero.",
+        "question": "For the entire population [1, 1, 5, 5], what is the population variance?",
+        "answer": 4,
+        "why": "The mean is 3. Every deviation has magnitude 2, and all four squared deviations are 4.",
+        "task": "Construct two four-item populations with the same mean and different variances. Compare their largest values and describe when the difference matters."
+      },
+      {
+        "slug": "bayes",
+        "title": "Updating with evidence",
+        "idea": "A signal can be common among faulty machines while most signals in a fleet still come from working machines. To reverse a conditional probability, account for how common each starting condition was. A table of actual counts makes the base rates visible.",
+        "example": "Of 1000 machines, 20 need service. A sensor flags 18 of those plus 49 other machines. It detects 18 of 20 real faults. Among all flags, however, only 18 of 67 refer to a real fault. These two questions have different denominators.",
+        "question": "Of 500 messages, 40 require attention. A filter flags 30 of these and 20 ordinary messages. What percentage of all flagged messages require attention?",
+        "answer": 60,
+        "why": "There are 50 flags. The 30 that require attention form 30 ÷ 50 of the flags, or 60 percent.",
+        "task": "Build a two-by-two table for the filter. Keep the conditional flag rates fixed and predict what happens if urgent messages become much rarer."
       }
     ]
   },
@@ -165,6 +205,27 @@
         "why": "Drop 1 and average 3, 5, 7 and 9.",
         "task": "Compare the response of width three and width seven to a step from zero to one. Report when each reaches one.",
         "lab": "buffer"
+      },
+      {
+        "slug": "convolution",
+        "title": "Convolution by hand",
+        "idea": "A finite impulse response filter weights a small history of input samples. Multiply each recent value by the matching coefficient and add the products. The first coefficient multiplies the current sample. Specify what comes before the recording starts so that the first outputs have a clear meaning.",
+        "example": "With coefficients [2, −1], compute twice the current sample minus the previous one. For input [3, 5, 4] and an initial previous value of 0, the first three outputs are 6, 7 and 3. The result depends on the order of the coefficients.",
+        "question": "A filter uses [1, 2, 1] from newest to oldest. The current value is 4 and the previous two values were 3 and 2 in order of decreasing recency. What is the output before any normalization?",
+        "answer": 12,
+        "why": "The products are 1 × 4, 2 × 3 and 1 × 2. The sum is twelve.",
+        "task": "Feed a single one followed by zeros through the filter starting from silence. Explain why the first three outputs reveal its coefficients."
+      },
+      {
+        "slug": "spectra",
+        "title": "Frequency bins and observation time",
+        "idea": "A recording covers a finite span of time. The discrete Fourier transform compares its samples with patterns that complete a whole number of cycles across the window. With a fixed sampling rate, a longer record makes the spacing of these frequency bins smaller.",
+        "example": "For 100 samples taken at 200 samples per second, the transform’s window spans 0.5 seconds. Adjacent bins are 200 ÷ 100 = 2 Hz apart. A 10 Hz tone completes five cycles in the window, matching bin 5 when counting from zero.",
+        "question": "A transform uses 256 samples collected at 1024 samples per second. What is the spacing of adjacent bins in hertz?",
+        "answer": 4,
+        "why": "Divide the sampling rate 1024 by the record length 256. The result is 4 cycles per second between neighboring bins.",
+        "task": "Compare a 10 Hz tone observed for 0.5 seconds with the same tone observed for 0.45 seconds. Predict which window contains an integer number of cycles.",
+        "lab": "wave"
       }
     ]
   },
@@ -220,6 +281,27 @@
         "answer": 12,
         "why": "The closure reads 5 from its defining environment and adds 7.",
         "task": "Create two counters with separate private state. Interleave their calls and draw each environment."
+      },
+      {
+        "slug": "types-language",
+        "title": "Static and dynamic checks",
+        "idea": "A language can reject some invalid operations by inspecting code before it runs. Other checks depend on the values encountered during execution. A type checker can rule out categories of mistakes, yet a program whose values have the right types can still compute the wrong result.",
+        "example": "A function promises a number and returns the text \"five\" on one branch. A static checker with this declared return type can report the mismatch without visiting that branch. A different function returns 5 when the correct count was 6. Both values are numbers, so a behavioral test is needed.",
+        "question": "A contract accepts exactly two numbers. Of the calls (1, 2), (\"1\", 2), (0, −3) and (true, 2), how many satisfy the contract without conversion?",
+        "answer": 2,
+        "why": "The first and third calls contain only numbers. A string and a Boolean fail this particular contract even if a runtime could coerce them.",
+        "task": "Write two small functions with the same numeric type signature. Give one a boundary error and create a test that distinguishes their behavior."
+      },
+      {
+        "slug": "bytecode",
+        "title": "A stack machine for expressions",
+        "idea": "A compiler can turn a syntax tree into a list of simple instructions. A stack machine pushes literal values and combines the top entries when it sees an operator. Visiting children before their parent places the operands on the stack before the instruction that needs them.",
+        "example": "To compute 2 + 3 × 4, issue PUSH 2, PUSH 3, PUSH 4, MUL, ADD. The stack reaches [2, 3, 4], then [2, 12], then [14]. For subtraction, pop the right operand first and preserve its role.",
+        "question": "What result remains after PUSH 9, PUSH 2, PUSH 3, MUL, SUB, where SUB computes left minus right?",
+        "answer": 3,
+        "why": "The multiplication replaces 2 and 3 by 6. Subtraction pops 6 as the right operand and 9 as the left, leaving 3.",
+        "task": "Translate (9 − 2) × 3 into instructions. Annotate the stack after each step and find its peak depth.",
+        "lab": "buffer"
       }
     ]
   },
@@ -274,6 +356,27 @@
         "answer": 3,
         "why": "Only the first appearance of each of 4, 8 and 9 is applied.",
         "task": "Simulate an acknowledgment lost after a write. Describe what must survive a restart to make the retry safe.",
+        "lab": "buffer"
+      },
+      {
+        "slug": "quorum",
+        "title": "Overlapping replica sets",
+        "idea": "Copies of a value can live on several machines. A write can wait for acknowledgments from one set of replicas and a read can consult another set. If their sizes add to more than the total number of replicas, the sets must overlap. Overlap alone cannot resolve concurrent writes.",
+        "example": "With five replicas, a write acknowledged by three and a read consulting three must share at least one replica. A reader still needs a rule for comparing versions and handling conflicts. If both sets had size two, they could miss each other entirely.",
+        "question": "A system has seven fixed replicas. A write set contains five and a read set contains four. What is the smallest possible size of their intersection?",
+        "answer": 2,
+        "why": "The two sets contain nine memberships in a universe of seven. At least two memberships must refer to replicas in both sets.",
+        "task": "Draw read and write sets with the minimum overlap. Then choose a smaller read set that misses a three-replica write completely."
+      },
+      {
+        "slug": "backpressure",
+        "title": "Backpressure and slow consumers",
+        "idea": "A producer can generate work faster than a consumer can finish it. A bounded queue limits stored work. Backpressure tells the producer to slow down or pause when the queue approaches its limit. If the source cannot pause, the design needs an explicit policy for excess items.",
+        "example": "A sensor offers 12 samples per second while a writer drains 8. In a fluid model, the backlog grows by 4 each second. A buffer of 20 fills after 5 seconds. Doubling the buffer delays the problem while the rate mismatch remains.",
+        "question": "A producer offers 50 items per second and a consumer drains 35. A buffer holds 90 items and starts empty. Under a constant fluid model, after how many seconds does it first fill?",
+        "answer": 6,
+        "why": "The net arrival rate is 15 per second. Divide 90 by 15 to find the fill time.",
+        "task": "Design two thresholds for pausing and restarting the producer. Trace a burst that would switch too often if the thresholds were identical.",
         "lab": "buffer"
       }
     ]
@@ -331,6 +434,26 @@
         "answer": 80,
         "why": "Twenty devices remain with four readings each.",
         "task": "Design a split for forecasting next month’s bus delays. Explain why a random split across dates could flatter the model."
+      },
+      {
+        "slug": "classification",
+        "title": "Precision and recall",
+        "idea": "A classifier turns a score into a decision using a threshold. Precision asks what fraction of predicted positives were correct. Recall asks what fraction of all actual positives the classifier found. Changing the threshold often changes both measures, so keep the original scores when comparing policies.",
+        "example": "A fault detector raises 12 alerts. Nine are real and three are false. There were 15 actual faults. Precision is 9 ÷ 12 = 75 percent, while recall is 9 ÷ 15 = 60 percent. Six real faults received no alert.",
+        "question": "A model finds 18 of 24 real delays and also raises 12 false alerts. What is its precision as a percentage?",
+        "answer": 60,
+        "why": "The denominator is the 30 predicted delays, so precision is 18 ÷ 30. Dividing by 24 would give recall.",
+        "task": "Compute recall for this model. Sketch an example where increasing a threshold improves precision and reduces recall, and give the score of each item."
+      },
+      {
+        "slug": "regularization",
+        "title": "Penalizing large coefficients",
+        "idea": "A flexible model can fit accidental patterns in a small training set. Regularization adds a cost for model complexity. With a squared coefficient penalty, the tradeoff depends on the units of each input, so scale features using training data before comparing penalties.",
+        "example": "For a model with slopes 2 and −3 and an unpenalized intercept, the sum of squared slopes is 13. With penalty weight 0.1 and training loss 4, the combined objective is 4 + 1.3 = 5.3. Choose the weight on validation data.",
+        "question": "A model has one penalized slope equal to 4, training loss 6 and penalty weight 0.25. What is the combined objective?",
+        "answer": 10,
+        "why": "The squared slope is 16. A quarter of that adds 4 to the training loss of 6.",
+        "task": "Compare a model with loss 5 and slope 6 against one with loss 8 and slope 2. Find the penalty weight where their combined objectives agree."
       }
     ]
   }

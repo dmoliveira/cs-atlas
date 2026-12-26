@@ -52,6 +52,26 @@
         "answer": 13,
         "why": "Fill four stages and then count nine more completions.",
         "task": "Draw the schedule as a grid. Add one two-cycle stall and report both latency and throughput."
+      },
+      {
+        "slug": "branches-cpu",
+        "title": "Branches and instruction addresses",
+        "idea": "A jump changes which instruction the processor fetches next. A conditional branch makes that choice depend on a comparison. To trace a loop, write the address of each instruction next to the register values it reads. Specify what address the branch uses as its starting point.",
+        "example": "In a toy machine, the branch at byte 112 first advances the program counter to 116. It then adds a signed displacement measured in four-byte instructions. A displacement of −3 takes the next fetch to 116 − 12 = 104.",
+        "question": "On this machine a taken branch at byte 200 has displacement +5. What byte address is fetched next?",
+        "answer": 224,
+        "why": "The sequential counter is 204. The displacement covers five four-byte instructions, so add 20 to 204.",
+        "task": "Draw addresses for three instructions that decrement a positive counter and repeat until zero. Trace two iterations and identify the fall-through address."
+      },
+      {
+        "slug": "cycles",
+        "title": "From instructions to elapsed time",
+        "idea": "A higher clock frequency does not guarantee a shorter program run. A design may need more cycles per instruction or a compiler may emit more instructions. Multiply the executed instruction count by the average cycles per instruction, then divide by cycles per second.",
+        "example": "A program executes 6 million instructions at 2 cycles each on a 3 GHz machine. The 12 million cycles take 4 milliseconds. Another version executes 9 million instructions at one cycle each on the same clock and takes only 3 milliseconds.",
+        "question": "A processor runs 8 million instructions at 1.5 cycles each and 2 billion cycles per second. How many milliseconds does the run take?",
+        "answer": 6,
+        "why": "There are 12 million cycles. Dividing by 2 billion cycles per second gives 0.006 seconds, which is 6 milliseconds.",
+        "task": "Compare two machines with different clock rates and instruction counts. Find the average cycle count that would make their elapsed times equal."
       }
     ]
   },
@@ -108,6 +128,26 @@
         "why": "Nineteen bytes hold three full records and one byte of the next.",
         "task": "Enumerate every way to split two three-byte records across two nonempty reads. Require identical output for every split.",
         "lab": "buffer"
+      },
+      {
+        "slug": "alignment",
+        "title": "Alignment and padding",
+        "idea": "Some layouts require a value to begin at an address divisible by its alignment. A compiler may leave unused bytes between fields and at the end of a record. The total size therefore depends on field order and the target’s layout rules. A file format needs its own explicit layout.",
+        "example": "In a model with four-byte integer alignment, a one-byte flag at offset 0 is followed by padding at 1 through 3. A four-byte count starts at 4. A final one-byte tag occupies offset 8. Rounding the record size up to a multiple of four produces 12 bytes.",
+        "question": "Under these rules, place the four-byte count first, then the two one-byte fields. What is the padded size of the new record in bytes?",
+        "answer": 8,
+        "why": "The fields occupy offsets 0 through 5. Two final padding bytes align the next record at offset 8.",
+        "task": "Write a byte layout for a file containing these fields without any padding. Explain why writing the raw in-memory record may give a different result."
+      },
+      {
+        "slug": "ownership",
+        "title": "Resource ownership and cleanup",
+        "idea": "Files and similar resources need an owner responsible for releasing them. Identify the point where ownership begins, the paths that finish using the resource and any transfer to a new owner. A cleanup step tied to scope avoids duplicating release logic at every return.",
+        "example": "A reader opens a file and then parses its header. A malformed header returns early. If the only close operation sits after the parse, this path leaks the handle. A try block with a finally clause can cover both the successful and unsuccessful paths.",
+        "question": "An importer opens one file per job and leaks the handle only on failure. With 17 jobs and 12 successful closes, how many handles remain open?",
+        "answer": 5,
+        "why": "Every job acquired one handle. Twelve of the seventeen acquisitions have matching releases.",
+        "task": "Draw a path where opening succeeds, decoding fails and a temporary buffer already exists. Mark the owner and release point for each resource."
       }
     ]
   },
@@ -163,6 +203,26 @@
         "answer": 5,
         "why": "Four blocks store 4096 bytes. Even one additional byte requires a fifth.",
         "task": "Compare storing a thousand single-byte files with storing one thousand-byte file. State your assumptions about metadata."
+      },
+      {
+        "slug": "processes",
+        "title": "Processes and shared state",
+        "idea": "A process gives a running program an address space and a set of resources. Threads within the same process normally share its data while keeping their own execution state. Separate processes can communicate through explicit channels. Equal virtual addresses alone tell you little about what data two tasks share.",
+        "example": "Two independent processes start with separate counters at 0. Each increments its own counter once, so both read 1. Two threads updating one shared counter with serialized increments instead leave one counter at 2.",
+        "question": "Three processes have private counters initially set to 4. Each increments its own counter twice. What value does the first process read from its counter?",
+        "answer": 6,
+        "why": "Only its two increments affect that private copy. The other processes change different storage.",
+        "task": "Sketch a diagram of two workers exchanging records through a pipe. Mark which memory is private and where a record crosses the process boundary."
+      },
+      {
+        "slug": "io-wait",
+        "title": "Blocking and overlap",
+        "idea": "When a task waits for a device, the scheduler can often give its processor time to another ready task. Overlap reduces elapsed time only when the tasks can make progress independently. Draw a timeline with separate rows for the processor and device to avoid counting shared time twice.",
+        "example": "Task A runs for 2 ms, waits for a device for 5 ms, then needs 1 ms. Task B needs 4 ms and runs entirely inside the wait. A finishes at 8 ms and B at 6 ms, ignoring switching costs. Running B only after A would take 12 ms in total.",
+        "question": "Keep the same A but let B run for 7 ms starting at time 2. B runs to completion before A resumes. When do both finish in milliseconds?",
+        "answer": 10,
+        "why": "B runs from time 2 to 9. The device finishes at 7, so A waits for B and then runs its final millisecond.",
+        "task": "Draw the schedule if A preempts B as soon as the device finishes. Compare completion time for each task and the time when all work is done."
       }
     ]
   },
@@ -219,6 +279,27 @@
         "answer": 100000,
         "why": "Divide 5000 by 0.05 seconds.",
         "task": "Sketch three round trips with a one-packet window and a four-packet window. Add a slower link as a second limit."
+      },
+      {
+        "slug": "framing",
+        "title": "Packets and overhead",
+        "idea": "A long message may be divided into smaller units for transmission. Each unit carries its own header, so a smaller payload limit can increase the total number of bytes sent. The last unit may contain less data than the others while still paying the full header cost.",
+        "example": "A 2500 byte message uses payloads of at most 1000 bytes. The three packets carry 1000, 1000 and 500 data bytes. At 40 bytes per header, they transmit a total of 2620 bytes before any lower-layer overhead.",
+        "question": "A 3001 byte message uses payloads of at most 1000 bytes and a 20 byte header per packet. How many total bytes are sent in this model?",
+        "answer": 3081,
+        "why": "The last byte forces a fourth packet. Add four headers of 20 bytes to the 3001 data bytes.",
+        "task": "Compare payload limits of 500 and 1000 bytes for the same message. If exactly the first packet is retransmitted once, which sends fewer total bytes?"
+      },
+      {
+        "slug": "queues-network",
+        "title": "Queueing at a bottleneck",
+        "idea": "Several fast senders can feed one slower link. A packet arriving at a busy transmitter waits behind unfinished work. A buffer absorbs a temporary burst, but a lasting mismatch between arrival and service rates eventually fills any finite buffer.",
+        "example": "A link completes one packet every 2 ms. Three packets arrive at time zero and are served in order. The last waits 4 ms before its own transmission begins and finishes at 6 ms. The wait and the service time are different parts of the delay.",
+        "question": "Five equal packets arrive together. With 3 milliseconds of service per packet, how many milliseconds does the fifth wait before starting?",
+        "answer": 12,
+        "why": "Four earlier packets must finish. Each occupies the transmitter for three milliseconds.",
+        "task": "Add a waiting room with two slots besides the active transmitter. Show which packets can enter if the sender offers all five in order at time zero.",
+        "lab": "buffer"
       }
     ]
   },
@@ -274,6 +355,26 @@
         "answer": 23,
         "why": "Moving units conserves the total. A partial change would violate this invariant.",
         "task": "List two concurrent updates that each read the same old stock. Show the lost update and propose an atomic decrement."
+      },
+      {
+        "slug": "normalization",
+        "title": "Storing each fact once",
+        "idea": "When a fact is repeated across many rows, an update can leave different versions of the same fact. Look for a smaller key that determines the repeated attribute. Moving the fact to a table indexed by that key gives it one place to change.",
+        "example": "A loan table stores copy_id, reader_id and reader_email. Reader 14 has five loans. If the email is always determined by reader_id, store it once in Readers and join it to the loans when needed. A receipt sent at the time of borrowing may need a separate historical snapshot.",
+        "question": "A reader appears in 17 loan records. How many fewer email fields need updating after moving the current email to one reader row?",
+        "answer": 16,
+        "why": "The update changes one field instead of seventeen. The reduction is sixteen writes to the stored email field.",
+        "task": "Separate a table containing course, lecturer, lecturer office and enrollment into tables. State whether a course can have more than one lecturer."
+      },
+      {
+        "slug": "grouping",
+        "title": "Grouping and aggregate queries",
+        "idea": "A filter on individual rows runs conceptually before grouping. A filter on aggregate values selects entire groups after their totals are known. Choose what one output row represents, then decide which input rows belong in its calculation.",
+        "example": "For a loans table, WHERE returned_at IS NULL keeps open loans. GROUP BY reader_id collects them per reader. HAVING COUNT(*) >= 2 keeps readers with at least two open loans. A reader with ten returned books and one open loan does not qualify.",
+        "question": "Five readers have 0, 1, 2, 2 and 5 open loans. How many groups survive HAVING COUNT(*) >= 2 after filtering to open loans?",
+        "answer": 3,
+        "why": "The readers with 2, 2 and 5 open loans pass. The zero-loan reader produces no group from the filtered loan table.",
+        "task": "Write a query that also shows readers with zero open loans. Explain which join condition keeps those readers and which column you count."
       }
     ]
   },
@@ -328,6 +429,26 @@
         "answer": 9,
         "why": "The build must finish first. The longer check determines the remaining six minutes.",
         "task": "Draw a dependency graph of your release. Identify a step that can run concurrently and write a rollback rehearsal."
+      },
+      {
+        "slug": "invariants",
+        "title": "Testing properties across inputs",
+        "idea": "An example checks one particular result. A property checks a rule that should hold for many inputs. Pick a rule that could expose a plausible defect. When it fails, reduce the input while keeping the failure until you have a small example worth remembering.",
+        "example": "For a sorting function, sorting the result a second time should change nothing. A broken function returning an empty list always passes that property. Also check that the output preserves every input value with its original frequency and has no descending adjacent pair.",
+        "question": "A generator tries every ordered list of length 3 over values 0, 1 and 2, allowing repetition. How many lists does it check?",
+        "answer": 27,
+        "why": "Each position has three independent choices, so the count is 3 × 3 × 3.",
+        "task": "Write two properties for moving an event. Include one about preserving unrelated events and one about a failed move leaving all events unchanged."
+      },
+      {
+        "slug": "dependencies",
+        "title": "Dependencies and change",
+        "idea": "A dependency points from a piece of software to something it needs. A graph helps you find which pieces may need checking when one interface changes. A cycle makes a clean build order harder to find because every member of the cycle waits for another member.",
+        "example": "The view depends on a planner and a formatter. Both depend on a date library. To build from source, build the date library first, then the planner and formatter in either order, then the view. A change to the shared date interface may affect all three clients, directly or indirectly.",
+        "question": "In this example, excluding the date library itself, how many components depend on it directly or through another component?",
+        "answer": 3,
+        "why": "The planner and formatter depend directly on the library. The view depends on both but is counted once.",
+        "task": "Introduce a dependency from the date library back to the view. Find the cycle and propose a smaller shared interface that removes it."
       }
     ]
   }

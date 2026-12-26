@@ -297,11 +297,14 @@ function CourseCard({ c }) {
         </h3>
         <p>{c.summary}</p>
         <div className="meta">
-          <BookOpen /> {count ? count + ' / 4 complete' : '4 lessons'}
+          <BookOpen />{' '}
+          {count ? count + ' / ' + c.lessons.length + ' complete' : c.lessons.length + ' lessons'}
           <i />
           <FolderKanban /> 1 project
         </div>
-        {count > 0 && <progress aria-label={c.name + ' progress'} value={count} max={4} />}
+        {count > 0 && (
+          <progress aria-label={c.name + ' progress'} value={count} max={c.lessons.length} />
+        )}
       </div>
     </article>
   )
@@ -396,7 +399,12 @@ function Curriculum({ projects }) {
         desc={
           projects
             ? 'Build something for each course. Track the build, verification and extension separately.'
-            : '24 courses, 96 lessons and 24 projects. Follow the sequence or jump to any subject.'
+            : courses.length +
+              ' courses, ' +
+              lessons.length +
+              ' lessons and ' +
+              courses.length +
+              ' projects. Follow the sequence or jump to any subject.'
         }
       />
       <YearTabs />
@@ -407,10 +415,9 @@ function Curriculum({ projects }) {
             Suggested schedule for terms {2 * s.year - 1} and {2 * s.year}
           </summary>
           <p>
-            Allow 15 weeks for each term. Give each course five weeks. In weeks one through four, work
-            through one lesson each week, follow its course reading, solve the practice task and develop
-            the project. In week five, run the verification cases, attempt the extension and present your
-            results.
+            Allow 15 weeks for each term. Give each course five weeks. Study two lessons a week for three
+            weeks, combining the reading with practice. Build your project in week four. In week five,
+            run the verification cases, attempt the extension and present your results.
           </p>
           {[0, 1].map((offset) => (
             <div key={offset}>
@@ -458,7 +465,7 @@ function Curriculum({ projects }) {
                 <Art n={c.art} />
                 <div>
                   <small>
-                    Course {pad(c.number)} · {doneCount(s, c.lessons)} / 4
+                    Course {pad(c.number)} · {doneCount(s, c.lessons)} / {c.lessons.length}
                   </small>
                   <h3>{c.name}</h3>
                   <p>{c.lessons.map((l) => l.title).join(' · ')}</p>
@@ -617,7 +624,10 @@ function Lesson({ l }) {
   return (
     <>
       <Back path={'course/' + c.id}>{c.name}</Back>
-      <Heading tag={'Year ' + c.year + ' / Lesson ' + l.number + ' of 4'} title={l.title}>
+      <Heading
+        tag={'Year ' + c.year + ' / Lesson ' + l.number + ' of ' + c.lessons.length}
+        title={l.title}
+      >
         <Save item={'lesson/' + l.slug} />
       </Heading>
       <div className="columns">
@@ -1074,12 +1084,15 @@ function Progress() {
         <div>
           <section className="panel stats">
             <div className="split">
-              <h2>{count} / 96 lessons</h2>
-              <strong>{Math.round((count / 96) * 100)}%</strong>
+              <h2>
+                {count} / {lessons.length} lessons
+              </h2>
+              <strong>{Math.round((count / lessons.length) * 100)}%</strong>
             </div>
-            <progress aria-label="Course completion" max={96} value={count} />
+            <progress aria-label="Course completion" max={lessons.length} value={count} />
             <p>
-              {s.milestones.length} / 72 project milestones · {s.saved.length} bookmarks
+              {s.milestones.length} / {courses.length * projectSteps.length} project milestones ·{' '}
+              {s.saved.length} bookmarks
             </p>
             {next && (
               <a className="textLink" href={href('lesson/' + next.slug)}>
@@ -1130,7 +1143,7 @@ function Progress() {
                     s,
                     lessons.filter((l) => l.course.year === i + 1),
                   )}
-                  /24
+                  /{lessons.filter((l) => l.course.year === i + 1).length}
                 </strong>
               </p>
             ))}

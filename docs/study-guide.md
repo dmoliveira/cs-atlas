@@ -1,6 +1,6 @@
 # A study plan for eight terms
 
-Use the [curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum) to select a year and open its schedule. The lessons introduce the ideas. The extended readings, practice and project work take most of the study time. Move ahead when you can explain a result and reproduce it on a fresh input.
+Use the [curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum) to select a year and open its schedule. The lessons introduce the ideas. The extended readings, practice and project work take most of the study time. For a five-week course, work on two lessons each week for the first three weeks. Use the fourth week to build and the fifth to test and present. Move ahead when you can explain a result and reproduce it on a fresh input.
 
 ## What to bring
 

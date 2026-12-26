@@ -51,6 +51,26 @@
         "answer": 15,
         "why": "The growth steps copy 1, 2, 4 and 8. The initial writes are excluded.",
         "task": "Repeat with capacity increasing by one each time. Derive a formula for the total copies and compare the growth rates."
+      },
+      {
+        "slug": "knapsack",
+        "title": "Choosing under a budget",
+        "idea": "A project team with a fixed time budget must choose which features to build. If each feature is indivisible and can be taken at most once, the best value per hour may lead to a poor combination. A dynamic program can compare taking or skipping each feature for every remaining budget.",
+        "example": "With room for 5 hours, features cost [3, 2, 2] and yield [5, 4, 4]. Taking the two best ratios gives 8. Taking the first and one other gives 9. In a table, compare the previous row at capacity 5 with the feature value plus the previous row at the reduced capacity.",
+        "question": "With budget 6 and three indivisible items of costs [4, 3, 3] and values [7, 5, 5], what is the largest attainable value?",
+        "answer": 10,
+        "why": "The two cost-three items fit together and yield 10. Taking the first consumes four units and leaves too little space for either other item.",
+        "task": "Write a one-row knapsack update. Show why sweeping capacities downward prevents the same item from being selected twice in one pass."
+      },
+      {
+        "slug": "dag",
+        "title": "Topological order and critical paths",
+        "idea": "When tasks form a directed graph without cycles, a topological order puts every prerequisite before its dependents. With unlimited workers, the earliest finish of a task is its duration plus the latest finish among its prerequisites. A longest chain of dependencies determines the earliest possible completion.",
+        "example": "Design takes 2 days. Two independent tasks after design take 5 and 3 days. Testing needs both and takes 2 days. The earliest finish is 2 + max(5, 3) + 2 = 9 days. Shortening only the three-day task cannot advance testing.",
+        "question": "Preparation takes 4 days. Two parallel tasks then take 6 and 8 days. A final 3-day review needs both. With enough workers, how many days does the whole project take?",
+        "answer": 15,
+        "why": "The eight-day branch finishes last. Review begins on day 12 and finishes at day 15.",
+        "task": "Reduce the longer branch one day at a time. Find the point where further reductions stop changing the final completion date."
       }
     ]
   },
@@ -108,6 +128,27 @@
         "why": "The normal selects the second component, 0.6. Multiply by 100.",
         "task": "Rotate a face through half a turn. Plot brightness and identify when the light crosses behind it.",
         "lab": "cube"
+      },
+      {
+        "slug": "barycentric",
+        "title": "Interpolating inside a triangle",
+        "idea": "Three weights that sum to one can locate a point relative to a triangle’s vertices. In a nondegenerate triangle, all three are nonnegative for points inside or on the boundary. A zero weight places an interior-edge point on the edge opposite the corresponding vertex.",
+        "example": "In a flat 2D triangle, the corner values of a scalar field are 10, 30 and 50. At weights 0.5, 0.25 and 0.25 the interpolated value is 5 + 7.5 + 12.5 = 25. For attributes on a perspective-projected surface, account for depth before interpolating.",
+        "question": "For values 4, 8 and 16, what is the 2D interpolated value at weights 0.25, 0.25 and 0.5?",
+        "answer": 11,
+        "why": "The three contributions are 1, 2 and 8. Their sum is 11.",
+        "task": "Choose any triangle with integer coordinates. Locate its centroid using equal weights, then compute the weights at the midpoint of one edge."
+      },
+      {
+        "slug": "clipping",
+        "title": "Clipping against the near plane",
+        "idea": "Projection divides coordinates by depth. An edge that passes through the eye can make projected positions explode or reverse direction. Clip the edge in camera space first. Find where the depth reaches the near plane and keep only the visible part.",
+        "example": "Consider an edge from (0, 0, 1) to (8, 0, 5) with positive depth forward. For a near plane at depth 2 the crossing occurs one quarter of the way along the edge. The new endpoint is (2, 0, 2). Project it only after clipping.",
+        "question": "An edge goes from (2, 0, 1) to (14, 0, 7). What is the x coordinate where it crosses depth 4?",
+        "answer": 8,
+        "why": "The near plane lies halfway between depths 1 and 7. Halfway between x values 2 and 14 is 8.",
+        "task": "Draw a triangle with one vertex closer than the near plane. Locate the two crossings and split the remaining polygon into triangles.",
+        "lab": "cube"
       }
     ]
   },
@@ -164,6 +205,28 @@
         "answer": 3,
         "why": "The fan starts at 30, stops at 26 and starts again at 31.",
         "task": "Find two input histories with the same final reading but different final states. Sketch the path for each."
+      },
+      {
+        "slug": "interrupts",
+        "title": "Interrupts and deadlines",
+        "idea": "Polling repeatedly checks whether work is ready. An interrupt requests attention when an event occurs. Handlers usually record enough information to let ordinary code do the slower work later. For a timing guarantee, account for both work already in progress and the cost of the handler itself.",
+        "example": "In a simulated controller a pulse arrives while interrupts are disabled for another 30 microseconds. Dispatch takes 5 microseconds and the short handler takes 10. The recorded event is ready 45 microseconds after arrival under these assumptions.",
+        "question": "A model delays dispatch by 18 microseconds, then spends 4 on entry and 7 recording the input. How many microseconds remain before a 40 microsecond deadline?",
+        "answer": 11,
+        "why": "The total delay is 18 + 4 + 7 = 29 microseconds. The remaining margin is 40 − 29.",
+        "task": "Simulate a burst of events arriving during one long handler. Compare immediate processing with recording samples in a bounded queue.",
+        "lab": "buffer"
+      },
+      {
+        "slug": "calibration",
+        "title": "Calibrating a sensor",
+        "idea": "A sensor reports a raw number. Calibration connects that number to a physical quantity using reference points. Fitting a straight line through two references gives a scale and an offset. A third independent reference helps reveal when a straight line is too simple.",
+        "example": "A simulated temperature probe gives 100 counts at 10 degrees and 500 at 30 degrees. The scale is 20 ÷ 400 = 0.05 degree per count. At 300 counts the model gives 10 + (300 − 100) × 0.05 = 20 degrees.",
+        "question": "Using this calibration, how many degrees correspond to 420 counts?",
+        "answer": 26,
+        "why": "Subtract the first reference to get 320 counts. These contribute 16 degrees above the reference temperature of 10.",
+        "task": "Choose a third reference whose reading is two degrees below the prediction. Compute the signed residual and describe what you would test before changing the model.",
+        "lab": "fit"
       }
     ]
   },
@@ -220,6 +283,27 @@
         "why": "The queue shrinks by 20 jobs per second. Divide 100 by 20.",
         "task": "Simulate alternating bursts and quiet periods. Identify when the backlog fails to clear before the next burst.",
         "lab": "schedule"
+      },
+      {
+        "slug": "warmup",
+        "title": "Cold starts and steady state",
+        "idea": "The first run can include loading data, allocating memory or compiling a function. Later runs may reuse that work. Decide whether your question concerns the first interaction or sustained operation. Keep both measurements when users experience both phases.",
+        "example": "A program takes 85 ms once and then 25, 26 and 24 ms. The mean over all four is 40 ms. The mean over the last three is 25 ms. Both are valid descriptions of different workloads. Report which runs you excluded and why.",
+        "question": "A job takes 100 ms on startup and 20 ms on each of four more runs. What is the mean duration in milliseconds across all five runs?",
+        "answer": 36,
+        "why": "The total is 180 ms across five observations. The one cold start raises the mean above the steady 20 ms.",
+        "task": "Design a matched experiment for two implementations. Include freshly started runs and warmed runs, and vary which implementation goes first.",
+        "lab": "cache"
+      },
+      {
+        "slug": "batching",
+        "title": "Batch size and waiting time",
+        "idea": "Batching amortizes a fixed setup cost over many items. It can also make the first item wait while the group fills. Distinguish service cost per item from elapsed time seen by an individual request. A deadline can force a partial batch when arrivals are sparse.",
+        "example": "Sending a batch costs 8 ms of setup and 2 ms per item. Four independent sends cost 40 ms. One batch of four costs 16 ms, or 4 ms of service per item. The first arrival may also wait for the other three to arrive.",
+        "question": "With 12 ms of setup and 3 ms per item, what is the mean service cost per item in milliseconds for one full batch of six?",
+        "answer": 5,
+        "why": "The full batch costs 12 + 6 × 3 = 30 ms. Divide by six for 5 ms per item.",
+        "task": "Draw arrival and completion times for four requests spaced ten milliseconds apart. Compare immediate service with one batch and explain which request benefits least."
       }
     ]
   },
@@ -275,6 +359,26 @@
         "answer": 8,
         "why": "The contributions are 4, 1 and 3.",
         "task": "Compare a reward of five now with twelve two steps later. Find the discount where the preferred action changes."
+      },
+      {
+        "slug": "uncertainty",
+        "title": "Planning with uncertain outcomes",
+        "idea": "An action can lead to several possible states. To compare actions by expected cost, multiply each outcome cost by its probability and add the results. A plan with a lower average may still have an unacceptable worst case. State the criterion before choosing.",
+        "example": "A direct trip takes 8 minutes with probability 0.75 and 20 minutes otherwise. Its expected time is 0.75 × 8 + 0.25 × 20 = 11 minutes. A fixed 12 minute trip loses on average but always meets a 15 minute limit.",
+        "question": "A path takes 5 minutes on 60 percent of trips and 15 minutes on the rest. What is the expected trip time in minutes?",
+        "answer": 9,
+        "why": "The two contributions are 3 and 6 minutes. Their sum is 9.",
+        "task": "Design a decision rule that requires at least a 90 percent chance of arriving within 12 minutes. Compare the uncertain path with a fixed 10 minute route."
+      },
+      {
+        "slug": "bellman",
+        "title": "One step of value iteration",
+        "idea": "A value estimate describes how much future reward a state can offer. To improve the estimate, consider every action. Add the immediate reward to the discounted expected value of the next state, then choose the largest result. In a synchronous update every state reads the same previous table.",
+        "example": "At state A, action one gives 2 now then reaches a state worth 6. Action two gives 4 now then reaches a state worth 1. At discount 0.5 their scores are 5 and 4.5. The new estimate for A is 5.",
+        "question": "With discount 0.5, one action gives 1 then reaches value 12. Another gives 5 then reaches value 6. What is the updated maximum value?",
+        "answer": 8,
+        "why": "The actions score 1 + 6 = 7 and 5 + 3 = 8. The second has the larger total.",
+        "task": "Draw a two-state system and a terminal goal. Starting with all values zero, complete two synchronous updates and show how the goal affects a state two steps away."
       }
     ]
   },
@@ -329,6 +433,26 @@
         "answer": 30,
         "why": "Multiply methods, maps and seeds. Each method needs 15 runs.",
         "task": "Write a one-page release note with a failed case, a reproducibility command and an open question for the community."
+      },
+      {
+        "slug": "tradeoffs",
+        "title": "Choosing a design under constraints",
+        "idea": "Some requirements are hard limits. Others are preferences you can trade against one another. Filter out designs that fail a hard requirement before ranking the survivors. Keep the raw measurements so someone else can repeat the comparison with different priorities.",
+        "example": "A route planner must fit in 64 MB. Plan A takes 10 ms and 90 MB. B takes 14 ms and 50 MB. C takes 12 ms and 60 MB. A misses the limit. If response time is the remaining objective, C wins even though B uses less memory.",
+        "question": "Four designs use 32, 48, 64 and 80 MB. How many meet an inclusive memory budget of 64 MB?",
+        "answer": 3,
+        "why": "The budget includes equality. Only the 80 MB design exceeds the limit.",
+        "task": "Give these designs measured latencies. Find two feasible designs where neither is better on both memory and time. Describe who would choose each."
+      },
+      {
+        "slug": "user-study",
+        "title": "Testing whether someone can use it",
+        "idea": "A system can produce correct answers that people cannot find or interpret. Give a volunteer a concrete task and observe where progress stops. Ask permission before recording anything, avoid collecting identifying details and keep the report focused on the interface. A small rehearsal can expose confusion without estimating its prevalence.",
+        "example": "A route planner offers “fastest” and “fewest changes”. Ask a learner to find a trip with at most one transfer. Record whether they finish without a hint and which control they try first. A completed trip after coaching answers a different question from an unassisted success.",
+        "question": "Eight trial tasks are attempted. Five succeed without help, two succeed after hints and one fails. What percentage succeed without help?",
+        "answer": 62.5,
+        "why": "The success criterion includes only the five independent completions. Divide 5 by all 8 attempts and multiply by 100.",
+        "task": "Write two task prompts without naming a button. Define unassisted success and a stopping point. Rehearse the protocol yourself with fictional data before inviting feedback."
       }
     ]
   }
