@@ -8,7 +8,7 @@ import { lessons } from '../src/catalog.js'
 // Each listing gets a new scope, even if a previous example used the same names.
 const blocks = new Map()
 const exercised = new Set()
-for (const l of lessons.slice(0, 36)) {
+for (const l of lessons.slice(0, 72)) {
   const md = readFileSync('lessons/' + l.course.id + '/' + l.slug + '.md', 'utf8')
   for (const [i, m] of [...md.matchAll(/^~~~js\n([\s\S]*?)\n~~~$/gm)].entries())
     blocks.set(l.slug + (i + 1), m[1])
@@ -256,7 +256,173 @@ test('The timetable rejects invalid responses and a form correction clears the e
   assert.equal(message.textContent, '')
 })
 
-test('Every JavaScript listing in the first year has a behavior check', () => {
+test('All byte values, UTF-8 boundaries, record layout and stream splits use the stated units', () => {
+  const signed = example('signed1', 'signedByte')
+  for (let i = 0; i <= 255; i++) assert.equal(signed(i), new Int8Array([i])[0])
+  assert.throws(() => signed(256), /byte/)
+  const record = example('bytes1', '[bytesNeeded,roundTrip,...payload]', { TextEncoder, TextDecoder })
+  assert.deepEqual([...record], [6, 'Aé水', 65, 195, 169, 230, 176, 180])
+  expect('endian1', '[kind,countLE,countBE,labelByte]', [9, 513, 258, 65])
+  expect('lifetime1', '[left===right,left[0]]', [true, 'gold'])
+  expect('lifetime2', 'readings', [1, 2, 1, 3])
+  const saved = [{ name: 'Ink', rgb: [1, 2, 3] }]
+  const draft = example('lifetime3', 'draftOf')(saved)
+  draft[0].rgb[0] = 99
+  draft[0].name = 'New'
+  assert.deepEqual(saved, [{ name: 'Ink', rgb: [1, 2, 3] }])
+  const reader = example('streams1', 'makeReader')
+  example('streams2', 'testCuts')(reader)
+  const short = reader()
+  assert.equal(short.add(new Uint8Array(9)).length, 1)
+  assert.throws(() => short.finish(), /Truncated/)
+  const align = example('alignment1', 'alignUp')
+  for (const [sizes, size] of [
+    [[1, 8, 2, 4, 1], 32],
+    [[8, 4, 2, 1, 1], 16],
+    [[1, 4, 1, 2], 12],
+  ]) {
+    assert.equal(
+      align(
+        sizes.reduce((n, width) => align(n, width) + width, 0),
+        Math.max(...sizes),
+      ),
+      size,
+    )
+  }
+})
+
+test('Reader and converter release only acquired resources, in reverse order even on failure', async () => {
+  const read = example('ownership1', 'importOne')
+  for (const result of ['ok', 'invalid', 'read', 'open']) {
+    let closes = 0
+    const job = read(async () => {
+      if (result === 'open') throw Error('open')
+      return {
+        header: () => (result === 'invalid' ? 'OTHER' : 'ATLAS'),
+        read() {
+          if (result === 'read') throw Error('read')
+          return 1
+        },
+        close: () => closes++,
+      }
+    }, 'sample')
+    if (result === 'ok' || result === 'invalid') assert.equal((await job).ok, result === 'ok')
+    else await assert.rejects(job, new RegExp(result))
+    assert.equal(closes, result === 'open' ? 0 : 1)
+  }
+  const convert = example('ownership2', 'convert')
+  for (const failure of ['source', 'dest', 'transfer', 'close', 'none']) {
+    const order = []
+    const open = (name) => async () => {
+      if (failure === name) throw Error(name)
+      return {
+        async close() {
+          order.push(name)
+          if (name === 'dest' && failure === 'close') throw Error('close')
+        },
+      }
+    }
+    const job = convert(open('source'), open('dest'), async () => {
+      if (failure === 'transfer') throw Error('transfer')
+    })
+    if (failure === 'none') await job
+    else await assert.rejects(job, new RegExp(failure))
+    assert.deepEqual(
+      order,
+      failure === 'source' ? [] : failure === 'dest' ? ['source'] : ['dest', 'source'],
+    )
+  }
+})
+
+test('Page reuse, overlap, cumulative delivery and framing traces reproduce the stated outcomes', () => {
+  expect('replacement1', 'lru("ABCADAB",3)', { misses: 5, order: ['D', 'A', 'B'] })
+  expect('replacement1', '[3,4].map(n=>lru("ABCD".repeat(10),n).misses)', [40, 4])
+  const accept = example('sequence1', 'accept')
+  const state = { next: 0, waiting: new Map() }
+  let joined = ''
+  for (const [pos, letters, ack] of [
+    [0, 'ABCD', 4],
+    [8, 'IJKL', 4],
+    [0, 'ABCD', 4],
+    [6, 'GHIJ', 4],
+    [4, 'EF', 12],
+  ]) {
+    joined += accept(state, pos, letters).join('')
+    assert.equal(state.next, ack)
+  }
+  assert.equal(joined, 'ABCDEFGHIJKL')
+  assert.equal(state.waiting.size, 0)
+  expect('framing1', '[0,2000,2001].map(n=>packetCost(n,1000,40).sent)', [0, 2080, 2121])
+})
+
+test('Reservations preserve stock on failures, rental prices respect the boundaries and reports have one send', async () => {
+  const desk = example('contracts1', 'cameraDesk')(1)
+  assert.deepEqual(
+    [
+      desk.reserve('A'),
+      desk.reserve('A'),
+      desk.reserve('B'),
+      desk.release('A'),
+      desk.release('A'),
+      desk.reserve('B'),
+    ],
+    ['reserved', 'already reserved', 'full', 'released', 'absent', 'reserved'],
+  )
+  assert.equal(desk.available(), 0)
+  const team = example('contracts2', 'reserveTeam'),
+    holders = new Set(['A'])
+  assert.deepEqual(
+    [['B', 'B', 'C'], ['A', 'D'], ['D']].map((ids) => team(holders, 3, ids)),
+    ['reserved', 'already reserved', 'full'],
+  )
+  assert.deepEqual([...holders], ['A', 'B', 'C'])
+  const fee = example('tests1', 'rentalFee')
+  for (let i = 0; i <= 200; i++) assert.equal(fee(i), [15, 45, 75, 105].filter((d) => i > d).length * 2)
+  for (const i of [-1, 15.5]) assert.throws(() => fee(i), /whole minutes/)
+  const { overdue, formatReport } = example('cohesion1', '{overdue,formatReport}')
+  const produce = example('cohesion2', 'produceReport')
+  const withGrace = example('cohesion3', 'withGrace')
+  const loan = { tool: 'Drill', dueDay: 10, returned: false }
+  const sent = []
+  for (const [select, day] of [
+    [overdue, 10],
+    [overdue, 11],
+    [withGrace, 12],
+    [withGrace, 13],
+  ]) {
+    await produce(
+      async () => [loan, { ...loan, returned: true }],
+      () => day,
+      (v) => sent.push(v),
+      select,
+      formatReport,
+    )
+  }
+  assert.deepEqual(sent, ['', 'Drill', '', 'Drill'])
+})
+
+test('Property checker preserves multiplicity and dependency reachability handles diamonds and cycles', () => {
+  const valid = example('invariants1', 'validOrder')
+  assert.deepEqual(
+    [[], [1, 2, 3], [1, 3, 2, 3], [1, 2, 3, 3]].map((a) => valid([3, 1, 3, 2], a)),
+    [false, false, false, true],
+  )
+  const affected = example('dependencies1', 'affected')
+  const needs = {
+    calendar: ['planner', 'formatter'],
+    planner: ['dates'],
+    formatter: ['dates'],
+    export: ['formatter'],
+    search: ['tokenizer'],
+  }
+  const expected = ['dates', 'planner', 'formatter', 'calendar', 'export']
+  assert.deepEqual([...affected(needs, 'dates')], expected)
+  needs.planner.push('formatter')
+  needs.formatter.push('planner')
+  assert.deepEqual([...affected(needs, 'dates')], expected)
+})
+
+test('Every JavaScript listing in 72 lessons has a behavior check', () => {
   assert.deepEqual(
     [...blocks.keys()].filter((id) => !exercised.has(id)),
     [],
