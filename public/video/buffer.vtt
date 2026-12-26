@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.378
+Six items arrived in order, starting with
+one.
+
+00:00:03.378 --> 00:00:05.973
+Purple marks the next item to leave the
+queue.
+
+00:00:06.950 --> 00:00:09.346
+A queue serves the oldest items first.
+
+00:00:09.346 --> 00:00:12.425
+After removing one and two, item three is
+next.
+
+00:00:13.408 --> 00:00:16.850
+Change the policy to a stack and replay two
+removals.
+
+00:00:16.850 --> 00:00:20.142
+Six and five leave first. Four is now on
+top.
+
+00:00:21.117 --> 00:00:23.600
+After six removals the stack is empty.
+
+00:00:23.600 --> 00:00:27.447
+A seventh request needs an explicit rule for
+an empty stack.

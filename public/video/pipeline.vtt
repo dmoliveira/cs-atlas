@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:05.555
+Each instruction needs five stages. Only the
+first fetch runs in cycle one.
+
+00:00:05.555 --> 00:00:08.563
+Look for the diagonal as more instructions
+enter.
+
+00:00:09.533 --> 00:00:13.871
+In cycle four, four stages are active on
+four different instructions.
+
+00:00:13.871 --> 00:00:17.781
+Each instruction still needs five stages
+from start to finish.
+
+00:00:18.742 --> 00:00:22.076
+Four instructions have finished after just
+eight cycles.
+
+00:00:22.076 --> 00:00:26.200
+Without overlap, the same four instructions
+would take twenty cycles.
+
+00:00:27.158 --> 00:00:30.749
+Now the second instruction must wait one
+cycle for data.
+
+00:00:30.749 --> 00:00:36.196
+The stall delays every instruction behind
+it. The final write moves to cycle nine.

@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:05.406
+Each virtual page holds sixteen bytes.
+Address zero begins page zero.
+
+00:00:05.406 --> 00:00:09.573
+That page is mapped to physical frame three,
+starting at byte forty-eight.
+
+00:00:10.533 --> 00:00:13.825
+Address fifteen is the last byte of the same
+page.
+
+00:00:13.825 --> 00:00:17.693
+Keep its offset of fifteen. The physical
+address is sixty-three.
+
+00:00:18.658 --> 00:00:22.121
+Increasing the virtual address by one
+selects page one.
+
+00:00:22.121 --> 00:00:27.653
+It maps to frame zero. Consecutive virtual
+pages can be far apart in memory.
+
+00:00:28.617 --> 00:00:33.509
+Address thirty-two starts page two. That
+page is absent from physical memory.
+
+00:00:33.509 --> 00:00:37.887
+The processor raises a page fault so the
+operating system can handle it.

@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:05.534
+Each dark dot is an observation. The purple
+line predicts one for every input.
+
+00:00:05.534 --> 00:00:08.698
+The orange gaps show how far each prediction
+misses.
+
+00:00:09.658 --> 00:00:13.974
+Raise the slope to one. The gaps shrink as
+the line follows the trend.
+
+00:00:13.974 --> 00:00:18.162
+Squaring each gap keeps positive and
+negative errors from canceling.
+
+00:00:19.117 --> 00:00:22.124
+Double the slope and look at the right end
+of the plot.
+
+00:00:22.124 --> 00:00:25.864
+Those large errors count heavily in the mean
+of the squared gaps.
+
+00:00:26.825 --> 00:00:30.394
+Set the slope to one point six and the
+intercept to zero.
+
+00:00:30.394 --> 00:00:34.668
+The mean squared error falls below one half.
+Try to improve it yourself.

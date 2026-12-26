@@ -50,5 +50,5 @@ for name in args.ids or demos:
             audio.writeframes(bytes(2 * padding))
         frames.append(audio.tell() // (rate // fps))
     (work / (name + ".json")).write_text(json.dumps({"fps": fps, "frames": frames, "steps": demos[name]}))
-    (work / (name + ".vtt")).write_text("\n".join(captions) + "\n")
+    (work / (name + ".vtt")).write_text("\n".join(captions))
     print(name, str(round(frames[-1] / fps, 1)) + " seconds", flush=True)

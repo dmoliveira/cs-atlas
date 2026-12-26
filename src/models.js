@@ -1,4 +1,4 @@
-// The first control is swept in the video. The remaining controls stay at their defaults.
+import { experiments } from './experiments.js'
 export const labs = [
   [
     'trace',
@@ -119,11 +119,13 @@ export const labs = [
       ['Intercept', -3, 5, 1],
     ],
   ],
+  ...experiments,
 ].map(([id, title, summary, challenge, controls]) => ({
   id,
   title,
   summary,
   challenge,
+  is3D: ['cube', 'descent3d'].includes(id),
   controls,
   initial: controls.map((c) => c[3]),
 }))

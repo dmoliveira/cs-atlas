@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.574
+The yellow point starts at two on both axes.
+Its loss is six.
+
+00:00:04.574 --> 00:00:08.058
+We want to reach the bottom of this bowl,
+where the loss is zero.
+
+00:00:09.033 --> 00:00:13.307
+Take one step opposite the gradient, with a
+learning rate of one quarter.
+
+00:00:13.307 --> 00:00:17.900
+The steeper direction moves twice as far.
+The loss falls to just over two.
+
+00:00:18.867 --> 00:00:22.372
+After six updates, both coordinates are
+closer to zero.
+
+00:00:22.372 --> 00:00:24.896
+The steps get smaller as the slope flattens.
+
+00:00:25.867 --> 00:00:28.689
+Raise the rate to one and replay the
+updates.
+
+00:00:28.689 --> 00:00:34.371
+The first coordinate jumps back and forth between
+two and negative two. The loss stalls at four.

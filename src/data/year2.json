@@ -19,7 +19,8 @@
         "question": "Starting at address 40, where is the counter after five sequential 4-byte instructions?",
         "answer": 60,
         "why": "Each instruction advances the counter by 4. Five advances cover 20 bytes.",
-        "task": "Draw the registers before and after a branch that jumps back to address 40."
+        "task": "Draw the registers before and after a branch that jumps back to address 40.",
+        "lab": "pipeline"
       },
       {
         "slug": "signed",
@@ -51,7 +52,8 @@
         "question": "How many cycles do ten independent instructions need in a four-stage pipeline without stalls?",
         "answer": 13,
         "why": "Fill four stages and then count nine more completions.",
-        "task": "Draw the schedule as a grid. Add one two-cycle stall and report both latency and throughput."
+        "task": "Draw the schedule as a grid. Add one two-cycle stall and report both latency and throughput.",
+        "lab": "pipeline"
       },
       {
         "slug": "branches-cpu",
@@ -61,7 +63,8 @@
         "question": "On this machine a taken branch at byte 200 has displacement +5. What byte address is fetched next?",
         "answer": 224,
         "why": "The sequential counter is 204. The displacement covers five four-byte instructions, so add 20 to 204.",
-        "task": "Draw addresses for three instructions that decrement a positive counter and repeat until zero. Trace two iterations and identify the fall-through address."
+        "task": "Draw addresses for three instructions that decrement a positive counter and repeat until zero. Trace two iterations and identify the fall-through address.",
+        "lab": "pipeline"
       },
       {
         "slug": "cycles",
@@ -71,7 +74,8 @@
         "question": "A processor runs 8 million instructions at 1.5 cycles each and 2 billion cycles per second. How many milliseconds does the run take?",
         "answer": 6,
         "why": "There are 12 million cycles. Dividing by 2 billion cycles per second gives 0.006 seconds, which is 6 milliseconds.",
-        "task": "Compare two machines with different clock rates and instruction counts. Find the average cycle count that would make their elapsed times equal."
+        "task": "Compare two machines with different clock rates and instruction counts. Find the average cycle count that would make their elapsed times equal.",
+        "lab": "speed"
       }
     ]
   },
@@ -106,7 +110,8 @@
         "question": "Decode bytes [9, 3] as an unsigned little-endian integer.",
         "answer": 777,
         "why": "The upper byte contributes 768 and the lower byte adds 9.",
-        "task": "Write a pair of functions that split and reassemble all values between 0 and 65535. Test both endpoints."
+        "task": "Write a pair of functions that split and reassemble all values between 0 and 65535. Test both endpoints.",
+        "lab": "endian"
       },
       {
         "slug": "lifetime",
@@ -137,7 +142,8 @@
         "question": "Under these rules, place the four-byte count first, then the two one-byte fields. What is the padded size of the new record in bytes?",
         "answer": 8,
         "why": "The fields occupy offsets 0 through 5. Two final padding bytes align the next record at offset 8.",
-        "task": "Write a byte layout for a file containing these fields without any padding. Explain why writing the raw in-memory record may give a different result."
+        "task": "Write a byte layout for a file containing these fields without any padding. Explain why writing the raw in-memory record may give a different result.",
+        "lab": "endian"
       },
       {
         "slug": "ownership",
@@ -182,7 +188,8 @@
         "question": "With 128-byte pages, what is the offset of address 390?",
         "answer": 6,
         "why": "Three whole pages consume 384 bytes. Six remain.",
-        "task": "Map consecutive virtual pages to widely separated frames. Translate the two addresses on either side of their boundary."
+        "task": "Map consecutive virtual pages to widely separated frames. Translate the two addresses on either side of their boundary.",
+        "lab": "pages"
       },
       {
         "slug": "replacement",
@@ -192,7 +199,8 @@
         "question": "For that same two-page policy starting empty, how many misses occur on A, B, A, C, B?",
         "answer": 4,
         "why": "Only the second A is a hit. C evicts B, so the final B must return.",
-        "task": "Compare this sequence with first in first out replacement. Explain the difference using the time of the hit."
+        "task": "Compare this sequence with first in first out replacement. Explain the difference using the time of the hit.",
+        "lab": "pages"
       },
       {
         "slug": "storage",
@@ -246,7 +254,8 @@
         "question": "Send 2000 bytes at 4 million bits per second with 5 ms of propagation. What is total delay in milliseconds?",
         "answer": 9,
         "why": "Sixteen thousand bits take four milliseconds to serialize. Add five for travel.",
-        "task": "Plot delay against packet size for two rates. Explain the intercept."
+        "task": "Plot delay against packet size for two rates. Explain the intercept.",
+        "lab": "packet"
       },
       {
         "slug": "paths",
@@ -257,7 +266,7 @@
         "answer": 9,
         "why": "The totals are 11, 9 and 10. The three-edge route wins.",
         "task": "Draw a graph where the fewest-hop route has the highest delay. Compare a queue-based traversal with distance-based selection.",
-        "lab": "graph"
+        "lab": "route"
       },
       {
         "slug": "sequence",
@@ -278,7 +287,8 @@
         "question": "Ignoring losses and other limits, how many bytes per second can a 5000-byte window support at a 50 ms round trip?",
         "answer": 100000,
         "why": "Divide 5000 by 0.05 seconds.",
-        "task": "Sketch three round trips with a one-packet window and a four-packet window. Add a slower link as a second limit."
+        "task": "Sketch three round trips with a one-packet window and a four-packet window. Add a slower link as a second limit.",
+        "lab": "packet"
       },
       {
         "slug": "framing",
@@ -288,7 +298,8 @@
         "question": "A 3001 byte message uses payloads of at most 1000 bytes and a 20 byte header per packet. How many total bytes are sent in this model?",
         "answer": 3081,
         "why": "The last byte forces a fourth packet. Add four headers of 20 bytes to the 3001 data bytes.",
-        "task": "Compare payload limits of 500 and 1000 bytes for the same message. If exactly the first packet is retransmitted once, which sends fewer total bytes?"
+        "task": "Compare payload limits of 500 and 1000 bytes for the same message. If exactly the first packet is retransmitted once, which sends fewer total bytes?",
+        "lab": "packet"
       },
       {
         "slug": "queues-network",
@@ -299,7 +310,7 @@
         "answer": 12,
         "why": "Four earlier packets must finish. Each occupies the transmitter for three milliseconds.",
         "task": "Add a waiting room with two slots besides the active transmitter. Show which packets can enter if the sender offers all five in order at time zero.",
-        "lab": "buffer"
+        "lab": "shuttle"
       }
     ]
   },
@@ -323,7 +334,8 @@
         "question": "A book has four authors and each relation gets one row in a book-author table. How many relation rows represent this book?",
         "answer": 4,
         "why": "Every distinct book and author pair appears once.",
-        "task": "Draw the tables for students enrolled in many courses. Choose a key that rules out duplicate enrollments."
+        "task": "Draw the tables for students enrolled in many courses. Choose a key that rules out duplicate enrollments.",
+        "lab": "join"
       },
       {
         "slug": "joins",
@@ -333,7 +345,8 @@
         "question": "Readers have 3, 0, 0 and 2 loans. How many rows result from a left join starting with readers?",
         "answer": 7,
         "why": "Each zero contributes one unmatched row, so the counts are 3 + 1 + 1 + 2.",
-        "task": "Write both joins. Compare counting all joined rows with counting only non-null loan identifiers."
+        "task": "Write both joins. Compare counting all joined rows with counting only non-null loan identifiers.",
+        "lab": "join"
       },
       {
         "slug": "indexes",
@@ -354,7 +367,8 @@
         "question": "After a correct transfer of 6 units between bins initially holding 14 and 9, what is their combined count?",
         "answer": 23,
         "why": "Moving units conserves the total. A partial change would violate this invariant.",
-        "task": "List two concurrent updates that each read the same old stock. Show the lost update and propose an atomic decrement."
+        "task": "List two concurrent updates that each read the same old stock. Show the lost update and propose an atomic decrement.",
+        "lab": "race"
       },
       {
         "slug": "normalization",
@@ -364,7 +378,8 @@
         "question": "A reader appears in 17 loan records. How many fewer email fields need updating after moving the current email to one reader row?",
         "answer": 16,
         "why": "The update changes one field instead of seventeen. The reduction is sixteen writes to the stored email field.",
-        "task": "Separate a table containing course, lecturer, lecturer office and enrollment into tables. State whether a course can have more than one lecturer."
+        "task": "Separate a table containing course, lecturer, lecturer office and enrollment into tables. State whether a course can have more than one lecturer.",
+        "lab": "join"
       },
       {
         "slug": "grouping",
@@ -374,7 +389,8 @@
         "question": "Five readers have 0, 1, 2, 2 and 5 open loans. How many groups survive HAVING COUNT(*) >= 2 after filtering to open loans?",
         "answer": 3,
         "why": "The readers with 2, 2 and 5 open loans pass. The zero-loan reader produces no group from the filtered loan table.",
-        "task": "Write a query that also shows readers with zero open loans. Explain which join condition keeps those readers and which column you count."
+        "task": "Write a query that also shows readers with zero open loans. Explain which join condition keeps those readers and which column you count.",
+        "lab": "join"
       }
     ]
   },
@@ -398,7 +414,8 @@
         "question": "A list of capacity 8 starts with 5 elements. After four append attempts with rejection on overflow, how many elements remain?",
         "answer": 8,
         "why": "Only three more items fit. Rejection leaves the state unchanged.",
-        "task": "Write a contract for removing an entry. Compare returning an empty result with reporting an error."
+        "task": "Write a contract for removing an entry. Compare returning an empty result with reporting an error.",
+        "lab": "interval"
       },
       {
         "slug": "tests",
@@ -408,7 +425,8 @@
         "question": "For an inclusive range 10 through 20, how many of 9, 10, 11, 19, 20, 21 should be accepted?",
         "answer": 4,
         "why": "Both endpoints and the two interior values are accepted.",
-        "task": "Change one comparison in your code deliberately. Identify which test catches the change and add a missing case."
+        "task": "Change one comparison in your code deliberately. Identify which test catches the change and add a missing case.",
+        "lab": "interval"
       },
       {
         "slug": "cohesion",
@@ -438,7 +456,8 @@
         "question": "A generator tries every ordered list of length 3 over values 0, 1 and 2, allowing repetition. How many lists does it check?",
         "answer": 27,
         "why": "Each position has three independent choices, so the count is 3 × 3 × 3.",
-        "task": "Write two properties for moving an event. Include one about preserving unrelated events and one about a failed move leaving all events unchanged."
+        "task": "Write two properties for moving an event. Include one about preserving unrelated events and one about a failed move leaving all events unchanged.",
+        "lab": "interval"
       },
       {
         "slug": "dependencies",

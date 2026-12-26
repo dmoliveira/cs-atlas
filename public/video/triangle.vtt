@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:05.001
+Start on vertex A. Its weight is one, while
+both other weights are zero.
+
+00:00:05.001 --> 00:00:07.777
+The sample takes its color entirely from A.
+
+00:00:08.742 --> 00:00:13.100
+Move halfway along the base. Each endpoint
+now contributes one half.
+
+00:00:13.100 --> 00:00:15.838
+The opposite vertex still contributes
+nothing.
+
+00:00:16.825 --> 00:00:21.248
+Move upward into the triangle. Vertex C now
+contributes half the color.
+
+00:00:21.248 --> 00:00:24.124
+The remaining half splits evenly between A
+and B.
+
+00:00:25.075 --> 00:00:28.708
+Move past the right edge. One of the weights
+becomes negative.
+
+00:00:28.708 --> 00:00:32.640
+The point is outside the triangle, so the
+renderer skips this sample.

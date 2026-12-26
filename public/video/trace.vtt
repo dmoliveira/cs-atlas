@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:02.952
+Read the purple bar before the loop starts.
+
+00:00:02.952 --> 00:00:06.372
+The total is one, even though we have made
+zero passes.
+
+00:00:07.325 --> 00:00:09.699
+The loop adds two to the previous value.
+
+00:00:09.699 --> 00:00:12.029
+Follow the first jump from one to three.
+
+00:00:12.992 --> 00:00:15.264
+Four passes make four jumps of two.
+
+00:00:15.264 --> 00:00:18.578
+Add the initial one to eight, and the total
+becomes nine.
+
+00:00:19.533 --> 00:00:22.855
+Doubling each jump gives seventeen, instead
+of eighteen.
+
+00:00:22.855 --> 00:00:26.403
+Only the jumps doubled. The starting value
+stayed at one.

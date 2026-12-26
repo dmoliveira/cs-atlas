@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.870
+The fixed booking starts at four. The new
+one ends at four.
+
+00:00:03.870 --> 00:00:06.693
+The end is excluded, so both bookings fit.
+
+00:00:07.658 --> 00:00:10.033
+Move the new booking one unit to the right.
+
+00:00:10.033 --> 00:00:14.861
+Both now cover the time from four up to
+five. The intersection has length one.
+
+00:00:15.825 --> 00:00:18.178
+The new booking stretches from three to
+nine.
+
+00:00:18.178 --> 00:00:23.540
+It covers all four units of the fixed booking.
+Checking only its endpoints would miss this.
+
+00:00:24.492 --> 00:00:28.189
+Start the new booking exactly at eight, when
+the fixed booking ends.
+
+00:00:28.189 --> 00:00:31.844
+Again there is no shared time. Test touching
+on both sides.

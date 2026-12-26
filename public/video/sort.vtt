@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:02.878
+The first bar alone is already in order.
+
+00:00:02.878 --> 00:00:06.404
+Each pass will insert one more bar into the
+purple region.
+
+00:00:07.367 --> 00:00:11.426
+Three belongs before five, so five slides
+one place to the right.
+
+00:00:11.426 --> 00:00:13.971
+The sorted region now holds two bars.
+
+00:00:14.950 --> 00:00:19.629
+Seven needed no shift. The next value, one,
+belongs at the very front.
+
+00:00:19.629 --> 00:00:23.390
+Moving three bars makes room. Four shifts
+have happened in all.
+
+00:00:24.367 --> 00:00:28.555
+Start over with descending values. Every new
+value goes to the front.
+
+00:00:28.555 --> 00:00:32.124
+For seven bars, one through six shifts add
+up to twenty-one.

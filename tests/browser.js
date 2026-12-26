@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises'
 import { lessons, courses } from '../src/catalog.js'
 import { challenges } from '../src/challenges.js'
 import { guides } from '../src/practice.js'
+import demos from '../src/data/demos.json' with { type: 'json' }
 import { labs } from '../src/models.js'
 
 const remote = process.env.ATLAS_URL
@@ -113,6 +114,34 @@ try {
       v.pause()
     })
   await audit()
+
+  await click('Expand lab', 'button')
+  await page.locator('dialog[open] canvas').waitFor()
+  await page.keyboard.press('Escape')
+  await page.getByLabel('Expand lab').waitFor()
+  await click('Animate', 'button')
+  await page.waitForFunction(() => document.querySelector('.controls input').value !== '32')
+  await click('Pause', 'button')
+  await page.locator('.preset').nth(3).click()
+  await page.locator('.readout').filter({ hasText: 'Orthographic projection keeps' }).waitFor()
+  await page.locator('.transcript summary').click()
+  await click('Try step 1', 'button')
+  await page.locator('.readout').filter({ hasText: 'Yaw 0°, pitch 0°' }).waitFor()
+  assert.equal(await page.locator('track[kind=captions]').count(), 1)
+  await audit()
+  await goto('lab/bits?set=0', 'Binary counter')
+  const bits = page.locator('canvas.tap')
+  await bits.waitFor()
+  const bounds = await bits.boundingBox()
+  await bits.click({ position: { x: (bounds.width * 85) / 800, y: bounds.height / 2 } })
+  await page.locator('.readout').filter({ hasText: 'Unsigned value 128.' }).waitFor()
+  await click('Labs')
+  await click('3D', 'button')
+  await page.getByText('2 labs found', { exact: true }).waitFor({ state: 'attached' })
+  assert.equal(await page.locator('.labCard').count(), 2)
+  await page.getByLabel('Filter labs').fill('gradient')
+  await page.getByText('1 lab found', { exact: true }).waitFor({ state: 'attached' })
+  assert.equal(await page.locator('.labCard').count(), 1)
   await goto('project/programming', 'Build a fare calculator')
   await page.getByRole('checkbox').first().check()
   await page.getByRole('link', { name: new RegExp(challenges.programming.title) }).click()
@@ -194,6 +223,12 @@ try {
     await goto('lab/' + lab.id, lab.title)
     await page.locator('.readout:not(:empty)').waitFor()
     await page.locator('input[type=range], select').first().press('End')
+    await page.locator('.preset').last().click()
+    await page.locator('.lessonStep').waitFor()
+    const applied = await page
+      .locator('.controls input, .controls select')
+      .evaluateAll((items) => items.map((i) => Number(i.value)))
+    assert.deepEqual(applied, demos[lab.id].at(-1).values, lab.id)
     await width()
   }
   if (!remote) {

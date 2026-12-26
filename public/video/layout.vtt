@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.657
+This container is three hundred sixty pixels
+wide.
+
+00:00:03.657 --> 00:00:07.397
+Two cards fit, with one gap of sixteen
+pixels between them.
+
+00:00:08.367 --> 00:00:11.701
+A third column needs three minimum widths
+and two gaps.
+
+00:00:11.701 --> 00:00:15.847
+That comes to five hundred twelve pixels.
+There is still not enough space.
+
+00:00:16.825 --> 00:00:20.928
+At five hundred twelve pixels, the third
+card fits on the first row.
+
+00:00:20.928 --> 00:00:23.964
+The same six cards now need only two rows.
+
+00:00:24.950 --> 00:00:28.647
+Make the gaps eight pixels wider and leave
+the container alone.
+
+00:00:28.647 --> 00:00:33.518
+The grid drops back to two columns. Spacing
+consumes real layout width.

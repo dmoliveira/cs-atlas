@@ -1,3 +1,4 @@
+import { diagram } from './diagrams.js'
 import { search, insert, bfs, cache, schedule, samples, mse, project } from './models.js'
 
 // Fixed drawing coordinates keep the on-page diagram and the exported clip in sync.
@@ -303,5 +304,17 @@ export function draw(ctx, id, [p, q, r, s]) {
       '.'
     )
   }
-  throw Error('Unknown lab')
+  return diagram(ctx, id, [p, q, r, s], {
+    ink,
+    purple,
+    light,
+    mint,
+    gold,
+    gray,
+    label,
+    line,
+    dot,
+    box,
+    range,
+  })
 }

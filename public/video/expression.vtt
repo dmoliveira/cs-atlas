@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.937
+Look at two plus three times four.
+Multiplication sits deeper in the tree.
+
+00:00:04.937 --> 00:00:08.613
+Begin with the child expression before
+evaluating its parent.
+
+00:00:09.575 --> 00:00:13.720
+Three times four is twelve. Replace that
+whole branch with its value.
+
+00:00:13.720 --> 00:00:16.735
+Two plus twelve is the only operation left.
+
+00:00:17.700 --> 00:00:20.075
+The addition at the root gives fourteen.
+
+00:00:20.075 --> 00:00:24.432
+The tree encoded the order of operations
+before we computed anything.
+
+00:00:25.408 --> 00:00:29.362
+Group two plus three first, and
+multiplication moves to the root.
+
+00:00:29.362 --> 00:00:34.083
+Now five times four gives twenty. The same
+numbers produce a different answer.

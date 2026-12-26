@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:05.363
+This packet contains eight kilobits. The
+link sends two kilobits per millisecond.
+
+00:00:05.363 --> 00:00:08.847
+After two milliseconds, half the packet has
+left the sender.
+
+00:00:09.825 --> 00:00:12.169
+Now the final piece has entered the link.
+
+00:00:12.169 --> 00:00:16.805
+Each piece still needs six milliseconds to
+travel from sender to receiver.
+
+00:00:17.783 --> 00:00:20.840
+The receiver gets the whole packet at ten
+milliseconds.
+
+00:00:20.840 --> 00:00:24.922
+That is four milliseconds of transmission
+plus six of propagation.
+
+00:00:25.908 --> 00:00:30.037
+Double the send rate. Transmission now takes
+only two milliseconds.
+
+00:00:30.037 --> 00:00:34.459
+Propagation still takes six. The packet
+finishes at eight milliseconds.

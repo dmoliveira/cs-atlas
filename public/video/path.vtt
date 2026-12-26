@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.699
+Search from S to G, passing through the gap
+in the wall.
+
+00:00:03.699 --> 00:00:07.758
+Breadth-first search expands cells in order
+of distance from the start.
+
+00:00:08.742 --> 00:00:11.628
+The purple route reaches the goal in twelve
+moves.
+
+00:00:11.628 --> 00:00:15.534
+Breadth-first search expanded forty-six
+cells, including the goal.
+
+00:00:16.492 --> 00:00:20.594
+Now guide the search with the horizontal and
+vertical gaps to the goal.
+
+00:00:20.594 --> 00:00:25.934
+A star finds another twelve-move solution
+after expanding only sixteen cells here.
+
+00:00:26.908 --> 00:00:31.928
+Move the opening to the bottom row. The
+optimistic estimate ignores that detour.
+
+00:00:31.928 --> 00:00:35.946
+The route now needs eighteen moves, and the
+search expands more cells.

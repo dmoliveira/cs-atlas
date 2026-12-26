@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.766
+The shared counter starts at zero. Worker A
+reads zero and writes one.
+
+00:00:04.766 --> 00:00:08.847
+The number below each instruction is the
+shared value after it runs.
+
+00:00:09.825 --> 00:00:12.776
+Worker B reads one, adds one, and writes
+two.
+
+00:00:12.776 --> 00:00:16.153
+Two separate increments have produced the
+expected count.
+
+00:00:17.117 --> 00:00:21.219
+Start again. This time both workers read
+before either one writes.
+
+00:00:21.219 --> 00:00:23.978
+Each worker now has a local copy of zero.
+
+00:00:24.950 --> 00:00:29.984
+Both workers write one. The second write
+replaces the first with the same value.
+
+00:00:29.984 --> 00:00:33.084
+Two increments have changed the shared count
+just once.

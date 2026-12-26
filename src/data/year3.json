@@ -40,7 +40,8 @@
         "question": "Using those columns, what is the first coordinate of the image of (2, 5)?",
         "answer": 9,
         "why": "The first column contributes 4 to x and the second contributes 5.",
-        "task": "Transform all four corners of a unit square. Sketch the resulting parallelogram and identify the shear."
+        "task": "Transform all four corners of a unit square. Sketch the resulting parallelogram and identify the shear.",
+        "lab": "transform"
       },
       {
         "slug": "composition",
@@ -51,7 +52,7 @@
         "answer": 36,
         "why": "The scale factors multiply to 6, which multiplies the original area.",
         "task": "Find two transformations with determinant one that give different results when swapped. Test a single point.",
-        "lab": "cube"
+        "lab": "transform"
       },
       {
         "slug": "inverse",
@@ -61,7 +62,8 @@
         "question": "A map sends x to 4x + 2. If the output is 30, which input produced it?",
         "answer": 7,
         "why": "Undo the translation to recover 28, then divide by the scale factor of four.",
-        "task": "Write the inverse of a two-dimensional map that sends (x, y) to (x + 2y, y). Verify your formula on both coordinate axes."
+        "task": "Write the inverse of a two-dimensional map that sends (x, y) to (x + 2y, y). Verify your formula on both coordinate axes.",
+        "lab": "transform"
       },
       {
         "slug": "projection",
@@ -95,7 +97,8 @@
         "question": "Roll two fair independent six-sided dice. How many ordered outcomes total 7?",
         "answer": 6,
         "why": "Each first die has exactly one partner from 6 down to 1.",
-        "task": "Make a histogram of all possible sums. Explain why rolling a total of two is rarer than a total of seven."
+        "task": "Make a histogram of all possible sums. Explain why rolling a total of two is rarer than a total of seven.",
+        "lab": "dice"
       },
       {
         "slug": "conditional",
@@ -116,7 +119,7 @@
         "answer": 3,
         "why": "The hit contribution is 0.8 and the miss contribution is 2.2.",
         "task": "Run a short cache trace. Compute the observed hit rate and compare predicted with measured total cost.",
-        "lab": "cache"
+        "lab": "dice"
       },
       {
         "slug": "sampling",
@@ -136,7 +139,8 @@
         "question": "For the entire population [1, 1, 5, 5], what is the population variance?",
         "answer": 4,
         "why": "The mean is 3. Every deviation has magnitude 2, and all four squared deviations are 4.",
-        "task": "Construct two four-item populations with the same mean and different variances. Compare their largest values and describe when the difference matters."
+        "task": "Construct two four-item populations with the same mean and different variances. Compare their largest values and describe when the difference matters.",
+        "lab": "dice"
       },
       {
         "slug": "bayes",
@@ -260,7 +264,8 @@
         "question": "How many tokens are in (123 + 4) * 6 if parentheses and operators are individual tokens?",
         "answer": 7,
         "why": "The tokens are (, 123, +, 4, ), * and 6.",
-        "task": "Write a tokenizer for unsigned decimals and plus signs. Reject a second decimal point and report its position."
+        "task": "Write a tokenizer for unsigned decimals and plus signs. Reject a second decimal point and report its position.",
+        "lab": "expression"
       },
       {
         "slug": "parsing",
@@ -270,7 +275,8 @@
         "question": "With conventional precedence, what is 7 + 2 × (5 − 1)?",
         "answer": 15,
         "why": "The parenthesized difference is 4. Multiply by 2 before adding 7.",
-        "task": "Draw the two trees for 8 − 3 − 2. Decide which one ordinary left associativity chooses."
+        "task": "Draw the two trees for 8 − 3 − 2. Decide which one ordinary left associativity chooses.",
+        "lab": "expression"
       },
       {
         "slug": "scope",
@@ -325,7 +331,8 @@
         "question": "Three tasks all read 10 before any writes. Each writes its saved value plus one. What is the final count?",
         "answer": 11,
         "why": "All three compute the same 11. Each write replaces the previous copy.",
-        "task": "Enumerate the valid orders for two read-write pairs. Group them by result and compare with serialized execution."
+        "task": "Enumerate the valid orders for two read-write pairs. Group them by result and compare with serialized execution.",
+        "lab": "race"
       },
       {
         "slug": "deadlock",
@@ -377,7 +384,7 @@
         "answer": 6,
         "why": "The net arrival rate is 15 per second. Divide 90 by 15 to find the fill time.",
         "task": "Design two thresholds for pausing and restarting the producer. Trace a burst that would switch too often if the thresholds were identical.",
-        "lab": "buffer"
+        "lab": "shuttle"
       }
     ]
   },
@@ -423,7 +430,8 @@
         "question": "For this loss at w = 7 and rate 0.25, what is w after one step?",
         "answer": 5,
         "why": "The derivative is 8. Subtract two from seven.",
-        "task": "Trace five steps with rates 0.1, 0.5 and 1. Plot the loss at every step."
+        "task": "Trace five steps with rates 0.1, 0.5 and 1. Plot the loss at every step.",
+        "lab": "descent3d"
       },
       {
         "slug": "evaluation",

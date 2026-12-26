@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.849
+Start with the key four. This first node
+becomes the root.
+
+00:00:03.849 --> 00:00:07.631
+A smaller key will branch left, and a larger
+one will branch right.
+
+00:00:08.617 --> 00:00:13.082
+Insert two, then six. Each needs just one
+comparison with the root.
+
+00:00:13.082 --> 00:00:17.014
+All future searches start by choosing
+between these two ranges.
+
+00:00:17.992 --> 00:00:20.537
+Seven keys now fit into three levels.
+
+00:00:20.537 --> 00:00:24.234
+To find seven, compare with four, six, and
+finally seven.
+
+00:00:25.200 --> 00:00:28.364
+Insert the same keys in increasing order
+instead.
+
+00:00:28.364 --> 00:00:32.659
+Each new key goes to the right. Finding
+seven now visits every node.

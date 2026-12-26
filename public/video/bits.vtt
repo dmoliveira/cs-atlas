@@ -1,0 +1,30 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.849
+Each switch is worth twice as much as its
+neighbor on the right.
+
+00:00:03.849 --> 00:00:05.975
+Five uses the four and the one.
+
+00:00:06.950 --> 00:00:09.389
+Seven fills the three lowest positions.
+
+00:00:09.389 --> 00:00:11.977
+Predict which lights will change when we add
+one.
+
+00:00:12.950 --> 00:00:15.424
+All three low positions turn off together.
+
+00:00:15.424 --> 00:00:18.588
+The carry switches on the eight, one place
+to their left.
+
+00:00:19.575 --> 00:00:24.147
+With only the leftmost bit set, the unsigned
+number is one hundred twenty-eight.
+
+00:00:24.147 --> 00:00:28.911
+Read the same byte as signed two’s
+complement, and that value turns negative.

@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.062
+On one worker, the entire job takes one unit
+of time.
+
+00:00:04.062 --> 00:00:08.549
+Four fifths of that work can be split across
+workers. The rest stays fixed.
+
+00:00:09.533 --> 00:00:14.041
+The parallel part falls from eighty to
+twenty percent of the original time.
+
+00:00:14.041 --> 00:00:18.933
+Add the fixed twenty percent. Forty percent
+remains, so speedup is two and a half.
+
+00:00:19.908 --> 00:00:24.416
+Even thirty-two workers cannot achieve five
+times the original speed.
+
+00:00:24.416 --> 00:00:27.879
+The fixed fifth of the work puts a ceiling
+on every improvement.
+
+00:00:28.867 --> 00:00:32.927
+Charge one percent of the original time for
+each extra worker.
+
+00:00:32.927 --> 00:00:37.541
+The curve now peaks and falls. Look near
+nine workers for the fastest run.

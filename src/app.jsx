@@ -13,7 +13,6 @@ import {
   X,
   GraduationCap,
   FlaskConical,
-  Box,
   ChartNoAxesColumn,
   Download,
   Upload,
@@ -23,14 +22,11 @@ import {
   CodeXml,
   Heart,
   CircleCheck,
-  RotateCcw,
   FolderKanban,
   MessageCircleQuestion,
   Lightbulb,
   ListChecks,
   Trophy,
-  Video,
-  SlidersHorizontal,
 } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/manrope'
@@ -49,7 +45,7 @@ import {
 } from './study.js'
 import reading from './data/reading.json'
 import { labs } from './models.js'
-import { draw } from './draw.js'
+const Labs = lazy(() => import('./Labs.jsx'))
 import { challenges } from './challenges.js'
 const Code = lazy(() => import('./Code.jsx'))
 
@@ -797,178 +793,6 @@ function Project({ c }) {
     </>
   )
 }
-function Canvas({ lab, values, onChange }) {
-  const ref = useRef(null),
-    start = useRef(null)
-  const [summary, setSummary] = useState('')
-  const drag = lab.id === 'cube' && onChange
-  useEffect(() => {
-    let live = true
-    const paint = () => {
-      if (!live) return
-      const ctx = ref.current.getContext('2d')
-      ctx.setTransform(2, 0, 0, 2, 0, 0)
-      setSummary(draw(ctx, lab.id, values))
-    }
-    paint()
-    document.fonts.ready.then(paint)
-    return () => {
-      live = false
-    }
-  }, [lab, values])
-  return (
-    <>
-      <canvas
-        className={drag ? 'drag' : ''}
-        ref={ref}
-        width="1600"
-        height="640"
-        role="img"
-        aria-label={lab.title + '. ' + summary}
-        onPointerDown={(e) => {
-          if (drag) {
-            e.currentTarget.setPointerCapture(e.pointerId)
-            start.current = [e.clientX, e.clientY, ...values]
-          }
-        }}
-        onPointerUp={() => (start.current = null)}
-        onPointerCancel={() => (start.current = null)}
-        onPointerMove={(e) => {
-          if (start.current && e.currentTarget.hasPointerCapture(e.pointerId)) {
-            const [x, y, yaw, pitch, d, o] = start.current
-            onChange([
-              ((Math.round(yaw + e.clientX - x) % 360) + 360) % 360,
-              Math.min(80, Math.max(-80, Math.round(pitch + e.clientY - y))),
-              d,
-              o,
-            ])
-          }
-        }}
-      />
-      {onChange && (
-        <div className="readout" aria-live="polite">
-          {summary}
-        </div>
-      )}
-    </>
-  )
-}
-function Labs() {
-  return (
-    <>
-      <Heading
-        tag="Interactive experiments"
-        title="Labs"
-        desc="Change a parameter, predict the result, then compare it with the simulation. Each lab includes a short video."
-      />
-      <div className="grid">
-        {labs.map((a) => (
-          <article className="card linkCard" key={a.id}>
-            <Canvas lab={a} values={a.initial} />
-            <div className="cardBody">
-              <h2>
-                <a href={href('lab/' + a.id)}>{a.title}</a>
-                <ArrowUpRight size={19} />
-              </h2>
-              <p>{a.summary}</p>
-              <div className="meta">
-                {a.id === 'cube' ? <Box /> : <SlidersHorizontal />}
-                {a.id === 'cube' ? '3D' : '2D'}
-                <i />
-                <Video />
-                Video
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </>
-  )
-}
-function Lab({ a }) {
-  const [values, set] = useState(a.initial)
-  return (
-    <>
-      <Back path="labs">All labs</Back>
-      <Heading tag={a.id === 'cube' ? '3D lab' : '2D lab'} title={a.title} desc={a.summary}>
-        <Save item={'lab/' + a.id} />
-      </Heading>
-      <div className="columns">
-        <div>
-          <div className="panel simulation">
-            <Canvas lab={a} values={values} onChange={set} />
-            <div className="controls">
-              {a.controls.map(([label, min, max, , opts], i) => (
-                <label key={label}>
-                  {label}
-                  {opts ? (
-                    <select
-                      value={values[i]}
-                      onChange={(e) => set(values.map((v, k) => (k === i ? Number(e.target.value) : v)))}
-                    >
-                      {opts.map((o, k) => (
-                        <option key={o} value={k}>
-                          {o}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <>
-                      <output>{values[i]}</output>
-                      <input
-                        aria-label={label}
-                        type="range"
-                        min={min}
-                        max={max}
-                        value={values[i]}
-                        onChange={(e) =>
-                          set(values.map((v, k) => (k === i ? Number(e.target.value) : v)))
-                        }
-                      />
-                    </>
-                  )}
-                </label>
-              ))}
-            </div>
-            <button className="textLink" onClick={() => set(a.initial)}>
-              <RotateCcw />
-              Reset lab
-            </button>
-          </div>
-          <h2 className="sectionTitle">Watch the experiment</h2>
-          <p>
-            Silent demonstration with on-screen values. Change {a.controls[0][0].toLowerCase()} above to
-            repeat the steps at your own pace.
-          </p>
-          <video
-            controls
-            playsInline
-            preload="metadata"
-            aria-label={a.title + ' demonstration'}
-            src={'./video/' + a.id + '.mp4'}
-          />
-        </div>
-        <aside>
-          <div className="panel tint">
-            <small>Lab challenge</small>
-            <h3>{a.challenge}</h3>
-          </div>
-          <div className="panel">
-            <small>Related lessons</small>
-            {lessons
-              .filter((l) => l.lab === a.id)
-              .map((l) => (
-                <a key={l.slug} className="outlineLink" href={href('lesson/' + l.slug)}>
-                  <BookOpen size={17} />
-                  {l.title}
-                </a>
-              ))}
-          </div>
-        </aside>
-      </div>
-    </>
-  )
-}
 function Community() {
   return (
     <>
@@ -1219,7 +1043,8 @@ function Progress() {
   )
 }
 function route(path) {
-  const [section, id] = path.split('/')
+  const [locationPath, query] = path.split('?')
+  const [section, id] = locationPath.split('/')
   const c = courses.find((c) => c.id === id),
     l = Object.hasOwn(lessonById, id) && lessonById[id],
     a = labs.find((a) => a.id === id)
@@ -1262,7 +1087,13 @@ function route(path) {
         ]
       break
     case 'lab':
-      if (a) return [<Lab a={a} />, a.title]
+      if (a)
+        return [
+          <Labs a={a} query={query}>
+            <Save item={'lab/' + a.id} />
+          </Labs>,
+          a.title,
+        ]
   }
   return [
     <>

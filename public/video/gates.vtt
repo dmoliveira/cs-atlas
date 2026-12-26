@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.337
+Two zero inputs leave all three outputs off.
+
+00:00:03.337 --> 00:00:07.055
+Watch the yellow output lights as we change
+just one input.
+
+00:00:08.033 --> 00:00:11.159
+A single one turns on both OR and exclusive
+OR.
+
+00:00:11.159 --> 00:00:13.625
+The AND gate still needs a one on each wire.
+
+00:00:14.617 --> 00:00:18.186
+Now both inputs are one. Exclusive OR
+switches off.
+
+00:00:18.186 --> 00:00:21.691
+AND switches on. That is the carry when
+adding two one bits.
+
+00:00:22.658 --> 00:00:26.036
+Switch off the lower wire. The sum bit
+returns to one.
+
+00:00:26.036 --> 00:00:30.288
+Exchanging the two wires never changes the
+answer for these gates.

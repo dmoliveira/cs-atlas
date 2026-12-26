@@ -1,0 +1,362 @@
+.labTools,
+.filters,
+.labSearch,
+.labBar,
+.labActions,
+.steps .preset,
+.directHint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.labTools {
+  margin-bottom: 25px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.filters {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.filters button {
+  border: 1px solid var(--line);
+  padding: 10px 15px;
+  color: #4e4e69;
+  border-radius: 22px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.filters button:hover {
+  color: var(--purple);
+  background: #f9f7ff;
+}
+.filters [aria-pressed='true'],
+.filters [aria-pressed='true']:hover {
+  color: #fff;
+  background: var(--purple);
+  border-color: var(--purple);
+}
+.labSearch {
+  min-width: 0;
+  flex: 1;
+  max-width: 240px;
+  color: var(--muted);
+  border: 1px solid #d7d5e1;
+  border-radius: 11px;
+  height: 44px;
+  padding: 0 13px;
+}
+.labSearch:focus-within {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+.labSearch input {
+  background: transparent;
+  outline: none;
+  border: 0;
+  min-width: 120px;
+  width: 100%;
+  font-size: 15px;
+}
+.labCard {
+  display: flex;
+  flex-direction: column;
+}
+.labCard .cardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.labCard .meta {
+  margin-top: auto;
+}
+.labCard canvas {
+  aspect-ratio: 5/2;
+  border-bottom: 1px solid var(--line);
+  background: #f8f8ff;
+}
+.labBar {
+  padding: 10px 20px;
+  border-bottom: 1px solid #eeedf6;
+  justify-content: space-between;
+}
+.labBar button svg {
+  width: 19px;
+}
+.labStage > div {
+  min-width: 0;
+}
+.labStage aside {
+  min-width: 0;
+}
+.liveLab {
+  scroll-margin-top: 16px;
+  outline: none;
+}
+.directHint {
+  font-size: 14px;
+  margin: 14px 24px 0 !important;
+}
+.labActions {
+  padding: 22px 24px;
+  flex-wrap: wrap;
+}
+.labActions .btn {
+  min-height: 41px;
+  padding: 0 15px;
+  font-size: 14px;
+}
+.labActions .textLink {
+  margin: 0 0 0 auto;
+  font-size: 14px;
+  min-height: 37px;
+}
+.labActions button:disabled {
+  opacity: 0.55;
+}
+.simulation > input {
+  display: block;
+  width: calc(100% - 48px);
+  margin: 0 24px 20px;
+  padding: 8px;
+  color: var(--muted);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.simulation .controls input {
+  cursor: pointer;
+}
+canvas.drag.tap {
+  cursor: crosshair;
+}
+canvas.drag.rotate:active {
+  cursor: grabbing;
+}
+.labDialog {
+  padding: 0;
+  width: min(94vw, 1260px);
+  max-width: 100%;
+  max-height: 94dvh;
+  margin: auto;
+  overflow: auto;
+  color: inherit;
+}
+.labDialog .labBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+}
+.labDialog canvas {
+  max-height: 53dvh;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.labDialog .simulation {
+  overflow: visible;
+  border: none;
+  background: #fff;
+}
+.labStage .steps > h2 {
+  margin: 14px 0 0;
+  font-size: 23px;
+}
+.steps p {
+  font-size: 15px;
+  margin: 10px 0 17px;
+}
+.steps .preset {
+  width: 100%;
+  text-align: left;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 640;
+  line-height: 1.35;
+  border-top: 1px solid var(--line);
+}
+.steps .preset span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  font-size: 14px;
+  background: var(--wash);
+  color: #5934cc;
+}
+.steps .preset svg {
+  margin-left: auto;
+  color: #70708b;
+}
+.steps .preset:hover,
+.steps .preset[aria-pressed='true'] {
+  color: #6036cc;
+}
+.steps .preset[aria-pressed='true'] span {
+  background: var(--purple);
+  color: white;
+}
+.steps .preset:last-child {
+  padding-bottom: 0;
+}
+.transcript,
+.lessonStep {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  margin-top: 16px;
+}
+.transcript summary {
+  padding: 17px 20px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.transcript section,
+.lessonStep {
+  padding: 18px 21px;
+}
+.transcript section {
+  border-top: 1px solid var(--line);
+}
+.transcript .current,
+.lessonStep {
+  background: #f7f6ff;
+}
+.transcript section:last-child {
+  border-radius: 0 0 15px 15px;
+}
+.transcript section p,
+.lessonStep p {
+  margin: 10px 0;
+}
+.transcript .textLink {
+  text-align: left;
+}
+.transcript .textLink:last-child {
+  font-size: 14px;
+}
+.visuallyHidden {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 1030px) {
+  .labSearch {
+    flex: auto;
+    max-width: none;
+  }
+  .labActions .textLink {
+    margin: 0;
+  }
+}
+@media (max-width: 840px) {
+  .labStage {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .labStage > div,
+  .labStage > aside {
+    display: contents;
+  }
+  .labStage .steps {
+    order: 2;
+  }
+  .labStage .watch {
+    order: 4;
+    width: 100%;
+  }
+  .labStage .tint {
+    order: 3;
+  }
+  .labStage aside section:last-child {
+    order: 5;
+  }
+  .labStage .liveLab,
+  .labStage .steps,
+  .labStage aside section {
+    width: 100%;
+  }
+  .labStage .watch h2 {
+    margin-top: 8px;
+  }
+  .labStage .steps > p {
+    margin-bottom: 14px;
+  }
+  .labActions .textLink {
+    margin-left: auto;
+  }
+}
+@media (max-width: 680px) {
+  .labBar {
+    padding: 7px 14px;
+  }
+  .filters button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .controls {
+    padding: 18px 16px 0;
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+  .controls input {
+    margin: 3px auto 0;
+  }
+  .readout,
+  .lessonStep {
+    padding: 13px 16px;
+    font-size: 15px;
+  }
+  .labActions {
+    padding: 16px;
+  }
+  .labActions .btn {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  .labActions .textLink {
+    margin: 0;
+  }
+  .directHint {
+    margin: 13px 16px 0 !important;
+  }
+  .labDialog .simulation {
+    overflow-x: auto;
+  }
+  .labDialog canvas {
+    width: 680px;
+    max-width: none;
+    max-height: none;
+  }
+  .labDialog .simulation > :not(canvas) {
+    position: sticky;
+    left: 0;
+  }
+  .labDialog {
+    width: 98vw;
+  }
+}
+
+.zoomNote {
+  display: none;
+}
+@media (max-width: 680px) {
+  .labDialog .simulation .zoomNote {
+    display: block;
+    position: sticky;
+    left: 0;
+    padding: 5px 15px;
+    font-size: 13px;
+    margin: 0;
+  }
+  .labDialog canvas.drag {
+    touch-action: pan-x pan-y;
+  }
+}

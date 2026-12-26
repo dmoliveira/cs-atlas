@@ -29,7 +29,8 @@
         "question": "How many routes reach step 6 under those rules?",
         "answer": 13,
         "why": "Step 5 has 8 routes and step 4 has 5. Their sum gives 13.",
-        "task": "Allow a step of size three. Derive new base cases and compare a table with a recursive enumeration."
+        "task": "Allow a step of size three. Derive new base cases and compare a table with a recursive enumeration.",
+        "lab": "pack"
       },
       {
         "slug": "shortest",
@@ -40,7 +41,7 @@
         "answer": 7,
         "why": "The minimum of 9, 10 and 7 is 7.",
         "task": "Trace a graph with two equally short routes. Compare predecessor trees when tie breaking changes.",
-        "lab": "graph"
+        "lab": "route"
       },
       {
         "slug": "amortized",
@@ -60,7 +61,8 @@
         "question": "With budget 6 and three indivisible items of costs [4, 3, 3] and values [7, 5, 5], what is the largest attainable value?",
         "answer": 10,
         "why": "The two cost-three items fit together and yield 10. Taking the first consumes four units and leaves too little space for either other item.",
-        "task": "Write a one-row knapsack update. Show why sweeping capacities downward prevents the same item from being selected twice in one pass."
+        "task": "Write a one-row knapsack update. Show why sweeping capacities downward prevents the same item from being selected twice in one pass.",
+        "lab": "pack"
       },
       {
         "slug": "dag",
@@ -116,7 +118,8 @@
         "question": "Starting at 1, how many writes pass a strict less-than test for depths 0.8, 0.6, 0.6, 0.9, 0.2?",
         "answer": 3,
         "why": "Only 0.8, the first 0.6 and 0.2 set new minimum depths.",
-        "task": "Reverse the arrival order. Compare the final depth and number of writes. Explain why identical depths may require a tie policy."
+        "task": "Reverse the arrival order. Compare the final depth and number of writes. Explain why identical depths may require a tie policy.",
+        "lab": "triangle"
       },
       {
         "slug": "lighting",
@@ -137,7 +140,8 @@
         "question": "For values 4, 8 and 16, what is the 2D interpolated value at weights 0.25, 0.25 and 0.5?",
         "answer": 11,
         "why": "The three contributions are 1, 2 and 8. Their sum is 11.",
-        "task": "Choose any triangle with integer coordinates. Locate its centroid using equal weights, then compute the weights at the midpoint of one edge."
+        "task": "Choose any triangle with integer coordinates. Locate its centroid using equal weights, then compute the weights at the midpoint of one edge.",
+        "lab": "triangle"
       },
       {
         "slug": "clipping",
@@ -184,7 +188,7 @@
         "answer": 8,
         "why": "The zero at position five resets the run. Samples six through eight complete it.",
         "task": "Write a state machine for both rising and falling changes. Measure its delay for two sampling rates.",
-        "lab": "gates"
+        "lab": "fan"
       },
       {
         "slug": "duty",
@@ -204,7 +208,8 @@
         "question": "Starting off with these rules, how many switches occur over readings 30, 29, 27, 26, 28, 31?",
         "answer": 3,
         "why": "The fan starts at 30, stops at 26 and starts again at 31.",
-        "task": "Find two input histories with the same final reading but different final states. Sketch the path for each."
+        "task": "Find two input histories with the same final reading but different final states. Sketch the path for each.",
+        "lab": "fan"
       },
       {
         "slug": "interrupts",
@@ -271,7 +276,8 @@
         "question": "If 25 percent of original time stays fixed and the remaining work takes almost zero time, what speedup does the system approach?",
         "answer": 4,
         "why": "Even an arbitrarily fast parallel part leaves one quarter of the original time.",
-        "task": "Plot predicted speedup for 1, 2, 4, 8 and 16 workers. Add startup cost proportional to worker count."
+        "task": "Plot predicted speedup for 1, 2, 4, 8 and 16 workers. Add startup cost proportional to worker count.",
+        "lab": "speed"
       },
       {
         "slug": "capacity",
@@ -282,7 +288,7 @@
         "answer": 5,
         "why": "The queue shrinks by 20 jobs per second. Divide 100 by 20.",
         "task": "Simulate alternating bursts and quiet periods. Identify when the backlog fails to clear before the next burst.",
-        "lab": "schedule"
+        "lab": "shuttle"
       },
       {
         "slug": "warmup",
@@ -328,7 +334,7 @@
         "answer": 60,
         "why": "Two flags give four combinations per cell. Multiply by 15.",
         "task": "Find a pair of histories where merging by position alone loses the only solution. Draw the corresponding state graph.",
-        "lab": "graph"
+        "lab": "path"
       },
       {
         "slug": "heuristics",
@@ -338,7 +344,8 @@
         "question": "A path costs 6 so far. From (2, 4) to (7, 6) use Manhattan distance. What is its A star priority?",
         "answer": 13,
         "why": "The estimate is 5 + 2. Add the cost so far, 6.",
-        "task": "Allow unit diagonal moves. Give an example where Manhattan distance overestimates and derive a better lower bound."
+        "task": "Allow unit diagonal moves. Give an example where Manhattan distance overestimates and derive a better lower bound.",
+        "lab": "path"
       },
       {
         "slug": "minimax",
@@ -412,7 +419,8 @@
         "question": "At 45 seconds per stop for eight stops, how many minutes does dwell time add?",
         "answer": 6,
         "why": "Eight stops contribute 360 seconds. Divide by 60.",
-        "task": "Rank three omitted factors by likely impact. Sweep the most important one over a plausible range and plot the decision boundary."
+        "task": "Rank three omitted factors by likely impact. Sweep the most important one over a plausible range and plot the decision boundary.",
+        "lab": "shuttle"
       },
       {
         "slug": "experiments",
@@ -422,7 +430,8 @@
         "question": "For paired times [8, 15, 22] and [5, 12, 19], what is the mean saving of the second method?",
         "answer": 3,
         "why": "The paired differences are all three. Their average is three.",
-        "task": "Create a table with seed, workload, outcome and timing. Describe how you would handle a method that fails to finish."
+        "task": "Create a table with seed, workload, outcome and timing. Describe how you would handle a method that fails to finish.",
+        "lab": "shuttle"
       },
       {
         "slug": "communication",

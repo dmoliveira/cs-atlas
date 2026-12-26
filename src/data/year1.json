@@ -117,7 +117,8 @@
         "question": "How many ordered podiums of three different runners can six finishers form?",
         "answer": 120,
         "why": "Choose a winner in 6 ways, second in 5 and third in 4. The order matters.",
-        "task": "Count unordered teams of three from six people. Explain the factor of six using one named team."
+        "task": "Count unordered teams of three from six people. Explain the factor of six using one named team.",
+        "lab": "dice"
       },
       {
         "slug": "graphs",
@@ -282,7 +283,8 @@
         "question": "Insert 6, 3, 9, 1, 4 into an empty search tree. How many keys do you compare to find 4?",
         "answer": 3,
         "why": "Visit 6, then 3, then 4. The sibling 1 is never inspected.",
-        "task": "Insert the same keys in sorted order. Compare the longest successful search in the two trees."
+        "task": "Insert the same keys in sorted order. Compare the longest successful search in the two trees.",
+        "lab": "tree"
       },
       {
         "slug": "links",
@@ -414,7 +416,8 @@
         "question": "How wide is each of three equal columns in 940 pixels with 20 pixel gaps?",
         "answer": 300,
         "why": "Two gaps consume 40 pixels. Divide the remaining 900 by three.",
-        "task": "Build a wrapping grid. Predict the narrowest container that fits three 260 pixel tracks and two 16 pixel gaps."
+        "task": "Build a wrapping grid. Predict the narrowest container that fits three 260 pixel tracks and two 16 pixel gaps.",
+        "lab": "layout"
       },
       {
         "slug": "events",

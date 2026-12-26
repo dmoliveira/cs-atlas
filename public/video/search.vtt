@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.785
+Look for twenty-seven in a sorted list of
+odd numbers.
+
+00:00:03.785 --> 00:00:07.759
+Fifteen is too small. Discard it and
+everything to its left.
+
+00:00:08.742 --> 00:00:11.330
+The middle of the remaining range is
+twenty-three.
+
+00:00:11.330 --> 00:00:14.664
+It is still too small. Only three candidates
+survive.
+
+00:00:15.617 --> 00:00:18.095
+The third comparison finds twenty-seven.
+
+00:00:18.095 --> 00:00:21.963
+Its index is thirteen because the first slot
+has index zero.
+
+00:00:22.950 --> 00:00:27.714
+Try twenty-six. The final candidate is
+twenty-five, which is too small.
+
+00:00:27.714 --> 00:00:31.475
+No candidate remains between twenty-five and
+twenty-seven.

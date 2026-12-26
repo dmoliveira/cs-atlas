@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.358
+The purple curve completes two cycles in a
+second.
+
+00:00:03.358 --> 00:00:07.034
+At ten samples per second, remember where
+the yellow dots fall.
+
+00:00:07.992 --> 00:00:10.985
+Replace that curve with eight cycles per
+second.
+
+00:00:10.985 --> 00:00:14.768
+The dots have not moved. Both waves explain
+every sample.
+
+00:00:15.742 --> 00:00:18.308
+Take eleven samples per second instead.
+
+00:00:18.308 --> 00:00:22.518
+The dots move, but they still match a slower
+wave, now at three cycles.
+
+00:00:23.492 --> 00:00:27.445
+Twenty samples per second exceed twice the
+signal frequency.
+
+00:00:27.445 --> 00:00:32.422
+If we know the signal stays below ten cycles
+per second, the ambiguity is gone.

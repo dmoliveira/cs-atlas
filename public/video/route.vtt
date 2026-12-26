@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.294
+From A, the direct route to F costs twelve.
+
+00:00:03.294 --> 00:00:07.247
+The cost beside F is tentative. Another
+route may still beat it.
+
+00:00:08.200 --> 00:00:11.329
+The cheapest unsettled vertex is B at cost
+two.
+
+00:00:11.329 --> 00:00:15.047
+Its link to D costs three more, so we can
+reach D for five.
+
+00:00:16.033 --> 00:00:19.347
+Going through B and D gives a total cost of
+seven.
+
+00:00:19.347 --> 00:00:24.388
+Three links beat the single direct link.
+Distance here means cost, not hop count.
+
+00:00:25.367 --> 00:00:29.149
+Reduce the direct cost from twelve to six
+and rerun the search.
+
+00:00:29.149 --> 00:00:34.105
+The direct edge wins this time. The map
+stayed the same, but the costs changed.

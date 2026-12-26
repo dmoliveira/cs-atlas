@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.358
+Begin at vertex A and assign it distance
+zero.
+
+00:00:03.358 --> 00:00:06.693
+Each round will cross one more link from the
+current frontier.
+
+00:00:07.658 --> 00:00:10.630
+The first wave reaches B and C in one hop.
+
+00:00:10.630 --> 00:00:14.498
+Ignore previously reached vertices when
+building the next wave.
+
+00:00:15.450 --> 00:00:18.998
+Both B and C lead to D. Discover D just
+once.
+
+00:00:18.998 --> 00:00:23.527
+E joins the same wave. Five vertices are now
+within two hops.
+
+00:00:24.492 --> 00:00:27.058
+Connect A straight to E and repeat the
+search.
+
+00:00:27.058 --> 00:00:30.542
+F is now two hops away, and G can be reached
+in three.

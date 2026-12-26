@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.145
+Look directly at one square face of the
+cube.
+
+00:00:03.145 --> 00:00:06.074
+The other faces are hidden behind it in this
+view.
+
+00:00:07.033 --> 00:00:11.136
+Turn the cube about two axes. Three faces
+now share the outline.
+
+00:00:11.136 --> 00:00:14.727
+The nearest corners look larger because we
+divide by depth.
+
+00:00:15.700 --> 00:00:18.949
+Move the camera closer without changing
+either angle.
+
+00:00:18.949 --> 00:00:22.839
+The difference between near and far edges
+becomes easier to see.
+
+00:00:23.825 --> 00:00:28.269
+Switch to orthographic projection. Depth no
+longer changes the scale.
+
+00:00:28.269 --> 00:00:32.542
+Follow two opposite edges on one face. Their
+images are parallel.

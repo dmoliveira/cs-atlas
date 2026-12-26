@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:02.974
+The third reading reaches twenty-four
+degrees.
+
+00:00:02.974 --> 00:00:07.077
+With one threshold, the fan starts at
+twenty-four and stops below it.
+
+00:00:08.033 --> 00:00:12.968
+Play all twelve readings. Small changes near
+the threshold keep switching the fan.
+
+00:00:12.968 --> 00:00:15.727
+The state changes eight times in this short
+trace.
+
+00:00:16.700 --> 00:00:19.928
+Now start at twenty-four degrees but stop at
+twenty-one.
+
+00:00:19.928 --> 00:00:23.988
+At the eighth reading the temperature is
+twenty-two, so the fan stays on.
+
+00:00:24.950 --> 00:00:28.711
+The ninth reading reaches the lower line and
+switches the fan off.
+
+00:00:28.711 --> 00:00:32.857
+With the same measurements and two
+thresholds, there are only four changes.

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.062
+The first read goes to address zero. Its
+block is missing.
+
+00:00:04.062 --> 00:00:07.695
+Bringing in one block also fetches the
+following three bytes.
+
+00:00:08.658 --> 00:00:10.777
+Read addresses one, two and three.
+
+00:00:10.777 --> 00:00:14.517
+All three requests hit the same block
+already in slot zero.
+
+00:00:15.492 --> 00:00:17.575
+Address four starts the next block.
+
+00:00:17.575 --> 00:00:21.400
+This request misses and places block one in
+a different slot.
+
+00:00:22.367 --> 00:00:25.915
+Replay five reads, jumping sixteen bytes
+each time.
+
+00:00:25.915 --> 00:00:30.679
+Each new block maps to slot zero and evicts
+the last one. All five miss.

@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.467
+Each column is a weight limit. Each row
+allows one more item.
+
+00:00:04.467 --> 00:00:09.914
+Item A weighs two and is worth three. A
+larger budget still buys only one copy.
+
+00:00:10.867 --> 00:00:15.289
+Add item B to the choices. Its weight is
+three and its value is four.
+
+00:00:15.289 --> 00:00:19.584
+With a budget of five, A and B fit together
+for a total value of seven.
+
+00:00:20.575 --> 00:00:24.976
+The fourth item fills all five units of
+capacity, but it is worth eight.
+
+00:00:24.976 --> 00:00:28.695
+At this budget, choosing that item alone
+beats the earlier pair.
+
+00:00:29.658 --> 00:00:34.636
+Raise the limit to six. Items A and C now
+fit together for a value of nine.
+
+00:00:34.636 --> 00:00:39.293
+Taking the most valuable single item first
+would miss the better combination.

@@ -8,12 +8,17 @@ Use [Questions](https://github.com/dmoliveira/cs-atlas/discussions/categories/q-
 
 1. Find its slug in `src/data/year1.json` through `year4.json`. Preserve existing slugs because bookmarks and review dates reference them.
 2. Check the example and numeric answer independently. State counting conventions, units and boundary cases. Give a reason for the answer and a follow-up that asks for a different application.
-3. For a course reading, edit `src/data/reading.json` and include a direct source link and an original activity. Link to third-party material and respect its license.
-4. Keep the introduction and spoken track in sync. Submit a focused pull request with the lesson URL, reasoning, and checks run. An issue with a proposed correction is welcome if you cannot render the media.
+3. Edit the matching entry in `src/data/practice/yearN.json`. Write a concept question with three distinct choices and one defensible answer. Explain the reasoning and give a worked solution to the open task.
+4. For a course reading, edit `src/data/reading.json` and include a direct source link and an original activity. Link to third-party material and respect its license.
+5. Keep the introduction and spoken track in sync. Submit a focused pull request with the lesson URL, reasoning, and checks run. An issue with a proposed correction is welcome if you cannot render the media.
+
+## Add an exercise
+
+Keep each course’s JavaScript challenge in the matching `src/data/codeN.js` file. Include an incomplete starter, an example-based prompt, a hint, a solution and tests. Use pairs of argument arrays and expected JSON values. Include boundaries, ordinary cases and common mistakes. The QuickJS tests run every solution and check that each starter leaves work for the learner. Never evaluate a learner’s draft in the host page.
 
 ## Develop a lab
 
-The parameter ranges and pure calculations live in `src/models.js`. The Canvas presentation and plain text readout live in `src/draw.js`. Provide keyboard controls, a challenge with an observable outcome and a linked lesson. Cover boundaries with tests. Verify a narrow screen, a desktop screen and the reset control.
+The parameter ranges and pure calculations live in `src/models.js` and `src/experiments.js`. The Canvas presentation and plain text readout live in `src/draw.js` and `src/diagrams.js`. Give each lab one subject in `src/labSettings.js` and four presets in `src/data/demos.json`. Each preset has a title, integer control values and two spoken lines. Keep each line short enough for two lines of captions. Provide keyboard controls, a challenge with an observable outcome and a linked lesson. Cover boundaries with tests. Verify a narrow screen, a desktop screen and the reset control.
 
 Run the [local checks](README.md) before submitting changes. The browser test uses a new profile and a local build. The optional command `ENGINE=webkit npm run test:browser` needs the matching Playwright WebKit installation.
 
@@ -21,8 +26,8 @@ Run the [local checks](README.md) before submitting changes. The browser test us
 
 All published media is already included. Regeneration is optional.
 
-- For video, install FFmpeg and Playwright Chromium. Run `npm run videos -- cube` for one lab or `npm run videos` for all. The renderer captures the model’s first control at representative settings. Each clip uses on-screen labels and has no soundtrack.
 - For narration, install FFmpeg and the Python package `kokoro-onnx` in an isolated environment. Supply a local directory containing `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin`. Run `python scripts/narrate.py /path/to/model-directory 1` to render Year 1 using the synthetic voice `af_heart`. Omit the year to render all years. Keep weights outside the repository.
+- For video, install FFmpeg, the same Python voice dependencies and Playwright Chromium. Run `python scripts/narrate-videos.py /path/to/model-directory cube` followed by `npm run videos -- cube` for one lab. Omit the identifier on both commands for the full library. The first command creates temporary WAV audio, captions and frame offsets in `.work/video`. The second encodes the actual Canvas diagrams as H.264 with AAC audio and writes the matching WebVTT and chapter offsets. Commit the corresponding MP4, VTT and `src/data/chapters.json` together.
 - The [artwork](docs/art.md) was created with GPT Image. To render the README banner from the published design, run `npm run build` and `node scripts/banner.js`.
 
 Published media should have clear reuse rights and equivalent text. Keep the deployed site static and avoid adding analytics or transmitting study data.

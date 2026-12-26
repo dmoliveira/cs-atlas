@@ -1,0 +1,30 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:06.238
+Roll two fair six-sided dice independently.
+The grid contains thirty-six outcomes.
+
+00:00:06.238 --> 00:00:08.257
+Only a pair of ones adds to two.
+
+00:00:09.242 --> 00:00:13.622
+To make seven, each first die has exactly
+one matching second die.
+
+00:00:13.622 --> 00:00:16.743
+Six cells light up. The chance is one in
+six.
+
+00:00:17.700 --> 00:00:20.309
+To make twelve, both dice must show six.
+
+00:00:20.309 --> 00:00:25.500
+The sums have different probabilities even though
+the individual cells are equally likely.
+
+00:00:26.450 --> 00:00:29.251
+Use two four-sided dice and aim for five.
+
+00:00:29.251 --> 00:00:34.037
+Four of sixteen pairs work. The highest bar
+has moved with the sample space.

@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.382
+The left table has three readers. The loan
+table starts empty.
+
+00:00:04.382 --> 00:00:08.527
+An inner join returns no rows because there
+are no matching pairs.
+
+00:00:09.492 --> 00:00:11.775
+One loan now references reader two.
+
+00:00:11.775 --> 00:00:15.878
+Use the number to connect the loan with Bo,
+even if names are repeated.
+
+00:00:16.867 --> 00:00:20.372
+Two loans belong to Bo, and a third belongs
+to Ada.
+
+00:00:20.372 --> 00:00:24.688
+A join emits one row for every matching
+pair. Bo appears twice.
+
+00:00:25.658 --> 00:00:29.740
+Change to a left join. Cy has no loan but
+still gets a row.
+
+00:00:29.740 --> 00:00:33.501
+The missing loan appears as null. Count the
+result rows again.

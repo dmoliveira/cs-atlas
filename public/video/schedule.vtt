@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.865
+Both jobs are ready at the start. A needs
+seven ticks and B needs three.
+
+00:00:04.865 --> 00:00:07.048
+A runs first for a two tick slice.
+
+00:00:08.033 --> 00:00:11.283
+Now B takes a turn and uses two of its three
+ticks.
+
+00:00:11.283 --> 00:00:15.556
+The processor returns to A, even though B
+needs only one more tick.
+
+00:00:16.533 --> 00:00:19.548
+At tick seven, B finishes halfway through
+its turn.
+
+00:00:19.548 --> 00:00:22.840
+A can use the remaining processor time
+without waiting.
+
+00:00:23.825 --> 00:00:28.226
+Change the slice to seven ticks. A finishes
+before B even starts.
+
+00:00:28.226 --> 00:00:32.521
+Both runs take ten ticks, but B finishes
+three ticks later this time.

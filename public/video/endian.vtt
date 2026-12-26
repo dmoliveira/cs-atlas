@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.401
+Read the two bytes in order of increasing
+address.
+
+00:00:03.401 --> 00:00:08.378
+In little endian, the first byte contributes
+one and the second contributes zero.
+
+00:00:09.367 --> 00:00:12.339
+Keep the bytes fixed, but read them in big
+endian.
+
+00:00:12.339 --> 00:00:15.801
+The first byte now counts groups of two
+hundred fifty-six.
+
+00:00:16.783 --> 00:00:18.892
+The second byte now contains two.
+
+00:00:18.892 --> 00:00:23.379
+One group of two hundred fifty-six plus two
+gives two hundred fifty-eight.
+
+00:00:24.367 --> 00:00:27.616
+Return to little endian. The two now counts
+the groups.
+
+00:00:27.616 --> 00:00:32.423
+Two groups plus one give five hundred
+thirteen, using exactly the same bytes.
