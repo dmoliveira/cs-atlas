@@ -32,6 +32,12 @@ function convolve(x, h) {
 }
 ~~~
 
+~~~try
+// Move the impulse right by one sample. Which part of the response moves? Replace the impulse by two neighboring ones.
+console.log(convolve([1, 0, 0], [2, -1, 3]))
+console.log(convolve([0, 1, 0], [2, -1, 3]))
+~~~
+
 This implementation distributes every input’s response into the output array. A streaming implementation often reports one output per arrival and stops when the input ends. To obtain the full tail, feed M − 1 additional zeros. A circular convolution would wrap late contributions into earlier positions, a different boundary rule with different numerical results.
 
 ## Add the overlapping responses

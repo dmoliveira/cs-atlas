@@ -20,6 +20,15 @@ function receive(clock, incoming) {
 }
 ~~~
 
+~~~try
+// Deliver a stamp lower than the receiver’s value, then a higher one. Which events can cause the clock to jump by more than one?
+let clock = 5
+for (const stamp of [2, 9, 9, 4]) {
+  clock = receive(clock, stamp)
+  console.log(clock)
+}
+~~~
+
 Every local edge increases the clock. Every message edge does too, since the receiving value is strictly greater than the message’s timestamp. By following any path, the first event must have a smaller clock value than the last. This proves the clock condition for the partial order.
 
 The reverse implication fails. A busy monitor may reach time fifty while a worker has performed only one event. In the absence of messages, the labels tell you nothing about a causal path between them. Sorting by timestamp and then process identifier can produce a consistent total order that respects happened-before. It also chooses arbitrary relative positions for some concurrent events.

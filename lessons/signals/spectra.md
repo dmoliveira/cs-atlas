@@ -22,6 +22,12 @@ function bin(x, k) {
 }
 ~~~
 
+~~~try
+// Add one to every sample. Which magnitude changes? Round tiny floating-point residuals before comparing.
+const x = [1, 0, -1, 0]
+console.log(x.map((_, k) => Number(bin(x, k).magnitude.toFixed(6))))
+~~~
+
 For a nonempty real sequence the zero bin sums all samples. Dividing it by N gives the mean. A constant contributes no energy to the other ideal integer-cycle bins because the positive and negative parts of their reference waves cancel.
 
 ## Explain leakage and limited observation time

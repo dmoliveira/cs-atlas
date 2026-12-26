@@ -28,6 +28,15 @@ function apply2(matrix, [x, y]) {
 }
 ~~~
 
+~~~try
+// Predict whether a quarter turn and a horizontal stretch commute. Find an input where both orders agree.
+const spin = [[0, -1], [1, 0]]
+const stretch = [[2, 0], [0, 1]]
+const v = [2, 1]
+console.log(apply2(spin, apply2(stretch, v)))
+console.log(apply2(stretch, apply2(spin, v)))
+~~~
+
 A matrix with m rows and n columns takes n input components and produces m output components. For example, a two-row, three-column matrix can convert three sensor readings into two estimates. There is no requirement that the number of inputs equal the number of outputs.
 
 A linear map sends the zero vector to zero, since multiplying an input by zero must multiply its image by zero. If the tablet reports a fixed offset at rest, model the measured position as T(p) + b. This is an affine map. Subtracting the images of two points cancels the fixed offset and exposes the linear action on their displacement.

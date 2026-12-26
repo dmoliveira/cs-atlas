@@ -34,6 +34,11 @@ function endsIn01(text) {
 }
 ~~~
 
+~~~try
+// Append one bit to an accepted word. Can any one-bit extension still end in 01? Try extending by two bits.
+console.log(['01', '010', '011', '0101', '1x01'].map(endsIn01))
+~~~
+
 The function stores one state while traversing the characters. The input length controls the number of transitions, while the number of possible remembered situations stays fixed. A stream implementation could call the same transition rule one symbol at a time without retaining earlier input.
 
 ## Trace a match that disappears

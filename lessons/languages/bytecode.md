@@ -30,6 +30,11 @@ function evaluate(program) {
 }
 ~~~
 
+~~~try
+// Swap the first two pushes. Why does subtraction expose the order in which values leave the stack?
+console.log(evaluate([['PUSH',8], ['PUSH',3], ['SUB'], ['PUSH',2], ['MUL']]))
+~~~
+
 Assume arithmetic results remain representable. Instructions use arrays such as `['PUSH', 8]` and `['SUB']`. The final height check detects a program that leaves unrelated values behind.
 
 ## Compile children before their parent

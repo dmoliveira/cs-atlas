@@ -36,6 +36,11 @@ function tokens(source) {
 }
 ~~~
 
+~~~try
+// Insert a space between the greater-than and equals signs. How do token count and source ranges change?
+console.log(tokens('n2 >= 15'))
+~~~
+
 The punctuation branch checks the two-character alternative before taking one character. The number and name loops stop at the first character outside their category, leaving that character for the next iteration. Every pass advances or reports an error, which rules out an infinite loop on unexpected input.
 
 This scanner retains numeric text. Converting it later lets a compiler diagnose an unsupported range separately from a malformed token. Source positions here count JavaScript string units, which agree with character positions for the accepted ASCII alphabet. A language with a wider alphabet would need to specify its position convention for editors and diagnostics.

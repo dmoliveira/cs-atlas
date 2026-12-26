@@ -21,6 +21,12 @@ function errors(actual, predicted) {
 }
 ~~~
 
+~~~try
+// Construct predictions with zero average signed error but a positive absolute error. Which measure reacts most to a single large miss?
+console.log(errors([5, 5, 5], [3, 5, 7]))
+console.log(errors([5, 5, 5], [5, 5, 11]))
+~~~
+
 Assume finite numeric values in corresponding positions. In a real evaluation, match predictions and observations by trip identifier first. A perfect set of predictions paired with the wrong rides can produce a large apparent error.
 
 ## Derive the best constant for two losses

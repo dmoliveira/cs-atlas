@@ -29,6 +29,12 @@ function dot(u, v) {
 }
 ~~~
 
+~~~try
+// Change the second vector to its opposite. Which sign changes? Find another vector perpendicular to the first one.
+console.log(dot([3, 4], [4, -3]))
+console.log(dot([3, 4], [1, 1]))
+~~~
+
 The same sum applies in higher dimensions. When using it as a similarity measure for data, consider whether the lengths encode useful information or simply reflect different overall scales.
 
 ## Decompose the effect of a force

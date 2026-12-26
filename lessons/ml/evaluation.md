@@ -26,6 +26,16 @@ function checkGroups(train, validation, test) {
 }
 ~~~
 
+~~~try
+// Give two measurements from the same device different values. Does changing the measurement prevent leakage? Move them into one split.
+const a = { device: 'K', value: 12 }
+const b = { device: 'K', value: 19 }
+const c = { device: 'M', value: 11 }
+const d = { device: 'N', value: 10 }
+console.log(checkGroups([a], [b], [c,d]))
+console.log(checkGroups([a,b], [c], [d]))
+~~~
+
 This check detects shared device identifiers. It cannot detect two identifiers for the same device, hidden duplicates or information computed from future labels. Data provenance and the definition of the deployment case remain essential.
 
 ## Compare models on three held-out devices

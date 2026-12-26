@@ -86,4 +86,10 @@ function isBooking(value) {
 }
 ~~~
 
+~~~try
+// Add an id to a full response. Which branch rejects it? Test a fractional ID and a string containing digits.
+console.log([{kind:'full'}, {kind:'full',id:2},
+  {kind:'reserved',id:2}, {kind:'reserved',id:'2'}].map(isBooking))
+~~~
+
 A full result without an id passes. A full result with id 2 fails. A reserved result with id 7 passes and a reserved result with the text “7” fails. Also try null, an empty array and an unfamiliar kind. Successful validation establishes the supported shape for JSON values. It cannot establish whether booking 7 actually exists for this student.

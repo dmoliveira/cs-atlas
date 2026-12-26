@@ -24,6 +24,16 @@ function metrics(rows, threshold) {
 }
 ~~~
 
+~~~try
+// Move the threshold just above a tied pair. Which counts change together? Try a threshold where no faults are predicted.
+const rows = [
+  {score:0.8, fault:true}, {score:0.6, fault:false},
+  {score:0.6, fault:true}, {score:0.3, fault:false}
+]
+console.log(metrics(rows, 0.6))
+console.log(metrics(rows, 0.61))
+~~~
+
 If no alerts are issued, precision has a zero denominator. The function reports a missing value explicitly. If the evaluation set has no actual faults, recall is likewise undefined. Explain these cases in a report so readers can distinguish absent evidence from a measured zero.
 
 ## Change the threshold without retraining

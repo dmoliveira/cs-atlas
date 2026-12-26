@@ -21,6 +21,11 @@ function train(initial, rate, steps) {
 }
 ~~~
 
+~~~try
+// Try rates of 0.5, 0.75, 1 and 1.1 from the same starting value. Which traces cross the optimum while still moving closer?
+console.log(train(0, 0.75, 6))
+~~~
+
 Recording the initial weight before the first update makes it possible to compare each step to the loss it started from. Plot both the weights and the losses. Opposite-side oscillation can be invisible in a loss plot.
 
 ## Prove the exact stability interval for this bowl

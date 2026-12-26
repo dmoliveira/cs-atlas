@@ -20,6 +20,12 @@ function advance(position, velocity, seconds) {
 }
 ~~~
 
+~~~try
+// Double the time and halve both velocity components. Which quantity stays fixed? Test a negative velocity as well.
+console.log(advance([3, 4], [2, -1], 3))
+console.log(advance([3, 4], [1, -0.5], 6))
+~~~
+
 The addition assumes the vectors use the same coordinate directions. A reading in centimeters per second needs a scale conversion. A reading where the device’s forward axis points north needs a coordinate conversion. Component-wise arithmetic cannot detect these mismatches for you.
 
 If velocity changes, split the motion into constant-velocity intervals. Accumulate the displacement in each interval. For equal-duration samples, averaging velocity vectors before multiplying by total time gives the same final displacement. Different durations require a time-weighted average.

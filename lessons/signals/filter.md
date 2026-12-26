@@ -32,6 +32,12 @@ function rollingMean(width) {
 }
 ~~~
 
+~~~try
+// Make the window twice as wide. Predict how tall the first response will be and how long a single pulse remains visible.
+const incoming = [12, 0, 0, 0, 0, 0, 0]
+console.log(incoming.map(rollingMean(3)))
+~~~
+
 For positive integer width this version assumes zero-valued history. It stores W numbers and does a fixed number of arithmetic operations per sample. A full recomputation would add up to W values each time. In long floating-point runs, incremental sums can accumulate rounding differences. Compare periodically against a freshly computed window if accuracy is sensitive.
 
 A different measure of delay comes from the ages of the samples. With four equally weighted values, the average age is (0 + 1 + 2 + 3)/4 = 1.5 sample intervals. On a steady ramp this corresponds to a lag of 1.5 samples. It is distinct from how long a sudden change takes to fill the whole window.

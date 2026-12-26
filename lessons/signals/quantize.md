@@ -32,6 +32,13 @@ function quantize(x, low, high, bits) {
 }
 ~~~
 
+~~~try
+// Compare two inputs either side of the upper boundary. Can they produce the same code and different clipping flags?
+for (const x of [0, 1.99, 2, 7.99, 8]) {
+  console.log(x, quantize(x, 0, 8, 2))
+}
+~~~
+
 Assume finite inputs, a positive range and a small positive integer bit count. Adding a bit doubles the number of bins and halves the ideal step. It leaves sensor bias, electrical variation and calibration error in place. To evaluate the instrument’s overall accuracy, keep separate bounds for each contributor and specify whether the errors could reinforce one another.
 
 ## Encode a short sequence near the boundaries

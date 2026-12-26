@@ -23,6 +23,11 @@ const blue = makeScore(9)
 const totals = [tournament(red), tournament(blue)]
 ~~~
 
+~~~try
+// Change only the bonus inside tournament. Then change the argument used to create red. Which edit reaches the returned function?
+console.log(totals)
+~~~
+
 The occurrence of bonus in the arrow function lies inside makeScore. Its nearest declaration is the parameter of makeScore. Calling the factory twice creates two different parameter bindings. The functions red and blue use 4 and 9 respectively. Calling tournament does not insert its bonus into their lexical surroundings. The two answers are 11 and 16.
 
 You can mark lexical bindings on paper without running the program by drawing an arrow from every use to its declaration. To know which particular invocation supplies the value, also draw the runtime environments created by the calls.
@@ -39,6 +44,14 @@ function player(initial) {
     increase: amount => { bonus += amount },
   }
 }
+~~~
+
+~~~try
+// Give two players equal starting bonuses. Increase one bonus and predict which scores will change.
+const a = player(3)
+const b = player(3)
+a.increase(4)
+console.log(a.score(10), b.score(10))
 ~~~
 
 When `player(4)` returns, its local name cannot be used directly by the caller. Both returned methods can still access their shared binding. A second call to player creates a separate binding. Copying the first player object reference into a second variable, in contrast, gives both variables the same methods and state.
@@ -99,6 +112,12 @@ while (i < 3) {
   manufactured.push(remember(i))
   i++
 }
+~~~
+
+~~~try
+// Change the first closure to return i directly. Which callbacks now read the final value from the loop?
+console.log(captured.map(read => read()))
+console.log(manufactured.map(read => read()))
 ~~~
 
 Each entry into the loop body creates a new snapshot binding. Each call to remember creates a fresh parameter binding. Both arrays therefore contain three functions with independent numeric references, giving [0, 1, 2] when invoked afterward.
