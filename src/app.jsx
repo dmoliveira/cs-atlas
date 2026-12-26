@@ -274,15 +274,17 @@ function Art({ n }) {
     <div
       aria-hidden="true"
       className="art"
-      style={{ backgroundPosition: (n % 3) * 50 + '% ' + (n >= 3 ? 100 : 0) + '%' }}
+      style={{ backgroundPosition: (n % 3) * 50 + '% ' + (n % 6 >= 3 ? 100 : 0) + '%' }}
+      data-sheet={Math.floor(n / 6)}
     />
   )
 }
+const tones = [0, 1, 2, 3, 4, 5, 3, 4, 5, 2, 0, 3, 4, 1, 0, 1, 2, 3, 3, 0, 1, 4, 5, 2]
 function CourseCard({ c }) {
   const { s } = useStudy(),
     count = doneCount(s, c.lessons)
   return (
-    <article className={'card tone' + c.art}>
+    <article className={'card tone' + tones[c.art]}>
       <div className="cover">
         <span className="num">{pad(c.number)}</span>
         <Art n={c.art} />

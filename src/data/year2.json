@@ -2,7 +2,7 @@
   {
     "id": "architecture",
     "name": "Computer Architecture",
-    "art": 2,
+    "art": 9,
     "summary": "Follow instructions from memory through a processor.",
     "project": {
       "title": "Simulate a tiny processor",
@@ -58,7 +58,7 @@
   {
     "id": "systems",
     "name": "Systems Programming",
-    "art": 0,
+    "art": 10,
     "summary": "Understand memory layouts, lifetime and byte streams.",
     "project": {
       "title": "Write a binary record reader",
@@ -169,7 +169,7 @@
   {
     "id": "networks",
     "name": "Computer Networks",
-    "art": 1,
+    "art": 11,
     "summary": "Model delay, packet delivery and routing decisions.",
     "project": {
       "title": "Design a packet delivery simulator",
@@ -225,7 +225,7 @@
   {
     "id": "databases",
     "name": "Database Systems",
-    "art": 4,
+    "art": 12,
     "summary": "Model relationships, query tables and preserve consistency.",
     "project": {
       "title": "Design a lending library",
@@ -280,7 +280,7 @@
   {
     "id": "software",
     "name": "Software Design",
-    "art": 5,
+    "art": 13,
     "summary": "Turn requirements into tested, maintainable components.",
     "project": {
       "title": "Deliver a reusable date planner",

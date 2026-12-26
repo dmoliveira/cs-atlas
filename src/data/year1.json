@@ -172,7 +172,7 @@
   {
     "id": "structures",
     "name": "Data Structures",
-    "art": 3,
+    "art": 6,
     "summary": "Choose a layout for fast access, removal and search.",
     "project": {
       "title": "Build a browser history",
@@ -228,7 +228,7 @@
   {
     "id": "algorithms",
     "name": "Algorithm Design",
-    "art": 4,
+    "art": 7,
     "summary": "Measure growth, shrink search spaces and traverse graphs.",
     "project": {
       "title": "Compare two search strategies",
@@ -285,7 +285,7 @@
   {
     "id": "web",
     "name": "Web Engineering",
-    "art": 5,
+    "art": 8,
     "summary": "Connect semantic pages, events and data into an app.",
     "project": {
       "title": "Publish a study planner",

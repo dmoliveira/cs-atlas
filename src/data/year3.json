@@ -2,7 +2,7 @@
   {
     "id": "linear",
     "name": "Linear Algebra",
-    "art": 4,
+    "art": 14,
     "summary": "Connect coordinates, transformations and geometric reasoning.",
     "project": {
       "title": "Build a coordinate editor",
@@ -58,7 +58,7 @@
   {
     "id": "probability",
     "name": "Probability & Statistics",
-    "art": 1,
+    "art": 15,
     "summary": "Quantify uncertainty and design repeatable experiments.",
     "project": {
       "title": "Audit a simulated queue",
@@ -113,7 +113,7 @@
   {
     "id": "signals",
     "name": "Signals & Sampling",
-    "art": 2,
+    "art": 16,
     "summary": "Explore waveforms, sampling limits and digital filters.",
     "project": {
       "title": "Make a signal viewer",
@@ -171,7 +171,7 @@
   {
     "id": "languages",
     "name": "Programming Languages",
-    "art": 0,
+    "art": 17,
     "summary": "Turn a stream of characters into a running expression.",
     "project": {
       "title": "Build an expression interpreter",
@@ -226,7 +226,7 @@
   {
     "id": "distributed",
     "name": "Concurrent Systems",
-    "art": 3,
+    "art": 18,
     "summary": "Coordinate workers, order events and tolerate retries.",
     "project": {
       "title": "Coordinate a job queue",
@@ -281,7 +281,7 @@
   {
     "id": "ml",
     "name": "Machine Learning",
-    "art": 5,
+    "art": 19,
     "summary": "Fit predictions to data and evaluate them on unseen examples.",
     "project": {
       "title": "Evaluate a prediction model",

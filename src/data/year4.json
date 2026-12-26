@@ -2,7 +2,7 @@
   {
     "id": "optimization",
     "name": "Advanced Algorithms",
-    "art": 1,
+    "art": 20,
     "summary": "Prove greedy choices, reuse subproblems and optimize routes.",
     "project": {
       "title": "Plan a day of talks",
@@ -114,7 +114,7 @@
   {
     "id": "embedded",
     "name": "Embedded Systems",
-    "art": 2,
+    "art": 5,
     "summary": "Design timed loops and reason about noisy input.",
     "project": {
       "title": "Create a simulated greenhouse",
@@ -170,7 +170,7 @@
   {
     "id": "performance",
     "name": "Performance Engineering",
-    "art": 3,
+    "art": 21,
     "summary": "Measure bottlenecks, tail latency and resource budgets.",
     "project": {
       "title": "Benchmark a service model",
@@ -226,7 +226,7 @@
   {
     "id": "planning",
     "name": "AI & Planning",
-    "art": 5,
+    "art": 22,
     "summary": "Model decisions with search, estimates and rewards.",
     "project": {
       "title": "Build a delivery planner",
@@ -281,7 +281,7 @@
   {
     "id": "capstone",
     "name": "Engineering Capstone",
-    "art": 0,
+    "art": 23,
     "summary": "Plan, test and communicate a complete engineering study.",
     "project": {
       "title": "Deliver an open campus transit lab",

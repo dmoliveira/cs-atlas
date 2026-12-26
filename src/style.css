@@ -1446,3 +1446,12 @@ body:has(dialog[open]) {
 .empty > h2 {
   margin-top: 12px;
 }
+.art[data-sheet='1'] {
+  background-image: url('/art/foundations.webp');
+}
+.art[data-sheet='2'] {
+  background-image: url('/art/systems.webp');
+}
+.art[data-sheet='3'] {
+  background-image: url('/art/advanced.webp');
+}
