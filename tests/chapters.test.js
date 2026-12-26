@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { courses, lessons, lessonById } from '../src/catalog.js'
-import { chapterFile, parseChapter } from '../src/chapters.js'
+import { chapterFile, courseFile, parseChapter } from '../src/chapters.js'
 import { guides } from '../src/practice.js'
 import { blank, merge, parseBackup } from '../src/study.js'
 import { Script } from 'node:vm'
@@ -97,6 +97,45 @@ test('Every course contains six distinct full chapters with practice and a solut
     examples,
     'JavaScript blocks',
   )
+})
+
+test('Every course reader places the original questions before its separate answer key', () => {
+  for (const c of courses) {
+    const readings = c.lessons.map((l) => chapters.get(l.slug))
+    const notes = courseFile(c, readings, guides)
+    const [questions, answers] = notes.split('\n## Answer key\n')
+    assert.ok(questions.includes(c.project.verify), c.id)
+    assert.ok(!questions.includes('**First error.**'), c.id)
+    assert.equal(answers.match(/^### Answers /gm)?.length, 6)
+    assert.equal(answers.match(/\*\*First error\.\*\*/g)?.length, 6)
+    for (const [i, l] of c.lessons.entries()) {
+      const reading = readings[i]
+      const solution = reading.markdown.split('### Solution\n')[1].trim()
+      for (const value of [
+        reading.question,
+        reading.walk.title,
+        reading.challenge.title,
+        l.question,
+        guides[l.slug].ask,
+        l.task,
+        '#/lesson/' + l.slug,
+        '(#lesson-' + (i + 1) + ')',
+        '(#answers-' + (i + 1) + ')',
+      ]) {
+        assert.ok(questions.includes(value), l.slug + ' ' + value)
+      }
+      for (const value of [
+        solution,
+        reading.diagnosis.feedback[reading.diagnosis.correct],
+        guides[l.slug].walkthrough,
+        l.why,
+      ]) {
+        assert.ok(answers.includes(value), l.slug + ' ' + value)
+      }
+      assert.ok(!questions.includes(solution), l.slug)
+    }
+    assert.throws(() => courseFile(c, readings.slice(1), guides), /Missing reading/)
+  }
 })
 
 test('Chapter parser rejects ambiguous answers and incomplete tables', () => {

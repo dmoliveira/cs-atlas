@@ -1,5 +1,5 @@
 import { downloadFile } from './files.js'
-import { Chapter, PrintReview, ReaderBar } from './Reader.jsx'
+import { Chapter, CourseNotes, PrintReview, ReaderBar } from './Reader.jsx'
 import { hasChapter, readChapter } from './library.js'
 import React, { use, useState, useEffect, Suspense, lazy, useRef, useSyncExternalStore } from 'react'
 import { createProgressStore } from './progressStore.js'
@@ -584,7 +584,7 @@ function Course({ c }) {
       </IllustratedHeading>
       <div className="columns">
         <div>
-          <h2>Lessons</h2>
+          <CourseNotes key={c.id} course={c} />
           <div className="rows">
             {c.lessons.map((l, i) => (
               <a key={l.slug} className="row" href={href('lesson/' + l.slug)}>

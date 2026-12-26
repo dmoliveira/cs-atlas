@@ -126,26 +126,107 @@ export const parts = [
   'checks',
   'notes',
 ]
+const online = 'https://dmoliveira.github.io/cs-atlas/#/'
+function reviewAnswers(l, guide) {
+  return [
+    '**Knowledge check**  ' + l.answer + '. ' + l.why,
+    '**Concept check**  ' + String.fromCharCode(65 + guide.correct) + '. ' + guide.explain,
+    '**Independent practice**  ' + guide.walkthrough,
+  ]
+}
+
+function reviewQuestions(l, guide) {
+  return [
+    '## Worked example',
+    l.example,
+    '## Knowledge check',
+    l.question,
+    '## Concept check',
+    guide.ask,
+    guide.choices.map((text, i) => String.fromCharCode(65 + i) + '. ' + text).join('  \n'),
+    '## Practice on your own',
+    l.task,
+  ]
+}
+
+function lessonLink(l) {
+  return '[Open this lesson](' + online + 'lesson/' + l.slug + ')'
+}
+
 export function chapterFile(l, chapter, guide) {
   return (
     [
       '# ' + l.title,
       l.idea,
       chapter.markdown.replace(/^(#{1,3}) /gm, '#$1 '),
-      '## Worked example',
-      l.example,
-      '## Knowledge check',
-      l.question,
-      '## Concept check',
-      guide.ask,
-      guide.choices.map((text, i) => String.fromCharCode(65 + i) + '. ' + text).join('  \n'),
-      '## Practice on your own',
-      l.task,
+      ...reviewQuestions(l, guide),
       '## Check your work',
-      '**Knowledge check**  ' + l.answer + '. ' + l.why,
-      '**Concept check**  ' + String.fromCharCode(65 + guide.correct) + '. ' + guide.explain,
-      '**Independent practice**  ' + guide.walkthrough,
-      '[Open this lesson](https://dmoliveira.github.io/cs-atlas/#/lesson/' + l.slug + ')',
+      ...reviewAnswers(l, guide),
+      lessonLink(l),
+    ].join('\n\n') + '\n'
+  )
+}
+
+// Keep the same lesson text, but collect feedback and solutions at the end
+// so that the reader can also serve as a closed-book problem set.
+export function courseFile(course, chapters, guides) {
+  const chaptersText = []
+  const key = []
+  const contents = []
+  for (const [i, l] of course.lessons.entries()) {
+    const chapter = chapters[i]
+    if (!chapter) throw Error('Missing reading for ' + l.title)
+    const n = i + 1
+    const guide = guides[l.slug]
+    const [main, withFeedback] = split(chapter.markdown, '### Feedback')
+    const [feedback, exercises] = split(withFeedback, '\n## ')
+    const [exercise, solution] = split(exercises, '### Solution')
+    contents.push(n + '. [' + l.title + '](#lesson-' + n + ')')
+    chaptersText.push(
+      '## Lesson ' + n,
+      '**' + l.title + '**',
+      l.idea,
+      main.replace(/^(#{1,2}) /gm, '##$1 '),
+      '#### ' + exercise.replace(/^### Hint/m, '##### Hint'),
+      ...reviewQuestions(l, guide).map((v) => v.replace(/^## /, '#### ')),
+      '[Check your answers](#answers-' +
+        n +
+        ') · ' +
+        lessonLink(l) +
+        (l.lab ? ' · [Interactive lab](' + online + 'lab/' + l.lab + ')' : ''),
+    )
+    key.push(
+      '### Answers ' + n,
+      '**' + l.title + '**',
+      '#### Find the first mistake',
+      feedback,
+      '#### ' + chapter.challenge.title,
+      solution,
+      ...reviewAnswers(l, guide),
+      '[Return to lesson ' + n + '](#lesson-' + n + ')',
+    )
+  }
+  return (
+    [
+      '# ' + course.name,
+      'CS Atlas · Year ' + course.year + ' · Course ' + course.number,
+      course.summary,
+      'Predict each row of a worked example before reading on. Identify the first incorrect step in each argument, then try the challenge before using its hint. Solutions and feedback follow the project.',
+      contents.join('\n'),
+      '[Course project](#course-project) · [Answer key](#answer-key) · [Online course](' +
+        online +
+        'course/' +
+        course.id +
+        ')',
+      ...chaptersText,
+      '## Course project',
+      '**' + course.project.title + '**',
+      course.project.build,
+      course.project.verify,
+      course.project.extend,
+      '[Open the workshop](' + online + 'project/' + course.id + '?view=workshop)',
+      '## Answer key',
+      ...key,
     ].join('\n\n') + '\n'
   )
 }

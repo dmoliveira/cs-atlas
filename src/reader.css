@@ -499,3 +499,20 @@
     margin-top: 10pt;
   }
 }
+
+.courseNotes {
+  margin-bottom: 18px;
+}
+.courseNotes .split {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.courseNotes button {
+  min-height: 40px;
+}
+.courseNotes [role='status']:not(:empty) {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}

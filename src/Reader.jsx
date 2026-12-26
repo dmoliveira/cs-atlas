@@ -16,7 +16,9 @@ import {
 import Example from './Example.jsx'
 import Highlight from './Highlight.jsx'
 import { useStudy } from './shared.jsx'
-import { chapterFile, parts } from './chapters.js'
+import { readChapter } from './library.js'
+import { lessonById } from './catalog.js'
+import { chapterFile, courseFile, parts } from './chapters.js'
 import { downloadFile } from './files.js'
 import { guides } from './practice.js'
 import './reader.css'
@@ -45,6 +47,47 @@ function Prose({ blocks }) {
         <code>{block.language === 'js' ? <Highlight code={block.code} /> : block.code}</code>
       </pre>
     ),
+  )
+}
+
+export function CourseNotes({ course }) {
+  const [status, set] = useState('')
+  async function save() {
+    set('loading')
+    try {
+      const chapters = await Promise.all(course.lessons.map((l) => readChapter(lessonById[l.slug])))
+      const data = courseFile(course, chapters, guides)
+      downloadFile(course.id + '-course.md', data, 'text/markdown;charset=utf-8')
+      set('saved')
+    } catch {
+      set('error')
+    }
+  }
+  return (
+    <div className="courseNotes">
+      <div className="split">
+        <h2>Lessons</h2>
+        <button
+          type="button"
+          onClick={save}
+          disabled={status === 'loading'}
+          className="textLink"
+          title="All six lessons with the answer key at the end · Markdown"
+        >
+          <Download size={17} />
+          Download course notes
+        </button>
+      </div>
+      <div role="status">
+        {status === 'loading'
+          ? 'Preparing six lessons…'
+          : status === 'error'
+            ? 'A lesson could not load. Reload the page when connected and try again.'
+            : status === 'saved'
+              ? 'Six lessons and the project are in the Markdown file. Answers are at the end.'
+              : ''}
+      </div>
+    </div>
   )
 }
 

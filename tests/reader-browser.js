@@ -3,7 +3,7 @@ import { chromium, webkit } from 'playwright'
 import { preview } from 'vite'
 import { readFileSync } from 'node:fs'
 import { lessons } from '../src/catalog.js'
-import { parseChapter, chapterFile } from '../src/chapters.js'
+import { parseChapter, chapterFile, courseFile } from '../src/chapters.js'
 import { guides } from '../src/practice.js'
 import { parseBackup } from '../src/study.js'
 import AxeBuilder from '@axe-core/playwright'
@@ -143,6 +143,18 @@ try {
       )
     }
     seen.push(l.slug)
+    if (l.number === 6) {
+      const c = l.course
+      await page.goto(base + '#/course/' + c.id)
+      await page.getByRole('heading', { level: 1, name: c.name, exact: true }).waitFor()
+      const book = await download('Download course notes')
+      const chapters = c.lessons.map((item) =>
+        parseChapter(readFileSync('lessons/' + c.id + '/' + item.slug + '.md', 'utf8')),
+      )
+      assert.equal(book, courseFile(c, chapters, guides))
+      assert.ok(!book.includes('Sample private reflection'))
+      await layout()
+    }
     if (seen.length % 6 === 0) console.log(l.course.name, 'passed,', seen.length, 'chapters checked')
   }
   assert.ok(seen.length)
