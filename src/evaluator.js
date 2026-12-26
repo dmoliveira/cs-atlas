@@ -1,5 +1,3 @@
-import { shouldInterruptAfterDeadline } from 'quickjs-emscripten-core'
-
 export function matches(actual, expected) {
   if (typeof expected === 'number')
     return (
@@ -38,10 +36,17 @@ export function evaluate(vm, code, name, args, timeout = 300) {
     '})()',
   ].join('\n')
   try {
+    // Runtime setup can be slow on a busy device. Start the case clock when QuickJS
+    // first polls the interpreter. The host worker still has a separate wall-clock limit.
+    let deadline
     const result = vm.evalCode(source, {
       memoryLimitBytes: 8 * 1024 * 1024,
       maxStackSizeBytes: 256 * 1024,
-      shouldInterrupt: shouldInterruptAfterDeadline(Date.now() + timeout),
+      shouldInterrupt: () => {
+        const now = performance.now()
+        deadline ??= now + timeout
+        return now >= deadline
+      },
     })
     if (typeof result !== 'string' || result.length > 32000)
       throw Error('Expected a short, synchronous return value.')

@@ -68,3 +68,20 @@ test('Inputs are argument lists, output checks are typed and tolerate ordinary f
   ])
     assert.equal(matches(...pair), false)
 })
+
+test('Cold-start time does not consume a case budget and the next poll enforces its deadline', (t) => {
+  let time = 10
+  t.mock.method(performance, 'now', () => time)
+  const engine = {
+    evalCode(source, options) {
+      time += 1000
+      assert.equal(options.shouldInterrupt(), false)
+      time += 299
+      assert.equal(options.shouldInterrupt(), false)
+      time += 1
+      assert.equal(options.shouldInterrupt(), true)
+      return JSON.stringify({ value: true })
+    },
+  }
+  assert.equal(evaluate(engine, 'function yes(){return true}', 'yes', []).value, true)
+})
