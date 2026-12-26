@@ -29,6 +29,12 @@ function column(a, b, incoming) {
 }
 ~~~
 
+~~~try
+// Find two different inputs that produce a carry and a zero bit. Check that the bit plus twice the carry equals the input sum.
+console.log(column(0, 1, 1))
+console.log(column(1, 1, 1))
+~~~
+
 The function expects numbers 0 or 1. These operators act on individual bits. If G is one, A and B are both one, so P must be zero. In that case H cannot also be one. The two possible carry sources are mutually exclusive.
 
 Connect the carry outputs to the next column on the left. The result is called a ripple-carry adder. Adding 1 to a long string of ones makes the decision travel through every position. More columns increase the longest chain that must settle before the result can be sampled reliably.

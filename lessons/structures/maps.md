@@ -36,6 +36,11 @@ setScore(gradebook, 52, 94)
 setScore(gradebook, 12, 83)
 ~~~
 
+~~~try
+// Change the bucket count from four to six. Will the same two IDs still collide? Check whether the repeated ID gets a new row.
+console.log(gradebook)
+~~~
+
 The initializer creates a fresh array for each bucket. Filling every position with one shared empty array would make all the bucket references point to a single list. The numbers in the example are already validated integers. An application that accepts text would also need a consistent rule for keys such as `"012"` and `"12"`.
 
 ## Audit a lookup, an update and a deletion

@@ -43,6 +43,20 @@ function checkSchedule(start, demo, message) {
 }
 ~~~
 
+~~~try
+// Use these stand-ins for two fields. Try the same day twice and then an earlier day. Which event clears the error?
+const start = { valueAsNumber: 5 }
+const demo = {
+  setAttribute(key, value) { this[key] = value },
+  removeAttribute(key) { delete this[key] }
+}
+const message = {}
+for (const day of [4, 5, 6]) {
+  demo.valueAsNumber = day
+  console.log(checkSchedule(start, demo, message), message.textContent)
+}
+~~~
+
 Call this after the individual controls pass their required and type checks. In a submit handler, prevent the rejected submission and focus the first invalid field. Recheck when either related date changes. Clear stale messages when a correction succeeds. Keep the other inputs mounted with their entered values.
 
 The service handling a submission must also validate its contract. The draft and the saved record are different states. While a request is pending, signal that it is in progress. Only display a success message after the service confirms the change. A failed request should leave the student’s work available for retry.

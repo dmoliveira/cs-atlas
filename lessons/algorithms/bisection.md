@@ -25,6 +25,12 @@ function lowerBound(values, target) {
 }
 ~~~
 
+~~~try
+// Try targets below, equal to and above the repeated value. Replace the strict comparison with an inclusive one. Which boundary moves?
+const ids = [2, 4, 4, 4, 7]
+console.log([1, 4, 5, 9].map(x => lowerBound(ids, x)))
+~~~
+
 For a nonempty interval, mid is at least lo and strictly below hi. Either update removes the inspected element from the unknown region and retains at most half of its previous length, rounded down. Eventually lo equals hi. The earlier promises now meet at a single boundary. Every earlier element is too small and every element from this position on qualifies.
 
 The boundary itself can equal the length. For an exact membership test, first check that the index is inside the array and then compare the value to the target. For an empty array the loop performs zero comparisons and returns zero. These cases require no special updates in the loop.

@@ -33,6 +33,15 @@ function dequeue(q) {
 }
 ~~~
 
+~~~try
+// The first item goes into the last physical slot. Predict where the second item lands and which item leaves first.
+const q = { slots: Array(3), head: 2, count: 0 }
+enqueue(q, 'blue')
+enqueue(q, 'red')
+console.log(q.slots)
+console.log(dequeue(q), q.head)
+~~~
+
 Start with a positive number of slots, head zero and count zero. Clearing a departed job releases the queue’s reference to it. Order is determined by head and count, so stale characters drawn in unused cells of a diagram should never appear in the logical line. Each successful operation reads or writes just one job slot.
 
 ## Follow a queue across the boundary

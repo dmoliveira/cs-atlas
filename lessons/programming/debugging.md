@@ -16,6 +16,11 @@ function total(n) {
 }
 ~~~
 
+~~~try
+// The function should include the final number in the sum. Find the smallest positive failing case and change one comparison to repair it.
+console.log(total(1), total(4), total(5))
+~~~
+
 Run the computation on paper for 0. The first test fails and the function returns 0, as required. Now try 1. The first test fails again. The expected answer is 1, so a failure that originally involved several passes now needs no passes at all.
 
 This is a **minimal failing case** within the permitted input domain. It removes distractions. The addition statement never runs, so changing addition to some other operation cannot fix this case. Inspect the initial values and the decision about entering the loop.
@@ -75,6 +80,12 @@ function maximum(numbers) {
   }
   return best
 }
+~~~
+
+~~~try
+// What breaks if best starts at zero? Find a list where both versions agree and a list where they differ.
+console.log(maximum([-7, -2, -3]))
+console.log(maximum([1, 0, 3]))
 ~~~
 
 Before each comparison, best is the maximum of the processed prefix. A larger item becomes the new best. A smaller or equal item leaves that statement true. Once the entire list is processed, the prefix is the full input. Keep tests for a single negative value, several negative values, a repeated maximum and the original mixed ordering. Empty input needs a separate contract.

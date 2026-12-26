@@ -16,6 +16,13 @@ function total(counts) {
 }
 ~~~
 
+~~~try
+// Append one more count. Can you predict the new result from the old one without summing the entire list again?
+const counts = [2, 0, 5]
+console.log(total([]), total(counts))
+console.log(total([...counts, 4]))
+~~~
+
 Begin with the **base case** P(0). The accumulator is initialized to zero. An empty sum is zero because adding no entries should leave any existing total unchanged. This establishes agreement even for an empty document, where the loop body never runs.
 
 The proof is about arithmetic in a model. In JavaScript, integer results of ordinary Number addition are exact here if the input counts and every partial sum are safe integers. For very large files you would need to enforce a bound or choose a different numeric representation. A proof is useful in part because it tells you what assumptions to test.

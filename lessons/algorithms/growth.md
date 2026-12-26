@@ -17,6 +17,12 @@ function duplicateSeat(ids) {
 }
 ~~~
 
+~~~try
+// Move a repeated seat from the end of the list to the first pair. Add a counter beside the equality test to measure the difference.
+console.log(duplicateSeat([1, 2, 3, 4, 4]))
+console.log(duplicateSeat([1, 1, 2, 3, 4]))
+~~~
+
 Adding 0 through n − 1 gives n(n − 1)/2. To derive the sum, write the sequence forward and backward on separate lines. Each of the n columns adds to n − 1, and the combined total counts the original sum twice. As a check, four attendees have six possible pairs.
 
 For a duplicate in the first pair, a single equality test suffices. The same code therefore has different costs on different inputs of equal size. Label the case you analyze. The all-distinct data give a worst case for this particular measure.

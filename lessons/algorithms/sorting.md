@@ -27,6 +27,12 @@ function orderByPenalty(entries) {
 }
 ~~~
 
+~~~try
+// Check the order of the two equal scores. Change the comparison so ties also shift. Which entry appears first now?
+const entries = [{id:'A',score:3}, {id:'B',score:1}, {id:'C',score:3}]
+console.log(orderByPenalty(entries).map(x => x.id))
+~~~
+
 This function changes the supplied array. When the held score equals the left neighbor’s score, the loop stops. The later arrival stays behind the earlier entry. Keeping the relative order of items with equal keys is called **stability**. The distinction only becomes visible if you keep the students’ names attached to their scores.
 
 On an already sorted list, each pass after the first card checks one neighbor and slides none. With distinct scores in descending order the next card crosses every previous one. There are 1 + 2 + … + (n − 1) slides. A nearly sorted stream can therefore behave very differently from a reversed one, despite using exactly the same code.

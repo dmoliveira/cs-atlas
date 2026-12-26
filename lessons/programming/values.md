@@ -14,6 +14,13 @@ available = available + 1
 const missing = opening - available
 ~~~
 
+~~~try
+// Change the return from one charger to four. Predict which count will become negative and explain what that sign means.
+console.log("Opening", opening)
+console.log("Available", available)
+console.log("Missing", missing)
+~~~
+
 The first line binds `opening` to 12. The keyword `const` prevents reassignment of that name. The second line reads 12 from `opening` and gives `available` that numeric value. The keyword `let` permits reassignment. At this point two rows happen to contain the same number. There is no instruction to keep those rows in sync.
 
 Read the third line from the inside out. Evaluate the expression on the right using the current state. Temporarily hold the result, 9. Only then replace the value in the row named on the left. If you read the line as a mathematical claim that a number equals itself minus three, it looks impossible. As an instruction describing two moments in time, it makes sense.
@@ -70,6 +77,11 @@ let away = 9
 const previousHome = home
 home = away
 away = previousHome
+~~~
+
+~~~try
+// What happens if the final assignment reads from home instead of previousHome? Try it, then restore the swap.
+console.log(home, away)
 ~~~
 
 The temporary name preserves 14 while the two display names briefly both hold 9. The final assignment restores 14 on the away side. The broken version reads the new 9 a second time and produces two nines. Equal starting scores hide that fault. Test a pair of unequal scores and check both positions, then repeat the swap and verify that the original pair returns.

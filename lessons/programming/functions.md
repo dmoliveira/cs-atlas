@@ -14,6 +14,11 @@ function boxesFor(items) {
 const shipment = boxesFor(13)
 ~~~
 
+~~~try
+// Where does one more item first require a third box? Compare the cases on each side of the boundary.
+console.log(boxesFor(11), boxesFor(12), shipment)
+~~~
+
 In the definition, `items` is a parameter. In the call, 13 is an argument. Calling the function creates a local binding for `items`, evaluates the division and passes that result to `Math.ceil`, which rounds upward to an integer. The `return` hands 3 back to the caller. Only then can the declaration of `shipment` finish.
 
 The contract gives a way to check 3 without trusting the formula. Three boxes hold 18 items, enough for 13. Two hold only 12. Showing that the chosen number is sufficient and that one fewer would fail proves minimality for this input.
@@ -73,6 +78,11 @@ function charge(minutes) {
   const hours = Math.ceil(billableMinutes(minutes) / 60)
   return 3 * hours
 }
+~~~
+
+~~~try
+// Predict which minute triggers a second charge. Double the grace period and check whether the boundary moves by the same amount.
+console.log([15, 16, 75, 76].map(charge))
 ~~~
 
 The first helper returns 0, 0, 1, 60 and 61 minutes. Rounding the corresponding hours up gives 0, 0, 1, 1 and 2. The charges are 0, 0, 3, 3 and 6. If the free period changes, only the first helper needs editing. If the hourly price changes, the conversion from elapsed to billable minutes remains valid.

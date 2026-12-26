@@ -30,6 +30,15 @@ function select4(a, b, c, d, high, low) {
 }
 ~~~
 
+~~~try
+// Which two selector bits retrieve 5? Swap the meanings of high and low and predict which cases will change.
+for (const high of [0, 1]) {
+  for (const low of [0, 1]) {
+    console.log(high, low, select4(3, 12, 5, 10, high, low))
+  }
+}
+~~~
+
 Three word-wide selectors do the job. A signal passes through two selector stages. Expanding to eight sources would add one more level in a balanced tree. Count the pieces you have to build separately from the number of decisions encountered along a single route.
 
 ## Test every dial position

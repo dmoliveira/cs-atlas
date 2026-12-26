@@ -30,6 +30,12 @@ function printerLamps(a, b) {
 }
 ~~~
 
+~~~try
+// Which single input change switches a green light to yellow? Complete the four input combinations.
+console.log(printerLamps(true, false))
+console.log(printerLamps(true, true))
+~~~
+
 Try the function with the four pairs of Boolean values `false` and `true`. Holding B false makes green copy A. Holding B true makes green invert A. Those two experiments cover every row.
 
 Two circuits are logically equivalent if every allowed input pattern produces the same output. Sharing a signal may save a gate, yet the longest route through several gates may take longer to settle. A truth table describes settled values. It cannot by itself promise that a changing input will never produce a momentary flash. We will use clocked storage to decide when a value is sampled.

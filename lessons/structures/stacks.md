@@ -31,6 +31,16 @@ function undo(history) {
 }
 ~~~
 
+~~~try
+// Undo twice after one edit. Does the second request change either stack? Add another edit to test the redo rule.
+const history = { done: [], redo: [] }
+const picture = []
+const dot = { apply() { picture.push('dot') }, reverse() { picture.pop() } }
+recordEdit(history, dot)
+console.log(undo(history), undo(history))
+console.log(picture, history.done.length, history.redo.length)
+~~~
+
 Assume commands either succeed or leave the picture unchanged on failure. Reversing before transferring the record keeps the history intact if the operation throws. More complicated editors can preserve alternate futures in a tree. These two stacks deliberately model a single timeline.
 
 The cost of moving a record is separate from the cost of reversing it. Restoring a large bitmap can require copying many pixels even when the stack operations are cheap.

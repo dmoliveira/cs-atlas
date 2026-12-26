@@ -17,6 +17,12 @@ function bytes(item) {
 }
 ~~~
 
+~~~try
+// Add another empty folder before the file. How many calls does it add, and what happens to the total size?
+const file = { kind: 'file', size: 12 }
+console.log(bytes({ children: [{ children: [] }, file] }))
+~~~
+
 A file is a **base case**. Its answer is already present. An empty folder also finishes without any recursive calls because the loop has no children. For a larger folder, the files are partitioned among its children. If each call gives the correct answer for its own smaller part, adding those answers counts every file exactly once.
 
 To justify termination, use the number of items in the current subtree as a size measure. Each child subtree leaves out at least its parent and therefore contains fewer items. Repeated strict decreases of positive integers must stop. A folder shortcut pointing back to an ancestor would break this reasoning and require a separate policy for cycles and repeated visits.
@@ -79,6 +85,13 @@ function iterativeBytes(root) {
   }
   return total
 }
+~~~
+
+~~~try
+// Reverse the child order. Use a log immediately after pop to see which item the explicit stack visits first.
+const a = { kind: 'file', size: 12 }
+const b = { kind: 'file', size: 7 }
+console.log(iterativeBytes({ children: [a, { children: [b] }] }))
 ~~~
 
 The total plus the sizes of all pending subtrees is always the original size. Processing a file moves its bytes into the total. Expanding a folder replaces it by an equivalent collection of children. With nothing pending, the total is the full answer.

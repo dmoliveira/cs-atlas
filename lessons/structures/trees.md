@@ -35,6 +35,12 @@ function lookup(root, wanted) {
 }
 ~~~
 
+~~~try
+// Move the smaller key to the right child. What does the search report about a key that is still present?
+const tree = { key: 5, left: { key: 2 }, right: { key: 9 } }
+console.log(lookup(tree, 2), lookup(tree, 7))
+~~~
+
 Each iteration visits one level. The height controls the worst search cost. If every split keeps the larger side around half the remaining size, repeated halving gives logarithmic depth. The chain gives linear depth. Balanced tree designs do extra work during updates to limit how uneven the structure can become.
 
 A different way to use the same promise is to visit the left subtree, then the root, then the right subtree. This **inorder traversal** emits sorted keys because the two recursively sorted lists belong entirely on opposite sides of the root.

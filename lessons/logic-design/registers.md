@@ -21,6 +21,14 @@ function tick(state, score, enabled) {
 }
 ~~~
 
+~~~try
+// Change the middle enable signal to true. Which value will the final previous register hold?
+let state = { current: 6, previous: 4 }
+state = tick(state, 9, true)
+state = tick(state, 3, false)
+console.log(tick(state, 8, true))
+~~~
+
 The enable bit controls whether a new event counts. One hardware implementation routes each register’s own output back to its input when disabled. Sampling the same bits again leaves the stored value unchanged. A **reset** can select a known initial value. Specify which request wins if reset and enable arrive together.
 
 Real signals take time to travel. The input needs to be stable for a short interval before the edge, called setup time, and for a short interval after it, called hold time. Our snapshot model assumes these conditions are met. A transition too close to the sample lies outside that simple model. The clock gives us an agreement about when values count, and the circuit has to respect it.

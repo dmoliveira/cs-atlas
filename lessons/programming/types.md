@@ -15,6 +15,12 @@ const joined = typed + fee
 const charged = Number(typed) + fee
 ~~~
 
+~~~try
+// Replace the typed text with "004". Which operation keeps the leading zeros? Check both values and types.
+console.log(joined, typeof joined)
+console.log(charged, typeof charged)
+~~~
+
 The call `Number(typed)` produces a number for the outer addition. It leaves the original text available for a helpful error message or for a comparison with the input format.
 
 ## Convert once and check the contract
@@ -31,6 +37,11 @@ function tickets(text) {
   if (n < 1 || n > 12) return null
   return n
 }
+~~~
+
+~~~try
+// Add inputs with a decimal point and a leading zero. Which pass the spelling check but fail the range check?
+console.log([" 7 ", "0", "12", "13", "+2"].map(tickets))
 ~~~
 
 Here `null` means “no accepted count”. The caller must check for it before doing arithmetic. In JavaScript, adding a number to `null` can produce an ordinary number and conceal the failure. A conversion policy is useful only if the next piece of code respects its result.
@@ -81,6 +92,12 @@ function order(shelf, quantity) {
   if (count < 1 || count > 99) return null
   return [shelf, count * 7]
 }
+~~~
+
+~~~try
+// Try a quantity of "007" and a shelf of "007". Explain why the same characters play different roles.
+console.log(order("0007", "3"))
+console.log(order("7", "3"))
 ~~~
 
 The result is `["0042", 21]`. Converting the shelf label would lose two zeros and change the label printed on the receipt. A shelf of `"42"` fails the format check even though its numeric value would be the same. A quantity of `"00"` passes the spelling check and fails the range check.

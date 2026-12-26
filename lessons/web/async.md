@@ -85,4 +85,11 @@ function clearIfEmpty(query, show) {
 }
 ~~~
 
+~~~try
+// Pass a query containing only spaces. Which calls tell the interface to clear itself? Check the returned flag as well.
+for (const query of ['atlas', '   ', '']) {
+  console.log(clearIfEmpty(query, state => console.log(state)))
+}
+~~~
+
 The clear action receives ticket 2. At 100 ms the first A still has ticket 1, so the empty view remains. In the second case the new A gets ticket 3. Its failure at 90 ms displays the error for that invocation. The old success at 100 ms cannot erase it even though the text is identical. Test both the visible phase and the number of calls to find.

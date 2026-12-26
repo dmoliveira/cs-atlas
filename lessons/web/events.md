@@ -79,6 +79,13 @@ function toggle(saved, id) {
 }
 ~~~
 
+~~~try
+// Toggle the same book twice with another book in between. Predict both the count after each action and the final list.
+const saved = new Set()
+console.log(['A', 'B', 'A'].map(id => toggle(saved, id)))
+console.log([...saved])
+~~~
+
 Starting from an empty set, the memberships are {A}, {A, B}, {B} and {B, A}. The totals are 1, 2, 1 and 2. After each toggle draw the header from `saved.size` and set each toggle button’s pressed state from `saved.has(id)`. Preserve a stable accessible name for each control.
 
 An extra render reads the same set and must leave it unchanged. Test that property by rendering five times, then activating one control with the keyboard. Exactly one membership should change, and the visible total should match the number of pressed buttons.

@@ -17,6 +17,11 @@ if (age < 6) {
 }
 ~~~
 
+~~~try
+// Keep the card and change the age from five to six. Which rule sets the price now?
+console.log("Price", price)
+~~~
+
 The starting price covers everyone for whom neither discount applies. When the first question succeeds, the program executes the free-entry block and skips the rest of the chain. When it fails, the student question gets a turn. Under the stated policy a card can matter only after the age check has failed.
 
 Write a second, independent `if` in place of `else if` and trace the same input. The second check now runs even after the price was set to zero. It replaces the free ticket with an eight-credit one. Each comparison still reports a truthful fact. The mistake lies in how the actions fit together.
@@ -79,6 +84,11 @@ if (minutes > 90) {
 if (member && fee > 0) {
   fee = fee - 2
 }
+~~~
+
+~~~try
+// Try 90 and 91 minutes with the same membership. How much does one extra minute change the fee?
+console.log("Fee", fee)
 ~~~
 
 At 30, 31, 90 and 91 minutes the ordinary fees are 0, 3, 3 and 7. Members pay 0, 1, 1 and 5. Checking the longest stay first is essential here. If `minutes > 30` came first, a 91-minute stay would enter that block and skip the higher fee. An equivalent ascending chain could test upper bounds using `<=` instead.

@@ -14,6 +14,12 @@ for (let i = 0; i < boardings.length; i++) {
 }
 ~~~
 
+~~~try
+// Put a zero at the beginning and a five at the end. Predict both the total and the number of loop visits.
+console.log("Total", total)
+console.log("Stops", boardings.length)
+~~~
+
 The control line has three parts. Initialize `i` once. Before each pass, ask whether there is another record. After the body runs, increase `i` by one. If the test fails, execution continues after the loop. This order explains why an empty list never enters the body.
 
 Just before each test, `i` is both the number of records already processed and the position of the next record, if one exists. These meanings fit together because indexing starts at zero. At the final test, `i` is 4. Four records have been processed, but there is no record at position 4.
@@ -76,6 +82,11 @@ for (let i = 0; i < groups.length; i++) {
     break
   }
 }
+~~~
+
+~~~try
+// What will stop contain if no group brings the total to the limit? Try a limit of eleven, then five.
+console.log("Riders", riders, "Stop", stop)
 ~~~
 
 The prefix counts are 3, 5, 9 and 10. Limits 5 and 8 are first reached at stops 2 and 3. Limit 12 returns 0. The instruction `break` leaves the loop immediately. All earlier stops have already failed the comparison, and a later stop cannot be earlier than the one just found. An empty list keeps the initial result 0.

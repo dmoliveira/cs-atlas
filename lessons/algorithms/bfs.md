@@ -26,6 +26,15 @@ function routes(graph, start) {
 }
 ~~~
 
+~~~try
+// Reverse the neighbor order at A. Which parent changes? Does the shortest distance change with it?
+const graph = new Map([
+  ['A', ['B','C']], ['B', ['D']], ['C', ['D']]
+])
+const paths = routes(graph, 'A')
+console.log([...paths.distance], [...paths.parent])
+~~~
+
 Advancing an index leaves processed entries in the array but avoids shifting the entire queue. Each reachable station enters once. An unreachable station never gets a distance. Use a presence check because zero is already a meaningful answer for the start.
 
 ## Explain why the first discovery is final

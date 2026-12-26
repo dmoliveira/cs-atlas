@@ -22,6 +22,13 @@ function merge(a, b) {
 }
 ~~~
 
+~~~try
+// Two arrivals share the same time. Which source wins the tie? Check the other source still appears if its list is longer.
+const a = [{time:1, id:'A'}]
+const b = [{time:1, id:'B'}, {time:3, id:'C'}]
+console.log(merge(a, b).map(x => x.id))
+~~~
+
 The returned array occupies space for all output clips. With readers and a streaming writer, you could instead hold one candidate from each source and send each choice directly to the destination.
 
 ## Turn a two-list operation into a complete sort

@@ -30,6 +30,12 @@ function insert(buffer, length, index, value) {
 }
 ~~~
 
+~~~try
+// Insert at the front, then at the old length instead. Which case shifts every existing value?
+const seats = ['A', 'B', 'C', null]
+console.log(insert(seats, 3, 1, 'X'), seats)
+~~~
+
 Assume integer lengths and indices and a preallocated buffer. Inserting at the end moves no old elements. Inserting at zero moves all of them. If no spare slot exists, a growing array may first allocate more space and copy its contents. These are costs of maintaining the layout. The JavaScript example models the moves explicitly without assuming any particular internal storage for ordinary JavaScript arrays.
 
 ## Straighten a small grid

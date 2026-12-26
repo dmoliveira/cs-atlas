@@ -32,6 +32,13 @@ function reverse(head) {
 }
 ~~~
 
+~~~try
+// Keep a reference to the original head. Which link does it point to after reversal? Try reversing the result again.
+const head = { value: 4, next: { value: 8, next: null } }
+const result = reverse(head)
+console.log(result, head.next)
+~~~
+
 The temporary `rest` keeps the suffix reachable during the transfer. At the end of each iteration the two chains together still contain every original node exactly once. The untouched part is one node shorter. For a finite chain ending in null this proves termination and shows why returning the processed head gives the entire result.
 
 The algorithm visits each node once and uses a fixed number of local references. If another part of the program still expects the old head to begin the original order, it will now see only the old first node. Sharing mutable structure makes the effects of rewiring visible outside the function.
@@ -84,6 +91,13 @@ function withoutTwos(head) {
   }
   return dummy.next
 }
+~~~
+
+~~~try
+// Try removing two consecutive matches at the front and at the end. What happens if every node matches?
+const line = [2, 2, 5, 2].reduceRight(
+  (next, value) => ({ value, next }), null)
+console.log(withoutTwos(line))
 ~~~
 
 The dummy’s link bypasses both leading twos before kept advances to 5. The next match is bypassed, 7 is retained and the tail match disappears. The result is the original 5 node followed by the original 7 node. After a deletion the new successor is still untested. Advancing immediately would treat it as retained without checking, which fails on the two leading matches.
