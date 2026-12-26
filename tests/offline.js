@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { chromium, webkit } from 'playwright'
 import { preview } from 'vite'
 import AxeBuilder from '@axe-core/playwright'
+import { fileFor } from '../src/editions.js'
 import { challenges } from '../src/challenges.js'
 
 const remote = process.env.ATLAS_URL
@@ -179,6 +180,22 @@ try {
     [206, 'bytes ' + (size - 11) + '-' + (size - 1) + '/' + size, 11],
     [416, 'bytes */' + size, 0],
   ])
+  for (const year of [1, 2, 3, 4]) {
+    await reload('curriculum/' + year)
+    const pdfLink = page.getByRole('link', { name: new RegExp('Year ' + year + ' book') })
+    const response = page.waitForResponse((r) => r.url().endsWith('/' + fileFor(year)))
+    const file = page.waitForEvent('download')
+    await pdfLink.click()
+    const served = await response
+    assert.ok(served.fromServiceWorker(), fileFor(year) + ' must come from the saved library')
+    assert.equal(served.headers()['content-type'], 'application/pdf')
+    const pdf = await readFile(await (await file).path())
+    assert.ok(
+      pdf.equals(await readFile(new URL('../public/output/pdf/' + fileFor(year), import.meta.url))),
+    )
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+  console.log('All four offline year books match their published originals')
   await reload('course/programming')
   const courseNotes = page.waitForEvent('download')
   await button('Download course notes').click()

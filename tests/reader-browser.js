@@ -1,3 +1,4 @@
+import { bookLink } from '../src/editions.js'
 import { figures } from '../src/figures/index.js'
 import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright'
@@ -103,6 +104,7 @@ try {
       const top = document.querySelector('#read-walkthrough')?.getBoundingClientRect().top
       return top >= 0 && top < 135
     })
+    assert.equal(await page.locator('.lessonPDF').getAttribute('href'), bookLink(l.course, l))
     const rows = page.locator('.walkTable tbody tr:visible')
     assert.equal(await rows.count(), 1)
     await btn('Next row').press('Enter')
@@ -223,6 +225,7 @@ try {
       const c = l.course
       await page.goto(base + '#/course/' + c.id)
       await page.getByRole('heading', { level: 1, name: c.name, exact: true }).waitFor()
+      assert.equal(await page.locator('.coursePDF').getAttribute('href'), bookLink(c))
       const book = await download('Download course notes')
       const chapters = c.lessons.map((item) =>
         parseChapter(

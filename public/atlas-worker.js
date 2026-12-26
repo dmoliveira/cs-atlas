@@ -62,7 +62,7 @@ self.addEventListener('fetch', (event) => {
   } else if (
     !url.search &&
     req.cache !== 'no-store' &&
-    /^(assets\/|audio\/|art\/|video\/|licenses\/|workbook\.pdf$|mark\.svg$|atlas\.webmanifest$|icon-\d+\.png$)/.test(
+    /^(assets\/|audio\/|art\/|video\/|licenses\/|output\/pdf\/cs-atlas-year-[1-4]\.pdf$|workbook\.pdf$|mark\.svg$|atlas\.webmanifest$|icon-\d+\.png$)/.test(
       path,
     )
   ) {

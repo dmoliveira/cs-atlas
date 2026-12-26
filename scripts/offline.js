@@ -51,6 +51,7 @@ function flush() {
 }
 // Changes to the site code should not force a fresh download of the lesson media.
 function category({ path }) {
+  if (path.startsWith('output/pdf/')) return 'books'
   if (path.startsWith('video/')) return 'video'
   if (path.startsWith('audio/')) return 'audio'
   if (path.startsWith('art/') || path === 'workbook.pdf') return 'illustrations'

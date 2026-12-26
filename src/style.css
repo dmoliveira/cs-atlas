@@ -681,6 +681,48 @@ aside {
   font-size: 27px;
   margin: 32px 0 18px;
 }
+.yearTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin: 30px 0 18px;
+  flex-wrap: wrap;
+}
+.yearTitle h2 {
+  margin: 0;
+}
+.yearTitle a {
+  min-height: 42px;
+  padding: 9px 14px;
+  background: var(--wash);
+  border-radius: 11px;
+  font-size: 15px;
+}
+.yearTitle a:hover {
+  background: #e6dfff;
+}
+.volumeDownload {
+  max-width: 100%;
+}
+.volumeDownload > [role='status']:not(:empty) {
+  display: block;
+  margin-top: 8px;
+  max-width: 275px;
+  font-size: 14px;
+}
+.yearTitle a span {
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 14px;
+}
+@media (max-width: 390px) {
+  .yearTitle a {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}
+
 .rows {
   overflow: hidden;
 }

@@ -1,5 +1,7 @@
 import { downloadFile } from './files.js'
 import { Chapter, CourseNotes, PrintReview, ReaderBar } from './Reader.jsx'
+import PdfDownload from './PdfDownload.jsx'
+import { bookLink, bookPage, bookPath, fileFor } from './editions.js'
 import { hasChapter, readChapter } from './library.js'
 import React, { use, useState, useEffect, Suspense, lazy, useRef, useSyncExternalStore } from 'react'
 import { createProgressStore } from './progressStore.js'
@@ -529,7 +531,21 @@ function Curriculum({ projects, year }) {
         </a>
       )}
       <YearTabs section={projects ? 'projects' : 'curriculum'} />
-      <h2 className="sectionTitle">{years[s.year - 1]}</h2>
+      <div className="yearTitle">
+        <h2 className="sectionTitle">{years[s.year - 1]}</h2>
+        {!projects && (
+          <PdfDownload
+            key={s.year}
+            path={bookPath(s.year)}
+            filename={fileFor(s.year)}
+            styleName="volumeDownload"
+            linkClass="textLink"
+            title="192 pages with projects and an answer key"
+          >
+            <Download size={18} /> Year {s.year} book · PDF <span>192 pages</span>
+          </PdfDownload>
+        )}
+      </div>
       {!projects && (
         <details className="panel pace">
           <summary>
@@ -682,6 +698,9 @@ function Course({ c }) {
           )}
           <div className="panel">
             <small>Further reading</small>
+            <a className="textLink coursePDF" href={bookLink(c)} target="_blank" rel="noopener">
+              <BookOpen size={17} /> Year {c.year} PDF · p. {bookPage(c)} <ArrowUpRight size={16} />
+            </a>
             <a className="textLink" href={book.url}>
               {book.title}
               <ArrowUpRight />
@@ -956,6 +975,10 @@ function Lesson({ l, via, initial }) {
             </a>
             <a className="outlineLink" href={href('code/' + c.id)}>
               <CodeXml size={17} /> Coding exercise
+            </a>
+            <a className="outlineLink lessonPDF" href={bookLink(c, l)} target="_blank" rel="noopener">
+              <BookOpen size={17} /> Year {c.year} PDF · p. {bookPage(c, l.number)}{' '}
+              <ArrowUpRight size={16} />
             </a>
           </div>
           <div className="panel">

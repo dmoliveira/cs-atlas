@@ -88,7 +88,7 @@ export default function Offline() {
       <Heading
         title="Study offline"
         tag="On this device"
-        desc="Take the lessons, editor, projects and labs with you. The download includes the project workbook, audio introductions, videos and captions."
+        desc="Take the lessons, editor, projects and labs with you. The download includes four PDF books, the project workbook, audio introductions, videos and captions."
       />
       <div className="columns offlinePage">
         <section className="panel offlineCard tone0">
