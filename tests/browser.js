@@ -66,6 +66,7 @@ try {
   await page.getByText(/Next review/).waitFor()
   await audit()
   await click('Bookmarks')
+  await page.getByRole('heading', { name: 'Bookmarks', level: 1 }).waitFor()
   assert.equal(await page.locator('.row').count(), 2)
   await page.keyboard.press('Control+k')
   await page.getByLabel('Search the atlas').fill('3D projection')
@@ -121,27 +122,16 @@ try {
   await click('Curriculum')
   await page.locator('summary').click()
   await width()
-  for (const path of [
-    '',
-    'labs',
-    'community',
-    'projects',
-    'project/programming',
-    'course/programming',
-    'saved',
+  for (const [path, title] of [
+    ['', 'Computer Science'],
+    ['labs', 'Labs'],
+    ['community', 'Community'],
+    ['projects', 'Projects'],
+    ['project/programming', 'Build a fare calculator'],
+    ['course/programming', 'Programming Foundations'],
+    ['saved', 'Bookmarks'],
   ]) {
-    await page.goto(base + '#/' + path)
-    await page.waitForFunction(
-      (route) =>
-        document.title !== 'Page not found · CS Atlas' &&
-        document.querySelector('main') &&
-        location.hash === '#/' + route,
-      path,
-    )
-    await page.evaluate(
-      () =>
-        new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
-    )
+    await goto(path, title)
     await width()
     await audit()
   }
