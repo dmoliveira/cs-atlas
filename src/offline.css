@@ -1,0 +1,43 @@
+.offlineCard {
+  background: linear-gradient(125deg, #efebff 0%, #fff 85%);
+  border-color: #ded7f8;
+  padding: 30px;
+}
+.offlineCard .art {
+  height: 122px;
+}
+.offlineCard h2 {
+  margin-top: 12px;
+}
+.offlineCard .actions {
+  margin-top: 18px;
+}
+.offlineCard .textLink {
+  margin: 2px 8px 0 0;
+}
+.offlineCard p[role='status'] {
+  font-weight: 600;
+  margin-top: 20px;
+}
+.offlineProgress progress {
+  height: 10px;
+  width: 100%;
+  margin-top: 20px;
+}
+.offlineProgress .btn {
+  margin-top: 12px;
+}
+@media (max-width: 660px) {
+  .offlineCard {
+    padding: 18px;
+  }
+  .offlineCard .art {
+    height: 72px;
+  }
+  .offlineCard h2 {
+    font-size: 23px;
+  }
+  .offlinePage .btn {
+    width: 100%;
+  }
+}

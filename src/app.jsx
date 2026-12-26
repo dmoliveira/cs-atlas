@@ -16,6 +16,7 @@ import {
   ChartNoAxesColumn,
   Download,
   Upload,
+  WifiOff,
   NotebookPen,
   Headphones,
   MessagesSquare,
@@ -60,6 +61,7 @@ import Term, { TermGrid } from './Terms.jsx'
 const Labs = lazy(() => import('./Labs.jsx'))
 import { challenges } from './challenges.js'
 const Trace = lazy(() => import('./Trace.jsx'))
+const Offline = lazy(() => import('./Offline.jsx'))
 const Studio = lazy(() => import('./Studio.jsx'))
 const Code = lazy(() => import('./Code.jsx'))
 
@@ -1049,6 +1051,16 @@ function Progress() {
             </section>
           )}
           <Backup />
+          <section className="panel">
+            <small>
+              <WifiOff size={17} />
+              Study offline
+            </small>
+            <p>Save the complete atlas with lessons, exercises and media on this device.</p>
+            <a className="textLink" href="#/offline">
+              Manage offline copy <ArrowRight />
+            </a>
+          </section>
         </aside>
       </div>
     </>
@@ -1086,6 +1098,8 @@ function route(path) {
       if (!id || c || ['missed', 'saved', 'all', 'studied', '1', '2', '3', '4'].includes(id))
         return [<Practice scope={id || ''} />, 'Practice']
       break
+    case 'offline':
+      return [<Offline />, 'Study offline']
     case 'progress':
       return [<Progress />, 'My progress']
     case 'saved':
@@ -1237,6 +1251,10 @@ function App() {
       <footer>
         <div className="wrap">
           <Brand />
+          <a href="#/offline">
+            <WifiOff />
+            Study offline
+          </a>
           <a href="#/glossary">
             <BookOpen />
             Glossary

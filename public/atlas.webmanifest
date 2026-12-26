@@ -1,0 +1,15 @@
+{
+  "name": "CS Atlas · Computer Science & Engineering",
+  "short_name": "CS Atlas",
+  "description": "Study computer science with interactive lessons, labs and projects.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#603cdd",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type":"image/png"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type":"image/png"},
+    {"src": "./mark.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}
