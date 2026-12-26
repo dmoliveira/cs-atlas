@@ -8,6 +8,7 @@ import {
   RotateCcw,
   X,
   Brain,
+  Calculator,
   Lightbulb,
   ChevronRight,
   Shuffle,
@@ -243,10 +244,19 @@ export default function Practice({ scope }) {
         tag="Study sessions"
         desc="Test your understanding, one question at a time. New questions come first, followed by ones you missed."
       >
-        <a href="#/glossary" className="btn secondary">
-          <BookOpen />
-          Flashcards
-        </a>
+        <div className="practiceModes">
+          <a
+            href={href('drills/' + (topicCourse?.year || Number(topic) || s.year))}
+            className="btn secondary"
+          >
+            <Calculator />
+            Calculation drills
+          </a>
+          <a href="#/glossary" className="btn secondary">
+            <BookOpen />
+            Flashcards
+          </a>
+        </div>
       </Heading>
       <div className="columns practiceSetup">
         <section className={'panel setup tone' + tones[art.art]}>

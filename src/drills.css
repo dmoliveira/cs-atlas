@@ -1,0 +1,164 @@
+.drillTools {
+  flex-wrap: wrap;
+  margin: 0 0 26px;
+}
+.drillTools span {
+  margin-right: auto;
+  color: var(--muted);
+  font-weight: 600;
+}
+.drillTools select {
+  font-weight: 650;
+  max-width: 100%;
+}
+.drillGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.drillCourse {
+  padding: 22px 24px 12px;
+}
+.drillTitle,
+.drillCourse > a,
+.variantList,
+.variantList a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.drillTitle {
+  margin: 0 0 20px;
+}
+.drillTitle small {
+  color: var(--fg);
+}
+.drillTitle h2 {
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 5px 0 0;
+}
+.drillCourse > a {
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 610;
+  gap: 10px;
+  padding: 13px 0;
+}
+.drillCourse > a:hover {
+  color: var(--purple);
+}
+.drillDots {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.drillCourse > a > svg {
+  color: #726d88;
+}
+.variantList {
+  gap: 8px;
+}
+.variantList small {
+  margin-right: auto;
+}
+.variantList a {
+  font-weight: 680;
+  gap: 2px;
+  min-width: 44px;
+  height: 43px;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.variantList a.solved {
+  color: #095c41;
+  background: #e5f8ef;
+  border-color: #b8e8d5;
+}
+.variantList a[aria-current] {
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple);
+}
+.variantList a:hover {
+  outline: 2px solid #9e89ee;
+}
+.drillQuestion {
+  margin-top: 18px;
+}
+.drillQuestion h2 {
+  font-size: clamp(21px, 2.2vw, 27px);
+  margin: 18px 0;
+  line-height: 1.38;
+  letter-spacing: -0.035em;
+}
+.drillNext {
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.drillPage aside.panel {
+  gap: 6px;
+}
+.drillPage aside small {
+  margin-bottom: 8px;
+}
+.drillPage aside .textLink {
+  margin-top: 12px;
+}
+.drillPage .outlineLink {
+  justify-content: space-between;
+}
+.drillPage .outlineLink b {
+  font-size: 13px;
+}
+@media (max-width: 780px) {
+  .drillGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drillTitle h2 {
+    font-size: 20px;
+  }
+  .drillCourse {
+    padding: 18px 17px 10px;
+  }
+  .drillTitle .thumb,
+  .drillTitle .thumb .art {
+    width: 52px;
+    height: 52px;
+  }
+  .drillCourse > a {
+    font-size: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .drillTools select,
+  .drillQuestion input,
+  .drillQuestion form .btn {
+    width: 100%;
+  }
+  .drillTools {
+    gap: 12px;
+  }
+  .drillTools span {
+    font-size: 14px;
+  }
+  .drillTools .btn,
+  .drillNext .btn {
+    padding: 0 13px;
+    font-size: 14px;
+  }
+  .variantList {
+    gap: 5px;
+  }
+  .variantList a {
+    min-width: 39px;
+  }
+  .drillNext {
+    gap: 9px;
+  }
+  .drillNext .textLink {
+    font-size: 14px;
+  }
+}

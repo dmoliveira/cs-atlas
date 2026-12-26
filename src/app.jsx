@@ -42,6 +42,9 @@ import {
   toggle,
   record,
   dueLessons,
+  drillLink,
+  drillCount,
+  variants,
 } from './study.js'
 import reading from './data/reading.json'
 import { labs } from './models.js'
@@ -62,6 +65,7 @@ const Labs = lazy(() => import('./Labs.jsx'))
 import { challenges } from './challenges.js'
 const Trace = lazy(() => import('./Trace.jsx'))
 const Offline = lazy(() => import('./Offline.jsx'))
+const Drills = lazy(() => import('./Drills.jsx'))
 const Studio = lazy(() => import('./Studio.jsx'))
 const Code = lazy(() => import('./Code.jsx'))
 
@@ -109,6 +113,12 @@ const index = [
     body: 'Workshop experiment report ' + c.name + ' ' + c.project.build + ' ' + c.project.verify,
   })),
   ...glossary,
+  ...lessons.map((l) => ({
+    key: 'drill/' + l.slug,
+    title: l.title,
+    kind: 'Calculation drill',
+    body: l.course.name + ' · Practice with four numerical variations',
+  })),
 ]
 const search = prepareSearch(index)
 const kinds = [...new Set(index.map((i) => i.kind))]
@@ -213,6 +223,8 @@ function Header({ section }) {
       term: 'curriculum',
       terms: 'curriculum',
       glossary: 'practice',
+      drills: 'practice',
+      drill: 'practice',
       lesson: 'curriculum',
       lab: 'labs',
       project: 'projects',
@@ -682,6 +694,11 @@ function Checkpoint({ l }) {
             : 'Next review ' + new Date(complete.due).toLocaleDateString()}
         </p>
       )}
+      {complete && (
+        <a className="textLink" href={href(drillLink(s, l))}>
+          Practice variations · {drillCount(s, l)} / {variants.length} solved <ArrowRight />
+        </a>
+      )}
       {review && correct && due.length > 0 && (
         <a className="textLink" href={href('lesson/' + due[0].slug)}>
           Next review <ArrowRight />
@@ -1025,6 +1042,12 @@ function Progress() {
             >
               Open practice <ArrowRight />
             </a>
+            <p>
+              {s.drills.length} of {lessons.length * variants.length} calculation drills solved
+            </p>
+            <a className="textLink" href="#/drills">
+              Calculation drills <ArrowRight />
+            </a>
           </section>
           <section className="panel">
             <small>
@@ -1068,7 +1091,7 @@ function Progress() {
 }
 function route(path) {
   const [locationPath, query] = path.split('?')
-  const [section, id] = locationPath.split('/')
+  const [section, id, part, extra] = locationPath.split('/')
   const c = courses.find((c) => c.id === id),
     l = Object.hasOwn(lessonById, id) && lessonById[id],
     a = labs.find((a) => a.id === id)
@@ -1083,6 +1106,19 @@ function route(path) {
       break
     case 'labs':
       return [<Labs />, 'Labs']
+    case 'drill':
+      if (l && extra === undefined && (part === undefined || /^[1-4]$/.test(part)))
+        return [
+          <Drills l={l} number={Number(part) || undefined}>
+            <Save item={'drill/' + id} />
+          </Drills>,
+          'Calculation drill · ' + l.title,
+        ]
+      break
+    case 'drills':
+      if (part === undefined && (!id || /^[1-4]$/.test(id)))
+        return [<Drills year={Number(id) || undefined} />, 'Calculation drills']
+      break
     case 'glossary': {
       const entry = glossary.find((g) => g.key === 'glossary/' + id)
       const scope = new URLSearchParams(query).get('scope')

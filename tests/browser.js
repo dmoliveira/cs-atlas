@@ -199,6 +199,31 @@ try {
   await click('Run input', 'button')
   await page.getByText('Returned 9').waitFor()
   await audit()
+  await goto('practice/1', 'Practice')
+  await click('Calculation drills')
+  await page.getByText('0 of 144 solved').waitFor()
+  await audit()
+  await click('Start drills')
+  await click('Bookmark Values and variables', 'button')
+  const drillAnswer = page.getByLabel('Drill answer')
+  await drillAnswer.fill('9')
+  await drillAnswer.press('Enter')
+  await page.getByText(/Try again/).waitFor()
+  await click('Show solution', 'button')
+  await page.getByText(/After doubling there are 10/).waitFor()
+  await drillAnswer.fill('8')
+  await drillAnswer.press('Enter')
+  await page.getByText('Correct.', { exact: true }).waitFor()
+  await audit()
+  await click('Next variation')
+  const current = page.locator('.variantList [aria-current]')
+  await current.filter({ hasText: '2' }).waitFor()
+  await page.reload()
+  await page.getByRole('link', { name: 'Variation 1, solved' }).waitFor()
+  await click('All calculation drills')
+  await page.getByText('1 of 144 solved').waitFor()
+  await click('Continue drills')
+  await current.filter({ hasText: '2' }).waitFor()
   await goto('glossary?scope=programming', 'Glossary')
   assert.equal(await page.locator('.word').count(), 3)
   await page.getByLabel('Find a term').fill('variables')
@@ -259,10 +284,13 @@ try {
   await restored.getByText(/Could not read/).waitFor()
   await upload.setInputFiles({ name: 'test.json', mimeType: 'application/json', buffer: data })
   await restored.getByText('1 / ' + lessons.length + ' lessons').waitFor()
-  await restored.getByText(/1 \/ 72 project milestones · 3 bookmarks/).waitFor()
+  await restored.getByText(/1 \/ 72 project milestones · 4 bookmarks/).waitFor()
   await restored.getByText('1 of 24 checks passed').waitFor()
   await restored.getByRole('link', { name: 'Programming Foundations', exact: true }).click()
   assert.equal(await restored.getByLabel(/Prediction/).inputValue(), 'Saturday costs 12')
+  await restored.goto(base + '#/saved')
+  await restored.locator('.row[href="#/drill/values"]').click()
+  await restored.locator('.variantList [aria-current]').filter({ hasText: '2' }).waitFor()
   await restored.goto(base + '#/glossary?scope=saved')
   await restored.getByRole('link', { name: 'Variable', exact: true }).waitFor()
   await restored.goto(base + '#/lesson/values')
@@ -287,6 +315,8 @@ try {
     ['glossary/values', 'Variable'],
     ['practice', 'Practice'],
     ['practice/missed', 'Practice'],
+    ['drills/4', 'Calculation drills'],
+    ['drill/values/1', 'Values and variables'],
     ['community', 'Community'],
     ['terms', 'All eight terms'],
     ['term/8', terms[7].title],
