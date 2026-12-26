@@ -27,7 +27,7 @@ Each of the **144 chapters** starts with a question. Read two explanations, chan
 | [Signal aliasing](https://dmoliveira.github.io/cs-atlas/#/lesson/alias?part=method) | Sample two waves at 8 Hz and then at 10 Hz | How different frequencies produce identical samples |
 | [Shuttle simulation](https://dmoliveira.github.io/cs-atlas/#/lesson/model?part=method) | Remove one seat from each departure | Why a zero wait and a missing wait mean different things |
 
-**92 editable JavaScript examples** and **68 adjustable diagrams** put an experiment in every chapter. Run an example in the browser, change the input and reset it. Lesson edits last until you leave the page. Each diagram has a text description and a result that updates with the controls.
+**95 editable JavaScript examples** and **68 adjustable diagrams** put an experiment in every chapter. Run an example in the browser, change the input and reset it. Lesson edits last until you leave the page. Each diagram has a text description and a result that updates with the controls.
 
 Use **Ctrl/⌘ K** and select **Lesson section** to search the text of all 864 sections. The reading toolbar jumps between sections, copies a section link, downloads the chapter as Markdown or prints the lesson. On a [course page](https://dmoliveira.github.io/cs-atlas/#/course/programming), **Download course notes** collects all six chapters and the project with an answer key at the end. Lesson and course downloads leave out your private notes and edits.
 

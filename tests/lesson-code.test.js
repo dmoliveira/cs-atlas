@@ -60,7 +60,7 @@ test('Each printed experiment runs in the classroom engine and agrees with the s
       if (process.env.SHOW_EXAMPLES) console.log(l.slug, answer.logs)
     }
   }
-  assert.equal(prompts.size, 92)
+  assert.equal(prompts.size, 95)
   assert.equal(sessions, 76)
   console.log(prompts.size + ' editable examples across ' + sessions + ' sessions')
 })

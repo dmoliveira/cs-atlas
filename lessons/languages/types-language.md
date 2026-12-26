@@ -36,6 +36,22 @@ The test on kind narrows the possibilities. In the reserved branch it is safe to
 
 Using one numeric sentinel for several outcomes can create ambiguity. If zero already means no seats remain, a zero used for an unavailable service could display a false sold-out message. Give distinct outcomes distinct representations and choose a user-facing response for each.
 
+Run this JavaScript version on values that already satisfy the two-case contract. The caller can branch on a stable tag even when the human-readable message changes.
+
+~~~js
+function showBooking(result) {
+  if (result.kind === 'reserved') return 'Booking ' + result.id
+  if (result.kind === 'full') return 'No places available'
+  return 'Unknown outcome'
+}
+~~~
+
+~~~try
+// Introduce a third tag named unavailable. Why would it be misleading to display the sold-out message for that case?
+const results = [{kind: 'reserved', id: 8}, {kind: 'full'}]
+console.log(results.map(showBooking))
+~~~
+
 ## Test the boundary of a seat calculation
 
 The application accepts only nonnegative integer capacities and bookings, with bookings no greater than capacity. Consider a correctly typed subtraction using ordinary numbers. For each pair, decide whether the arithmetic is enough or the application needs an additional check.

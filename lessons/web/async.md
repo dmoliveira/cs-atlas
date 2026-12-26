@@ -36,6 +36,24 @@ Tickets solve a subtle case where comparing the text alone fails. Suppose the se
 
 Canceling an obsolete operation can save resources when the underlying search supports cancellation. A result may already be ready by the time cancellation is requested. Retaining the ticket check gives the UI an independent rule about ownership. Other applications need different policies. A timeline that deliberately appends older pages may need to keep every result and place it by page number.
 
+You can test the ownership rule without starting a real request. Here three searches have already started. Each pair in the input gives a ticket and its completion message, in the order the messages arrive.
+
+~~~js
+function visible(latest, completions) {
+  let view = 'loading'
+  for (const [ticket, message] of completions) {
+    if (ticket === latest) view = message
+  }
+  return view
+}
+~~~
+
+~~~try
+// Remove the third ticket’s response. Should either older completion replace the loading state? Try a current failure as well.
+const replies = [[2, 'error B'], [3, 'ready C'], [1, 'ready A']]
+console.log(visible(3, replies))
+~~~
+
 ## Replay an out-of-order completion
 
 A starts at 0 ms and takes 180 ms. B starts at 30 ms and fails after 50 ms. C starts at 60 ms and takes 70 ms. Derive the completion times by adding each duration to its start time. Predict which messages reach the user.

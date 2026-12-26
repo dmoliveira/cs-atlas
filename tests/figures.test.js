@@ -237,7 +237,7 @@ test('Every reservation schedule, wait cycle, quorum boundary, pause, fit and pe
 test('Every reading has its own editable example or adjustable diagram', () => {
   for (const l of lessons) {
     const content = readFileSync('lessons/' + l.course.id + '/' + l.slug + '.md', 'utf8')
-    assert.equal(!!figures[l.slug], !content.includes('~~~try'), l.slug)
+    assert.equal(!!figures[l.slug], !content.split('### Solution')[0].includes('~~~try'), l.slug)
   }
   assert.equal(Object.keys(figures).length, 68)
 })

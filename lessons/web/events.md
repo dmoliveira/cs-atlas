@@ -34,6 +34,25 @@ This makes delegation possible. Attach one listener to a stable parent and look 
 
 The browser can also perform a default action such as following a link. Preventing a default action and stopping propagation solve different problems. Before changing either, log the event type, target, current listener and old and new state. The trace usually shows which behavior needs attention.
 
+Try a small model of one click. List the handlers in the order the event reaches them. A handler that records a log entry should have no effect on the book count. A handler that adds the book should run once per gesture.
+
+~~~js
+function afterClick(handlers) {
+  let added = 0
+  for (const action of handlers) {
+    if (action === 'add') added++
+  }
+  return added
+}
+~~~
+
+~~~try
+// The button and its parent both receive the click. Change the parent from logging to adding. What should the count be after one gesture?
+const button = 'add'
+const parent = 'log'
+console.log(afterClick([button, parent]))
+~~~
+
 ## Reproduce the doubling bug
 
 An initial setup adds one listener. Each listener appends one book and registers a fresh anonymous listener on the same button during its callback. Assume each new listener first runs on the next click. Count the callbacks that run during each activation.

@@ -238,7 +238,7 @@ try {
   }
   assert.ok(seen.length)
   console.log(checks, 'interactive listings ran,', diagrams, 'diagrams adjusted and reset')
-  if (process.env.ALL_EXAMPLES && !process.env.YEAR && !process.env.COURSE) assert.equal(checks, 92)
+  if (process.env.ALL_EXAMPLES && !process.env.YEAR && !process.env.COURSE) assert.equal(checks, 95)
   await page.goto(base + '#/progress')
   const saved = parseBackup(await download('Export'))
   assert.deepEqual(new Set(saved.diagnosed), new Set(seen))

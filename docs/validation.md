@@ -40,7 +40,7 @@ To test the public version, set `ATLAS_URL=https://dmoliveira.github.io/cs-atlas
 
 ## Check the complete readings
 
-Each lesson has a Markdown chapter with a worked table, a three-step argument, feedback on each choice, and a challenge with a hint and model solution. The current 144 chapters have 746 walkthrough rows. The tests check the 99 JavaScript listings against expected behavior and exercise the database chapters with an in-memory SQLite database. All 92 editable examples run in both QuickJS and Node. Browser-specific and asynchronous examples stay in the reading. All 68 diagram models are evaluated over their full control ranges, 8,355 combinations in total. This checks numeric ranges, descriptions and chart structure. Selected cases have independent expected results.
+Each lesson has a Markdown chapter with a worked table, a three-step argument, feedback on each choice, and a challenge with a hint and model solution. The current 144 chapters have 746 walkthrough rows. The tests check the 102 JavaScript listings against expected behavior and exercise the database chapters with an in-memory SQLite database. All 95 editable examples run in both QuickJS and Node. Browser-specific and asynchronous examples stay in the reading. All 68 diagram models are evaluated over their full control ranges, 8,355 combinations in total. This checks numeric ranges, descriptions and chart structure. Selected cases have independent expected results.
 
 After building, run the extended browser pass to execute every editable example and audit each diagram with axe. Without those flags the reader suite tests one editor and audits one diagram while still exercising every chapter.
 

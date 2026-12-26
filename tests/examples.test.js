@@ -182,8 +182,9 @@ test('One activation causes one update even after additional renders', () => {
     handlers[0]()
     assert.equal(count.textContent, String(i))
   }
+  expect('events2', "[afterClick(['add','log']),afterClick(['add','add']),afterClick([])]", [1, 2, 0])
   const saved = new Set(),
-    toggle = example('events2', 'toggle')
+    toggle = example('events3', 'toggle')
   assert.deepEqual(
     ['A', 'B', 'A', 'A'].map((id) => toggle(saved, id)),
     [1, 2, 1, 2],
@@ -191,7 +192,30 @@ test('One activation causes one update even after additional renders', () => {
 })
 
 test('Only the current search can show a result or an error, including the clear-query extension', async () => {
-  const clearIfEmpty = example('async2', 'clearIfEmpty')
+  const visible = example('async2', 'visible')
+  assert.equal(
+    visible(3, [
+      [2, 'old'],
+      [3, 'current'],
+      [1, 'error'],
+    ]),
+    'current',
+  )
+  assert.equal(
+    visible(3, [
+      [2, 'error'],
+      [1, 'stale'],
+    ]),
+    'loading',
+  )
+  assert.equal(
+    visible(3, [
+      [3, 'error'],
+      [2, 'stale'],
+    ]),
+    'error',
+  )
+  const clearIfEmpty = example('async3', 'clearIfEmpty')
   for (const clear of [false, true]) {
     const factory = example('async1', 'makeSearch', { clearIfEmpty }, (s) =>
       clear
@@ -482,7 +506,12 @@ test('Recognizer, scanner, closures, validator and instruction stack have indepe
     [0, 1, 2],
     [0, 1, 2],
   ])
-  const valid = example('types-language1', 'isBooking')
+  expect(
+    'types-language1',
+    "[{kind:'reserved',id:8},{kind:'full'},{kind:'unavailable'}].map(showBooking)",
+    ['Booking 8', 'No places available', 'Unknown outcome'],
+  )
+  const valid = example('types-language2', 'isBooking')
   assert.deepEqual(
     [
       { kind: 'full' },
