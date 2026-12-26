@@ -1,0 +1,335 @@
+[
+  {
+    "id": "optimization",
+    "name": "Advanced Algorithms",
+    "art": 1,
+    "summary": "Prove greedy choices, reuse subproblems and optimize routes.",
+    "project": {
+      "title": "Plan a day of talks",
+      "build": "Implement earliest-finish selection for the largest number of compatible talks. Then assign each talk a value and implement a dynamic program for maximum total value.",
+      "verify": "For up to twelve talks, enumerate every subset to check both algorithms. Publish one counterexample where greedy selection loses value.",
+      "extend": "Sort the finish times and use binary search for the latest compatible predecessor. Separate the sorting and recurrence costs."
+    },
+    "lessons": [
+      {
+        "slug": "greedy",
+        "title": "Greedy exchange arguments",
+        "idea": "A greedy algorithm commits to a local choice. To prove that choice safe, start with an optimal solution and exchange its first choice for yours. Show that the rest of the solution still fits and the objective stays just as good.",
+        "example": "For unweighted interval scheduling, the earliest finishing interval ends no later than the first interval of an optimal schedule. Replacing it keeps all later starts feasible. Repeat on the remaining intervals.",
+        "question": "Using half-open intervals [0,3), [1,2), [2,4), [4,5), how many talks does earliest finish select?",
+        "answer": 3,
+        "why": "Take [1,2), [2,4) and [4,5). Touching endpoints are compatible.",
+        "task": "Draw one long valuable talk and several short cheap ones. Show why the exchange proof fails for total value."
+      },
+      {
+        "slug": "dynamic",
+        "title": "Dynamic programming",
+        "idea": "Dynamic programming stores results for overlapping subproblems. Define what one table entry means, identify base cases and compute each entry only after its dependencies. A correct recurrence considers every permitted final choice.",
+        "example": "Climb n steps by moves of one or two. The last move comes from n − 1 or n − 2. Starting with one empty route and one route to step 1, the counts for steps 2, 3 and 4 are 2, 3 and 5.",
+        "question": "How many routes reach step 6 under those rules?",
+        "answer": 13,
+        "why": "Step 5 has 8 routes and step 4 has 5. Their sum gives 13.",
+        "task": "Allow a step of size three. Derive new base cases and compare a table with a recursive enumeration."
+      },
+      {
+        "slug": "shortest",
+        "title": "Distance relaxation",
+        "idea": "A tentative distance is the best route found so far. Relaxing an edge checks whether reaching its destination through the current vertex improves that estimate. With nonnegative weights, Dijkstra’s algorithm can finalize the smallest unsettled distance.",
+        "example": "A has settled distance 5. The edge from A to B costs 3. A previous estimate of 10 for B improves to 8, so B’s predecessor becomes A.",
+        "question": "A vertex has estimate 9. Relax incoming routes costing 4 + 6 and 3 + 4. What estimate remains?",
+        "answer": 7,
+        "why": "The minimum of 9, 10 and 7 is 7.",
+        "task": "Trace a graph with two equally short routes. Compare predecessor trees when tie breaking changes.",
+        "lab": "graph"
+      },
+      {
+        "slug": "amortized",
+        "title": "Amortized analysis",
+        "idea": "An expensive operation can be rare enough that the average cost over every long sequence stays small. Amortized analysis bounds the total without assuming a probability distribution. Doubling an array leaves room for many cheap appends.",
+        "example": "Starting with capacity 1, reaching 8 stored elements copies 1 + 2 + 4 = 7 existing elements during growth. Including eight new writes gives 15 writes.",
+        "question": "Starting at capacity 1, how many existing elements are copied while appending 16 elements with doubling?",
+        "answer": 15,
+        "why": "The growth steps copy 1, 2, 4 and 8. The initial writes are excluded.",
+        "task": "Repeat with capacity increasing by one each time. Derive a formula for the total copies and compare the growth rates."
+      }
+    ]
+  },
+  {
+    "id": "graphics",
+    "name": "Computer Graphics",
+    "art": 4,
+    "summary": "Move from 3D geometry to pixels and surface light.",
+    "project": {
+      "title": "Write a software renderer",
+      "build": "Store a cube as vertices and triangles. Rotate its vertices, project them to a canvas and determine visible surfaces. Use a slider to control camera distance.",
+      "verify": "Render the front view, a quarter turn and a diagonal view. Check that distant faces never cover nearer ones and that resizing preserves proportions.",
+      "extend": "Clip triangles at a near plane before projection. Add a directional light and document the coordinate space of each vector."
+    },
+    "lessons": [
+      {
+        "slug": "spaces",
+        "title": "Coordinate spaces",
+        "idea": "A mesh starts in local coordinates. A model transform places it in the world. A view transform describes that world relative to the camera. Naming the space of each point prevents adding coordinates that refer to different origins.",
+        "example": "A local point at x = 2 belongs to an object translated by 5. Its world x is 7. A camera at x = 3 with aligned axes sees it at x = 4.",
+        "question": "For local x = −1, object translation 8 and camera x = 2, what is view x with aligned axes?",
+        "answer": 5,
+        "why": "Move to world space by adding 8, then subtract the camera position.",
+        "task": "Draw a local axis on a rotating cube. Compare rotating before translation with rotating around the world origin.",
+        "lab": "cube"
+      },
+      {
+        "slug": "perspective",
+        "title": "Perspective projection",
+        "idea": "A perspective camera divides horizontal and vertical positions by positive distance along its viewing axis, then scales by focal length. More distant objects cover fewer pixels. A near plane avoids dividing by zero and clips geometry too close to the eye.",
+        "example": "With focal length 200 pixels, x = 3 and depth 6, the horizontal displacement is 200 × 3 ÷ 6 = 100 pixels from the center.",
+        "question": "At the same x and focal length, what displacement in pixels results from depth 12?",
+        "answer": 50,
+        "why": "Doubling depth halves projected displacement.",
+        "task": "Compare perspective with orthographic projection at three distances. Measure the apparent width of the front face.",
+        "lab": "cube"
+      },
+      {
+        "slug": "raster",
+        "title": "Rasterization and depth",
+        "idea": "Rasterization determines which pixels a triangle covers. A depth buffer remembers the closest visible surface at each pixel. For opaque surfaces and a strict smaller-is-nearer test, a farther fragment cannot overwrite a nearer one.",
+        "example": "At a pixel initialized to depth 1, fragments arrive with depths 0.7, 0.3 and 0.6. The first two update the buffer. The final one fails the test.",
+        "question": "Starting at 1, how many writes pass a strict less-than test for depths 0.8, 0.6, 0.6, 0.9, 0.2?",
+        "answer": 3,
+        "why": "Only 0.8, the first 0.6 and 0.2 set new minimum depths.",
+        "task": "Reverse the arrival order. Compare the final depth and number of writes. Explain why identical depths may require a tie policy."
+      },
+      {
+        "slug": "lighting",
+        "title": "Diffuse shading",
+        "idea": "For a matte surface, brightness under directional light depends on how directly the surface faces the light. Take the dot product of a unit normal and a unit vector toward the light, then clamp negative values to zero.",
+        "example": "A normal of (0, 0, 1) and light direction (0.6, 0, 0.8) give a diffuse factor of 0.8. A reversed normal gives zero after clamping.",
+        "question": "With normal (0, 1, 0) and unit light direction (0, 0.6, 0.8), what percentage of full diffuse brightness remains?",
+        "answer": 60,
+        "why": "The normal selects the second component, 0.6. Multiply by 100.",
+        "task": "Rotate a face through half a turn. Plot brightness and identify when the light crosses behind it.",
+        "lab": "cube"
+      }
+    ]
+  },
+  {
+    "id": "embedded",
+    "name": "Embedded Systems",
+    "art": 2,
+    "summary": "Design timed loops and reason about noisy input.",
+    "project": {
+      "title": "Create a simulated greenhouse",
+      "build": "Model temperature as a value that drifts and changes when a virtual fan runs. Read the sensor every ten ticks. Drive the fan with separate start and stop thresholds.",
+      "verify": "Replay the same noisy measurements twice. Compare switch counts for one threshold and two. Log every state transition with its tick.",
+      "extend": "Add a delayed sensor and a missing reading state. Document how your simulated controller reports stale data."
+    },
+    "lessons": [
+      {
+        "slug": "timers",
+        "title": "Timer ticks",
+        "idea": "A hardware timer counts pulses. A prescaler divides the incoming clock before the counter sees it. Convert the desired interval into ticks and check whether the counter can represent the result.",
+        "example": "A 1 MHz clock divided by 100 gives 10000 ticks per second. A 5 ms interval requires 50 ticks. A zero-based inclusive counter would visit 0 through 49.",
+        "question": "At 20000 ticks per second, how many ticks span 8 ms?",
+        "answer": 160,
+        "why": "Multiply 20000 by 0.008 seconds.",
+        "task": "Design a 1 ms tick from two different clock rates. Calculate the rounding error when the desired count is fractional.",
+        "lab": "wave"
+      },
+      {
+        "slug": "debounce",
+        "title": "Debouncing switches",
+        "idea": "A mechanical contact can bounce between open and closed before settling. A simple filter accepts a new state only after several identical samples. More samples improve rejection of short glitches at the cost of extra delay.",
+        "example": "Require three consecutive high readings. For 0, 1, 0, 1, 1, 1 the first accepted high appears at sample six, counting from one.",
+        "question": "With the same three-high rule and samples 1, 0, 1, 1, 0, 1, 1, 1, at which one-based sample is high accepted?",
+        "answer": 8,
+        "why": "The zero at position five resets the run. Samples six through eight complete it.",
+        "task": "Write a state machine for both rising and falling changes. Measure its delay for two sampling rates.",
+        "lab": "gates"
+      },
+      {
+        "slug": "duty",
+        "title": "Pulse width modulation",
+        "idea": "A digital output can alternate between two levels. The duty cycle is the fraction of each period spent high. Over whole periods the time average is a weighted sum of those two levels, even though the instantaneous signal keeps switching.",
+        "example": "A signal high for 3 of 12 ticks has duty cycle 25 percent. With levels zero and four, the average is one.",
+        "question": "A signal is high for 7 of every 20 ticks. What is its duty cycle in percent?",
+        "answer": 35,
+        "why": "Compute 100 × 7 ÷ 20.",
+        "task": "Draw two signals with the same duty cycle and different periods. Explain what a slowly averaging sensor would observe."
+      },
+      {
+        "slug": "hysteresis",
+        "title": "Feedback and hysteresis",
+        "idea": "A controller can remember its current state between two thresholds. One boundary turns the output on and another turns it off. The gap prevents small changes near a single threshold from causing rapid switching.",
+        "example": "A fan starts at 30 and stops at 26. With an initial off state, readings 29, 31, 28 and 27 leave it running. The final two readings preserve the state.",
+        "question": "Starting off with these rules, how many switches occur over readings 30, 29, 27, 26, 28, 31?",
+        "answer": 3,
+        "why": "The fan starts at 30, stops at 26 and starts again at 31.",
+        "task": "Find two input histories with the same final reading but different final states. Sketch the path for each."
+      }
+    ]
+  },
+  {
+    "id": "performance",
+    "name": "Performance Engineering",
+    "art": 3,
+    "summary": "Measure bottlenecks, tail latency and resource budgets.",
+    "project": {
+      "title": "Benchmark a service model",
+      "build": "Implement a request simulator with a queue and configurable workers. Vary arrivals, warmup and service time. Keep workload files with the measurements.",
+      "verify": "Show throughput, median, tail latency and peak queue depth. Repeat with the same workload and explain a run where the mean hides long waits.",
+      "extend": "Introduce a small fraction of slow requests. Compare one shared queue with separate queues under equal total capacity."
+    },
+    "lessons": [
+      {
+        "slug": "throughput",
+        "title": "Latency and throughput",
+        "idea": "Latency measures time for one job. Throughput measures completions per unit of time. Over a stable long run, average jobs in the system equals arrival rate times average time in the system when the boundaries are consistent.",
+        "example": "A stable service receives 20 jobs per second. Each spends 0.25 seconds inside on average. That gives 5 jobs present on average, including those waiting.",
+        "question": "With 40 arrivals per second and a mean stay of 0.3 seconds in a stable system, how many jobs are present on average?",
+        "answer": 12,
+        "why": "Multiply the rate by the duration. Seconds cancel and leave jobs.",
+        "task": "Log entry and exit times for ten jobs. Compute the area under the occupancy curve and compare with the sum of all stays.",
+        "lab": "buffer"
+      },
+      {
+        "slug": "tails",
+        "title": "Tail latency",
+        "idea": "A percentile locates a value in sorted measurements. The nearest rank convention rounds the desired fraction of the sample count upward and uses a one-based rank. Always report the convention and sample size.",
+        "example": "For ten observations the nearest rank 90th percentile is the ninth smallest. A single huge tenth value can greatly change the mean while leaving that percentile unchanged.",
+        "question": "For 40 observations, what one-based rank gives the nearest rank 95th percentile?",
+        "answer": 38,
+        "why": "Multiply 40 by 0.95. The result is already an integer.",
+        "task": "Construct two ten-point samples with identical medians and different 90th percentiles. Compare how well the mean describes each."
+      },
+      {
+        "slug": "speedup",
+        "title": "Limits of parallelism",
+        "idea": "Speeding up only part of a program leaves the rest unchanged. Normalize the original time to one, divide the improved fraction by its speedup, then add the unchanged fraction. The reciprocal gives overall speedup.",
+        "example": "If 80 percent of work becomes four times faster, time falls to 0.2 + 0.8 ÷ 4 = 0.4. Overall speedup is 2.5 times when overhead is negligible.",
+        "question": "If 25 percent of original time stays fixed and the remaining work takes almost zero time, what speedup does the system approach?",
+        "answer": 4,
+        "why": "Even an arbitrarily fast parallel part leaves one quarter of the original time.",
+        "task": "Plot predicted speedup for 1, 2, 4, 8 and 16 workers. Add startup cost proportional to worker count."
+      },
+      {
+        "slug": "capacity",
+        "title": "Capacity and headroom",
+        "idea": "A resource that is busy nearly all the time has little room for variation in demand. Compare the arrival rate with the maximum sustainable completion rate. Short bursts can create a backlog even below average capacity.",
+        "example": "Two workers each complete 30 jobs per second under ideal steady load. A burst of 80 jobs per second for 5 seconds adds 100 jobs to the queue if both workers stay busy.",
+        "question": "If new arrivals then drop to 40 per second while capacity stays 60, how many seconds drain the 100-job backlog?",
+        "answer": 5,
+        "why": "The queue shrinks by 20 jobs per second. Divide 100 by 20.",
+        "task": "Simulate alternating bursts and quiet periods. Identify when the backlog fails to clear before the next burst.",
+        "lab": "schedule"
+      }
+    ]
+  },
+  {
+    "id": "planning",
+    "name": "AI & Planning",
+    "art": 5,
+    "summary": "Model decisions with search, estimates and rewards.",
+    "project": {
+      "title": "Build a delivery planner",
+      "build": "Represent a grid with blocked cells, pickup and destination. A state includes position and whether the parcel has been collected. Compare breadth-first search and A star with unit costs.",
+      "verify": "Verify both return the same optimal length on ten small maps, including an unreachable goal. Report expanded states and peak frontier size.",
+      "extend": "Add uneven terrain. Design a lower bound using the cheapest move and compare with a zero heuristic."
+    },
+    "lessons": [
+      {
+        "slug": "state",
+        "title": "Choosing a state",
+        "idea": "A search state must retain everything that changes the available actions or their future costs. Different histories can merge when they lead to the same relevant information. Too much detail makes the search unnecessarily expensive.",
+        "example": "On a map with 12 cells and a single key, position alone forgets whether a door can open. Pair each cell with a yes or no flag. That gives at most 24 states.",
+        "question": "With 15 cells and two independent yes or no flags, how many distinct state descriptions are possible before reachability checks?",
+        "answer": 60,
+        "why": "Two flags give four combinations per cell. Multiply by 15.",
+        "task": "Find a pair of histories where merging by position alone loses the only solution. Draw the corresponding state graph.",
+        "lab": "graph"
+      },
+      {
+        "slug": "heuristics",
+        "title": "Informed search",
+        "idea": "A star prioritizes the cost already paid plus an estimate of the cost remaining. An admissible estimate never exceeds the true remaining cost. In graph search a consistent estimate lets a finalized state stay closed under standard nonnegative costs.",
+        "example": "On a four-direction unit grid, moving from (1, 2) to (5, 5) requires at least 4 + 3 moves. Obstacles may force a detour, so this remains a lower bound.",
+        "question": "A path costs 6 so far. From (2, 4) to (7, 6) use Manhattan distance. What is its A star priority?",
+        "answer": 13,
+        "why": "The estimate is 5 + 2. Add the cost so far, 6.",
+        "task": "Allow unit diagonal moves. Give an example where Manhattan distance overestimates and derive a better lower bound."
+      },
+      {
+        "slug": "minimax",
+        "title": "Adversarial choices",
+        "idea": "In a two-player zero-sum decision tree, one player maximizes the score and the other minimizes it. Work from the leaves upward. A good move anticipates the reply that is least favorable to the player making the first choice.",
+        "example": "Choosing left lets the opponent select 3 or 9. Right offers 4 or 5. The opponent chooses 3 or 4 respectively, so the maximizing player chooses right for 4.",
+        "question": "A maximizing root has two minimizing children with leaves [8, 2] and [4, 6]. What is the root value?",
+        "answer": 4,
+        "why": "Take the minimum of each pair, then the maximum of 2 and 4.",
+        "task": "Swap who moves first. Recompute the tree and find a case where the best first action changes."
+      },
+      {
+        "slug": "returns",
+        "title": "Discounted rewards",
+        "idea": "A return combines immediate reward with a discounted value for future outcomes. Multiply each later reward by another power of the discount factor. Smaller factors emphasize near term results and can change which plan is preferred.",
+        "example": "Rewards 2, 4 and 8 at successive steps with discount 0.5 give 2 + 0.5 × 4 + 0.25 × 8 = 6.",
+        "question": "At discount 0.5, what is the return for rewards 4, 2, 12 starting immediately?",
+        "answer": 8,
+        "why": "The contributions are 4, 1 and 3.",
+        "task": "Compare a reward of five now with twelve two steps later. Find the discount where the preferred action changes."
+      }
+    ]
+  },
+  {
+    "id": "capstone",
+    "name": "Engineering Capstone",
+    "art": 0,
+    "summary": "Plan, test and communicate a complete engineering study.",
+    "project": {
+      "title": "Deliver an open campus transit lab",
+      "build": "Combine a graph editor, a routing algorithm and a discrete-time queue simulator. Choose one research question about waiting time. Write a design note with assumptions, alternatives, a baseline and acceptance criteria.",
+      "verify": "Publish the application, source, a small reproducible dataset, automated checks and a report. Include a keyboard-only demonstration, a hand-solved map and a held-out scenario where your approach struggles.",
+      "extend": "Invite a peer to reproduce one figure with the instructions alone. Log discrepancies, make a second release and explain which conclusions survived."
+    },
+    "lessons": [
+      {
+        "slug": "requirements",
+        "title": "Testable requirements",
+        "idea": "A useful requirement describes an observable outcome under specified conditions. Choose a metric that represents the user’s goal. State the workload, the measurement method and the threshold before comparing designs.",
+        "example": "Replace “fast route search” with “on the reference device at least 95 of 100 recorded searches finish within 200 ms on the fixed campus map.” Define when timing starts and stops.",
+        "question": "Under that requirement, at most how many of 100 searches may exceed 200 ms?",
+        "answer": 5,
+        "why": "At least 95 must pass. The remaining five may exceed the threshold.",
+        "task": "Write one performance and one accessibility requirement. Give a concrete example that would falsify each."
+      },
+      {
+        "slug": "model",
+        "title": "Models and assumptions",
+        "idea": "A model deliberately leaves things out. State the assumptions that make a prediction possible and test the ones most likely to change a decision. A simple baseline gives every added detail something to improve upon.",
+        "example": "A shuttle model assumes constant speed and zero dwell time. Adding 30 seconds at each of eight stops increases a trip estimate by four minutes even if the route stays the same.",
+        "question": "At 45 seconds per stop for eight stops, how many minutes does dwell time add?",
+        "answer": 6,
+        "why": "Eight stops contribute 360 seconds. Divide by 60.",
+        "task": "Rank three omitted factors by likely impact. Sweep the most important one over a plausible range and plot the decision boundary."
+      },
+      {
+        "slug": "experiments",
+        "title": "Matched experiments",
+        "idea": "Compare designs on the same inputs, resources and stopping rules. Pair observations that share a workload so you can inspect the change for each case. Report failures alongside successful runs and avoid tuning on the final evaluation set.",
+        "example": "Baseline waits are 10, 20 and 30. A proposed schedule yields 8, 22 and 24 on the same cases. Savings are 2, −2 and 6. The mean saving is 2 despite one regression.",
+        "question": "For paired times [8, 15, 22] and [5, 12, 19], what is the mean saving of the second method?",
+        "answer": 3,
+        "why": "The paired differences are all three. Their average is three.",
+        "task": "Create a table with seed, workload, outcome and timing. Describe how you would handle a method that fails to finish."
+      },
+      {
+        "slug": "communication",
+        "title": "Reproducible results",
+        "idea": "A report should let another engineer trace a conclusion to a result and a result to a procedure. Include enough information to rebuild the environment, run a small check and interpret a figure. State the limits of the evidence.",
+        "example": "A chart cites run R7. The run records a source revision, configuration, input identifier and raw output. A separate plotting command regenerates the chart without rerunning the simulator.",
+        "question": "A study compares two methods on three maps with five seeds for each pair. How many method runs should the manifest contain?",
+        "answer": 30,
+        "why": "Multiply methods, maps and seeds. Each method needs 15 runs.",
+        "task": "Write a one-page release note with a failed case, a reproducibility command and an open question for the community."
+      }
+    ]
+  }
+]

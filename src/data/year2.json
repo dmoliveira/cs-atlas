@@ -19,8 +19,7 @@
         "question": "Starting at address 40, where is the counter after five sequential 4-byte instructions?",
         "answer": 60,
         "why": "Each instruction advances the counter by 4. Five advances cover 20 bytes.",
-        "task": "Draw the registers before and after a branch that jumps back to address 40.",
-        "lab": "trace"
+        "task": "Draw the registers before and after a branch that jumps back to address 40."
       },
       {
         "slug": "signed",
@@ -133,7 +132,7 @@
         "answer": 6,
         "why": "A runs from 0 to 2, B from 2 to 4 and A again from 4 to 6.",
         "task": "Compare a quantum of one with running to completion. Report each job’s first response and completion time.",
-        "lab": "buffer"
+        "lab": "schedule"
       },
       {
         "slug": "virtual",
@@ -298,8 +297,7 @@
         "question": "A list of capacity 8 starts with 5 elements. After four append attempts with rejection on overflow, how many elements remain?",
         "answer": 8,
         "why": "Only three more items fit. Rejection leaves the state unchanged.",
-        "task": "Write a contract for removing an entry. Compare returning an empty result with reporting an error.",
-        "lab": "buffer"
+        "task": "Write a contract for removing an entry. Compare returning an empty result with reporting an error."
       },
       {
         "slug": "tests",
@@ -329,8 +327,7 @@
         "question": "A build takes 3 minutes. Then two independent checks take 4 and 6 minutes in parallel. What is the shortest total time in minutes?",
         "answer": 9,
         "why": "The build must finish first. The longer check determines the remaining six minutes.",
-        "task": "Draw a dependency graph of your release. Identify a step that can run concurrently and write a rollback rehearsal.",
-        "lab": "graph"
+        "task": "Draw a dependency graph of your release. Identify a step that can run concurrently and write a rollback rehearsal."
       }
     ]
   }

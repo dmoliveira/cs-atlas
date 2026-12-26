@@ -1,0 +1,337 @@
+[
+  {
+    "id": "linear",
+    "name": "Linear Algebra",
+    "art": 4,
+    "summary": "Connect coordinates, transformations and geometric reasoning.",
+    "project": {
+      "title": "Build a coordinate editor",
+      "build": "Display a triangle and the two basis vectors of the plane. Let a reader edit a two by two matrix and watch the triangle move. Label both coordinate systems.",
+      "verify": "Apply the identity, a quarter turn, a shear and a projection onto the horizontal axis. Compare the determinant with the signed area ratio.",
+      "extend": "Add a second transform and let the reader swap the order. Explain the difference using the basis vectors."
+    },
+    "lessons": [
+      {
+        "slug": "vectors",
+        "title": "Vectors and motion",
+        "idea": "A vector describes a displacement by its components. Add vectors one component at a time. Place the second arrow at the tip of the first and their sum travels from the original tail to the final tip.",
+        "example": "A robot moves (3, 2) then (−1, 4). It finishes at (2, 6) if it started at the origin. The order of these two translations makes no difference.",
+        "question": "Starting at (2, 1), move by (−3, 4) and then (7, −2). What is the final x coordinate?",
+        "answer": 6,
+        "why": "Only the horizontal components contribute. Compute 2 − 3 + 7.",
+        "task": "Plot both paths in opposite order. Compare total distance traveled with the length of the combined displacement.",
+        "lab": "cube"
+      },
+      {
+        "slug": "dot",
+        "title": "The dot product",
+        "idea": "Multiply corresponding coordinates and add them to measure alignment. For nonzero vectors a zero dot product means the arrows are perpendicular. With one unit vector the result is the signed length along that direction.",
+        "example": "For (3, 4) and (4, −3) the dot product is 12 − 12 = 0. The vectors meet at a right angle.",
+        "question": "Compute the dot product of (2, −1, 3) and (4, 5, 2).",
+        "answer": 9,
+        "why": "Multiply and add to get 8 − 5 + 6.",
+        "task": "Find two different unit vectors perpendicular to (3, 4) in the plane. Verify their lengths and dot products."
+      },
+      {
+        "slug": "matrices",
+        "title": "Matrices as maps",
+        "idea": "A matrix represents a linear transformation by recording where the basis vectors go. Multiply each column by the corresponding input coordinate, then add the results. A linear transformation keeps the origin fixed.",
+        "example": "A matrix with columns (2, 0) and (1, 1) sends (3, 4) to 3(2, 0) + 4(1, 1) = (10, 4).",
+        "question": "Using those columns, what is the first coordinate of the image of (2, 5)?",
+        "answer": 9,
+        "why": "The first column contributes 4 to x and the second contributes 5.",
+        "task": "Transform all four corners of a unit square. Sketch the resulting parallelogram and identify the shear."
+      },
+      {
+        "slug": "composition",
+        "title": "Composition and area",
+        "idea": "Applying two linear maps in sequence multiplies their matrices. With column vectors the rightmost matrix acts first. In two dimensions the determinant gives the signed area scale and tells you when the plane has collapsed to a line or point.",
+        "example": "Scale x by 2 then rotate a quarter turn counterclockwise. The vector (1, 0) ends at (0, 2). Reversing the operations gives (0, 1). Both maps double area.",
+        "question": "A rectangle of area 6 is scaled by 3 along x and 2 along y. What is its new area?",
+        "answer": 36,
+        "why": "The scale factors multiply to 6, which multiplies the original area.",
+        "task": "Find two transformations with determinant one that give different results when swapped. Test a single point.",
+        "lab": "cube"
+      }
+    ]
+  },
+  {
+    "id": "probability",
+    "name": "Probability & Statistics",
+    "art": 1,
+    "summary": "Quantify uncertainty and design repeatable experiments.",
+    "project": {
+      "title": "Audit a simulated queue",
+      "build": "Generate a fixed sequence of arrivals and random service times. Replay the same arrivals under two policies. Record waiting time for each customer.",
+      "verify": "Report median, mean and a tail percentile across independent runs. Explain which customers experience the worst delays and show a small hand-checked trace.",
+      "extend": "Vary the arrival rate. Show why a short observation can hide a growing queue. Publish the random seeds."
+    },
+    "lessons": [
+      {
+        "slug": "outcomes",
+        "title": "Sample spaces",
+        "idea": "A sample space lists possible outcomes. With equally likely outcomes the probability of an event is the fraction that belong to it. Combining several outcomes under one label can hide unequal probabilities.",
+        "example": "Two fair independent coins give HH, HT, TH and TT. Exactly one head has two routes, so its probability is one half.",
+        "question": "Roll two fair independent six-sided dice. How many ordered outcomes total 7?",
+        "answer": 6,
+        "why": "Each first die has exactly one partner from 6 down to 1.",
+        "task": "Make a histogram of all possible sums. Explain why rolling a total of two is rarer than a total of seven."
+      },
+      {
+        "slug": "conditional",
+        "title": "Conditional probability",
+        "idea": "Conditioning restricts attention to outcomes consistent with evidence. Recompute the denominator using only that group. Reversing the condition can produce a very different fraction.",
+        "example": "Of 100 requests, 20 come from phones and 5 of those fail. A phone request fails 5 ÷ 20 = 25 percent of the time. The total number of failures is still unknown.",
+        "question": "Of 40 cached requests, 6 fail. What percentage of cached requests fail?",
+        "answer": 15,
+        "why": "Use the 40 cached requests as the denominator. Multiply 6 ÷ 40 by 100.",
+        "task": "Construct two tables with the same failure rate given a phone but very different phone shares among failures."
+      },
+      {
+        "slug": "expectation",
+        "title": "Expected cost",
+        "idea": "An expected value weights each possible result by its probability. Over many independent repetitions the average tends toward that value when the mean exists. A single run may never equal the average.",
+        "example": "A lookup takes 1 ms on a hit and 11 ms on a miss. At 90 percent hits the mean cost is 0.9 × 1 + 0.1 × 11 = 2 ms.",
+        "question": "With the same times and an 80 percent hit rate, what is expected time in milliseconds?",
+        "answer": 3,
+        "why": "The hit contribution is 0.8 and the miss contribution is 2.2.",
+        "task": "Run a short cache trace. Compute the observed hit rate and compare predicted with measured total cost.",
+        "lab": "cache"
+      },
+      {
+        "slug": "sampling",
+        "title": "Variation in a sample",
+        "idea": "A sample mean changes when you draw a new sample. For independent observations with the same finite variance, the standard deviation of the mean falls with the square root of the sample size. A larger sample cannot repair a biased selection process.",
+        "example": "With a population standard deviation of 12 and 36 independent observations, the standard error of the mean is 12 ÷ 6 = 2.",
+        "question": "With the same population and 144 independent observations, what is the standard error?",
+        "answer": 1,
+        "why": "The square root of 144 is 12. Divide 12 by 12.",
+        "task": "Compare repeated samples of size 4 and 64 from the same distribution. Plot both sets of means and look for outliers."
+      }
+    ]
+  },
+  {
+    "id": "signals",
+    "name": "Signals & Sampling",
+    "art": 2,
+    "summary": "Explore waveforms, sampling limits and digital filters.",
+    "project": {
+      "title": "Make a signal viewer",
+      "build": "Generate a sine wave and display its samples at a configurable rate. Add a second plot for a moving average. Label time, amplitude and sampling rate.",
+      "verify": "At ten samples per second compare cosine waves of 2 and 8 hertz. Show their samples agree while their continuous curves differ.",
+      "extend": "Add a second tone. Report how the averaging window changes amplitude and delay at three frequencies."
+    },
+    "lessons": [
+      {
+        "slug": "period",
+        "title": "Frequency and period",
+        "idea": "Frequency counts cycles per second. Period measures seconds per cycle. They are reciprocals. A plot with a time axis makes it possible to estimate either quantity by counting several complete repeats.",
+        "example": "A waveform repeats 20 times in 0.5 seconds. Its frequency is 40 hertz and its period is 1 ÷ 40 seconds, or 25 milliseconds.",
+        "question": "What is the period in milliseconds of a 50 hertz wave?",
+        "answer": 20,
+        "why": "Divide 1000 milliseconds by 50 cycles.",
+        "task": "Estimate a period using two peaks, then using ten cycles. Compare sensitivity to a one-pixel reading error.",
+        "lab": "wave"
+      },
+      {
+        "slug": "alias",
+        "title": "Aliasing",
+        "idea": "Sampling captures isolated points in time. Different continuous signals can pass through exactly the same samples. To recover a band limited signal under ideal conditions, sample faster than twice its highest frequency and filter higher frequencies before sampling.",
+        "example": "A cosine at 7 Hz sampled at 10 Hz agrees with a cosine at 3 Hz. At integer sample indices their angles differ by whole turns after using cosine symmetry.",
+        "question": "Which frequency below 6 Hz shares the samples of a 9 Hz cosine sampled at 12 Hz, starting at time zero?",
+        "answer": 3,
+        "why": "Subtract 9 from the sampling rate 12. The reflected cosine visits the same heights.",
+        "task": "Plot several pairs of aliases. Try a sine at half the sample rate with zero starting phase and explain the missing signal.",
+        "lab": "wave"
+      },
+      {
+        "slug": "quantize",
+        "title": "Quantization",
+        "idea": "A digital system rounds continuous amplitudes to a finite set of levels. More bits give more levels. Keeping the range fixed while doubling the level count roughly halves the spacing between adjacent values.",
+        "example": "Divide a range of width 8 into 16 equal bins. Each bin has width 0.5. Rounding to the bin center creates at most 0.25 absolute error inside the range.",
+        "question": "How many equal bins can a six-bit code distinguish?",
+        "answer": 64,
+        "why": "Six binary choices yield 2 to the sixth power possible codes.",
+        "task": "Write a four-level quantizer. Plot its output and error for a slow ramp that exceeds the allowed range.",
+        "lab": "bits"
+      },
+      {
+        "slug": "filter",
+        "title": "Moving averages",
+        "idea": "A moving average replaces each sample with the mean of a recent window. It smooths rapid changes and can delay transitions. Update the sum cheaply by adding the newest sample and subtracting the one that just left.",
+        "example": "The last three samples are 2, 8 and 5. Their mean is 5. On arrival of 11 remove 2, then add 11. The new mean is 24 ÷ 3 = 8.",
+        "question": "A four-sample window contains 1, 3, 5, 7 from oldest to newest. What is the next mean after 9 arrives?",
+        "answer": 6,
+        "why": "Drop 1 and average 3, 5, 7 and 9.",
+        "task": "Compare the response of width three and width seven to a step from zero to one. Report when each reaches one.",
+        "lab": "buffer"
+      }
+    ]
+  },
+  {
+    "id": "languages",
+    "name": "Programming Languages",
+    "art": 0,
+    "summary": "Turn a stream of characters into a running expression.",
+    "project": {
+      "title": "Build an expression interpreter",
+      "build": "Define a small language with integers, addition, multiplication and parentheses. Separate tokenization, parsing and evaluation. Draw the syntax tree for each expression.",
+      "verify": "Check 2 + 3 * 4 against (2 + 3) * 4. Reject unbalanced parentheses, unknown characters and trailing input with positions.",
+      "extend": "Add named variables and lexical scope. Explain where a variable is resolved in a nested expression."
+    },
+    "lessons": [
+      {
+        "slug": "automata",
+        "title": "Finite state machines",
+        "idea": "A finite state machine remembers just enough about the past to choose its next move. Each input symbol triggers a transition. At the end, the current state decides whether the machine accepts the input.",
+        "example": "To recognize an even number of ones, start in Even. A 1 toggles between Even and Odd. A 0 leaves the state unchanged. The string 101 returns to Even.",
+        "question": "How many state changes occur while reading 1101011 in this machine?",
+        "answer": 5,
+        "why": "There are five ones. Each flips the current state once.",
+        "task": "Construct a machine that accepts strings ending in 01. Check all binary strings up to length four.",
+        "lab": "gates"
+      },
+      {
+        "slug": "tokens",
+        "title": "Tokenization",
+        "idea": "A tokenizer groups characters into meaningful units before parsing. It can skip spaces and preserve positions for error messages. Reading the longest valid token keeps a multi-digit number together.",
+        "example": "The expression 12 + 30 contains seven characters including spaces but only three tokens. A number begins at character zero and ends just before the first space.",
+        "question": "How many tokens are in (123 + 4) * 6 if parentheses and operators are individual tokens?",
+        "answer": 7,
+        "why": "The tokens are (, 123, +, 4, ), * and 6.",
+        "task": "Write a tokenizer for unsigned decimals and plus signs. Reject a second decimal point and report its position."
+      },
+      {
+        "slug": "parsing",
+        "title": "Precedence and trees",
+        "idea": "A parser uses grammar rules to group tokens into a tree. Operators closer to the leaves run first. Parentheses let the writer override the usual precedence without adding an arithmetic operation.",
+        "example": "In 2 + 3 × 4, addition is the root and multiplication is its right child. Evaluate that child to get 12, then add 2. Moving addition below multiplication gives (2 + 3) × 4 = 20.",
+        "question": "With conventional precedence, what is 7 + 2 × (5 − 1)?",
+        "answer": 15,
+        "why": "The parenthesized difference is 4. Multiply by 2 before adding 7.",
+        "task": "Draw the two trees for 8 − 3 − 2. Decide which one ordinary left associativity chooses."
+      },
+      {
+        "slug": "scope",
+        "title": "Lexical scope",
+        "idea": "Lexical scope resolves a name by looking outward from the place where code is written. An inner binding can hide an outer one without changing it. A function may keep access to a binding after its defining call has returned.",
+        "example": "A function maker(x) returns a function that adds x to its input. Calling maker(3) creates an adder that remembers 3 even if a caller has a different variable named x.",
+        "question": "Create addFive with maker(5). In a caller with x = 100, what does addFive(7) return?",
+        "answer": 12,
+        "why": "The closure reads 5 from its defining environment and adds 7.",
+        "task": "Create two counters with separate private state. Interleave their calls and draw each environment."
+      }
+    ]
+  },
+  {
+    "id": "distributed",
+    "name": "Concurrent Systems",
+    "art": 3,
+    "summary": "Coordinate workers, order events and tolerate retries.",
+    "project": {
+      "title": "Coordinate a job queue",
+      "build": "Model two workers and a queue of numbered jobs. Interleave the steps of claim, process and acknowledge. Keep a durable record of completed identifiers in the simulator.",
+      "verify": "Pause a worker after processing and replay its job. Check for duplicate effects and lost jobs. Document when recording and applying an effect must be atomic.",
+      "extend": "Add expiring leases and delayed messages. Find an execution where two workers think they own one job and explain your resolution."
+    },
+    "lessons": [
+      {
+        "slug": "interleave",
+        "title": "Interleavings",
+        "idea": "Two tasks can each be correct in isolation yet interfere when their steps overlap. A read followed by a write leaves a gap where another task can change the value. An atomic operation makes the update indivisible to observers.",
+        "example": "A and B both read count 4. Each writes its local result 5. Two increments have produced 5 instead of 6, losing one change.",
+        "question": "Three tasks all read 10 before any writes. Each writes its saved value plus one. What is the final count?",
+        "answer": 11,
+        "why": "All three compute the same 11. Each write replaces the previous copy.",
+        "task": "Enumerate the valid orders for two read-write pairs. Group them by result and compare with serialized execution."
+      },
+      {
+        "slug": "deadlock",
+        "title": "Waiting in a cycle",
+        "idea": "A worker can hold one resource while waiting for another. If each worker in a cycle needs the next worker to release an exclusive resource, none can move. A shared acquisition order rules out this kind of circular wait.",
+        "example": "Worker A holds the printer and needs the scanner. Worker B holds the scanner and needs the printer. Requiring both to acquire the printer first prevents this cycle.",
+        "question": "A waits for B, B waits for C, C waits for A and D waits for C. How many workers lie on the cycle?",
+        "answer": 3,
+        "why": "Following A returns through B and C. D is blocked outside the cycle.",
+        "task": "Draw the wait graph and introduce an ordering of three locks. Explain why a strictly increasing path cannot close."
+      },
+      {
+        "slug": "clocks",
+        "title": "Logical clocks",
+        "idea": "A logical clock records order without assuming synchronized wall clocks. Increment on a local event or send. On receive, take the larger of the local value and the incoming timestamp, then add one. Ordered timestamps alone cannot establish causation.",
+        "example": "A sends at timestamp 5. B has clock 2 and receives the message, setting its clock to 6. B’s next local event takes it to 7.",
+        "question": "A receiver at 11 receives a message stamped 7. What is its new clock?",
+        "answer": 12,
+        "why": "The maximum is 11. Add one for the receive event.",
+        "task": "Draw two unrelated events with different timestamps. Explain why their numeric order does not prove a message path."
+      },
+      {
+        "slug": "retries",
+        "title": "Retries and repeated effects",
+        "idea": "A lost reply can leave a sender unsure whether a request succeeded. Repeating a request is safe for the result when applying it again has the same effect. A stored operation identifier can also prevent duplicate effects.",
+        "example": "A job sets brightness to 40. Repeating it still leaves 40. A job that increases brightness by 10 twice instead adds 20 unless the receiver recognizes the duplicate.",
+        "question": "A receiver applies each identifier once. For identifiers 4, 8, 4, 9, 8, 8 how many operations take effect?",
+        "answer": 3,
+        "why": "Only the first appearance of each of 4, 8 and 9 is applied.",
+        "task": "Simulate an acknowledgment lost after a write. Describe what must survive a restart to make the retry safe.",
+        "lab": "buffer"
+      }
+    ]
+  },
+  {
+    "id": "ml",
+    "name": "Machine Learning",
+    "art": 5,
+    "summary": "Fit predictions to data and evaluate them on unseen examples.",
+    "project": {
+      "title": "Evaluate a prediction model",
+      "build": "Create a small dataset of synthetic journeys with distance, stops and travel time. Split by route, fit a line on training routes and compare against a training-mean baseline.",
+      "verify": "Report mean absolute error on the same held-out journeys for both predictors. Plot residuals against stop count and include a failure example.",
+      "extend": "Add stop count as a second feature. Use a validation split to choose the model before measuring once on an untouched test set."
+    },
+    "lessons": [
+      {
+        "slug": "prediction",
+        "title": "Linear prediction",
+        "idea": "A linear predictor estimates a value by scaling a feature and adding an intercept. The slope gives the change in prediction per unit of input. The intercept gives the prediction at zero, which may be outside the observed range.",
+        "example": "A trip model estimates minutes as 3 × distance + 4. A journey of 5 kilometers takes a predicted 19 minutes. An observed 21 minutes leaves a residual of 2.",
+        "question": "For this model, what is the prediction in minutes at distance 8?",
+        "answer": 28,
+        "why": "Multiply 8 by 3 and add 4.",
+        "task": "Fit a line through two points by hand. Change only the intercept and describe which residuals increase.",
+        "lab": "fit"
+      },
+      {
+        "slug": "loss",
+        "title": "Measuring error",
+        "idea": "A loss turns prediction errors into a quantity to minimize. Squaring errors gives large misses extra influence. Mean absolute error keeps the units of the target and weights each unit of error equally.",
+        "example": "Errors of −1, 1 and 4 give a mean absolute error of 2 and a mean squared error of 6. The last example contributes 16 of the 18 squared units.",
+        "question": "For residuals −2, 0 and 4, what is the mean absolute error?",
+        "answer": 2,
+        "why": "Add their magnitudes to get 6 and divide by 3.",
+        "task": "Replace 4 by 40. Compare the change in mean absolute and mean squared errors.",
+        "lab": "fit"
+      },
+      {
+        "slug": "descent",
+        "title": "Gradient steps",
+        "idea": "The gradient points in the direction of steepest local increase. A descent step moves in the opposite direction. A tiny learning rate can waste steps and a large one can jump across the minimum repeatedly.",
+        "example": "For loss (w − 3)² the derivative is 2(w − 3). At w = 1 it is −4. A learning rate of 0.25 gives 1 − 0.25 × (−4) = 2.",
+        "question": "For this loss at w = 7 and rate 0.25, what is w after one step?",
+        "answer": 5,
+        "why": "The derivative is 8. Subtract two from seven.",
+        "task": "Trace five steps with rates 0.1, 0.5 and 1. Plot the loss at every step."
+      },
+      {
+        "slug": "evaluation",
+        "title": "Generalization",
+        "idea": "Training error describes the cases used for fitting. A validation set guides choices about the model. An untouched test set estimates performance after those choices are fixed. Keep related observations together when a random split would leak information.",
+        "example": "A sensor records a hundred readings per device. A split by reading puts almost identical device conditions in both groups. Holding out whole devices better tests transfer to a new device.",
+        "question": "There are 25 devices and 4 readings per device. Hold out five entire devices. How many training readings remain?",
+        "answer": 80,
+        "why": "Twenty devices remain with four readings each.",
+        "task": "Design a split for forecasting next month’s bus delays. Explain why a random split across dates could flatter the model."
+      }
+    ]
+  }
+]
