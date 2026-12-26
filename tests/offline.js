@@ -166,7 +166,10 @@ try {
   await input.fill('20')
   await input.press('Enter')
   await page.locator('.checkFollowUp summary').click()
-  await page.getByText(/Reverse the last operation first/).waitFor()
+  await page
+    .locator('.checkFollowUp')
+    .getByText(/Reverse the last operation first/)
+    .waitFor()
   await button('Next step').click()
   await page.locator('.bindings').getByText('seats = 5', { exact: true }).waitFor()
   await page.locator('audio').evaluate(async (a) => {

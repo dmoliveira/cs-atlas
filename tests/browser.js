@@ -86,7 +86,10 @@ try {
   await click('Check answer', 'button')
   await page.getByText('Correct.', { exact: true }).waitFor()
   await page.locator('.checkFollowUp summary').click()
-  await page.getByText(/Reverse the last operation first/).waitFor()
+  await page
+    .locator('.checkFollowUp')
+    .getByText(/Reverse the last operation first/)
+    .waitFor()
   await page.reload()
   assert.equal(await page.locator('textarea').inputValue(), 'My trace: 6 → 10 → 20')
   await page.getByText(/Next review/).waitFor()
