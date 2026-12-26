@@ -17,6 +17,11 @@ const right = left
 right[0] = 'gold'
 ~~~
 
+~~~try
+// Change right to a new array made with [...left]. Predict which names still show the gold color.
+console.log(left, right, left === right)
+~~~
+
 Draw one box for the array. Inside the call, the binding named colors refers to it. The returned value lets left refer to the very same box. Assigning left to right creates another reference. Replacing the first element through right changes the array that left also reaches. Both windows now show gold and blue.
 
 The local name colors cannot be used by the caller. That is a scope fact. The array remains reachable through left and right. That is a fact about the object graph during execution. Calling newPalette a second time would create a second array, even though both calls use the same local spelling.
@@ -35,6 +40,11 @@ function makeCounter() {
 const a = makeCounter()
 const b = makeCounter()
 const readings = [a(), a(), b(), a()]
+~~~
+
+~~~try
+// Replace the second makeCounter() call with a reference to a. Will the third reading start at one?
+console.log(readings)
 ~~~
 
 Each call to makeCounter creates a fresh binding. The readings are 1, 2, 1 and 3. The returned functions continue to access their own bindings. In a garbage-collected language, unreachable objects may be reclaimed later. Losing a local name is no reliable schedule for releasing a file or another external resource. Such resources need an explicit owner and cleanup rule.
@@ -81,6 +91,15 @@ Trace every path the editor might mutate. Count the separate mutable containers 
 function draftOf(palette) {
   return palette.map(color => ({ name: color.name, rgb: [...color.rgb] }))
 }
+~~~
+
+~~~try
+// Remove the spread copy of rgb and use color.rgb directly. Which change crosses the draft boundary now?
+const original = [{ name: 'fern', rgb: [0, 150, 40] }]
+const draft = draftOf(original)
+draft[0].rgb[1] = 10
+draft[0].name = 'pine'
+console.log(original, draft)
 ~~~
 
 The mapping creates a new outer array and a fresh record for every color. Each spread creates a new channel array. The name is a string and the channels are numbers, so no deeper mutable data remain in this specified shape.

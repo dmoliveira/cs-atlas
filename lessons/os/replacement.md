@@ -31,6 +31,13 @@ function lru(requests, capacity) {
 }
 ~~~
 
+~~~try
+// Increase capacity from two to three. Which requests turn from misses into hits? Try the same trace backwards.
+const pages = ['A', 'B', 'A', 'C', 'B', 'A']
+console.log(lru(pages, 2))
+console.log(lru(pages, 3))
+~~~
+
 This teaching implementation assumes a positive integer capacity. It searches and shifts a small list to make the policy easy to see. Maintaining exact recency for a large pool can itself consume time and space. Real systems may approximate recency or consider the extra cost of writing modified data back. A miss count alone treats all replacements as equally expensive.
 
 ## Replay the same requests under two rules

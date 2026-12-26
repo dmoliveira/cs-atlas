@@ -16,6 +16,12 @@ function packetCost(message, limit, header) {
 }
 ~~~
 
+~~~try
+// Increase the message by a single byte at a packet boundary. How many extra bytes actually travel on the wire?
+console.log(packetCost(200, 100, 12))
+console.log(packetCost(201, 100, 12))
+~~~
+
 Assume nonnegative integer lengths, a positive payload limit and no packet for an empty message. If a protocol requires a separate empty notification, assign that case its own rule. A zero-length transmission would also need special handling before dividing to report efficiency.
 
 ## Count the outer limits in the right order

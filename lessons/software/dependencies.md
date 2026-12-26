@@ -38,6 +38,15 @@ function affected(needs, changed) {
 }
 ~~~
 
+~~~try
+// Add a dependency from store back to app. Does the search stop, and how many times does each client appear?
+const needs = {
+  app: ['list','editor'], list: ['store'],
+  editor: ['store'], store: []
+}
+console.log(affected(needs, 'store'))
+~~~
+
 Here the JavaScript set iterator visits newly added elements in insertion order. A finite graph and the uniqueness of set entries guarantee that traversal ends even when a cycle exists. That property makes reachability easier than clean build ordering. Two components that each require the other’s completed output cannot both be built first.
 
 A build schedule can repeatedly choose a component with no unmet requirements. If some remain and none are eligible, look for a cycle or a missing requirement. Shared types might belong in an independent module. Another option is to have a higher-level caller connect two components through a small interface.

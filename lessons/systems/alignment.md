@@ -14,6 +14,13 @@ function alignUp(offset, alignment) {
 }
 ~~~
 
+~~~try
+// Compare offsets just before and just after a multiple of eight. Which field needs the most padding?
+for (const x of [7, 8, 9, 13]) {
+  console.log(x, alignUp(x, 8), alignUp(x, 8) - x)
+}
+~~~
+
 Use nonnegative byte offsets and positive integer alignments within safe arithmetic range. If the current offset is already aligned, the function returns it unchanged. For offset 5 and alignment 4, the quotient 1.25 rounds up to 2 and the result is 8.
 
 ## Leave the next record a legal starting point

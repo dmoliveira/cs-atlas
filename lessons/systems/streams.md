@@ -36,6 +36,15 @@ function makeReader() {
 }
 ~~~
 
+~~~try
+// Move the last byte into a third chunk. When does the first complete record appear? Try ending one byte early.
+const reader = makeReader()
+console.log(reader.add(Uint8Array.of(1, 2)))
+const records = reader.add(Uint8Array.of(3, 4, 5))
+console.log(records.map(row => Array.from(row)))
+reader.finish()
+~~~
+
 Use one reader per independent byte stream. The example copies input into a new buffer and returns separate slices, so reusing the original input buffer cannot change a stored partial record. This is straightforward to test. A high-throughput implementation could reduce copying by managing a reusable buffer and specifying when consumers must release their views.
 
 An empty chunk here simply contributes no bytes. The caller explicitly invokes finish when the stream has ended. A nonempty suffix at that moment is a truncated record for this format. Waiting for more makes sense between reads, but the final signal changes which outcomes are possible.
@@ -91,6 +100,12 @@ function testCuts(makeReader) {
     }
   }
 }
+~~~
+
+~~~try-with-first
+// Run the first listing with the cut test. Change the loop that extracts records to use a strict inequality. Which boundary fails?
+testCuts(makeReader)
+console.log('All eleven cuts passed')
 ~~~
 
 With only nine bytes the reader should emit the first record and report a truncated record at finish. A split at five never exercises retained data, so an implementation that throws away every partial suffix would pass that single test. The other cuts expose the missing state.

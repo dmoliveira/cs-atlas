@@ -30,6 +30,14 @@ function accept(state, start, bytes) {
 }
 ~~~
 
+~~~try
+// Deliver the final bytes twice before the first pair. How many copies become available when the gap closes?
+const state = { next: 0, waiting: new Map() }
+console.log(accept(state, 2, [67, 68]))
+console.log(accept(state, 2, [67, 68]))
+console.log(accept(state, 0, [65, 66]))
+~~~
+
 Begin with `{next: 0, waiting: new Map()}`. The map models a position-indexed buffer. Its per-byte overhead would be expensive for a large transfer, where a collection of ordered ranges can be more appropriate. The important property is that each position reaches the consumer once and in order.
 
 ## Watch a gap close in two pieces

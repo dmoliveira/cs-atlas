@@ -24,6 +24,11 @@ function rentalFee(minutes) {
 }
 ~~~
 
+~~~try
+// Test the last free minute, the first paid minute and the first minute at the cap. Which differences would reveal a rounding bug?
+console.log([15, 16, 45, 46, 105, 106, 240].map(rentalFee))
+~~~
+
 For a useful test of the tests, imagine changing the ceiling to a floor or removing the cap. A trip of sixteen minutes exposes flooring because it starts a block immediately. A trip of 136 minutes starts a fifth billable block and exposes the missing cap. Deliberately predicting which cases fail after a small code change is a form of mutation testing.
 
 ## Follow the exact ends of the blocks

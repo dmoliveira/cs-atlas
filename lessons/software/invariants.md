@@ -27,6 +27,13 @@ function validOrder(input, output) {
 }
 ~~~
 
+~~~try
+// Each proposed output is sorted. Why does just one preserve the input? Try a valid multiset in the wrong order.
+const input = [3, 1, 3]
+console.log(validOrder(input, [1, 1, 3]))
+console.log(validOrder(input, [1, 3, 3]))
+~~~
+
 Assume dense arrays of ordinary finite integers. Equal lengths and successful consumption of one available input occurrence per output position guarantee that no count remains positive. If the candidate sort mutates its argument, save a copy of the original array first. Otherwise an implementation that overwrites its input could also overwrite the evidence needed by the checker.
 
 Generate inputs that vary in length, order and number of duplicates. Preserve a failing input and try removing items while the same failure remains. This reduction, often called shrinking, helps turn a large failing example into a short regression test. A small example also makes it easier to tell which property actually failed.

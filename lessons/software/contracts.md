@@ -34,6 +34,14 @@ function cameraDesk(capacity) {
 }
 ~~~
 
+~~~try
+// Repeat the first reservation after the desk is full. Which rule takes priority? Try releasing the same camera twice.
+const desk = cameraDesk(1)
+console.log(desk.reserve('A'), desk.reserve('A'))
+console.log(desk.reserve('B'), desk.available())
+console.log(desk.release('A'), desk.release('A'))
+~~~
+
 Assume a nonnegative integer capacity and one operation at a time. The set stays private. A caller given direct access could add members without going through the stock check. Successful insertion starts strictly below capacity and adds one, so it preserves the upper bound. Deletion either removes one existing member or changes nothing. This argument uses the preconditions and covers every return path.
 
 ## Replay two retries against one camera
@@ -85,6 +93,15 @@ function reserveTeam(holders, capacity, ids) {
   for (const id of requested) holders.add(id)
   return 'reserved'
 }
+~~~
+
+~~~try
+// Request too many cameras, then shrink the team by one member. Does a failed request change the set of holders?
+const holders = new Set(['A'])
+console.log(reserveTeam(holders, 3, ['B','C','D']))
+console.log([...holders])
+console.log(reserveTeam(holders, 3, ['B','C','C']))
+console.log([...holders])
 ~~~
 
 Use this as an internal helper under the same sequential assumptions. B and C fill the two remaining places. The second request fails because A is present, and the last fails for lack of space. The final holders are A, B and C. A distributed service would also need to keep another request from changing stock between the checks and the updates.

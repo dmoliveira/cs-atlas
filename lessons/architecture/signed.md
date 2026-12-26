@@ -19,6 +19,11 @@ function signedByte(unsigned) {
 }
 ~~~
 
+~~~try
+// Find the greatest positive result. Which pair of consecutive byte patterns causes the largest jump in the signed reading?
+console.log([0, 126, 127, 128, 129, 255].map(signedByte))
+~~~
+
 ## Derive negation and recognize overflow
 
 Flipping every bit of a byte with unsigned value x produces 255 − x. Add one and you obtain 256 − x. Adding this pattern to x gives 256, whose low eight bits are zero. This is why invert-and-add-one produces an additive inverse when arithmetic keeps a fixed number of low bits.

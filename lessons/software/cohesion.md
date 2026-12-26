@@ -18,6 +18,14 @@ function formatReport(rows) {
 }
 ~~~
 
+~~~try
+// Change only the report separator. Which part of the program should you inspect to verify the same loans were selected?
+const loans = [{tool:'Meter',dueDay:2}, {tool:'Lamp',dueDay:4},
+               {tool:'Saw',dueDay:5,returned:true}]
+const late = overdue(loans, 6)
+console.log(late, formatReport(late))
+~~~
+
 Use a small data contract. The calculation needs dueDay and returned. The formatter needs the selected tools’ names. Neither operation needs to know the network address of a database or which printer is connected. A change to the presentation can now be checked with a list of two plain records.
 
 ## Put effects at a boundary the caller can control
@@ -80,6 +88,13 @@ Decide which function should own the extra two days. For the printer test, recor
 function withGrace(loans, today) {
   return loans.filter(loan => !loan.returned && today > loan.dueDay + 2)
 }
+~~~
+
+~~~try
+// Try the same loan two days and then three days after its due date. Which day first puts it in the report?
+const loans = [{tool:'Meter', dueDay:4, returned:false}]
+console.log(withGrace(loans, 6))
+console.log(withGrace(loans, 7))
 ~~~
 
 Check an active loan due on day 10 at day 12, when it must be absent, and day 13, when it must appear. Check the same loan marked returned at day 13 and expect no entry. These cases separate the threshold from the returned flag.

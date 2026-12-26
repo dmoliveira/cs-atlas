@@ -30,6 +30,11 @@ const countBE = view.getUint16(1, false)
 const labelByte = view.getUint8(3)
 ~~~
 
+~~~try
+// Swap the two middle bytes. Which counts exchange places? Check that the surrounding fields stay unchanged.
+console.log({ kind, countLE, countBE, labelByte })
+~~~
+
 Here the second argument to the two-byte reads explicitly chooses whether to use little-endian order. The first and last bytes remain 9 and 65. Both interpretations of the count read positions one and two.
 
 For larger values, each step toward greater significance multiplies the positional weight by 256. A useful manual decoding technique is to visit the most significant digit first, repeatedly multiply the accumulated value by 256 and add the next digit. For a little-endian field, visit its stored bytes from last to first for this arithmetic.
