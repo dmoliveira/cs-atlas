@@ -7,7 +7,7 @@ Use [Questions](https://github.com/dmoliveira/cs-atlas/discussions/categories/q-
 ## Fix a lesson
 
 1. Find its slug in `src/data/year1.json` through `year4.json`. Preserve existing slugs because bookmarks and review dates reference them.
-2. Check the example and numeric answer independently. State counting conventions, units and boundary cases. Give a reason for the answer and a follow-up that asks for a different application.
+2. Check the example and numeric answer independently. If an input changes, update the corresponding calculation in `tests/answers.test.js` using the new inputs. State counting conventions, units and boundary cases. Give a reason for the answer and a follow-up that asks for a different application.
 3. Edit the matching entry in `src/data/practice/yearN.json`. Write a concept question with three distinct choices and one defensible answer. Explain the reasoning and give a worked solution to the open task.
 4. For a course reading, edit `src/data/reading.json` and include a direct source link and an original activity. Link to third-party material and respect its license.
 5. Keep the introduction and spoken track in sync. Submit a focused pull request with the lesson URL, reasoning, and checks run. An issue with a proposed correction is welcome if you cannot render the media.
