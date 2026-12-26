@@ -25,6 +25,8 @@ export async function inventory() {
         !f.path.startsWith('/') &&
         !f.path.includes('..') &&
         /^[a-f0-9]{64}$/.test(f.hash) &&
+        /^[a-f0-9]{20}$/.test(f.bundle) &&
+        typeof f.type === 'string' &&
         Number.isSafeInteger(f.size) &&
         f.size > 0,
     ) ||
@@ -42,34 +44,41 @@ export async function currentCopy() {
   return info
 }
 
-async function verified(file, signal) {
-  // If deployment and CDN propagation overlap, retry with a fresh URL.
+async function verified(group, signal) {
+  const size = group.reduce((total, f) => total + f.size, 0)
   for (let attempt = 0; attempt < 3; attempt++) {
     signal.throwIfAborted()
     try {
-      const resource = new URL(file.path, root)
-      if (attempt) resource.searchParams.set('v', file.hash.slice(0, 16) + '-' + attempt)
+      const resource = new URL('offline/' + group[0].bundle + '.bin', root)
+      if (attempt) resource.searchParams.set('retry', String(attempt))
       const r = await fetch(resource, {
         cache: 'no-store',
-        signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(60000)]),
       })
       if (!r.ok) continue
       const data = await r.arrayBuffer()
-      if (data.byteLength !== file.size) continue
-      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data))
-      const hash = Array.from(digest, (n) => n.toString(16).padStart(2, '0')).join('')
-      if (hash === file.hash)
-        return new Response(data, {
-          headers: {
-            'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream',
-            'Content-Length': String(file.size),
-          },
-        })
+      if (data.byteLength !== size) continue
+      let offset = 0
+      const responses = []
+      for (const file of group) {
+        signal.throwIfAborted()
+        const bytes = new Uint8Array(data, offset, file.size)
+        offset += file.size
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+        const hash = Array.from(digest, (n) => n.toString(16).padStart(2, '0')).join('')
+        if (hash !== file.hash) break
+        responses.push(
+          new Response(bytes, {
+            headers: { 'Content-Type': file.type, 'Content-Length': String(file.size) },
+          }),
+        )
+      }
+      if (responses.length === group.length) return responses
     } catch {
       signal.throwIfAborted()
     }
   }
-  throw Error('Could not verify ' + file.path + '. Check the connection and try again.')
+  throw Error('Could not verify the download. Check the connection and try again.')
 }
 
 async function cleanExcept(active) {
@@ -90,25 +99,34 @@ export function saveCopy(pack, signal, progress) {
   return exclusive(async () => {
     const name = prefix + 'copy-' + pack.version + '-' + crypto.randomUUID()
     const cache = await caches.open(name)
+    const bundles = new Map()
+    for (const file of pack.files) {
+      if (!bundles.has(file.bundle)) bundles.set(file.bundle, [])
+      bundles.get(file.bundle).push(file)
+    }
+    const groups = Array.from(bundles.values())
     let next = 0,
       done = 0,
       bytes = 0,
       failed
     async function worker() {
-      while (!failed && next < pack.files.length) {
-        const file = pack.files[next++]
+      while (!failed && next < groups.length) {
+        const group = groups[next++]
         try {
-          const response = await verified(file, signal)
-          await cache.put(urlFor(file.path), response)
-          bytes += file.size
-          progress({ done: ++done, bytes })
+          const responses = await verified(group, signal)
+          for (const [i, file] of group.entries()) {
+            signal.throwIfAborted()
+            await cache.put(urlFor(file.path), responses[i])
+            bytes += file.size
+            progress({ done: ++done, bytes })
+          }
         } catch (error) {
           failed = error
         }
       }
     }
     try {
-      await Promise.all(Array.from({ length: 4 }, worker))
+      await Promise.all(Array.from({ length: 3 }, worker))
       signal.throwIfAborted()
       if (failed) throw failed
       const registration = await navigator.serviceWorker.register(urlFor('atlas-worker.js'), {

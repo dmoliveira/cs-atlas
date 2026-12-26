@@ -36,7 +36,7 @@ Run the [local checks](README.md) before submitting changes. The browser test us
 
 ## Test offline study
 
-Run `npm run build` and `npm run preview` to try downloads locally. The development server has no production inventory. Keep the service worker scoped to this project and registration optional. The build generates `dist/offline-pack.json` from the files Vite actually produced. The browser stages and checks each file before activating a copy. Changing the app mark also requires rendering the two home-screen icons with `node scripts/icons.js`.
+Run `npm run build` and `npm run preview` to try downloads locally. The development server has no production inventory. Keep the service worker scoped to this project and registration optional. The build generates `dist/offline-pack.json` from the files Vite actually produced. The build groups files into bundles of at most 4 MiB, except when a single file exceeds that size. All bundles are generated in the build directory. The browser verifies every file’s size and digest before activating a copy. Changing the app mark also requires rendering the two home-screen icons with `node scripts/icons.js`.
 
 Use `npm run test:offline` to check cancellation, installation, a failed upgrade, media ranges, a cold reload, running code without a connection and removal in an isolated profile. Keep progress and unrelated caches intact.
 

@@ -45,9 +45,14 @@ try {
   await button('Cancel download').click()
   await page.getByText('Download cancelled.').waitFor()
   console.log('Cancellation left the app online')
+  const began = Date.now()
   await button(/Save offline/).click()
   try {
-    await page.getByText(/Offline copy ready/).waitFor({ timeout: 180000 })
+    await page
+      .getByText(/Offline copy ready|Could not verify/)
+      .waitFor({ timeout: remote ? 360000 : 180000 })
+    assert.ok(await page.getByText(/Offline copy ready/).isVisible())
+    console.log('Saved in', ((Date.now() - began) / 1000).toFixed(1), 'seconds')
   } catch (e) {
     console.log(await page.locator('.offlineCard').textContent())
     throw e
