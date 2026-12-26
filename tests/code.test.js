@@ -36,7 +36,7 @@ test('Every course has a coding exercise with an unfinished starter and a tested
   console.log(count + ' reference cases passed')
 })
 test('Run twice in isolation, interrupt an infinite loop and report errors without losing the engine', () => {
-  const run = (source) => evaluate(vm, 'function run() { ' + source + ' }', 'run', [], 100)
+  const run = (source) => evaluate(vm, 'function run() { ' + source + ' }', 'run', [])
   assert.deepEqual(
     run(
       'return [typeof document,typeof localStorage,typeof fetch,typeof process,typeof postMessage,typeof WebAssembly] ',
