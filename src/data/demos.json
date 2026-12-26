@@ -1,0 +1,1087 @@
+{
+  "trace": [
+    {
+      "title": "Before the loop",
+      "values": [0, 2, 1],
+      "lines": [
+        "Read the purple bar before the loop starts.",
+        "The total is one, even though we have made zero passes."
+      ]
+    },
+    {
+      "title": "One update",
+      "values": [1, 2, 1],
+      "lines": ["The loop adds two to the previous value.", "Follow the first jump from one to three."]
+    },
+    {
+      "title": "Count the jumps",
+      "values": [4, 2, 1],
+      "lines": [
+        "Four passes make four jumps of two.",
+        "Add the initial one to eight, and the total becomes nine."
+      ]
+    },
+    {
+      "title": "Double the increment",
+      "values": [4, 4, 1],
+      "lines": [
+        "Doubling each jump gives seventeen, instead of eighteen.",
+        "Only the jumps doubled. The starting value stayed at one."
+      ]
+    }
+  ],
+  "bits": [
+    {
+      "title": "Place values",
+      "values": [5],
+      "lines": [
+        "Each switch is worth twice as much as its neighbor on the right.",
+        "Five uses the four and the one."
+      ]
+    },
+    {
+      "title": "Fill the low bits",
+      "values": [7],
+      "lines": [
+        "Seven fills the three lowest positions.",
+        "Predict which lights will change when we add one."
+      ]
+    },
+    {
+      "title": "Carry left",
+      "values": [8],
+      "lines": [
+        "All three low positions turn off together.",
+        "The carry switches on the eight, one place to their left."
+      ]
+    },
+    {
+      "title": "Interpret the sign",
+      "values": [128],
+      "lines": [
+        "With only the leftmost bit set, the unsigned number is one hundred twenty-eight.",
+        "Read the same byte as signed two’s complement, and that value turns negative."
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "title": "No active inputs",
+      "values": [0],
+      "lines": [
+        "Two zero inputs leave all three outputs off.",
+        "Watch the yellow output lights as we change just one input."
+      ]
+    },
+    {
+      "title": "Exactly one",
+      "values": [1],
+      "lines": [
+        "A single one turns on both OR and exclusive OR.",
+        "The AND gate still needs a one on each wire."
+      ]
+    },
+    {
+      "title": "Both on",
+      "values": [3],
+      "lines": [
+        "Now both inputs are one. Exclusive OR switches off.",
+        "AND switches on. That is the carry when adding two one bits."
+      ]
+    },
+    {
+      "title": "Swap the input",
+      "values": [2],
+      "lines": [
+        "Switch off the lower wire. The sum bit returns to one.",
+        "Exchanging the two wires never changes the answer for these gates."
+      ]
+    }
+  ],
+  "buffer": [
+    {
+      "title": "Six arrivals",
+      "values": [0, 0, 6],
+      "lines": [
+        "Six items arrived in order, starting with one.",
+        "Purple marks the next item to leave the queue."
+      ]
+    },
+    {
+      "title": "First in, first out",
+      "values": [2, 0, 6],
+      "lines": [
+        "A queue serves the oldest items first.",
+        "After removing one and two, item three is next."
+      ]
+    },
+    {
+      "title": "Last in, first out",
+      "values": [2, 1, 6],
+      "lines": [
+        "Change the policy to a stack and replay two removals.",
+        "Six and five leave first. Four is now on top."
+      ]
+    },
+    {
+      "title": "Check for empty",
+      "values": [6, 1, 6],
+      "lines": [
+        "After six removals the stack is empty.",
+        "A seventh request needs an explicit rule for an empty stack."
+      ]
+    }
+  ],
+  "sort": [
+    {
+      "title": "One sorted item",
+      "values": [0, 0],
+      "lines": [
+        "The first bar alone is already in order.",
+        "Each pass will insert one more bar into the purple region."
+      ]
+    },
+    {
+      "title": "Make room",
+      "values": [1, 0],
+      "lines": [
+        "Three belongs before five, so five slides one place to the right.",
+        "The sorted region now holds two bars."
+      ]
+    },
+    {
+      "title": "Insert at the front",
+      "values": [3, 0],
+      "lines": [
+        "Seven needed no shift. The next value, one, belongs at the very front.",
+        "Moving three bars makes room. Four shifts have happened in all."
+      ]
+    },
+    {
+      "title": "A harder input",
+      "values": [6, 2],
+      "lines": [
+        "Start over with descending values. Every new value goes to the front.",
+        "For seven bars, one through six shifts add up to twenty-one."
+      ]
+    }
+  ],
+  "search": [
+    {
+      "title": "Test the middle",
+      "values": [1, 27],
+      "lines": [
+        "Look for twenty-seven in a sorted list of odd numbers.",
+        "Fifteen is too small. Discard it and everything to its left."
+      ]
+    },
+    {
+      "title": "Keep the right half",
+      "values": [2, 27],
+      "lines": [
+        "The middle of the remaining range is twenty-three.",
+        "It is still too small. Only three candidates survive."
+      ]
+    },
+    {
+      "title": "Match the key",
+      "values": [3, 27],
+      "lines": [
+        "The third comparison finds twenty-seven.",
+        "Its index is thirteen because the first slot has index zero."
+      ]
+    },
+    {
+      "title": "Prove absence",
+      "values": [4, 26],
+      "lines": [
+        "Try twenty-six. The final candidate is twenty-five, which is too small.",
+        "No candidate remains between twenty-five and twenty-seven."
+      ]
+    }
+  ],
+  "graph": [
+    {
+      "title": "Start at A",
+      "values": [0, 0],
+      "lines": [
+        "Begin at vertex A and assign it distance zero.",
+        "Each round will cross one more link from the current frontier."
+      ]
+    },
+    {
+      "title": "One hop",
+      "values": [1, 0],
+      "lines": [
+        "The first wave reaches B and C in one hop.",
+        "Ignore previously reached vertices when building the next wave."
+      ]
+    },
+    {
+      "title": "Two hops",
+      "values": [2, 0],
+      "lines": [
+        "Both B and C lead to D. Discover D just once.",
+        "E joins the same wave. Five vertices are now within two hops."
+      ]
+    },
+    {
+      "title": "Add a shortcut",
+      "values": [2, 1],
+      "lines": [
+        "Connect A straight to E and repeat the search.",
+        "F is now two hops away, and G can be reached in three."
+      ]
+    }
+  ],
+  "cache": [
+    {
+      "title": "Cold start",
+      "values": [1, 1],
+      "lines": [
+        "The first read goes to address zero. Its block is missing.",
+        "Bringing in one block also fetches the following three bytes."
+      ]
+    },
+    {
+      "title": "Nearby bytes",
+      "values": [4, 1],
+      "lines": [
+        "Read addresses one, two and three.",
+        "All three requests hit the same block already in slot zero."
+      ]
+    },
+    {
+      "title": "Cross the boundary",
+      "values": [5, 1],
+      "lines": [
+        "Address four starts the next block.",
+        "This request misses and places block one in a different slot."
+      ]
+    },
+    {
+      "title": "Compete for a slot",
+      "values": [5, 16],
+      "lines": [
+        "Replay five reads, jumping sixteen bytes each time.",
+        "Each new block maps to slot zero and evicts the last one. All five miss."
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "title": "Give A a turn",
+      "values": [2, 2, 7],
+      "lines": [
+        "Both jobs are ready at the start. A needs seven ticks and B needs three.",
+        "A runs first for a two tick slice."
+      ]
+    },
+    {
+      "title": "Share the processor",
+      "values": [4, 2, 7],
+      "lines": [
+        "Now B takes a turn and uses two of its three ticks.",
+        "The processor returns to A, even though B needs only one more tick."
+      ]
+    },
+    {
+      "title": "Finish early",
+      "values": [7, 2, 7],
+      "lines": [
+        "At tick seven, B finishes halfway through its turn.",
+        "A can use the remaining processor time without waiting."
+      ]
+    },
+    {
+      "title": "A longer slice",
+      "values": [10, 7, 7],
+      "lines": [
+        "Change the slice to seven ticks. A finishes before B even starts.",
+        "Both runs take ten ticks, but B finishes three ticks later this time."
+      ]
+    }
+  ],
+  "wave": [
+    {
+      "title": "Observe the samples",
+      "values": [2, 10],
+      "lines": [
+        "The purple curve completes two cycles in a second.",
+        "At ten samples per second, remember where the yellow dots fall."
+      ]
+    },
+    {
+      "title": "Two possible waves",
+      "values": [8, 10],
+      "lines": [
+        "Replace that curve with eight cycles per second.",
+        "The dots have not moved. Both waves explain every sample."
+      ]
+    },
+    {
+      "title": "Move the sample times",
+      "values": [8, 11],
+      "lines": [
+        "Take eleven samples per second instead.",
+        "The dots move, but they still match a slower wave, now at three cycles."
+      ]
+    },
+    {
+      "title": "Raise the rate",
+      "values": [8, 20],
+      "lines": [
+        "Twenty samples per second exceed twice the signal frequency.",
+        "If we know the signal stays below ten cycles per second, the ambiguity is gone."
+      ]
+    }
+  ],
+  "cube": [
+    {
+      "title": "Look straight on",
+      "values": [0, 0, 6, 0],
+      "lines": [
+        "Look directly at one square face of the cube.",
+        "The other faces are hidden behind it in this view."
+      ]
+    },
+    {
+      "title": "Rotate in space",
+      "values": [38, 24, 6, 0],
+      "lines": [
+        "Turn the cube about two axes. Three faces now share the outline.",
+        "The nearest corners look larger because we divide by depth."
+      ]
+    },
+    {
+      "title": "Approach the cube",
+      "values": [38, 24, 4, 0],
+      "lines": [
+        "Move the camera closer without changing either angle.",
+        "The difference between near and far edges becomes easier to see."
+      ]
+    },
+    {
+      "title": "Remove perspective",
+      "values": [38, 24, 4, 1],
+      "lines": [
+        "Switch to orthographic projection. Depth no longer changes the scale.",
+        "Follow two opposite edges on one face. Their images are parallel."
+      ]
+    }
+  ],
+  "fit": [
+    {
+      "title": "A flat prediction",
+      "values": [0, 1],
+      "lines": [
+        "Each dark dot is an observation. The purple line predicts one for every input.",
+        "The orange gaps show how far each prediction misses."
+      ]
+    },
+    {
+      "title": "Add a slope",
+      "values": [10, 1],
+      "lines": [
+        "Raise the slope to one. The gaps shrink as the line follows the trend.",
+        "Squaring each gap keeps positive and negative errors from canceling."
+      ]
+    },
+    {
+      "title": "Overshoot",
+      "values": [20, 1],
+      "lines": [
+        "Double the slope and look at the right end of the plot.",
+        "Those large errors count heavily in the mean of the squared gaps."
+      ]
+    },
+    {
+      "title": "Compare the errors",
+      "values": [16, 0],
+      "lines": [
+        "Set the slope to one point six and the intercept to zero.",
+        "The mean squared error falls below one half. Try to improve it yourself."
+      ]
+    }
+  ],
+  "tree": [
+    {
+      "title": "Choose the root",
+      "values": [1, 0],
+      "lines": [
+        "Start with the key four. This first node becomes the root.",
+        "A smaller key will branch left, and a larger one will branch right."
+      ]
+    },
+    {
+      "title": "Separate two ranges",
+      "values": [3, 0],
+      "lines": [
+        "Insert two, then six. Each needs just one comparison with the root.",
+        "All future searches start by choosing between these two ranges."
+      ]
+    },
+    {
+      "title": "A shallow tree",
+      "values": [7, 0],
+      "lines": [
+        "Seven keys now fit into three levels.",
+        "To find seven, compare with four, six, and finally seven."
+      ]
+    },
+    {
+      "title": "Change the order",
+      "values": [7, 1],
+      "lines": [
+        "Insert the same keys in increasing order instead.",
+        "Each new key goes to the right. Finding seven now visits every node."
+      ]
+    }
+  ],
+  "layout": [
+    {
+      "title": "Fit two columns",
+      "values": [360, 160, 16],
+      "lines": [
+        "This container is three hundred sixty pixels wide.",
+        "Two cards fit, with one gap of sixteen pixels between them."
+      ]
+    },
+    {
+      "title": "Just short",
+      "values": [495, 160, 16],
+      "lines": [
+        "A third column needs three minimum widths and two gaps.",
+        "That comes to five hundred twelve pixels. There is still not enough space."
+      ]
+    },
+    {
+      "title": "Cross a breakpoint",
+      "values": [512, 160, 16],
+      "lines": [
+        "At five hundred twelve pixels, the third card fits on the first row.",
+        "The same six cards now need only two rows."
+      ]
+    },
+    {
+      "title": "Account for gaps",
+      "values": [512, 160, 24],
+      "lines": [
+        "Make the gaps eight pixels wider and leave the container alone.",
+        "The grid drops back to two columns. Spacing consumes real layout width."
+      ]
+    }
+  ],
+  "pipeline": [
+    {
+      "title": "Fill the pipeline",
+      "values": [1, 0],
+      "lines": [
+        "Each instruction needs five stages. Only the first fetch runs in cycle one.",
+        "Look for the diagonal as more instructions enter."
+      ]
+    },
+    {
+      "title": "Overlap the stages",
+      "values": [4, 0],
+      "lines": [
+        "In cycle four, four stages are active on four different instructions.",
+        "Each instruction still needs five stages from start to finish."
+      ]
+    },
+    {
+      "title": "Drain the pipeline",
+      "values": [8, 0],
+      "lines": [
+        "Four instructions have finished after just eight cycles.",
+        "Without overlap, the same four instructions would take twenty cycles."
+      ]
+    },
+    {
+      "title": "Wait for a value",
+      "values": [9, 1],
+      "lines": [
+        "Now the second instruction must wait one cycle for data.",
+        "The stall delays every instruction behind it. The final write moves to cycle nine."
+      ]
+    }
+  ],
+  "endian": [
+    {
+      "title": "The first byte",
+      "values": [1, 0, 0],
+      "lines": [
+        "Read the two bytes in order of increasing address.",
+        "In little endian, the first byte contributes one and the second contributes zero."
+      ]
+    },
+    {
+      "title": "Change the interpretation",
+      "values": [1, 0, 1],
+      "lines": [
+        "Keep the bytes fixed, but read them in big endian.",
+        "The first byte now counts groups of two hundred fifty-six."
+      ]
+    },
+    {
+      "title": "Add the low byte",
+      "values": [1, 2, 1],
+      "lines": [
+        "The second byte now contains two.",
+        "One group of two hundred fifty-six plus two gives two hundred fifty-eight."
+      ]
+    },
+    {
+      "title": "Swap the weights",
+      "values": [1, 2, 0],
+      "lines": [
+        "Return to little endian. The two now counts the groups.",
+        "Two groups plus one give five hundred thirteen, using exactly the same bytes."
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "title": "Split the address",
+      "values": [0],
+      "lines": [
+        "Each virtual page holds sixteen bytes. Address zero begins page zero.",
+        "That page is mapped to physical frame three, starting at byte forty-eight."
+      ]
+    },
+    {
+      "title": "Preserve the offset",
+      "values": [15],
+      "lines": [
+        "Address fifteen is the last byte of the same page.",
+        "Keep its offset of fifteen. The physical address is sixty-three."
+      ]
+    },
+    {
+      "title": "Cross a page",
+      "values": [16],
+      "lines": [
+        "Increasing the virtual address by one selects page one.",
+        "It maps to frame zero. Consecutive virtual pages can be far apart in memory."
+      ]
+    },
+    {
+      "title": "A missing mapping",
+      "values": [32],
+      "lines": [
+        "Address thirty-two starts page two. That page is absent from physical memory.",
+        "The processor raises a page fault so the operating system can handle it."
+      ]
+    }
+  ],
+  "packet": [
+    {
+      "title": "Send a packet",
+      "values": [2, 2, 6],
+      "lines": [
+        "This packet contains eight kilobits. The link sends two kilobits per millisecond.",
+        "After two milliseconds, half the packet has left the sender."
+      ]
+    },
+    {
+      "title": "Finish transmission",
+      "values": [4, 2, 6],
+      "lines": [
+        "Now the final piece has entered the link.",
+        "Each piece still needs six milliseconds to travel from sender to receiver."
+      ]
+    },
+    {
+      "title": "Receive the last piece",
+      "values": [10, 2, 6],
+      "lines": [
+        "The receiver gets the whole packet at ten milliseconds.",
+        "That is four milliseconds of transmission plus six of propagation."
+      ]
+    },
+    {
+      "title": "Double the rate",
+      "values": [8, 4, 6],
+      "lines": [
+        "Double the send rate. Transmission now takes only two milliseconds.",
+        "Propagation still takes six. The packet finishes at eight milliseconds."
+      ]
+    }
+  ],
+  "join": [
+    {
+      "title": "Start with two tables",
+      "values": [0, 0],
+      "lines": [
+        "The left table has three readers. The loan table starts empty.",
+        "An inner join returns no rows because there are no matching pairs."
+      ]
+    },
+    {
+      "title": "Match the key",
+      "values": [1, 0],
+      "lines": [
+        "One loan now references reader two.",
+        "Use the number to connect the loan with Bo, even if names are repeated."
+      ]
+    },
+    {
+      "title": "Repeat the reader",
+      "values": [3, 0],
+      "lines": [
+        "Two loans belong to Bo, and a third belongs to Ada.",
+        "A join emits one row for every matching pair. Bo appears twice."
+      ]
+    },
+    {
+      "title": "Keep unmatched readers",
+      "values": [3, 1],
+      "lines": [
+        "Change to a left join. Cy has no loan but still gets a row.",
+        "The missing loan appears as null. Count the result rows again."
+      ]
+    }
+  ],
+  "interval": [
+    {
+      "title": "Touch an endpoint",
+      "values": [1, 3],
+      "lines": [
+        "The fixed booking starts at four. The new one ends at four.",
+        "The end is excluded, so both bookings fit."
+      ]
+    },
+    {
+      "title": "Share a unit",
+      "values": [2, 3],
+      "lines": [
+        "Move the new booking one unit to the right.",
+        "Both now cover the time from four up to five. The intersection has length one."
+      ]
+    },
+    {
+      "title": "Surround a booking",
+      "values": [3, 6],
+      "lines": [
+        "The new booking stretches from three to nine.",
+        "It covers all four units of the fixed booking. Checking only its endpoints would miss this."
+      ]
+    },
+    {
+      "title": "Start at the end",
+      "values": [8, 2],
+      "lines": [
+        "Start the new booking exactly at eight, when the fixed booking ends.",
+        "Again there is no shared time. Test touching on both sides."
+      ]
+    }
+  ],
+  "transform": [
+    {
+      "title": "Start with the identity",
+      "values": [0, 1, 0],
+      "lines": [
+        "The transformed triangle sits directly on the original.",
+        "The two columns of the matrix tell us where the unit axes go."
+      ]
+    },
+    {
+      "title": "Turn a quarter circle",
+      "values": [90, 1, 0],
+      "lines": [
+        "Rotate counterclockwise by ninety degrees.",
+        "The horizontal edge points up. The triangle keeps its area."
+      ]
+    },
+    {
+      "title": "Stretch before turning",
+      "values": [90, 2, 0],
+      "lines": [
+        "Double the horizontal scale before rotating.",
+        "The original horizontal edge is twice as long, and the area doubles."
+      ]
+    },
+    {
+      "title": "Shear the plane",
+      "values": [0, 1, 1],
+      "lines": [
+        "Remove the rotation and add a horizontal shear.",
+        "Higher points slide farther right. The base and height stay the same, so area is preserved."
+      ]
+    }
+  ],
+  "dice": [
+    {
+      "title": "Count ordered pairs",
+      "values": [2, 6],
+      "lines": [
+        "Roll two fair six-sided dice independently. The grid contains thirty-six outcomes.",
+        "Only a pair of ones adds to two."
+      ]
+    },
+    {
+      "title": "The central sum",
+      "values": [7, 6],
+      "lines": [
+        "To make seven, each first die has exactly one matching second die.",
+        "Six cells light up. The chance is one in six."
+      ]
+    },
+    {
+      "title": "A rare sum",
+      "values": [12, 6],
+      "lines": [
+        "To make twelve, both dice must show six.",
+        "The sums have different probabilities even though the individual cells are equally likely."
+      ]
+    },
+    {
+      "title": "Change the dice",
+      "values": [5, 4],
+      "lines": [
+        "Use two four-sided dice and aim for five.",
+        "Four of sixteen pairs work. The highest bar has moved with the sample space."
+      ]
+    }
+  ],
+  "expression": [
+    {
+      "title": "Read the tree",
+      "values": [0, 4, 0],
+      "lines": [
+        "Look at two plus three times four. Multiplication sits deeper in the tree.",
+        "Begin with the child expression before evaluating its parent."
+      ]
+    },
+    {
+      "title": "Reduce the product",
+      "values": [1, 4, 0],
+      "lines": [
+        "Three times four is twelve. Replace that whole branch with its value.",
+        "Two plus twelve is the only operation left."
+      ]
+    },
+    {
+      "title": "Finish at the root",
+      "values": [2, 4, 0],
+      "lines": [
+        "The addition at the root gives fourteen.",
+        "The tree encoded the order of operations before we computed anything."
+      ]
+    },
+    {
+      "title": "Add parentheses",
+      "values": [2, 4, 1],
+      "lines": [
+        "Group two plus three first, and multiplication moves to the root.",
+        "Now five times four gives twenty. The same numbers produce a different answer."
+      ]
+    }
+  ],
+  "race": [
+    {
+      "title": "Run one worker",
+      "values": [2, 0],
+      "lines": [
+        "The shared counter starts at zero. Worker A reads zero and writes one.",
+        "The number below each instruction is the shared value after it runs."
+      ]
+    },
+    {
+      "title": "Serialize increments",
+      "values": [4, 0],
+      "lines": [
+        "Worker B reads one, adds one, and writes two.",
+        "Two separate increments have produced the expected count."
+      ]
+    },
+    {
+      "title": "Overlap the reads",
+      "values": [2, 1],
+      "lines": [
+        "Start again. This time both workers read before either one writes.",
+        "Each worker now has a local copy of zero."
+      ]
+    },
+    {
+      "title": "Lose an update",
+      "values": [4, 1],
+      "lines": [
+        "Both workers write one. The second write replaces the first with the same value.",
+        "Two increments have changed the shared count just once."
+      ]
+    }
+  ],
+  "descent3d": [
+    {
+      "title": "Start on a slope",
+      "values": [0, 1, 35],
+      "lines": [
+        "The yellow point starts at two on both axes. Its loss is six.",
+        "We want to reach the bottom of this bowl, where the loss is zero."
+      ]
+    },
+    {
+      "title": "Follow the gradient",
+      "values": [1, 1, 35],
+      "lines": [
+        "Take one step opposite the gradient, with a learning rate of one quarter.",
+        "The steeper direction moves twice as far. The loss falls to just over two."
+      ]
+    },
+    {
+      "title": "Approach the minimum",
+      "values": [6, 1, 35],
+      "lines": [
+        "After six updates, both coordinates are closer to zero.",
+        "The steps get smaller as the slope flattens."
+      ]
+    },
+    {
+      "title": "Step too far",
+      "values": [6, 4, 65],
+      "lines": [
+        "Raise the rate to one and replay the updates.",
+        "The first coordinate jumps back and forth between two and negative two. The loss stalls at four."
+      ]
+    }
+  ],
+  "triangle": [
+    {
+      "title": "Sample a vertex",
+      "values": [1, 1],
+      "lines": [
+        "Start on vertex A. Its weight is one, while both other weights are zero.",
+        "The sample takes its color entirely from A."
+      ]
+    },
+    {
+      "title": "Mix two colors",
+      "values": [5, 1],
+      "lines": [
+        "Move halfway along the base. Each endpoint now contributes one half.",
+        "The opposite vertex still contributes nothing."
+      ]
+    },
+    {
+      "title": "Move inside",
+      "values": [5, 5],
+      "lines": [
+        "Move upward into the triangle. Vertex C now contributes half the color.",
+        "The remaining half splits evenly between A and B."
+      ]
+    },
+    {
+      "title": "Go outside",
+      "values": [9, 8],
+      "lines": [
+        "Move past the right edge. One of the weights becomes negative.",
+        "The point is outside the triangle, so the renderer skips this sample."
+      ]
+    }
+  ],
+  "fan": [
+    {
+      "title": "Start the fan",
+      "values": [3, 24, 0],
+      "lines": [
+        "The third reading reaches twenty-four degrees.",
+        "With one threshold, the fan starts at twenty-four and stops below it."
+      ]
+    },
+    {
+      "title": "Watch it chatter",
+      "values": [12, 24, 0],
+      "lines": [
+        "Play all twelve readings. Small changes near the threshold keep switching the fan.",
+        "The state changes eight times in this short trace."
+      ]
+    },
+    {
+      "title": "Separate the thresholds",
+      "values": [8, 24, 3],
+      "lines": [
+        "Now start at twenty-four degrees but stop at twenty-one.",
+        "At the eighth reading the temperature is twenty-two, so the fan stays on."
+      ]
+    },
+    {
+      "title": "Compare the same trace",
+      "values": [12, 24, 3],
+      "lines": [
+        "The ninth reading reaches the lower line and switches the fan off.",
+        "With the same measurements and two thresholds, there are only four changes."
+      ]
+    }
+  ],
+  "speed": [
+    {
+      "title": "Establish the baseline",
+      "values": [1, 80, 0],
+      "lines": [
+        "On one worker, the entire job takes one unit of time.",
+        "Four fifths of that work can be split across workers. The rest stays fixed."
+      ]
+    },
+    {
+      "title": "Use four workers",
+      "values": [4, 80, 0],
+      "lines": [
+        "The parallel part falls from eighty to twenty percent of the original time.",
+        "Add the fixed twenty percent. Forty percent remains, so speedup is two and a half."
+      ]
+    },
+    {
+      "title": "Approach a limit",
+      "values": [32, 80, 0],
+      "lines": [
+        "Even thirty-two workers cannot achieve five times the original speed.",
+        "The fixed fifth of the work puts a ceiling on every improvement."
+      ]
+    },
+    {
+      "title": "Pay for coordination",
+      "values": [32, 80, 1],
+      "lines": [
+        "Charge one percent of the original time for each extra worker.",
+        "The curve now peaks and falls. Look near nine workers for the fastest run."
+      ]
+    }
+  ],
+  "route": [
+    {
+      "title": "Settle the start",
+      "values": [1, 12],
+      "lines": [
+        "From A, the direct route to F costs twelve.",
+        "The cost beside F is tentative. Another route may still beat it."
+      ]
+    },
+    {
+      "title": "Expand the cheapest",
+      "values": [2, 12],
+      "lines": [
+        "The cheapest unsettled vertex is B at cost two.",
+        "Its link to D costs three more, so we can reach D for five."
+      ]
+    },
+    {
+      "title": "Improve the destination",
+      "values": [6, 12],
+      "lines": [
+        "Going through B and D gives a total cost of seven.",
+        "Three links beat the single direct link. Distance here means cost, not hop count."
+      ]
+    },
+    {
+      "title": "Change one weight",
+      "values": [6, 6],
+      "lines": [
+        "Reduce the direct cost from twelve to six and rerun the search.",
+        "The direct edge wins this time. The map stayed the same, but the costs changed."
+      ]
+    }
+  ],
+  "path": [
+    {
+      "title": "Explore in waves",
+      "values": [10, 0, 2],
+      "lines": [
+        "Search from S to G, passing through the gap in the wall.",
+        "Breadth-first search expands cells in order of distance from the start."
+      ]
+    },
+    {
+      "title": "Finish the first search",
+      "values": [54, 0, 2],
+      "lines": [
+        "The purple route reaches the goal in twelve moves.",
+        "Breadth-first search expanded forty-six cells, including the goal."
+      ]
+    },
+    {
+      "title": "Use a lower bound",
+      "values": [54, 1, 2],
+      "lines": [
+        "Now guide the search with the horizontal and vertical gaps to the goal.",
+        "A star finds another twelve-move solution after expanding only sixteen cells here."
+      ]
+    },
+    {
+      "title": "Move the opening",
+      "values": [54, 1, 5],
+      "lines": [
+        "Move the opening to the bottom row. The optimistic estimate ignores that detour.",
+        "The route now needs eighteen moves, and the search expands more cells."
+      ]
+    }
+  ],
+  "pack": [
+    {
+      "title": "Read the columns",
+      "values": [5, 1],
+      "lines": [
+        "Each column is a weight limit. Each row allows one more item.",
+        "Item A weighs two and is worth three. A larger budget still buys only one copy."
+      ]
+    },
+    {
+      "title": "Combine two items",
+      "values": [5, 2],
+      "lines": [
+        "Add item B to the choices. Its weight is three and its value is four.",
+        "With a budget of five, A and B fit together for a total value of seven."
+      ]
+    },
+    {
+      "title": "Consider all items",
+      "values": [5, 4],
+      "lines": [
+        "The fourth item fills all five units of capacity, but it is worth eight.",
+        "At this budget, choosing that item alone beats the earlier pair."
+      ]
+    },
+    {
+      "title": "Increase the budget",
+      "values": [6, 4],
+      "lines": [
+        "Raise the limit to six. Items A and C now fit together for a value of nine.",
+        "Taking the most valuable single item first would miss the better combination."
+      ]
+    }
+  ],
+  "shuttle": [
+    {
+      "title": "Board the first group",
+      "values": [3, 6, 3],
+      "lines": [
+        "Five riders arrive in the first three minutes. A six-seat shuttle arrives at minute three.",
+        "Everyone boards. The queue falls to zero."
+      ]
+    },
+    {
+      "title": "Meet the rush",
+      "values": [6, 6, 3],
+      "lines": [
+        "Thirteen more riders arrive before the second departure.",
+        "Only six can board. Seven still wait at the end of minute six."
+      ]
+    },
+    {
+      "title": "Check the backlog",
+      "values": [12, 6, 3],
+      "lines": [
+        "The rush eases, but one person is still waiting after twelve minutes.",
+        "The first bus left with an empty seat. That unused seat could not be saved for later."
+      ]
+    },
+    {
+      "title": "Compare another capacity",
+      "values": [12, 9, 3],
+      "lines": [
+        "Replay the same arrivals with nine seats per departure.",
+        "Everyone has boarded by the end. Compare the peak queue with the original service."
+      ]
+    }
+  ]
+}
