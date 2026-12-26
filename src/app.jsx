@@ -743,6 +743,29 @@ function Checkpoint({ l }) {
     </section>
   )
 }
+function LessonTerm({ lesson }) {
+  const entry = glossary.find((term) => term.lesson === lesson)
+  return (
+    <details className="lessonTerm">
+      <summary>
+        <BookOpen size={19} />
+        <span>Key term</span>
+        <strong>{entry.title}</strong>
+        <ChevronRight size={18} />
+      </summary>
+      <p>{entry.definition}</p>
+      <p>
+        <b>Example.</b> {entry.example}
+      </p>
+      <div className="split">
+        <a className="textLink" href={href(entry.key)}>
+          Open glossary entry <ArrowRight />
+        </a>
+        <Save item={entry.key} />
+      </div>
+    </details>
+  )
+}
 function Lesson({ l, via }) {
   const pathPage = via && 'path/' + via.step.key
   const second =
@@ -774,17 +797,20 @@ function Lesson({ l, via }) {
       <div className="columns">
         <div className="reading">
           <p className="lead">{l.idea}</p>
-          <div className="listen">
-            <span>
-              <Headphones size={19} />
-              Listen to the introduction
-            </span>
-            <audio
-              aria-label="Lesson introduction"
-              controls
-              preload="metadata"
-              src={'./audio/' + l.slug + '.mp3'}
-            />
+          <div className="lessonTools">
+            <div className="listen">
+              <span>
+                <Headphones size={19} />
+                Listen to the introduction
+              </span>
+              <audio
+                aria-label="Lesson introduction"
+                controls
+                preload="metadata"
+                src={'./audio/' + l.slug + '.mp3'}
+              />
+            </div>
+            <LessonTerm lesson={l} />
           </div>
           <div className="example">
             <h2>

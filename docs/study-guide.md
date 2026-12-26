@@ -50,7 +50,7 @@ For the paper trace, the middle values are 7, 11 and 13. The new upper index is 
 
 - Use [concept questions](https://dmoliveira.github.io/cs-atlas/#/practice) to distinguish similar ideas and retry the ones you missed.
 - Use [calculation drills](https://dmoliveira.github.io/cs-atlas/#/drills) for four variations per lesson. Type just the number. Check the units on paper. A drill bookmark returns to the first unfinished variation. Solving a drill never moves a scheduled lesson review.
-- Use [flashcards](https://dmoliveira.github.io/cs-atlas/#/glossary) to recall vocabulary, then try to explain the example without the card. Use bookmarks to assemble a personal deck.
+- On each lesson, stop at **Key term** before expanding it. Say what you think the word means, then compare your explanation with the example. Bookmark the card if you missed an important detail. The [saved flashcard deck](https://dmoliveira.github.io/cs-atlas/#/glossary?scope=saved) lets you practice those terms together.
 - Use [coding exercises](https://dmoliveira.github.io/cs-atlas/#/code) to test an implementation. Try an input of your own before reading the reference solution.
 
 ## From a workshop to a project

@@ -29,7 +29,7 @@ ENGINE=webkit npm run test:offline
 | --- | --- |
 | `npm test` | Course links, practice data, all 576 drill answers, step traces, lab models and media metadata agree with their fixtures. All 24 reference programs pass 141 cases in QuickJS. Progress and backup tests cover older data and conflicting edits. |
 | `npm run build` | Vite produces a static site. The offline inventory and downloadable bundles are generated from that same build. |
-| `npm run test:browser` | A learner can take a lesson, solve checks, use the editor, hear audio, save work, manipulate a 3D scene, search and transfer progress. Local checks visit every lesson, course, project and lab. Selected screens also pass automated axe checks. |
+| `npm run test:browser` | A learner can take a lesson, solve checks, use the editor, hear audio, save work, manipulate a 3D scene, search and transfer progress. Local checks visit every lesson, course, project and lab, opening all 144 key terms and checking their glossary links. Selected screens also pass automated axe checks. |
 | `npm run test:paths` | At a 320 px viewport, all six projects connect to their 48 lessons and 24 lab presets. The learner can return to the right stage, answer each prediction and download each worksheet. |
 | `npm run test:offline` | A new profile can cancel, install, open a fresh tab with networking disabled, download the same PDF, use media, run code and remove the copy without losing a note or another cache. Local tests change a byte of a cached page and check that only its bundle downloads again. Chromium also simulates a failed upgrade. |
 

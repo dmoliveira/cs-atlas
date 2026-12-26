@@ -767,13 +767,74 @@ small + .outlineLink {
   line-height: 1.7;
   color: #34334a;
 }
-.listen {
-  flex-wrap: wrap;
+.lessonTools {
   background: #f7f7fb;
   border-radius: 14px;
-  padding: 14px 20px;
+  padding: 0 clamp(14px, 3vw, 20px);
   margin: 21px 0;
 }
+.listen {
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+.lessonTerm {
+  border-top: 1px solid var(--line);
+}
+.lessonTerm summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+  display: grid;
+  grid-template-columns: auto max-content 1fr auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 14px 0;
+}
+.lessonTerm summary::-webkit-details-marker {
+  display: none;
+}
+.lessonTerm summary strong {
+  font-weight: 750;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.lessonTerm summary strong,
+.lessonTerm summary svg:last-child {
+  color: var(--purple);
+}
+.lessonTerm summary:hover strong {
+  text-decoration: underline;
+}
+.lessonTerm[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.lessonTerm[open] {
+  padding-bottom: 14px;
+}
+.lessonTerm p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+.lessonTerm .split {
+  gap: 8px;
+}
+@media (max-width: 479px) {
+  .lessonTerm summary {
+    grid-template-columns: auto 1fr auto;
+    row-gap: 2px;
+  }
+  .lessonTerm summary strong {
+    grid-area: 2 / 2;
+    text-align: left;
+  }
+  .lessonTerm summary svg:last-child {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+}
+
 .listen span,
 .note,
 .controls label {

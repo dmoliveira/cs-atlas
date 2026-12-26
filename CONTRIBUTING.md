@@ -37,7 +37,7 @@ The template uses the installed site fonts and illustrations. Each A4 page has t
 
 ## Write a definition or a term case
 
-Glossary entries in `src/data/lexicon.js` each use a distinct lesson slug as a permanent bookmark key. Pair a precise definition with a short, concrete example. Check the term in search, on its own page and in flashcard practice.
+Every lesson needs one glossary entry in `src/data/lexicon.js`. The permanent lesson slug is also the bookmark key for that term. Pair a precise definition with a short, concrete example. Check the term in search, in its lesson’s **Key term** section, on its own page and in flashcard practice.
 
 Each case study in `src/data/terms.js` includes a small dataset, one question per course, hints, reasoning, a deliverable and a follow-up. Preserve term numbers and question order so existing progress carries over. Derive expected answers independently in `tests/terms.test.js`. Check that the downloaded data includes the questions without the solutions.
 

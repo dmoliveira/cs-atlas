@@ -53,6 +53,15 @@ try {
   await click('Bookmark Programming Foundations', 'button')
   await click('Start learning')
   await page.getByText('Worked example').waitFor()
+  const keyTerm = page.locator('.lessonTerm')
+  await keyTerm.locator('summary').press('Enter')
+  await keyTerm.getByText(/After let seats = 8/).waitFor()
+  await keyTerm.getByRole('button', { name: 'Bookmark Variable' }).click()
+  await keyTerm.getByRole('button', { name: 'Remove bookmark for Variable' }).click()
+  assert.equal(await keyTerm.getByRole('link').getAttribute('href'), '#/glossary/values')
+  await audit()
+  await keyTerm.locator('summary').press('Space')
+  assert.ok(!(await keyTerm.getByRole('link').isVisible()))
   const walk = page.locator('.walk')
   await walk.getByText('seats = 8', { exact: true }).waitFor()
   await click('Next step', 'button')
@@ -437,6 +446,8 @@ try {
     }
     for (const l of lessons) {
       await goto('lesson/' + l.slug, l.title)
+      await keyTerm.locator('summary').click()
+      assert.equal(await keyTerm.getByRole('link').getAttribute('href'), '#/glossary/' + l.slug)
       await width()
     }
   }
