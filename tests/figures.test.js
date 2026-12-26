@@ -95,3 +95,76 @@ test('First year figures distinguish overlap, implication, graph cycles, signal 
   assert.match(figures.layout.compute(980, 1).headline, /^3 columns/)
   assert.equal(figures.http.compute(1).headline, 'Show an empty schedule')
 })
+
+test('Instruction, memory, scheduling and resource diagrams honor the worked boundaries', () => {
+  const run = (id, ...args) => figures[id].compute(...args)
+  assert.match(run('instructions', 3, 5).headline, /memory\[80\] = 12/)
+  assert.match(run('instructions', 4, 5).headline, /memory\[80\] = 17/)
+  assert.deepEqual(
+    run('cache-lines', 22)
+      .chart.rows.at(-1)
+      .slice(1)
+      .map((t) => t[0]),
+    ['M', 'H', 'M', 'M', 'M', 'H'],
+  )
+  assert.equal(run('pipelines', 1).chart.rows[2][7][0], 'W')
+  assert.match(run('branches-cpu', -3, 1).headline, /104/)
+  assert.match(run('branches-cpu', -3, 0).headline, /116/)
+  assert.deepEqual(
+    run('cycles', 6).chart.rows.map((r) => r[1]),
+    [8.8, 7.6],
+  )
+  assert.deepEqual(
+    run('bytes', 2, 4)
+      .chart.rows[1].slice(1)
+      .map((t) => t[0]),
+    ['41', 'C3', 'A9', 'E6', 'B0', 'B4'],
+  )
+  for (let path = 0; path < 4; path++) assert.match(run('ownership', path, 1).headline, /Zero/)
+  assert.equal(
+    run('scheduling', 2)
+      .chart.rows.at(-1)
+      .slice(1)
+      .map((t) => t[0])
+      .join(''),
+    'AABBCAABA',
+  )
+  assert.deepEqual(
+    run('virtual', 30)
+      .chart.rows.at(-1)
+      .slice(1)
+      .map((t) => t[0]),
+    [126, 127, 48, 49],
+  )
+  assert.equal(run('storage', 40, 0).chart.rows[1][1], 1)
+  assert.equal(run('storage', 41, 0).chart.rows[1][1], 2)
+  assert.match(run('processes', 1, 6).headline, /Shared = 1/)
+  assert.match(run('processes', 0, 6).headline, /Shared = 2/)
+  assert.match(run('io-wait', 5).headline, /8 ms · save 4/)
+})
+
+test('Network delays, queue outcomes, joined rows and release routing match independent cases', () => {
+  const run = (id, ...args) => figures[id].compute(...args)
+  assert.match(run('delay', 1500).headline, /9\.5 ms/)
+  assert.equal(run('paths', 5).headline, 'Both routes · 7 ms')
+  assert.equal(run('windows', 10, 40).chart.rows[1][1], 2)
+  assert.deepEqual(
+    run('queues-network', 2)
+      .chart.rows.at(-1)
+      .slice(1)
+      .map((t) => t[0]),
+    [0, 2, 3, '×', 4, 0],
+  )
+  assert.match(run('keys', 0, 0).headline, /duplicate/)
+  assert.match(run('keys', 1, 1).headline, /Accept/)
+  assert.match(run('keys', 2, 0).headline, /parent/)
+  for (const [mode, count] of [3, 4, 3, 1].entries())
+    assert.equal(parseInt(run('joins', mode).headline), count)
+  assert.equal(run('indexes', 80, 230).headline, '5 cold reads')
+  assert.match(run('transactions', 0, 1).headline, /1 remaining \+ 2 booked = 3/)
+  assert.equal(run('normalization', 0, 1).chart.rows[2][1][0], 'Old')
+  assert.match(run('grouping', 0, 50).headline, /2 of 4/)
+  assert.match(run('grouping', 1, 30).explanation, /NULL/)
+  assert.match(run('delivery', 0, 1).headline, /missing/)
+  assert.match(run('delivery', 1, 1).headline, /found/)
+})
