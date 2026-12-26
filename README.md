@@ -16,6 +16,21 @@
 
 [**Start the first lesson →**](https://dmoliveira.github.io/cs-atlas/#/lesson/values) · [Browse the curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum) · [Practice](https://dmoliveira.github.io/cs-atlas/#/practice) · [Flashcards](https://dmoliveira.github.io/cs-atlas/#/glossary) · [Open the labs](https://dmoliveira.github.io/cs-atlas/#/labs) · [Track progress](https://dmoliveira.github.io/cs-atlas/#/progress)
 
+## 📖 Inside a lesson
+
+Each of the **144 chapters** starts with a question. Read two explanations, change an input, predict the next row of a worked example, then find the first mistake in a proposed solution. Try a new problem before revealing its hint and model answer.
+
+| Try a chapter | Change one thing | What you can explain afterwards |
+| --- | --- | --- |
+| [Charger inventory](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=reasoning) | Return four chargers instead of one | Why the closing count can exceed the opening count |
+| [Workshop attendance](https://dmoliveira.github.io/cs-atlas/#/lesson/joins?part=method) | Move a filter from `ON` to `WHERE` | Why an empty session disappears from a roster |
+| [Signal aliasing](https://dmoliveira.github.io/cs-atlas/#/lesson/alias?part=method) | Sample two waves at 8 Hz and then at 10 Hz | How different frequencies produce identical samples |
+| [Shuttle simulation](https://dmoliveira.github.io/cs-atlas/#/lesson/model?part=method) | Remove one seat from each departure | Why a zero wait and a missing wait mean different things |
+
+**92 editable JavaScript examples** and **68 adjustable diagrams** put an experiment in every chapter. Run an example in the browser, change the input and reset it. Lesson edits last until you leave the page. Each diagram has a text description and a result that updates with the controls.
+
+Use **Ctrl/⌘ K** and select **Lesson section** to search the text of all 864 sections. The reading toolbar jumps between sections, copies a section link, downloads the chapter as Markdown or prints the lesson. On a [course page](https://dmoliveira.github.io/cs-atlas/#/course/programming), **Download course notes** collects all six chapters and the project with an answer key at the end. Lesson and course downloads leave out your private notes and edits.
+
 ## 🧭 Pick a starting point
 
 | Year | What you study | A project to try |
@@ -52,7 +67,7 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 
 ## 📚 Study, practice and return
 
-- **144 short lessons** include worked examples, numeric checks with explained solutions and open tasks with sample solutions. Each course links to a longer reading and a specific activity.
+- **144 [error diagnosis problems](https://dmoliveira.github.io/cs-atlas/#/lesson/bisection?part=diagnosis)** give feedback on each of three steps. See how many you have solved in [My progress](https://dmoliveira.github.io/cs-atlas/#/progress). Each chapter also has a numeric check and an open task with a sample solution.
 - **576 [calculation drills](https://dmoliveira.github.io/cs-atlas/#/drills)** give every lesson four more variations with worked solutions. A bookmarked drill resumes at the first unsolved variation. Try [halving a search interval](https://dmoliveira.github.io/cs-atlas/#/drill/bisection).
 - **144 concept questions** form [custom practice rounds](https://dmoliveira.github.io/cs-atlas/#/practice). Choose by year, course, bookmarks or completed lessons. Revisit misses until you can explain each answer.
 - **24 [JavaScript exercises](https://dmoliveira.github.io/cs-atlas/#/code)** include starter code, hints, 141 test cases in total, custom inputs and explained solutions. [Try the fare calculator](https://dmoliveira.github.io/cs-atlas/#/code/programming). Use Ctrl/⌘ Enter to run, or download your draft as a JavaScript file.
@@ -61,17 +76,17 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 - **32 [interactive labs](https://dmoliveira.github.io/cs-atlas/#/labs)** pair 2D and 3D diagrams with narrated videos and English captions. Open a video transcript to jump to a chapter or recreate any of 128 steps. Copy a link to your exact settings. Each lesson also has a spoken introduction. All narration uses a synthetic voice.
 - **8 [term challenges](https://dmoliveira.github.io/cs-atlas/#/terms)** include downloadable datasets, 24 graded checks with hints and worked answers, and open extensions. [Test a transit pass](https://dmoliveira.github.io/cs-atlas/#/term/1) or [investigate the final engineering case](https://dmoliveira.github.io/cs-atlas/#/term/8).
 - **144 [glossary entries](https://dmoliveira.github.io/cs-atlas/#/glossary)** connect each definition to an example and a lesson. Expand **Key term** beside the audio player to read the definition or save the card without leaving the lesson. Filter flashcards by course or year, bookmark difficult terms and retry the ones you missed.
-- **Personal study tools** include search with Ctrl/⌘ K, bookmarks, notes and reviews after 1, 3, 7, 14 and then every 30 days. Solving the check records completion. Projects are self-assessed.
+- **Personal study tools** include search with Ctrl/⌘ K, bookmarks, notes and reviews after 1, 3, 7, 14 and then every 30 days. Solving the numeric knowledge check records lesson completion. Projects are self-assessed.
 
 Progress lives in this browser’s local storage. You can keep different notes open side by side. If you edit the same field in two tabs, the last save wins. Update older offline copies before switching between online and offline study.
 
-Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, term checks, path predictions, solved drill variations, latest concept answers and completion records, keeping existing notes, report fields and code drafts on conflicts. The backup contains your notes, reports and code. Keep it private.
+Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, term checks, path predictions, solved error diagnoses and drill variations, latest concept answers and completion records, keeping existing notes, report fields and code drafts on conflicts. The backup contains your notes, reports and code. Keep it private.
 
-The exercise editor runs synchronous JavaScript inside QuickJS in a Web Worker when you press Run. It has no browser or network APIs. Each case has an 8 MB memory limit and a 300 ms execution budget. Passing examples is feedback for self-study. Try additional inputs to test your reasoning.
+The coding exercises and editable examples run synchronous JavaScript inside QuickJS in a Web Worker when you press Run. It has no browser or network APIs. Each case has an 8 MB memory limit and a 300 ms execution budget. Passing examples is feedback for self-study. Try additional inputs to test your reasoning.
 
 ## 📥 Study offline
 
-Open [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) on the device you want to use. Select **Save offline** and leave the page open until the download finishes. The complete copy includes the lessons, interactive diagrams, coding engine, glossary, workbook, audio and videos. Budget about 39 MB. The page shows the exact size before downloading.
+Open [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) on the device you want to use. Select **Save offline** and leave the page open until the download finishes. The complete copy includes the lessons, interactive diagrams, coding engine, glossary, workbook, audio and videos. Budget about 41 MB. The page shows the exact size before downloading.
 
 Use a regular browser window. Private sessions can discard offline files. Reopen the same address in the same browser. Return to **Study offline** while connected to check for updates or remove the copy. Updates reuse verified groups of files from this browser. Failed downloads leave the previous copy in place. Linked readings, GitHub Discussions and donations need a connection. A browser may reclaim local storage, so keep an exported progress backup.
 
@@ -100,6 +115,7 @@ npm run build
 npx playwright install chromium --only-shell
 npm run test:browser
 npm run test:paths
+npm run test:reader
 npm run test:offline
 ```
 

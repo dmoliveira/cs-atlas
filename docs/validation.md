@@ -13,6 +13,7 @@ npm run build
 npx playwright install chromium --only-shell
 npm run test:browser
 npm run test:paths
+npm run test:reader
 npm run test:offline
 ```
 
@@ -22,6 +23,7 @@ The browser tests start a temporary preview under `/cs-atlas/`. Run the build on
 npx playwright install webkit
 ENGINE=webkit npm run test:browser
 ENGINE=webkit npm run test:paths
+ENGINE=webkit npm run test:reader
 ENGINE=webkit npm run test:offline
 ```
 
@@ -30,10 +32,24 @@ ENGINE=webkit npm run test:offline
 | `npm test` | Course links, practice data, all 144 lesson answers, all 576 drill answers, step traces, lab models and media metadata agree with their fixtures. All 24 reference programs pass 141 cases in QuickJS. Progress and backup tests cover older data and conflicting edits. |
 | `npm run build` | Vite produces a static site. The offline inventory and downloadable bundles are generated from that same build. |
 | `npm run test:browser` | A learner can take a lesson, solve checks, use the editor, hear audio, save work, manipulate a 3D scene, search and transfer progress. Local checks visit every lesson, course, project and lab, opening all 144 key terms and checking their glossary links. Selected screens also pass automated axe checks. |
+| `npm run test:reader` | At 320 px every chapter opens at the requested section. The test reveals rows, diagnoses an incorrect argument, opens hints and solutions, adjusts and resets all diagrams and checks all 24 course downloads. A separate progress record tracks solved diagnoses. The print and download checks exclude private edits. |
 | `npm run test:paths` | At a 320 px viewport, all six projects connect to their 48 lessons and 24 lab presets. The learner can return to the right stage, answer each prediction and download each worksheet. |
-| `npm run test:offline` | A new profile can cancel, install, open a fresh tab with networking disabled, download the same PDF, use media, run code and remove the copy without losing a note or another cache. Local tests change a byte of a cached page and check that only its bundle downloads again. Chromium also simulates a failed upgrade. |
+| `npm run test:offline` | A new profile can cancel, install, open a fresh tab with networking disabled, search full chapters, adjust a diagram, download course notes and the workbook, use media, run code and remove the copy without losing a note or another cache. Local tests change a byte of a cached page and check that only its bundle downloads again. Chromium also simulates a failed upgrade. |
 
-To test the public version, set `ATLAS_URL=https://dmoliveira.github.io/cs-atlas/` before each browser command. Use the revision on Pages so local expected data matches. Public checks skip simulated damage and exhaustive course navigation. The offline test downloads about 39 MB into an isolated profile.
+To test the public version, set `ATLAS_URL=https://dmoliveira.github.io/cs-atlas/` before each browser command. Use the revision on Pages so local expected data matches. Public checks skip simulated damage and the additional course navigation in `test:browser`. The reader suite still visits all 144 lessons. The offline test downloads about 41 MB into an isolated profile.
+
+## Check the complete readings
+
+Each lesson has a Markdown chapter with a worked table, a three-step argument, feedback on each choice, and a challenge with a hint and model solution. The current 144 chapters have 746 walkthrough rows. The tests check the 99 JavaScript listings against expected behavior and exercise the database chapters with an in-memory SQLite database. All 92 editable examples run in both QuickJS and Node. Browser-specific and asynchronous examples stay in the reading. All 68 diagram models are evaluated over their full control ranges, 8,355 combinations in total. This checks numeric ranges, descriptions and chart structure. Selected cases have independent expected results.
+
+After building, run the extended browser pass to execute every editable example and audit each diagram with axe. Without those flags the reader suite tests one editor and audits one diagram while still exercising every chapter.
+
+```sh
+ALL_EXAMPLES=1 AUDIT_FIGURES=1 npm run test:reader
+ENGINE=webkit ALL_EXAMPLES=1 AUDIT_FIGURES=1 npm run test:reader
+```
+
+Set `YEAR=3` or `COURSE=signals` to narrow the check. The browser tests use new profiles. No saved student work is needed.
 
 ## Additional release checks
 

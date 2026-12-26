@@ -12,6 +12,24 @@ Use [Questions](https://github.com/dmoliveira/cs-atlas/discussions/categories/q-
 4. For a course reading, edit `src/data/reading.json` and include a direct source link and an original activity. Link to third-party material and respect its license.
 5. Keep the introduction and spoken track in sync. Submit a focused pull request with the lesson URL, reasoning, and checks run. An issue with a proposed correction is welcome if you cannot render the media.
 
+## Write a chapter
+
+The long reading lives in `lessons/<course-id>/<lesson-slug>.md`. Begin with a concrete question and a situation that needs an answer. Use [the first chapter](lessons/programming/values.md) as a worked template. The website, search index and printable material share this source.
+
+Use one level-one question and five level-two sections. Titles should describe the actual problem.
+
+1. Explain the model, including which observations it can account for.
+2. Show how to use it and when it breaks. Give a small input with an independently checkable answer.
+3. Set up a trace, include a Markdown table with two to five columns and at least three rows, then interpret the result. Each row must be meaningful when the next one is hidden.
+4. Present a plausible argument as three numbered lines. Under `### Feedback`, respond to each line in order. Start exactly one response with `**First error.** `. Explain which step first became invalid even if its consequences appear later.
+5. Ask the reader to transfer the idea to a new case. Include `### Hint` and `### Solution`. Give the reasoning, the result and a way to check it.
+
+Use plain paragraphs, inline code and bold text. Fence code with three tildes and a language tag. For a runnable JavaScript example, follow the `~~~js` block immediately with a `~~~try` block. Its first line is a `// ` prediction prompt. Include a small input and `console.log(...)` to expose the result. Use `~~~try-with-first` only if a later listing needs the first JavaScript block. Compare the expected result in `tests/examples.test.js`. The browser runs student changes in an isolated worker. Do not include private data.
+
+For a reading illustrated by a diagram, register a pure model under its lesson slug in [src/figures](src/figures). Use labeled choices or ranges. Return a chart, an observation and an explanation that answers the question. Provide a text equivalent for every plot. The starting values also supply the printable diagram and the downloadable result. Add independent worked and boundary cases in `tests/figures.test.js`.
+
+Run `npm test`, then `npm run build`. For a focused browser pass, use `COURSE=programming ALL_EXAMPLES=1 AUDIT_FIGURES=1 npm run test:reader` with the appropriate course ID. Check the chapter at phone width and in print. Preserve URLs, progress keys and distinct explanations when revising problems.
+
 ## Add calculation practice
 
 Each lesson has a matching function in `src/data/drillsN.js`. For variation numbers 1 through 4 return the question, numeric answer and worked explanation. Preserve the variation numbers because saved progress uses them. Choose distinct numbers that exercise different reasoning or boundary cases. Work the answers independently and record them in `tests/drills.test.js`. Use a decimal the learner can type exactly.

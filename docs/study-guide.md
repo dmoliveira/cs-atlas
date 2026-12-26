@@ -1,10 +1,10 @@
 # A study plan for eight terms
 
-Use the [curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum) to select a year and open its schedule. The lessons introduce the ideas. The extended readings, practice and project work take most of the study time. For a five-week course, work on two lessons each week for the first three weeks. Use the fourth week to build and the fifth to test and present. Move ahead when you can explain a result and reproduce it on a fresh input.
+Use the [curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum) to select a year and open its schedule. The reading time on each chapter estimates the text alone. Leave time for predictions, experiments, problems and project work. For a five-week course, work on two lessons each week for the first three weeks. Use the fourth week to build and the fifth to test and present. Move ahead when you can explain a result and reproduce it on a fresh input.
 
 ## What to bring
 
-Begin with a browser, a text editor and a notebook. A page with a script tag is enough to try the first JavaScript examples. Later projects use a language of your choice, a local SQL database and version control. Embedded exercises work in simulation. No hardware purchase is required.
+Begin with a browser and a notebook. Use **Edit and run** for the first JavaScript examples. Later projects use a language of your choice, a local SQL database and version control. Embedded exercises work in simulation. No hardware purchase is required.
 
 | Term | First five weeks | Next five weeks | Final five weeks | Evidence to keep |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,27 @@ Begin with a browser, a text editor and a notebook. A page with a script tag is 
 | 6 | Languages | Concurrent systems | Machine learning | Syntax trees, a retry timeline and a held-out comparison |
 | 7 | Advanced algorithms | Graphics | Embedded systems | A recurrence proof, a rendered scene and controller traces |
 | 8 | Performance | AI planning | Engineering capstone | Matched runs, a route planner and a public demonstration |
+
+## Your first study session
+
+Open [the charger inventory](https://dmoliveira.github.io/cs-atlas/#/lesson/values). The setup is small enough to trace on paper. Start with 12 chargers, lend three and take one back.
+
+1. **Predict what survives.** Make columns for `opening`, `available` and `missing`. After each line, change only the value the program assigns. Compare your paper result with **Edit and run → Run example**.
+2. **Try a different return.** Replace `available + 1` with `available + 4`. Would you still label the last number “missing”? Find a better label that makes sense for both signs.
+3. **Follow the cables.** In the [walkthrough](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=walkthrough), predict the next row before revealing it. Find the two moments when the rooms alone account for fewer than 13 cables. Explain where the rest are.
+4. **Check a classmate’s trace.** In [Find the first mistake](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=diagnosis), select the earliest unjustified step. Read the feedback, repair that step and see which later claims still hold.
+5. **Try a new problem.** Write down how you would swap two scores before opening the hint. Test equal scores as well as different ones. Check the solution, then solve the numeric knowledge check and write one question in **My notes**.
+
+<details>
+<summary>Compare the two inventory runs</summary>
+
+The original ends at 10 available and 2 missing. Four returns leave 13 available and −1 missing. The opening count remains 12 in both runs. A label such as “opening minus closing” makes the sign explicit. A negative result could reflect a return from an earlier day. These totals cannot tell you which charger came back.
+
+</details>
+
+**Finding your place again.** A solved diagnosis appears in [My progress](https://dmoliveira.github.io/cs-atlas/#/progress). The numeric knowledge check records completion and schedules review separately. Use the section menu to revisit a walkthrough, or search **Lesson section** with Ctrl/⌘ K. Use **Copy section link** to share just that place in the lesson.
+
+**Keeping a copy.** The download icon in a lesson gives you the original chapter with its exercises and answers. The printer icon reveals all rows, the initial diagram, hints and solutions. On any course page, **Download course notes** provides all six lessons, the project and a separate answer key in Markdown. These public study copies omit personal notes and editor changes. Use **My progress → Export** for a private backup. Save any temporary lesson code you want to keep before navigating away.
 
 ## Following a project through the years
 
@@ -36,15 +57,20 @@ The three checks record progress in this browser. Your final deliverable and ext
 
 ## A sample week in the algorithms course
 
-Use the week on [binary search](https://dmoliveira.github.io/cs-atlas/#/lesson/bisection) as a pattern.
+The [binary search chapter](https://dmoliveira.github.io/cs-atlas/#/lesson/bisection) asks for the first value at least as large as the target. The [lab](https://dmoliveira.github.io/cs-atlas/#/lab/search) checks whether the target occurs. Use the same numbers to see why their stopping rules differ.
 
-1. **Predict.** Draw sorted keys 1, 3, 5, 7, 9, 11, 13. Trace a search for 12. Write down the inclusive bounds before each comparison.
-2. **Study.** Read the worked example and use the course’s MIT reading to investigate search costs. Explain why sorted input is part of the contract.
-3. **Experiment.** In the [lab](https://dmoliveira.github.io/cs-atlas/#/lab/search), try 12 and then 13. Explain why the diagram uses a longer list than your paper trace.
-4. **Implement.** Write the search yourself. Test empty and singleton lists, both endpoints, a missing interior value and a target above the maximum. For duplicates, decide whether any match is acceptable.
-5. **Review.** Close the code, solve the lesson check and add a note explaining how the interval shrinks. Try a [new interval size](https://dmoliveira.github.io/cs-atlas/#/drill/bisection) without looking at the previous answer. Save the test cases for the course project.
+1. **Predict.** Write down the 15 odd numbers from 1 to 29, indexed from zero. For target 12, what is the first qualifying index? Is there an exact match?
+2. **Study.** Trace `lowerBound` with the half-open interval [0, 15). For each probe, explain which part of the unknown region can safely be discarded. What happens on equality?
+3. **Experiment.** In the lab, select target 12 and move the comparison slider from 1 to 4. Its upper index is inclusive. Repeat for 13 and then 15. Explain why a successful equality test can stop this search early.
+4. **Implement.** In [the editable example](https://dmoliveira.github.io/cs-atlas/#/lesson/bisection?part=method), try the original list containing three copies of 4. Change `<` to `<=`. Use the two results to count the copies. Then try an empty list and a target above every value.
+5. **Review.** Close the code and solve the [termination problem](https://dmoliveira.github.io/cs-atlas/#/lesson/bisection?part=diagnosis). Try a [different interval size](https://dmoliveira.github.io/cs-atlas/#/drill/bisection) without looking at the previous answer.
 
-For the paper trace, the middle values are 7, 11 and 13. The new upper index is 5 while the lower index is 6. This empty interval establishes that 12 is absent.
+| Target 12 | Probe values | Final interval | What you know |
+| --- | --- | --- | --- |
+| Chapter, half-open | 15, 7, 11, 13 | [6, 6) | Insert at index 6, immediately before 13 |
+| Lab, inclusive | 15, 7, 11, 13 | [6, 5] after eliminating 13 | No equal value remains |
+
+For target 15 the lab can stop on its first comparison. The chapter must still rule out earlier qualifying values. If the list contains duplicates, that extra work is what makes the first occurrence reliable.
 
 ## Choosing a practice mode
 
