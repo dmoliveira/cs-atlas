@@ -12,6 +12,29 @@ Use [Questions](https://github.com/dmoliveira/cs-atlas/discussions/categories/q-
 4. For a course reading, edit `src/data/reading.json` and include a direct source link and an original activity. Link to third-party material and respect its license.
 5. Keep the introduction and spoken track in sync. Submit a focused pull request with the lesson URL, reasoning, and checks run. An issue with a proposed correction is welcome if you cannot render the media.
 
+## Add calculation practice
+
+Each lesson has a matching function in `src/data/drillsN.js`. For variation numbers 1 through 4 return the question, numeric answer and worked explanation. Preserve the variation numbers because saved progress uses them. Choose distinct numbers that exercise different reasoning or boundary cases. Work the answers independently and record them in `tests/drills.test.js`. Use a decimal the learner can type exactly.
+
+## Maintain a guided path
+
+The eight lessons and four lab links for each path live in `src/paths.js`. Edit the corresponding prompts, predictions and initial settings in `src/data/investigations.js`. Check the setup against the actual simulation controls. Keep the path ID and stage order stable. The editable worksheet is assembled from public prompts in `src/worksheet.js`. Its contents must never depend on stored student data.
+
+Run `npm run test:paths` after a production build. This opens all six worksheets, walks through all four stages of each path at 320 pixels, solves the lesson checks, compares simulation settings and exercises the return links.
+
+### Rebuild the printable workbook
+
+The committed PDF works without Python. To regenerate it after changing prompts, links, artwork or lesson titles, use Node.js dependencies from `npm ci`, Python 3.12 or newer, and Poppler’s `pdftoppm`. From the repository root on macOS or Linux, run these commands in order.
+
+```sh
+python3 -m venv .work/workbook
+.work/workbook/bin/python -m pip install -r scripts/requirements-workbook.txt
+.work/workbook/bin/python scripts/workbook.py
+.work/workbook/bin/python tests/workbook.py
+```
+
+The template uses the installed site fonts and illustrations. Each A4 page has two reading checkboxes, five text fields and a QR link to its public stage. Review the rendered pages for clipping and writing space. The check reads printed codes and PDF links, compares prompts and fills a temporary copy to verify that entries survive saving. Commit only the blank `public/workbook.pdf`. For a different Pages host, update the public prefix in `scripts/workbook-data.js` and regenerate the document.
+
 ## Write a definition or a term case
 
 Glossary entries in `src/data/lexicon.js` each use a distinct lesson slug as a permanent bookmark key. Pair a precise definition with a short, concrete example. Check the term in search, on its own page and in flashcard practice.
@@ -36,9 +59,9 @@ Run the [local checks](README.md) before submitting changes. The browser test us
 
 ## Test offline study
 
-Run `npm run build` and `npm run preview` to try downloads locally. The development server has no production inventory. Keep the service worker scoped to this project and registration optional. The build generates `dist/offline-pack.json` from the files Vite actually produced. The build groups files into bundles of at most 4 MiB, except when a single file exceeds that size. All bundles are generated in the build directory. The browser verifies every file’s size and digest before activating a copy. Changing the app mark also requires rendering the two home-screen icons with `node scripts/icons.js`.
+Run `npm run build` and `npm run preview` to try downloads locally. The development server has no production inventory. Keep the service worker scoped to this project and registration optional. The build generates `dist/offline-pack.json` from the files Vite actually produced. The build groups files into bundles of at most 4 MiB, except when a single file exceeds that size. All bundles are generated in the build directory. The browser verifies every file’s size and digest before activating a copy. On update, each group of local files is checked against the new inventory. Only incomplete or changed groups need to be fetched. The “Download again” control deliberately refreshes the whole library. Changing the app mark also requires rendering the two home-screen icons with `node scripts/icons.js`.
 
-Use `npm run test:offline` to check cancellation, installation, a failed upgrade, media ranges, a cold reload, running code without a connection and removal in an isolated profile. Keep progress and unrelated caches intact.
+Use `npm run test:offline` to check cancellation, installation, a failed upgrade, a one-byte repair, media ranges, workbook download, a cold reload, running code without a connection and removal in an isolated profile. Keep progress and unrelated caches intact.
 
 ## Media production
 

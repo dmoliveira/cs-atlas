@@ -17,6 +17,17 @@ Begin with a browser, a text editor and a notebook. A page with a script tag is 
 | 7 | Advanced algorithms | Graphics | Embedded systems | A recurrence proof, a rendered scene and controller traces |
 | 8 | Performance | AI planning | Engineering capstone | Matched runs, a route planner and a public demonstration |
 
+## Following a project through the years
+
+Choose a [guided path](https://dmoliveira.github.io/cs-atlas/#/paths) and download the [workbook](https://dmoliveira.github.io/cs-atlas/workbook.pdf). Each four-page section follows one project. Fill in the boxes in a PDF viewer with form support and save your own copy, or print the pages and sketch on the grid. Use **Get worksheet** for an editable Markdown version of just your path. Neither file sends your answers to the site.
+
+Try the [weather station](https://dmoliveira.github.io/cs-atlas/#/path/weather/1). First, trace changes to a reading. Keep the original unit next to every number. Then decode a packet, compare sampling frequencies and design a controller that avoids switching on every small fluctuation.
+
+1. Open the two linked lessons, solve their checks and return via the stage link. Existing lesson completions count here.
+2. Write your prediction before running the lab. Use **Open lab with these settings** to reproduce the scenario, then change one setting at a time.
+3. Enter the prediction on the path page to check it. The progress bar counts two lesson checks and one prediction at each of four stages. Bookmarking a path will reopen its first unfinished stage. A link to a numbered stage always opens that specific stage.
+4. Give your partner just the inputs and the assumption you changed. Compare results and revise the final project. Share a clean copy with personal details removed.
+
 ## Using a term challenge
 
 Open the [eight challenges](https://dmoliveira.github.io/cs-atlas/#/terms) and select your term. Download its JSON dataset and make a working copy. Before reading a hint, predict the answer to each of the three questions on paper. Label the rows, units and assumptions you used. Write a small program or spreadsheet that reproduces one result. Change one input, predict the difference and run the experiment again.
@@ -31,9 +42,16 @@ Use the week on [binary search](https://dmoliveira.github.io/cs-atlas/#/lesson/b
 2. **Study.** Read the worked example and use the course’s MIT reading to investigate search costs. Explain why sorted input is part of the contract.
 3. **Experiment.** In the [lab](https://dmoliveira.github.io/cs-atlas/#/lab/search), try 12 and then 13. Explain why the diagram uses a longer list than your paper trace.
 4. **Implement.** Write the search yourself. Test empty and singleton lists, both endpoints, a missing interior value and a target above the maximum. For duplicates, decide whether any match is acceptable.
-5. **Review.** Close the code, solve the lesson check and add a note explaining how the interval shrinks. Save the test cases for the course project.
+5. **Review.** Close the code, solve the lesson check and add a note explaining how the interval shrinks. Try a [new interval size](https://dmoliveira.github.io/cs-atlas/#/drill/bisection) without looking at the previous answer. Save the test cases for the course project.
 
 For the paper trace, the middle values are 7, 11 and 13. The new upper index is 5 while the lower index is 6. This empty interval establishes that 12 is absent.
+
+## Choosing a practice mode
+
+- Use [concept questions](https://dmoliveira.github.io/cs-atlas/#/practice) to distinguish similar ideas and retry the ones you missed.
+- Use [calculation drills](https://dmoliveira.github.io/cs-atlas/#/drills) for four variations per lesson. Type just the number. Check the units on paper. A drill bookmark returns to the first unfinished variation. Solving a drill never moves a scheduled lesson review.
+- Use [flashcards](https://dmoliveira.github.io/cs-atlas/#/glossary) to recall vocabulary, then try to explain the example without the card. Use bookmarks to assemble a personal deck.
+- Use [coding exercises](https://dmoliveira.github.io/cs-atlas/#/code) to test an implementation. Try an input of your own before reading the reference solution.
 
 ## From a workshop to a project
 

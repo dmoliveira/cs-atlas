@@ -1,0 +1,49 @@
+# How to verify CS Atlas
+
+[Check the latest build and deployment](https://github.com/dmoliveira/cs-atlas/actions/workflows/pages.yml). The [workflow](../.github/workflows/pages.yml) runs the automated checks below on Ubuntu with Node.js 24 and Chromium. It publishes a successful build of `main` to GitHub Pages. Pull requests only run checks.
+
+## Reproduce a release check
+
+Start from a clean checkout and use Node.js 24. On Linux, Playwright may also need its system dependencies.
+
+```sh
+npm ci
+npm test
+npm run build
+npx playwright install chromium --only-shell
+npm run test:browser
+npm run test:paths
+npm run test:offline
+```
+
+The browser tests start a temporary preview under `/cs-atlas/`. Run the build once before the tests and leave the output in place until they finish. To repeat the same checks with WebKit on macOS, use the following commands.
+
+```sh
+npx playwright install webkit
+ENGINE=webkit npm run test:browser
+ENGINE=webkit npm run test:paths
+ENGINE=webkit npm run test:offline
+```
+
+| Check | What a pass means |
+| --- | --- |
+| `npm test` | Course links, practice data, all 576 drill answers, step traces, lab models and media metadata agree with their fixtures. All 24 reference programs pass 141 cases in QuickJS. Progress and backup tests cover older data and conflicting edits. |
+| `npm run build` | Vite produces a static site. The offline inventory and downloadable bundles are generated from that same build. |
+| `npm run test:browser` | A learner can take a lesson, solve checks, use the editor, hear audio, save work, manipulate a 3D scene, search and transfer progress. Local checks visit every lesson, course, project and lab. Selected screens also pass automated axe checks. |
+| `npm run test:paths` | At a 320 px viewport, all six projects connect to their 48 lessons and 24 lab presets. The learner can return to the right stage, answer each prediction and download each worksheet. |
+| `npm run test:offline` | A new profile can cancel, install, open a fresh tab with networking disabled, download the same PDF, use media, run code and remove the copy without losing a note or another cache. Local tests change a byte of a cached page and check that only its bundle downloads again. Chromium also simulates a failed upgrade. |
+
+To test the public version, set `ATLAS_URL=https://dmoliveira.github.io/cs-atlas/` before each browser command. Use the revision on Pages so local expected data matches. Public checks skip simulated damage and exhaustive course navigation. The offline test downloads about 39 MB into an isolated profile.
+
+## Additional release checks
+
+For the illustrated workbook release, the local environment was macOS 26.4.1 on Apple silicon, Node.js 26.15.1, npm 11.21.3, Playwright 1.66.1, Chromium 161 and WebKit 27.2. The 50 automated unit and content tests passed. The browser checks also ran against the production build in both engines.
+
+- **Persistence.** After saving the library, we closed the browser and the preview server, then reopened the same temporary profile with networking off. Both engines recovered 268 files, the test note and playable audio. Use a regular window. Private browsing and device storage policies can discard data.
+- **Workbook.** Follow the [workbook instructions](../CONTRIBUTING.md#rebuild-the-printable-workbook) to install the Python dependencies and run `.work/workbook/bin/python tests/workbook.py`. With Python 3.15.3 and Poppler, all 24 printed QR codes decoded, 120 links matched their targets and 168 form values survived a save and reopen. The blank pages and a filled example were inspected after rendering.
+- **Media.** All 144 MP3 introductions and 32 MP4 demonstrations decoded with FFmpeg 9.1. Video and audio lengths were compared with chapter boundaries. The 128 lab presets were also replayed in the browser.
+- **Progress.** A separate walkthrough completed the 144 lessons, advanced the review clock and checked that answering a due lesson reduced the queue. The 576 drill variations were also completed in a narrow browser window.
+
+## Scope of the checks
+
+Phone sizes are emulated in desktop browsers. Device testing, screen reader review and student feedback are still useful. Automated checks cannot establish that every explanation is clear, every synthetic pronunciation is correct or a course is equivalent to an accredited program. For a correction, [open an issue](https://github.com/dmoliveira/cs-atlas/issues/new) with the activity link, input and expected result. Keep private notes and progress backups out of public reports.

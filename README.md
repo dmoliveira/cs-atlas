@@ -27,6 +27,21 @@
 
 The four years are a suggested pace for independent study. Each of the [eight terms](https://dmoliveira.github.io/cs-atlas/#/terms) brings three courses together in a case study. Study two lessons per week for three weeks, build a project during week four and reserve week five for verification, extension and peer review. The [study guide](docs/study-guide.md) includes a sample week and a rubric.
 
+## 🗺️ Study by goal
+
+Pick a [guided path](https://dmoliveira.github.io/cs-atlas/#/paths) to see how the same project changes as you learn. Each path connects four courses with eight lessons, four experiments and four predictions. Bookmarks take you back to the first unfinished stage. Completed lessons count across the site.
+
+| Path | What you investigate | Workbook pages |
+| --- | --- | --- |
+| [Weather station](https://dmoliveira.github.io/cs-atlas/#/path/weather) | How raw readings become a fan controller | 1–4 |
+| [Tiny computer](https://dmoliveira.github.io/cs-atlas/#/path/computer) | How an expression moves through circuits, pipelines and a stack | 5–8 |
+| [3D viewer](https://dmoliveira.github.io/cs-atlas/#/path/viewer) | How clicks, transformations and perspective meet on a screen | 9–12 |
+| [Bike rentals](https://dmoliveira.github.io/cs-atlas/#/path/bikes) | How a missing row can change a demand forecast | 13–16 |
+| [Delivery route](https://dmoliveira.github.io/cs-atlas/#/path/delivery) | When the fastest route on average can still miss a deadline | 17–20 |
+| [Print queue](https://dmoliveira.github.io/cs-atlas/#/path/print) | How to balance fairness, speed and value before closing time | 21–24 |
+
+[**Download the fillable A4 workbook**](https://dmoliveira.github.io/cs-atlas/workbook.pdf) for all 24 investigations. Each page links to two lessons and a preset lab. Its QR code opens the matching stage. For a plain-text copy of one path, choose **Get worksheet** on the stage page. PDF entries and downloaded worksheets stay separate from browser progress.
+
 ## 🧪 Try a ten-minute experiment
 
 1. Open the [signal sampler](https://dmoliveira.github.io/cs-atlas/#/lab/wave). Keep the sample rate at 10 Hz.
@@ -38,6 +53,7 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 ## 📚 Study, practice and return
 
 - **144 short lessons** include worked examples, numeric checks with explained solutions and open tasks with sample solutions. Each course links to a longer reading and a specific activity.
+- **576 [calculation drills](https://dmoliveira.github.io/cs-atlas/#/drills)** give every lesson four more variations with worked solutions. A bookmarked drill resumes at the first unsolved variation. Try [halving a search interval](https://dmoliveira.github.io/cs-atlas/#/drill/bisection).
 - **144 concept questions** form [custom practice rounds](https://dmoliveira.github.io/cs-atlas/#/practice). Choose by year, course, bookmarks or completed lessons. Revisit misses until you can explain each answer.
 - **24 [JavaScript exercises](https://dmoliveira.github.io/cs-atlas/#/code)** include starter code, hints, 141 test cases in total, custom inputs and explained solutions. [Try the fare calculator](https://dmoliveira.github.io/cs-atlas/#/code/programming). Use Ctrl/⌘ Enter to run, or download your draft as a JavaScript file.
 - **6 [program walkthroughs](https://dmoliveira.github.io/cs-atlas/#/lesson/loops)** let you change an input, follow each line and check the values in memory. Toggle the [loop condition](https://dmoliveira.github.io/cs-atlas/#/lesson/debugging) to see how one missing comparison changes the result.
@@ -47,15 +63,15 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 - **72 [glossary entries](https://dmoliveira.github.io/cs-atlas/#/glossary)** connect each definition to an example and a lesson. Filter flashcards by course or year, bookmark difficult terms and retry the ones you missed.
 - **Personal study tools** include search with Ctrl/⌘ K, bookmarks, notes and reviews after 1, 3, 7, 14 and then every 30 days. Solving the check records completion. Projects are self-assessed.
 
-Progress lives in this browser’s local storage. Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, term checks, latest concept answers and completion records, keeping existing notes, report fields and code drafts on conflicts. The backup contains your notes, reports and code. Keep it private.
+Progress lives in this browser’s local storage. Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, term checks, path predictions, solved drill variations, latest concept answers and completion records, keeping existing notes, report fields and code drafts on conflicts. The backup contains your notes, reports and code. Keep it private.
 
 The exercise editor runs synchronous JavaScript inside QuickJS in a Web Worker when you press Run. It has no browser or network APIs. Each case has an 8 MB memory limit and a 300 ms execution budget. Passing examples is feedback for self-study. Try additional inputs to test your reasoning.
 
 ## 📥 Study offline
 
-Open [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) on the device you want to use. Select **Save offline** and leave the page open until the download finishes. The complete copy includes the lessons, interactive diagrams, coding engine, glossary, audio and videos. Budget about 37 MB. The page shows the exact size before downloading.
+Open [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) on the device you want to use. Select **Save offline** and leave the page open until the download finishes. The complete copy includes the lessons, interactive diagrams, coding engine, glossary, workbook, audio and videos. Budget about 39 MB. The page shows the exact size before downloading.
 
-Reopen the same address in the same browser. Return to **Study offline** while connected to check for updates or remove the copy. Failed downloads leave the previous copy in place. Linked readings, GitHub Discussions and donations need a connection. A browser may reclaim local storage, so keep an exported progress backup.
+Use a regular browser window. Private sessions can discard offline files. Reopen the same address in the same browser. Return to **Study offline** while connected to check for updates or remove the copy. Updates reuse verified groups of files from this browser. Failed downloads leave the previous copy in place. Linked readings, GitHub Discussions and donations need a connection. A browser may reclaim local storage, so keep an exported progress backup.
 
 ## 💬 Learn together
 
@@ -81,10 +97,11 @@ npm test
 npm run build
 npx playwright install chromium --only-shell
 npm run test:browser
+npm run test:paths
 npm run test:offline
 ```
 
-[GitHub Actions](.github/workflows/pages.yml) checks pull requests and deploys successful builds of `main` to Pages. The [commit history](https://github.com/dmoliveira/cs-atlas/commits/main/) separates curriculum, media, simulations, interface and release work.
+[GitHub Actions](.github/workflows/pages.yml) checks pull requests and deploys successful builds of `main` to Pages. See the [validation notes](docs/validation.md) for coverage and limitations. The [commit history](https://github.com/dmoliveira/cs-atlas/commits/main/) separates curriculum, media, simulations, interface and release work.
 
 ## 💜 Support the project
 
