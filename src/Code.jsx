@@ -1,5 +1,6 @@
 import Highlight from './Highlight.jsx'
 import { workshops } from './workshops.js'
+import { downloadFile } from './files.js'
 import React, { useEffect, useState, useRef } from 'react'
 import {
   ArrowRight,
@@ -207,12 +208,7 @@ function Workspace({ c, project, children }) {
     }
   }
   function download() {
-    const url = URL.createObjectURL(new Blob([code + '\n'], { type: 'text/javascript' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = c.id + '.js'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 2000)
+    downloadFile(c.id + '.js', code + '\n', 'text/javascript')
   }
   function run(custom = false) {
     if (worker.current) return

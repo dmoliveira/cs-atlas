@@ -1,3 +1,4 @@
+import { downloadFile } from './files.js'
 import React, { useState, useEffect, Suspense, lazy, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -913,11 +914,7 @@ function Backup() {
   const { s, update } = useStudy()
   const [message, setMessage] = useState('')
   function download() {
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' }))
-    link.download = 'cs-atlas-progress.json'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 2000)
+    downloadFile('cs-atlas-progress.json', JSON.stringify(s, null, 2), 'application/json')
   }
   async function restore(e) {
     const file = e.target.files?.[0]

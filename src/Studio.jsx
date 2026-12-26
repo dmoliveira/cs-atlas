@@ -1,3 +1,4 @@
+import { downloadFile as download } from './files.js'
 import React from 'react'
 import {
   ArrowRight,
@@ -21,15 +22,6 @@ import './studio.css'
 
 const projectLink = (c, view = '') => href('project/' + c.id + (view ? '?view=' + view : ''))
 const share = repo + '/discussions/categories/show-and-tell'
-
-function download(name, text, type) {
-  const url = URL.createObjectURL(new Blob([text], { type }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 2000)
-}
 
 function Resources({ c }) {
   return (

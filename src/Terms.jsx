@@ -1,3 +1,4 @@
+import { downloadFile } from './files.js'
 import React, { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -65,12 +66,11 @@ function download(t) {
     deliver,
     extension,
   }
-  const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' })
-  const link = document.createElement('a')
-  link.download = 'cs-atlas-term-' + t.number + '.json'
-  link.href = URL.createObjectURL(blob)
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 2000)
+  downloadFile(
+    'cs-atlas-term-' + t.number + '.json',
+    JSON.stringify(data, null, 2) + '\n',
+    'application/json',
+  )
 }
 function Problem({ t, i }) {
   const [slug, question, hint, solution, why] = t.checks[i]

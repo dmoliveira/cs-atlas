@@ -10,9 +10,10 @@ import {
 } from 'lucide-react'
 import { courses, lessons, lessonById, years } from './catalog.js'
 import { drills } from './drills.js'
-import { drillCount, drillKey, drillLink, matchAnswer, variants } from './study.js'
+import { drillCount, drillKey, drillLink, variants } from './study.js'
 import { Back, Heading, href, Art, tones, useStudy } from './shared.jsx'
 import { IllustratedHeading } from './Journey.jsx'
+import NumericExercise from './NumericExercise.jsx'
 import './drills.css'
 
 function Catalog({ year }) {
@@ -89,29 +90,15 @@ function Catalog({ year }) {
 }
 
 function Drill({ l, number, children }) {
-  const { s, update } = useStudy()
+  const { s } = useStudy()
   const c = l.course
   const [n] = useState(() => number || Number(drillLink(s, l).split('/')[2]))
   const [question, answer, why] = drills[l.slug](n)
   const key = drillKey(l.slug, n)
-  const [input, type] = useState('')
-  const [feedback, tell] = useState('')
-  const [revealed, reveal] = useState(false)
-  const complete = s.drills.includes(key),
-    correct = feedback === 'right'
   const remaining = [...variants.slice(n), ...variants.slice(0, n - 1)].find(
     (i) => !s.drills.includes(drillKey(l.slug, i)),
   )
   const next = lessons[lessons.indexOf(l) + 1]
-  function submit(e) {
-    e.preventDefault()
-    if (!matchAnswer(input, answer)) {
-      tell('miss')
-      return
-    }
-    tell('right')
-    update((v) => (v.drills.includes(key) ? v : { ...v, drills: [...v.drills, key] }))
-  }
   return (
     <>
       <Back path={'drills/' + c.year}>All calculation drills</Back>
@@ -141,57 +128,16 @@ function Drill({ l, number, children }) {
               )
             })}
           </div>
-          <section className="panel quiz drillQuestion">
-            <small>
-              {complete ? (
-                <>
-                  <CircleCheck size={18} />
-                  Solved
-                </>
-              ) : (
-                'Calculation drill'
-              )}{' '}
-              · {n} of {variants.length}
-            </small>
-            <h2>{question}</h2>
-            <form className="actions" onSubmit={submit}>
-              <input
-                required
-                aria-label="Drill answer"
-                autoComplete="off"
-                placeholder="Your answer (number)"
-                value={input}
-                onChange={(e) => {
-                  type(e.target.value)
-                  tell('')
-                }}
-              />
-              <button className="btn primary">Check answer</button>
-            </form>
-            <div role="status">
-              {correct ? (
-                <p className="green">
-                  <b>Correct. </b>
-                  {why}
-                </p>
-              ) : (
-                feedback === 'miss' && (
-                  <p className="miss">Try again. Check the units and enter a number alone.</p>
-                )
-              )}
-            </div>
-            {!correct && (
-              <button className="textLink" aria-expanded={revealed} onClick={() => reveal(!revealed)}>
-                {revealed ? 'Hide solution' : 'Show solution'}
-              </button>
-            )}
-            {revealed && !correct && (
-              <p>
-                <b>{answer}. </b>
-                {why}
-              </p>
-            )}
-          </section>
+          <NumericExercise
+            collection="drills"
+            id={key}
+            caption="Calculation drill"
+            detail={' · ' + n + ' of ' + variants.length}
+            label="Drill answer"
+            question={question}
+            answer={answer}
+            why={why}
+          />
           <div className="split drillNext">
             <a href={href('lesson/' + l.slug)} className="textLink">
               <BookOpen />
