@@ -8,7 +8,7 @@ import { lessons } from '../src/catalog.js'
 // Each listing gets a new scope, even if a previous example used the same names.
 const blocks = new Map()
 const exercised = new Set()
-for (const l of lessons.slice(0, 72)) {
+for (const l of lessons.slice(0, 108)) {
   const md = readFileSync('lessons/' + l.course.id + '/' + l.slug + '.md', 'utf8')
   for (const [i, m] of [...md.matchAll(/^~~~js\n([\s\S]*?)\n~~~$/gm)].entries())
     blocks.set(l.slug + (i + 1), m[1])
@@ -422,7 +422,124 @@ test('Property checker preserves multiplicity and dependency reachability handle
   assert.deepEqual([...affected(needs, 'dates')], expected)
 })
 
-test('Every JavaScript listing in 72 lessons has a behavior check', () => {
+test('Geometry and acquisition examples agree with the worked measurements', () => {
+  expect('vectors1', 'advance([2,1],[.3,.4],60)', [20, 25])
+  const dot = example('dot1', 'dot')
+  assert.equal(dot([8, -1], [6, 8]), 40)
+  assert.equal(dot([1, -2], [2, 1]), 0)
+  assert.throws(() => dot([1], [1, 2]), /dimension/)
+  expect('matrices1', 'apply2([[2,-1],[1,3]],[-2,3])', [-7, 7])
+  const quantize = example('quantize1', 'quantize')
+  for (const [x, code, estimate, clipped] of [
+    [-4, 0, -3.5, false],
+    [-0.1, 3, -0.5, false],
+    [0, 4, 0.5, false],
+    [3.9, 7, 3.5, false],
+    [5, 7, 3.5, true],
+  ]) {
+    assert.deepEqual({ ...quantize(x, -4, 4, 3) }, { code, estimate, clipped })
+  }
+  const avg = example('filter1', 'rollingMean')(4)
+  assert.deepEqual([4, 4, 4, 4, 12, 12, 12, 12].map(avg), [1, 2, 3, 4, 6, 8, 10, 12])
+  const conv = example('convolution1', 'convolve')
+  assert.deepEqual([...conv([3, 1, 2], [2, 1, -1])], [6, 5, 2, 1, -2])
+  assert.deepEqual([...conv(conv([2, 4, 8], [0.5, 0.5]), [1, -1])], [1, 2, 3, -2, -4])
+  const bin = example('spectra1', 'bin')
+  for (let k = 0; k < 4; k++)
+    assert.ok(Math.abs(bin([1, 0, -1, 0], k).magnitude - (k % 2 ? 2 : 0)) < 1e-9)
+  const tone = Array.from({ length: 100 }, (_, n) => Math.cos((2 * Math.PI * n * 10) / 200))
+  for (let k = 0; k <= 50; k++) assert.ok(Math.abs(bin(tone, k).magnitude - (k === 5 ? 50 : 0)) < 1e-8)
+})
+
+test('Recognizer, scanner, closures, validator and instruction stack have independent expected results', () => {
+  const accepts = example('automata1', 'endsIn01')
+  for (let i = 1; i < 2048; i++) {
+    const bits = i.toString(2).slice(1)
+    assert.equal(accepts(bits), bits.endsWith('01'))
+  }
+  assert.ok(!accepts('a01'))
+  const scan = example('tokens1', 'tokens')
+  assert.deepEqual(
+    Array.from(scan('a9 >= 120+7'), (v) => [v.text, v.start, v.end]),
+    [
+      ['a9', 0, 2],
+      ['>=', 3, 5],
+      ['120', 6, 9],
+      ['+', 9, 10],
+      ['7', 10, 11],
+    ],
+  )
+  assert.throws(() => scan('a9 >= 120+@'), /10/)
+  expect('scope1', 'totals', [11, 16])
+  const player = example('scope2', 'player')
+  const a = player(2),
+    b = player(5)
+  a.increase(3)
+  b.increase(2)
+  assert.equal(a.score(10), 15)
+  assert.equal(b.score(1), 8)
+  expect('scope3', '[captured,manufactured].map(xs=>xs.map(f=>f()))', [
+    [0, 1, 2],
+    [0, 1, 2],
+  ])
+  const valid = example('types-language1', 'isBooking')
+  assert.deepEqual(
+    [
+      { kind: 'full' },
+      { kind: 'full', id: 2 },
+      { kind: 'reserved', id: 7 },
+      { kind: 'reserved', id: '7' },
+      null,
+      [],
+    ].map(valid),
+    [true, false, true, false, false, false],
+  )
+  const evaluate = example('bytecode1', 'evaluate')
+  assert.equal(
+    evaluate([['PUSH', 12], ['PUSH', 2], ['PUSH', 3], ['ADD'], ['PUSH', 2], ['MUL'], ['SUB']]),
+    2,
+  )
+  assert.throws(() => evaluate([['PUSH', 4], ['ADD'], ['PUSH', 9]]), /operand/)
+  assert.throws(
+    () =>
+      evaluate([
+        ['PUSH', 1],
+        ['PUSH', 2],
+      ]),
+    /one answer/,
+  )
+  assert.throws(() => evaluate([['TEST']]), /Unknown op/)
+  const receive = example('clocks1', 'receive')
+  assert.equal(receive(receive(0, 2), 2), 4)
+})
+
+test('Model measurements, descent iterates, grouped splits and threshold sweep agree with the reader', () => {
+  const error = example('loss1', 'errors')
+  for (const [residuals, bias, mae, mse] of [
+    [[0, 0, 0, 0, 10], 2, 2, 20],
+    [[3, -3, 3, -3, 3], 0.6, 3, 9],
+  ]) {
+    assert.deepEqual({ ...error(residuals, Array(5).fill(0)) }, { bias, mae, mse, rmse: Math.sqrt(mse) })
+  }
+  expect('descent1', 'train(1,.75,5)', [1, 4, 2.5, 3.25, 2.875, 3.0625])
+  expect('descent1', 'train(0,1,4)', [0, 6, 0, 6, 0])
+  const separate = example('evaluation1', 'checkGroups')
+  assert.ok(separate([{ device: 1 }], [{ device: 2 }], [{ device: 3 }]))
+  assert.ok(!separate([{ device: 1 }], [{ device: 2 }], [{ device: 1 }]))
+  const metrics = example('classification1', 'metrics')
+  const rows = [0.95, 0.9, 0.8, 0.7, 0.65, 0.5, 0.4, 0.2].map((score, i) => ({
+    score,
+    fault: [0, 2, 3, 5].includes(i),
+  }))
+  const costs = [1, ...rows.map((r) => r.score)]
+    .map((t) => metrics(rows, t))
+    .map((r) => 2 * r.fp + 5 * r.fn)
+  assert.deepEqual(costs, [20, 15, 17, 12, 7, 9, 4, 6, 8])
+  assert.equal(metrics(rows, 1).precision, null)
+  assert.equal(metrics(rows, 0.7).recall, 0.75)
+})
+
+test('Every JavaScript listing in 108 lessons has a behavior check', () => {
   assert.deepEqual(
     [...blocks.keys()].filter((id) => !exercised.has(id)),
     [],
