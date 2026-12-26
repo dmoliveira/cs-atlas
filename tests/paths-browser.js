@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises'
 import { paths } from '../src/paths.js'
 import { investigations } from '../src/data/investigations.js'
 import { worksheet } from '../src/worksheet.js'
-import { storageKey } from '../src/study.js'
+import { parseBackup } from '../src/study.js'
 
 const remote = process.env.ATLAS_URL
 const server = remote
@@ -104,7 +104,10 @@ try {
   }
   await page.reload()
   await page.getByText('All checks passed').waitFor()
-  const s = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), storageKey)
+  await page.goto(base + '#/progress')
+  const download = page.waitForEvent('download')
+  await button('Export').click()
+  const s = parseBackup(await readFile(await (await download).path(), 'utf8'))
   assert.equal(s.pathChecks.length, 24)
   assert.equal(s.saved.length, 6)
   assert.equal(Object.keys(s.completed).length, 48)

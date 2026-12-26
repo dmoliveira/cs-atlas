@@ -1,5 +1,6 @@
 import { downloadFile } from './files.js'
-import React, { useState, useEffect, Suspense, lazy, useRef } from 'react'
+import React, { useState, useEffect, Suspense, lazy, useRef, useSyncExternalStore } from 'react'
+import { createProgressStore } from './progressStore.js'
 import { createRoot } from 'react-dom/client'
 import {
   Search,
@@ -36,8 +37,6 @@ import '@fontsource-variable/manrope'
 import './style.css'
 import { courses, lessons, lessonById, years, repo, support } from './catalog.js'
 import {
-  storageKey,
-  blank,
   parseBackup,
   merge,
   matchAnswer,
@@ -1283,18 +1282,10 @@ function route(path) {
     'Page not found',
   ]
 }
-function load() {
-  try {
-    const raw = localStorage.getItem(storageKey)
-    return { initial: raw ? parseBackup(raw) : blank(), failed: false }
-  } catch {
-    return { initial: blank(), failed: true }
-  }
-}
 function App() {
-  const [{ initial, failed }] = useState(load)
-  const [s, update] = useState(initial),
-    [error, setError] = useState(failed)
+  const [store] = useState(() => createProgressStore())
+  const { s, error } = useSyncExternalStore(store.subscribe, store.snapshot)
+  const update = store.update
   const patch = (fields) => update((v) => ({ ...v, ...fields }))
   const [path, go] = useState(location.hash.slice(2))
   const main = useRef(null)
@@ -1303,31 +1294,9 @@ function App() {
     function change() {
       go(location.hash.slice(2))
     }
-    const sync = (e) => {
-      if (e.key === storageKey && e.newValue)
-        try {
-          update(parseBackup(e.newValue))
-        } catch {
-          setError(true)
-        }
-    }
-    addEventListener('storage', sync)
     addEventListener('hashchange', change)
-    return () => {
-      removeEventListener('hashchange', change)
-      removeEventListener('storage', sync)
-    }
+    return () => removeEventListener('hashchange', change)
   }, [])
-  useEffect(() => {
-    if (failed) return
-    try {
-      const text = JSON.stringify(s)
-      if (localStorage.getItem(storageKey) !== text) localStorage.setItem(storageKey, text)
-      setError(false)
-    } catch {
-      setError(true)
-    }
-  }, [s])
   useEffect(() => {
     document.title = title + ' · CS Atlas'
     window.scrollTo(0, 0)

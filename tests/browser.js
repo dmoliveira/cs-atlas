@@ -3,6 +3,7 @@ import { preview } from 'vite'
 import AxeBuilder from '@axe-core/playwright'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { blank, parseBackup, storageKey } from '../src/study.js'
 import { lessons, courses } from '../src/catalog.js'
 import { challenges } from '../src/challenges.js'
 import { terms } from '../src/data/terms.js'
@@ -324,6 +325,51 @@ try {
   assert.equal(await restored.getByLabel('JavaScript editor').inputValue(), code)
   assert.equal(await restored.locator('.report').count(), 0)
   await restored.close()
+
+  // Simulate a returning learner reading two lessons side by side.
+  const tabs = await browser.newContext()
+  try {
+    await tabs.addInitScript(
+      ({ key, data }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(data))
+      },
+      {
+        key: storageKey,
+        data: { ...blank(), notes: { values: 'Legacy note' }, saved: ['lesson/values'] },
+      },
+    )
+    const left = await tabs.newPage()
+    const right = await tabs.newPage()
+    for (const tab of [left, right]) tab.on('pageerror', (e) => errors.push(e.message))
+    await left.goto(base + '#/lesson/values')
+    await right.goto(base + '#/lesson/branches')
+    const first = left.locator('textarea')
+    const second = right.locator('textarea')
+    assert.equal(await first.inputValue(), 'Legacy note')
+    await left.getByRole('button', { name: 'Remove bookmark for Values and variables' }).click()
+    await first.fill('A ')
+    await second.fill('B ')
+    for (let i = 0; i < 4; i++) {
+      await Promise.all([first.pressSequentially('abc' + i), second.pressSequentially('xyz' + i)])
+    }
+    await left.reload()
+    await right.reload()
+    const notes = { values: 'A abc0abc1abc2abc3', branches: 'B xyz0xyz1xyz2xyz3' }
+    assert.equal(await first.inputValue(), notes.values)
+    assert.equal(await second.inputValue(), notes.branches)
+    await left.getByRole('button', { name: 'Bookmark Values and variables', exact: true }).waitFor()
+    await left.goto(base + '#/progress')
+    const saved = left.waitForEvent('download')
+    await left.getByRole('button', { name: 'Export' }).click()
+    const progress = parseBackup(await readFile(await (await saved).path(), 'utf8'))
+    assert.deepEqual(progress.notes, notes)
+    assert.deepEqual(progress.saved, [])
+    console.log(
+      'Preserved both notes, a bookmark removal and a portable backup across simultaneous tabs',
+    )
+  } finally {
+    await tabs.close()
+  }
   assert.deepEqual(JSON.parse(data).solved, ['programming'])
   console.log('Passed lesson, practice, coding, audio, bookmark, search, 3D, project and backup checks')
   await page.setViewportSize({ width: 360, height: 780 })
