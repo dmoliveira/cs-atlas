@@ -22,6 +22,12 @@ Each case study in `src/data/terms.js` includes a small dataset, one question pe
 
 Keep each course’s JavaScript challenge in the matching `src/data/codeN.js` file. Include an incomplete starter, an example-based prompt, a hint, a solution and tests. Use pairs of argument arrays and expected JSON values. Include boundaries, ordinary cases and common mistakes. The QuickJS tests run every solution and check that each starter leaves work for the learner. Never evaluate a learner’s draft in the host page.
 
+## Maintain a workshop
+
+Edit the matching course in `src/data/studioN.js`. Include the assumptions for a hand-checked table, a specific mistake, a repeatable dataset and a new experiment. The sample consists of a list of arguments and the expected return value for the course exercise. Confirm that the JavaScript starter includes only public inputs and exercise text. Keep private reports and drafts out of the executable file. Update `tests/workshops.test.js` when changing the download format.
+
+Programming Foundations also has six line-by-line examples in `src/traces.js`. Compare the final variables with the displayed JavaScript for each input. Check any skipped branch and the last condition test as well as the answer.
+
 ## Develop a lab
 
 The parameter ranges and pure calculations live in `src/models.js` and `src/experiments.js`. The Canvas presentation and plain text readout live in `src/draw.js` and `src/diagrams.js`. Give each lab one subject in `src/labSettings.js` and four presets in `src/data/demos.json`. Each preset has a title, integer control values and two spoken lines. Keep each line short enough for two lines of captions. Provide keyboard controls, a challenge with an observable outcome and a linked lesson. Cover boundaries with tests. Verify a narrow screen, a desktop screen and the reset control.

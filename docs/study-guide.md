@@ -35,6 +35,13 @@ Use the week on [binary search](https://dmoliveira.github.io/cs-atlas/#/lesson/b
 
 For the paper trace, the middle values are 7, 11 and 13. The new upper index is 5 while the lower index is 6. This empty interval establishes that 12 is absent.
 
+## From a workshop to a project
+
+1. Open a [project brief](https://dmoliveira.github.io/cs-atlas/#/project/programming). The smaller coding exercise gives you one function to test before assembling a complete project.
+2. Choose **Workshop** to follow a hand-checked table. Write down your prediction before looking at the final row. Use **Open input in editor** to try that example in your own code.
+3. Download the JSON inputs for the larger experiment. The optional starter file includes a smaller exercise and its test harness. With Node.js installed, open the file in a text editor, complete the function, then run the command shown in the project. For the first project the command is `node programming-starter.mjs`. The incomplete version deliberately fails checks.
+4. Record a prediction, evidence and reflection in **My report**. The Markdown download contains only this project's report, experiment and milestone checklist. Read the file before sharing it. Use **My progress → Export** for a private backup of all study data.
+
 ## Project review rubric
 
 Award each row 0 for missing evidence, 1 for a partial demonstration or 2 for a reproducible result. Keep the artifact and score together so you can repeat the assessment later.
