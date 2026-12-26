@@ -9,8 +9,8 @@ export function readChapter(l) {
   if (!reading.has(l.slug)) {
     reading.set(
       l.slug,
-      fileFor(l)()
-        .then(parseChapter)
+      Promise.all([fileFor(l)(), import('./figures/index.js').catch(() => null)])
+        .then(([text, models]) => parseChapter(text, models?.figures[l.slug]))
         .catch(() => null),
     )
   }

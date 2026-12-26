@@ -14,6 +14,7 @@ import {
   Link2,
 } from 'lucide-react'
 import Example from './Example.jsx'
+import Figure from './figures/Figure.jsx'
 import Highlight from './Highlight.jsx'
 import { useStudy } from './shared.jsx'
 import { readChapter } from './library.js'
@@ -391,6 +392,7 @@ export function Chapter({ l, chapter }) {
       {topics.map(({ title, content }, i) => (
         <Part key={title} name={i === 0 ? 'reasoning' : 'method'} title={title}>
           <Prose blocks={content} />
+          {i === 1 && chapter.figure && <Figure model={chapter.figure} />}
         </Part>
       ))}
       <Walkthrough walk={chapter.walk} />

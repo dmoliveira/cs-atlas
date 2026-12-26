@@ -1,3 +1,4 @@
+import { figures } from '../src/figures/index.js'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
@@ -11,7 +12,7 @@ const chapters = new Map()
 for (const lesson of lessons) {
   const file = 'lessons/' + lesson.course.id + '/' + lesson.slug + '.md'
   try {
-    chapters.set(lesson.slug, parseChapter(readFileSync(file, 'utf8')))
+    chapters.set(lesson.slug, parseChapter(readFileSync(file, 'utf8'), figures[lesson.slug]))
   } catch (e) {
     throw new Error('Cannot parse ' + file, { cause: e })
   }

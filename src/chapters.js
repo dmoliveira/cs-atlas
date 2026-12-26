@@ -1,3 +1,5 @@
+import { figureNotes } from './figures/model.js'
+
 // The same Markdown is readable in the repository and on the site. Only a
 // small set of blocks is needed. The reader renders plain text and React nodes.
 function readBlocks(text, firstListing) {
@@ -52,7 +54,7 @@ function split(text, separator) {
   if (pieces.length !== 2) throw Error('Expected one ' + separator.trim())
   return pieces.map((x) => x.trim())
 }
-export function parseChapter(source) {
+export function parseChapter(source, figure = null) {
   const markdown = source.replaceAll('\r\n', '\n').trim()
   const firstListing = markdown.match(/^~~~js\n([\s\S]*?)\n~~~$/m)?.[1]
   const blocks = (text) => readBlocks(text, firstListing)
@@ -93,6 +95,7 @@ export function parseChapter(source) {
   const [hint, solution] = split(rest, '### Solution')
   if (![prompt, task, hint, solution, before, after].every(Boolean)) throw Error('Incomplete problem')
   return {
+    figure,
     question: opening.title,
     intro: blocks(opening.body),
     topics: [first, second].map(({ title, body }) => ({ title, content: blocks(body) })),
@@ -153,12 +156,18 @@ function lessonLink(l) {
   return '[Open this lesson](' + online + 'lesson/' + l.slug + ')'
 }
 
+function printable(chapter) {
+  if (!chapter.figure) return chapter.markdown
+  const next = '\n## ' + chapter.walk.title
+  return chapter.markdown.replace(next, () => '\n' + figureNotes(chapter.figure) + '\n' + next)
+}
+
 export function chapterFile(l, chapter, guide) {
   return (
     [
       '# ' + l.title,
       l.idea,
-      chapter.markdown.replace(/^(#{1,3}) /gm, '#$1 '),
+      printable(chapter).replace(/^(#{1,3}) /gm, '#$1 '),
       ...reviewQuestions(l, guide),
       '## Check your work',
       ...reviewAnswers(l, guide),
@@ -178,7 +187,7 @@ export function courseFile(course, chapters, guides) {
     if (!chapter) throw Error('Missing reading for ' + l.title)
     const n = i + 1
     const guide = guides[l.slug]
-    const [main, withFeedback] = split(chapter.markdown, '### Feedback')
+    const [main, withFeedback] = split(printable(chapter), '### Feedback')
     const [feedback, exercises] = split(withFeedback, '\n## ')
     const [exercise, solution] = split(exercises, '### Solution')
     contents.push(n + '. [' + l.title + '](#lesson-' + n + ')')

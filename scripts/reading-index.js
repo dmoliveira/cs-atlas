@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { lessons } from '../src/catalog.js'
 import { parseChapter, parts } from '../src/chapters.js'
+import { figures } from '../src/figures/index.js'
+import { figureNotes } from '../src/figures/model.js'
 import { normalize } from '../src/reference.js'
 
 // Search each section independently. Keep words in their original order and
@@ -16,6 +18,7 @@ export function readingIndex(watch = () => {}) {
       .slice(1)
       .map((part, i) => {
         const [title, ...lines] = part.split('\n')
+        if (parts[i + 1] === 'method') lines.push(figureNotes(figures[l.slug]).replace('### ', ''))
         const body = lines
           .filter((line) => !line.startsWith('~~~') && !line.startsWith('### '))
           .join(' ')

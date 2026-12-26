@@ -1,3 +1,4 @@
+import { figures } from '../src/figures/index.js'
 import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright'
 import { preview } from 'vite'
@@ -89,12 +90,13 @@ async function runListing(box, first) {
 
 try {
   const seen = []
-  let checks = 0
+  let checks = 0,
+    diagrams = 0
   for (const l of lessons) {
     if (process.env.YEAR && Number(process.env.YEAR) !== l.course.year) continue
     if (process.env.COURSE && process.env.COURSE !== l.course.id) continue
     const file = 'lessons/' + l.course.id + '/' + l.slug + '.md'
-    const c = parseChapter(readFileSync(file, 'utf8'))
+    const c = parseChapter(readFileSync(file, 'utf8'), figures[l.slug])
     await page.goto(base + '#/lesson/' + l.slug + '?part=walkthrough')
     await page.getByRole('heading', { level: 2, name: c.walk.title, exact: true }).waitFor()
     await page.waitForFunction(() => {
@@ -117,6 +119,45 @@ try {
     await btn('Show model solution').click()
     assert.equal(await page.locator('.part-challenge .revealedText').count(), 2)
     await layout()
+    if (c.figure) {
+      const panel = page.locator('.figureScreen')
+      const figure = c.figure
+      const output = panel.locator('.observation strong')
+      const verify = async (values) => {
+        const { headline, explanation, chart } = figure.compute(...values)
+        assert.equal(await output.textContent(), headline, l.slug)
+        assert.equal(await panel.locator('.observation div').textContent(), explanation, l.slug)
+        assert.equal(await panel.getByRole('img').getAttribute('aria-label'), chart.alt, l.slug)
+        assert.ok(
+          await panel.evaluate((e) =>
+            [...e.querySelectorAll('span,select,b,strong,div,input')].every(
+              (t) => t.clientWidth === 0 || t.scrollWidth <= t.clientWidth + 2,
+            ),
+          ),
+          l.slug + ' diagram overflow',
+        )
+      }
+      await verify(figure.initial)
+      const values = [...figure.initial]
+      for (const [i, control] of figure.controls.entries()) {
+        const field = panel.getByLabel(control.label, { exact: true })
+        values[i] = values[i] === control.max ? control.min : control.max
+        if (control.options) await field.selectOption(String(values[i]))
+        else await field.press(values[i] === control.min ? 'Home' : 'End')
+        await verify(values)
+      }
+      if (!diagrams || process.env.AUDIT_FIGURES) {
+        const { violations } = await new AxeBuilder({ page }).include('.conceptFigure').analyze()
+        assert.deepEqual(
+          violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]),
+          [],
+          l.slug,
+        )
+      }
+      await btn('Reset diagram').click()
+      await verify(figure.initial)
+      diagrams++
+    }
     const listings = page.locator('.inlineExample')
     const count = await listings.count()
     assert.equal(count, c.markdown.match(/^~~~try/gm)?.length || 0, l.slug)
@@ -149,7 +190,10 @@ try {
       await page.getByRole('heading', { level: 1, name: c.name, exact: true }).waitFor()
       const book = await download('Download course notes')
       const chapters = c.lessons.map((item) =>
-        parseChapter(readFileSync('lessons/' + c.id + '/' + item.slug + '.md', 'utf8')),
+        parseChapter(
+          readFileSync('lessons/' + c.id + '/' + item.slug + '.md', 'utf8'),
+          figures[item.slug],
+        ),
       )
       assert.equal(book, courseFile(c, chapters, guides))
       assert.ok(!book.includes('Sample private reflection'))
@@ -158,7 +202,7 @@ try {
     if (seen.length % 6 === 0) console.log(l.course.name, 'passed,', seen.length, 'chapters checked')
   }
   assert.ok(seen.length)
-  console.log(checks, 'interactive listings ran')
+  console.log(checks, 'interactive listings ran,', diagrams, 'diagrams adjusted and reset')
   if (process.env.ALL_EXAMPLES && !process.env.YEAR && !process.env.COURSE) assert.equal(checks, 92)
   await page.goto(base + '#/progress')
   const saved = parseBackup(await download('Export'))
