@@ -115,21 +115,6 @@
 .editor textarea::selection {
   background: #916fea66;
 }
-.token-comment {
-  color: #b0a9cf;
-}
-.token-value {
-  color: #ffd18b;
-}
-.token-string {
-  color: #93eac6;
-}
-.token-keyword {
-  color: #d7abff;
-}
-.token-call {
-  color: #8adffd;
-}
 .runBar {
   padding: 14px 18px;
   color: #d4d1e9;

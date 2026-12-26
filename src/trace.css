@@ -1,0 +1,167 @@
+.walk {
+  margin: 22px 0;
+  border: 1px solid #dad9e7;
+  border-radius: 17px;
+  overflow: hidden;
+}
+.walk .split,
+.walk label,
+.walk h2,
+.bindings,
+.walkButtons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.walk .split {
+  padding: 18px 22px;
+}
+.walk h2 {
+  font-size: 19px;
+  margin: 0;
+  gap: 8px;
+}
+.walk h2 svg {
+  color: var(--purple);
+}
+.walk label {
+  font-size: 14px;
+  font-weight: 650;
+}
+.walk select {
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+.walk pre {
+  margin: 0;
+  background: #201e39;
+  color: #f7f4ff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 13px 0;
+}
+.walk code {
+  font:
+    15px/1.5 ui-monospace,
+    'SFMono-Regular',
+    Consolas,
+    monospace;
+}
+.walk .line {
+  display: grid;
+  grid-template-columns: 41px 1fr;
+  gap: 13px;
+  align-items: baseline;
+  padding: 4px 16px 4px 0;
+  border-left: 4px solid transparent;
+}
+.line b {
+  text-align: right;
+  color: #bdb7de;
+  font-weight: 450;
+}
+.walk .line[aria-current] {
+  background: #414066;
+  border-color: #ffc473;
+}
+.walk .line[aria-current] b {
+  color: #ffda93;
+  font-weight: 800;
+}
+.inspect {
+  padding: 19px 22px 6px;
+}
+.bindings {
+  gap: 7px;
+}
+.bindings code {
+  padding: 4px 9px;
+  background: #f4f3f8;
+  color: #464760;
+  font-size: 14px;
+  border-radius: 7px;
+}
+.bindings code.changed {
+  background: #e3f8ef;
+  color: #10614e;
+}
+.bindings small {
+  margin-right: 5px;
+}
+.walk .inspect p {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 50px;
+}
+.walkButtons {
+  padding: 12px 22px 20px;
+  flex-wrap: nowrap;
+}
+.walkButtons label {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+}
+.walkButtons input {
+  margin: 0;
+  accent-color: var(--purple);
+  width: 100%;
+  cursor: pointer;
+}
+.walkButtons .btn {
+  min-height: 42px;
+  padding: 0 15px;
+}
+.walkButtons .btn:disabled {
+  color: #74728a;
+  cursor: default;
+  background: #fafafd;
+  box-shadow: none;
+}
+@media (max-width: 600px) {
+  .walk .split {
+    padding: 16px;
+  }
+  .walk .split label {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .walk h2 {
+    font-size: 18px;
+  }
+  .walk .line {
+    grid-template-columns: 19px minmax(0, 1fr);
+    gap: 10px;
+    padding-right: 10px;
+  }
+  .walk code {
+    font-size: 13px;
+  }
+  .inspect {
+    padding: 15px 16px 4px;
+  }
+  .walk .inspect p {
+    min-height: 75px;
+  }
+  .walkButtons {
+    padding: 10px 15px 18px;
+    gap: 9px;
+  }
+  .walkButtons .btn {
+    font-size: 13px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .walkButtons label {
+    grid-template-columns: auto;
+    gap: 3px;
+    text-align: center;
+    font-size: 12px;
+  }
+}

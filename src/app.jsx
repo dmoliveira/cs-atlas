@@ -60,6 +60,7 @@ import {
 import Term, { TermGrid } from './Terms.jsx'
 const Labs = lazy(() => import('./Labs.jsx'))
 import { challenges } from './challenges.js'
+const Trace = lazy(() => import('./Trace.jsx'))
 const Code = lazy(() => import('./Code.jsx'))
 
 import { Study, useStudy, href, Back, Heading, Art, tones } from './shared.jsx'
@@ -727,6 +728,11 @@ function Lesson({ l }) {
             </h2>
             <p>{l.example}</p>
           </div>
+          {c.id === 'programming' && (
+            <Suspense fallback={<p role="status">Loading the example…</p>}>
+              <Trace id={l.slug} />
+            </Suspense>
+          )}
           {l.lab && (
             <a className="labLink" href={href('lab/' + l.lab)}>
               <FlaskConical />
