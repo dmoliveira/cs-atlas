@@ -1,0 +1,522 @@
+/* One physical sheet per section. The renderer measures all pages after fonts load. */
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+:root {
+  --ink: #191832;
+  --body: #30304c;
+  --soft: #f4f1ff;
+  --rule: #dcd9ea;
+  --accent: #5a33c8;
+  --deep: #43249e;
+  --muted: #565572;
+  --teal: #066f65;
+  --wash: #ebf8f5;
+}
+body {
+  margin: 0;
+  color: var(--body);
+  font-family: 'Atlas', 'DejaVu Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  height: 296.75mm;
+  padding: 11.7mm 16mm 11.3mm;
+  break-after: page;
+}
+.sheet:last-of-type {
+  break-after: auto;
+}
+header,
+footer,
+.brand,
+.coverLinks,
+.indexRow,
+.opening,
+.chapterHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12pt;
+}
+header {
+  font-size: 9.5pt;
+  border-bottom: 0.9pt solid var(--rule);
+  padding-bottom: 8pt;
+  color: var(--muted);
+  font-weight: 650;
+}
+header a,
+.brand {
+  display: flex;
+  align-items: center;
+  font-weight: 880;
+  color: var(--ink);
+  font-size: 14pt;
+  gap: 6.5pt;
+  letter-spacing: -0.7pt;
+}
+i {
+  display: inline-block;
+  width: 1.45em;
+  height: 1.45em;
+  background-size: contain;
+}
+em {
+  font-style: normal;
+  color: #9292ab;
+  margin: 0 5pt;
+}
+footer {
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: auto;
+  border-top: 0.9pt solid var(--rule);
+  padding-top: 8pt;
+  font-size: 9.5pt;
+}
+footer span {
+  color: var(--muted);
+  margin-left: 5pt;
+}
+footer b {
+  color: var(--ink);
+  font-size: 11pt;
+}
+a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 735;
+}
+main {
+  font-size: 12pt;
+  line-height: 1.47;
+  margin: 17pt 0 14pt;
+  overflow-wrap: anywhere;
+  display: flow-root;
+}
+strong {
+  color: var(--ink);
+  font-weight: 750;
+}
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  line-height: 1.17;
+  margin: 0 0 0.45em;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 2em;
+  letter-spacing: -0.043em;
+}
+h3 {
+  font-size: 1.44em;
+  margin-top: 1.05em;
+}
+h4 {
+  font-size: 1.24em;
+  margin-top: 1em;
+}
+p {
+  margin: 0 0 0.75em;
+}
+main > :last-child,
+.box > :last-child,
+.problem > :last-child {
+  margin-bottom: 0;
+}
+small,
+.coverIntro span,
+.cover > b {
+  display: block;
+  color: var(--accent);
+  font-size: 0.79em;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.65em;
+  text-transform: uppercase;
+}
+ol {
+  padding-left: 1.6em;
+  margin: 0.55em 0;
+}
+li {
+  padding-left: 0.26em;
+  margin: 0.52em 0;
+}
+li::marker {
+  font-weight: 800;
+  color: var(--accent);
+}
+li ol {
+  margin: 0.35em 0 0.65em;
+}
+li li {
+  margin: 0.12em 0;
+}
+.opening {
+  align-items: start;
+}
+.opening h3 {
+  font-size: 1.34em;
+  color: var(--deep);
+  margin: 0.5em 0 0.7em;
+}
+.qr {
+  display: block;
+  text-align: center;
+  flex: none;
+  width: 62pt;
+  font-size: 8pt;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+}
+.qr span {
+  display: block;
+  margin-top: -2pt;
+}
+code,
+pre {
+  font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
+  font-variant-ligatures: none;
+}
+code {
+  font-size: 0.88em;
+  color: var(--deep);
+}
+.listing,
+.box,
+.problem,
+.experiment {
+  border-radius: 9pt;
+  margin: 1em 0;
+  background: var(--soft);
+  padding: 1em 1.2em;
+}
+.listing {
+  background: #f5f6fb;
+  border-left: 2pt solid var(--accent);
+  border-radius: 0 6pt 6pt 0;
+}
+pre {
+  font-size: 0.86em;
+  line-height: 1.36;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #212043;
+  tab-size: 2;
+}
+.try {
+  font-size: 0.93em;
+  border-top: 0.7pt solid #d9d8e8;
+  padding-top: 0.65em;
+  margin: 0.7em 0;
+  color: #254344;
+}
+.try strong,
+.note strong,
+.takeaway strong {
+  color: var(--teal);
+}
+.token-comment {
+  color: #5b546e;
+}
+.token-keyword {
+  color: #682ab2;
+  font-weight: 700;
+}
+.token-value {
+  color: #a33a18;
+}
+.token-string {
+  color: var(--teal);
+}
+.token-call {
+  color: #19599e;
+}
+table {
+  width: 100%;
+  font-size: 0.91em;
+  line-height: 1.3;
+  border-collapse: collapse;
+  margin: 1em 0;
+  color: var(--ink);
+}
+th,
+td {
+  text-align: left;
+  border-bottom: 0.8pt solid var(--rule);
+  padding: 0.56em 0.61em;
+  vertical-align: top;
+}
+th {
+  font-weight: 750;
+  background: #eae6fa;
+  color: var(--deep);
+}
+tr:nth-child(even) td {
+  background: #f8f8fc;
+}
+td:first-child {
+  font-weight: 710;
+}
+.problem {
+  background: #fff8ed;
+  border-left: 2pt solid #cc7221;
+  border-radius: 0 8pt 8pt 0;
+}
+.problem h3,
+.box h3 {
+  margin-top: 0;
+}
+.problem small,
+.problem li::marker {
+  color: #8a4105;
+}
+.note,
+.hint,
+.correct,
+.takeaway {
+  background: var(--wash);
+}
+.box strong,
+.correct,
+.correct::marker {
+  color: var(--teal);
+}
+.correct {
+  font-weight: 580;
+  padding: 0.5em 0.65em;
+  border-radius: 5pt;
+}
+.hint,
+.miniExample,
+.experiment p,
+.takeaway,
+.inputs {
+  font-size: 0.94em;
+}
+.miniExample {
+  margin: 0.8em 0;
+  padding-left: 0.9em;
+  border-left: 2pt solid var(--accent);
+}
+.lines {
+  height: 4em;
+  background: repeating-linear-gradient(
+    transparent 0,
+    transparent calc(2em - 0.8pt),
+    var(--rule) calc(2em - 0.8pt),
+    var(--rule) 2em
+  );
+  margin-bottom: 1.25em;
+}
+.more {
+  display: inline-block;
+  font-size: 0.94em;
+  margin-top: 0.75em;
+}
+.experiment {
+  border: 1pt solid var(--rule);
+  background: #fcfbff;
+  padding: 0.9em 1em;
+}
+.experiment h4 {
+  margin: 0 0 0.45em;
+}
+.experiment small {
+  margin-bottom: 0.4em;
+}
+.experiment .conceptChart {
+  background: white;
+  padding: 0.62em;
+  border-block: 1pt solid var(--rule);
+}
+.experiment .conceptChart svg {
+  width: 23em;
+  max-width: 100%;
+}
+.experiment .figGrid,
+.experiment .figBars {
+  font-size: 0.9em;
+  gap: 0.35em;
+  max-width: none;
+}
+.experiment .figGrid .tile {
+  min-height: 1.8em;
+  font-size: 1em;
+  padding: 0.16em;
+  border: none;
+}
+.experiment .figGrid > div {
+  grid-template-columns: 22% 1fr;
+  gap: 0.7em;
+}
+.experiment .barTrack {
+  height: 0.53em;
+  border: 0;
+}
+.experiment .inputs {
+  font-weight: 650;
+  color: var(--deep);
+  margin: 0.6em 0;
+}
+.takeaway {
+  padding: 0.65em 0.9em;
+  border-radius: 6pt;
+}
+.takeaway p {
+  margin: 0.32em 0 0;
+  font-size: 1em;
+}
+.termIndex,
+.lessonsIndex {
+  margin: 1.2em 0 1.65em;
+}
+.termIndex small {
+  margin-bottom: 0.45em;
+}
+.indexRow {
+  padding: 0.55em 0.65em;
+  border-bottom: 0.8pt solid var(--rule);
+}
+.indexRow span {
+  font-weight: 720;
+  color: var(--muted);
+  display: inline-block;
+  width: 2.3em;
+}
+.indexRow a:first-child {
+  color: var(--ink);
+}
+.indexRow div {
+  display: flex;
+  gap: 0.9em;
+  font-size: 0.9em;
+}
+.indexRow small {
+  margin: 0;
+}
+.caseRow {
+  background: var(--soft);
+  font-size: 0.95em;
+}
+.caseRow a:first-child {
+  color: var(--deep);
+}
+.sprite {
+  display: block;
+  background-size: contain;
+  width: 105pt;
+  height: 105pt;
+  flex: none;
+  mix-blend-mode: multiply;
+}
+.chapterHero {
+  margin-bottom: 0.8em;
+}
+.chapterHero p {
+  margin: 0;
+}
+.credit {
+  border-top: 1px solid var(--rule);
+  margin-top: 2em;
+  padding-top: 1em;
+  font-size: 0.9em;
+}
+.cover {
+  background: #f3f1ff;
+  position: relative;
+  padding: 18mm 18mm 16mm;
+}
+.brand {
+  font-size: 25pt;
+  letter-spacing: -1.2pt;
+  justify-content: flex-start;
+  margin-bottom: 12pt;
+  gap: 10pt;
+}
+.cover > b {
+  font-size: 11pt;
+  color: var(--muted);
+}
+.montage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  gap: 3pt;
+  margin: auto 0;
+}
+.montage .sprite {
+  height: 153pt;
+  width: 153pt;
+}
+.coverIntro {
+  border-top: 1.2pt solid #c3b8e7;
+  padding-top: 20pt;
+  margin: 0;
+}
+.coverIntro span {
+  font-size: 12pt;
+}
+.coverIntro h1 {
+  font-size: 40pt;
+  line-height: 1.03;
+  letter-spacing: -2pt;
+  margin: 10pt 0;
+}
+.coverIntro p {
+  font-size: 15pt;
+  line-height: 1.36;
+  max-width: 32em;
+  color: #474363;
+}
+.coverLinks {
+  margin-top: 16pt;
+  font-size: 11pt;
+  font-weight: 670;
+}
+
+.method .dense .experimentNotes {
+  display: none;
+}
+.dense .listing {
+  padding: 0.65em 1em;
+  margin: 0.65em 0;
+}
+.dense .experiment {
+  margin: 0.62em 0;
+  padding: 0.6em 0.8em;
+}
+.dense .experiment .conceptChart {
+  padding: 0.38em;
+}
+.dense .experiment .figGrid {
+  gap: 0.18em;
+}
+.dense pre {
+  line-height: 1.25;
+}
+.dense p {
+  margin-bottom: 0.5em;
+}
+.dense h2 {
+  font-size: 1.75em;
+}

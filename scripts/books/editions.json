@@ -1,0 +1,30 @@
+[
+  {
+    "year": 1,
+    "pages": 192,
+    "source": "369d3d76dd177f60747917fb8e37af160d678e06643f419f48a3925a1aa6d98f",
+    "size": 4629885,
+    "hash": "bef1e211a825fb79212ef57dffa8aa5d5f375b5bc72ddd146679ff432c20f425"
+  },
+  {
+    "year": 2,
+    "pages": 192,
+    "source": "1ef48e28ce02a21e32e314d28dfb64d864bc2ea502d99121679ad6a00f86e269",
+    "size": 4612679,
+    "hash": "c09b2f74f39a7d1b1fc9684d1de8a56d17436e128907f723632ec5be1f2af702"
+  },
+  {
+    "year": 3,
+    "pages": 192,
+    "source": "836b88f21bd9e43b39483feddf18b9205e324aa143283f2d306199274c6f2385",
+    "size": 4582063,
+    "hash": "9aa5c79ea323b85d1d1f7c378095d1dea654d6229b8f4495c4c985a146bc784a"
+  },
+  {
+    "year": 4,
+    "pages": 192,
+    "source": "547034470a840a6390be1cd1a091e108ed56cf8eba13ceb3b586ef69e4970780",
+    "size": 4514190,
+    "hash": "67048195f65a83848787eb8c1304eac70a1136bbebd2aa0c663dabbb4816347f"
+  }
+]
