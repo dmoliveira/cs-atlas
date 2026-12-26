@@ -1,4 +1,5 @@
 // The site, video and interactive transcript all use the same lab models and presets.
+import { format, resolveConfig } from 'prettier'
 import { chromium } from 'playwright'
 import { mkdirSync, readFileSync, copyFileSync, renameSync, existsSync, writeFileSync } from 'node:fs'
 import { spawn } from 'node:child_process'
@@ -171,7 +172,10 @@ try {
     renameSync(file + '.mp4', out + lab.id + '.mp4')
     copyFileSync(file + '.vtt', out + lab.id + '.vtt')
     chapters[lab.id] = frames.map((n) => Number((n / fps).toFixed(3)))
-    writeFileSync(path, JSON.stringify(chapters, null, 2) + '\n')
+    writeFileSync(
+      path,
+      await format(JSON.stringify(chapters), { ...(await resolveConfig(path)), filepath: path }),
+    )
     console.log(lab.id, chapters[lab.id].at(-1) + 's')
   }
 } finally {
