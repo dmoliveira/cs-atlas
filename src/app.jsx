@@ -1,5 +1,6 @@
 import { downloadFile } from './files.js'
 import { Chapter, CourseNotes, PrintReview, ReaderBar } from './Reader.jsx'
+import Checkpoint from './Checkpoint.jsx'
 import PdfDownload from './PdfDownload.jsx'
 import { bookLink, bookPage, bookPath, fileFor } from './editions.js'
 import { hasChapter, readChapter } from './library.js'
@@ -40,17 +41,7 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/manrope'
 import './style.css'
 import { courses, lessons, lessonById, years, repo, support } from './catalog.js'
-import {
-  parseBackup,
-  merge,
-  matchAnswer,
-  toggle,
-  record,
-  dueLessons,
-  drillLink,
-  drillCount,
-  variants,
-} from './study.js'
+import { parseBackup, merge, toggle, dueLessons, variants } from './study.js'
 import reading from './data/reading.json'
 import { labs } from './models.js'
 import { terms as termList } from './data/terms.js'
@@ -724,87 +715,6 @@ function Course({ c }) {
     </>
   )
 }
-function Checkpoint({ l }) {
-  const { s, update } = useStudy(),
-    [answer, setAnswer] = useState(''),
-    [result, setResult] = useState('')
-  const complete = s.completed[l.slug],
-    correct = result === 'correct'
-  const due = dueLessons(s).filter((item) => item.slug !== l.slug)
-  const [review] = useState(() => complete?.due <= Date.now())
-  const [revealed, show] = useState(false)
-  function submit(e) {
-    e.preventDefault()
-    if (!matchAnswer(answer, l.answer)) {
-      setResult('miss')
-      return
-    }
-    setResult('correct')
-    update((v) => record(v, l.slug))
-  }
-  return (
-    <section className="panel quiz">
-      <small>
-        <ListChecks size={19} /> {review ? 'Scheduled review' : 'Knowledge check'}
-      </small>
-      <h3>{l.question}</h3>
-      <form className="actions" onSubmit={submit}>
-        <input
-          required
-          aria-label="Numeric answer"
-          autoComplete="off"
-          value={answer}
-          onChange={(e) => {
-            setAnswer(e.target.value)
-            setResult('')
-          }}
-          placeholder="Your answer (number)"
-        />
-        <button className="btn primary">Check answer</button>
-      </form>
-      <div role="status">
-        {correct ? (
-          <p className="green">
-            <b>Correct. </b>
-            {l.why}
-          </p>
-        ) : result === 'miss' ? (
-          <p className="miss">Try again. Enter a number without units or a percent sign.</p>
-        ) : null}
-      </div>
-      {!correct && (
-        <button className="textLink" onClick={() => show(!revealed)}>
-          {revealed ? 'Hide solution' : 'Show solution'}
-        </button>
-      )}
-      {revealed && !correct && (
-        <p>
-          <b>{l.answer}. </b>
-          {l.why}
-        </p>
-      )}
-      {complete && (
-        <p className="status">
-          <CircleCheck size={17} />
-          Completed ·{' '}
-          {complete.due <= Date.now()
-            ? 'Review due'
-            : 'Next review ' + new Date(complete.due).toLocaleDateString()}
-        </p>
-      )}
-      {complete && (
-        <a className="textLink" href={href(drillLink(s, l))}>
-          Practice variations · {drillCount(s, l)} / {variants.length} solved <ArrowRight />
-        </a>
-      )}
-      {review && correct && due.length > 0 && (
-        <a className="textLink" href={href('lesson/' + due[0].slug)}>
-          Next review <ArrowRight />
-        </a>
-      )}
-    </section>
-  )
-}
 function LessonTerm({ lesson }) {
   const entry = glossary.find((term) => term.lesson === lesson)
   return (
@@ -906,12 +816,12 @@ function Lesson({ l, via, initial }) {
                 Try the {labs.find((a) => a.id === l.lab).title} lab <ArrowRight />
               </a>
             )}
-            <Checkpoint l={l} />
+            <Checkpoint l={l} check={chapter?.check} />
             <Suspense fallback={<p role="status">Opening practice…</p>}>
               <LessonPractice l={l} />
             </Suspense>
           </div>
-          {chapter && <PrintReview l={l} />}
+          {chapter && <PrintReview l={l} check={chapter.check} />}
           <label id="read-notes" tabIndex={-1} className="note readerTarget">
             <NotebookPen size={18} />
             My notes

@@ -1,3 +1,4 @@
+import { checks } from './feedback.js'
 import { figures } from '../src/figures/index.js'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
@@ -12,7 +13,10 @@ const chapters = new Map()
 for (const lesson of lessons) {
   const file = 'lessons/' + lesson.course.id + '/' + lesson.slug + '.md'
   try {
-    chapters.set(lesson.slug, parseChapter(readFileSync(file, 'utf8'), figures[lesson.slug]))
+    chapters.set(
+      lesson.slug,
+      parseChapter(readFileSync(file, 'utf8'), figures[lesson.slug], checks[lesson.slug]),
+    )
   } catch (e) {
     throw new Error('Cannot parse ' + file, { cause: e })
   }
@@ -81,6 +85,8 @@ test('Every course contains six distinct full chapters with practice and a solut
       l.idea,
       l.example,
       l.question,
+      c.check.followUp,
+      c.check.explanation,
       l.why,
       l.task,
       diagnosis.feedback[diagnosis.correct],
@@ -117,6 +123,7 @@ test('Every course reader places the original questions before its separate answ
         reading.walk.title,
         reading.challenge.title,
         l.question,
+        reading.check.followUp,
         guides[l.slug].ask,
         l.task,
         '#/lesson/' + l.slug,
@@ -127,6 +134,7 @@ test('Every course reader places the original questions before its separate answ
       }
       for (const value of [
         solution,
+        reading.check.explanation,
         reading.diagnosis.feedback[reading.diagnosis.correct],
         guides[l.slug].walkthrough,
         l.why,
@@ -134,6 +142,7 @@ test('Every course reader places the original questions before its separate answ
         assert.ok(answers.includes(value), l.slug + ' ' + value)
       }
       assert.ok(!questions.includes(solution), l.slug)
+      assert.ok(!questions.includes(reading.check.explanation), l.slug)
     }
     assert.throws(() => courseFile(c, readings.slice(1), guides), /Missing reading/)
   }

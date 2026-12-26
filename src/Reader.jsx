@@ -425,12 +425,13 @@ export function Chapter({ l, chapter }) {
     </>
   )
 }
-export function PrintReview({ l }) {
+export function PrintReview({ l, check }) {
   const guide = guides[l.slug]
   return (
     <div className="paperAnswer paperChecks">
       <h2>Practice questions</h2>
       <p>{l.question}</p>
+      {check && <p>{check.followUp}</p>}
       <p>{guide.ask}</p>
       <ol type="A">
         {guide.choices.map((c) => (
@@ -442,6 +443,12 @@ export function PrintReview({ l }) {
       <p>
         <b>{l.answer}.</b> {l.why}
       </p>
+      {check && (
+        <p>
+          <b>Follow-up. </b>
+          {check.explanation}
+        </p>
+      )}
       <p>
         <b>{'ABC'[guide.correct]}.</b> {guide.explain}
       </p>

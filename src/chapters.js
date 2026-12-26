@@ -54,7 +54,7 @@ function split(text, separator) {
   if (pieces.length !== 2) throw Error('Expected one ' + separator.trim())
   return pieces.map((x) => x.trim())
 }
-export function parseChapter(source, figure = null) {
+export function parseChapter(source, figure = null, check) {
   const markdown = source.replaceAll('\r\n', '\n').trim()
   const firstListing = markdown.match(/^~~~js\n([\s\S]*?)\n~~~$/m)?.[1]
   const blocks = (text) => readBlocks(text, firstListing)
@@ -96,6 +96,7 @@ export function parseChapter(source, figure = null) {
   if (![prompt, task, hint, solution, before, after].every(Boolean)) throw Error('Incomplete problem')
   return {
     figure,
+    check,
     question: opening.title,
     intro: blocks(opening.body),
     topics: [first, second].map(({ title, body }) => ({ title, content: blocks(body) })),
@@ -130,20 +131,22 @@ export const parts = [
   'notes',
 ]
 const online = 'https://dmoliveira.github.io/cs-atlas/#/'
-function reviewAnswers(l, guide) {
+function reviewAnswers(l, guide, check) {
   return [
     '**Knowledge check**  ' + l.answer + '. ' + l.why,
+    ...(check ? ['**Follow-up**  ' + check.explanation] : []),
     '**Concept check**  ' + String.fromCharCode(65 + guide.correct) + '. ' + guide.explain,
     '**Independent practice**  ' + guide.walkthrough,
   ]
 }
 
-function reviewQuestions(l, guide) {
+function reviewQuestions(l, guide, check) {
   return [
     '## Worked example',
     l.example,
     '## Knowledge check',
     l.question,
+    ...(check ? ['## Follow-up', check.followUp] : []),
     '## Concept check',
     guide.ask,
     guide.choices.map((text, i) => String.fromCharCode(65 + i) + '. ' + text).join('  \n'),
@@ -168,9 +171,9 @@ export function chapterFile(l, chapter, guide) {
       '# ' + l.title,
       l.idea,
       printable(chapter).replace(/^(#{1,3}) /gm, '#$1 '),
-      ...reviewQuestions(l, guide),
+      ...reviewQuestions(l, guide, chapter.check),
       '## Check your work',
-      ...reviewAnswers(l, guide),
+      ...reviewAnswers(l, guide, chapter.check),
       lessonLink(l),
     ].join('\n\n') + '\n'
   )
@@ -197,7 +200,7 @@ export function courseFile(course, chapters, guides) {
       l.idea,
       main.replace(/^(#{1,2}) /gm, '##$1 '),
       '#### ' + exercise.replace(/^### Hint/m, '##### Hint'),
-      ...reviewQuestions(l, guide).map((v) => v.replace(/^## /, '#### ')),
+      ...reviewQuestions(l, guide, chapter.check).map((v) => v.replace(/^## /, '#### ')),
       '[Check your answers](#answers-' +
         n +
         ') · ' +
@@ -211,7 +214,7 @@ export function courseFile(course, chapters, guides) {
       feedback,
       '#### ' + chapter.challenge.title,
       solution,
-      ...reviewAnswers(l, guide),
+      ...reviewAnswers(l, guide, chapter.check),
       '[Return to lesson ' + n + '](#lesson-' + n + ')',
     )
   }

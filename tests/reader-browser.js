@@ -1,3 +1,4 @@
+import { checks as feedback } from './feedback.js'
 import { bookLink } from '../src/editions.js'
 import { figures } from '../src/figures/index.js'
 import assert from 'node:assert/strict'
@@ -89,6 +90,60 @@ async function runListing(box, first) {
   await action('Close editor').click()
 }
 
+async function tryFeedback(l, full) {
+  const box = page.locator('.lessonCheck')
+  const input = box.getByLabel('Numeric answer')
+  const { hint, retry, followUp, explanation } = feedback[l.slug]
+  const submit = async (value) => {
+    await input.fill(value)
+    await input.press('Enter')
+  }
+  assert.equal(await box.locator('h3').textContent(), l.question)
+  assert.ok(!(await box.locator('.checkFollowUp').isVisible()))
+  await btn('Show check hint').click()
+  assert.equal(await box.locator('.checkHint').textContent(), 'Hint. ' + hint)
+  await btn('Hide check hint').click()
+  assert.equal(await box.locator('.checkHint').count(), 0)
+  if (full) {
+    await submit('30%')
+    await box.getByText(/Enter a number alone/).waitFor()
+    await submit('999999999')
+    assert.equal(await box.locator('.checkHint').textContent(), 'Hint. ' + hint)
+    await btn('Hide check hint').click()
+  }
+  for (const [answer, message] of Object.entries(retry)) {
+    await submit(answer.replace('-', '−'))
+    assert.equal(await box.locator('.retryNote').textContent(), 'Try again. ' + message)
+    assert.equal(await box.locator('.checkFollowUp').count(), 0)
+    await layout()
+  }
+  await btn('Show solution').click()
+  await box.getByText(followUp, { exact: true }).waitFor()
+  const response = box.getByText(explanation, { exact: true })
+  assert.ok(!(await response.isVisible()))
+  await box.locator('summary').press('Enter')
+  await response.waitFor()
+  await layout()
+  assert.equal(await box.locator('.status').count(), 0)
+  if (full) {
+    const { violations } = await new AxeBuilder({ page }).include('.lessonCheck').analyze()
+    assert.deepEqual(
+      violations.map((v) => [v.id, v.nodes[0].target]),
+      [],
+    )
+    await page.emulateMedia({ media: 'print' })
+    try {
+      await page.locator('.paperChecks').getByText(followUp, { exact: true }).waitFor()
+      assert.ok((await page.locator('.paperChecks').textContent()).includes(explanation))
+      assert.ok(!(await box.isVisible()))
+    } finally {
+      await page.emulateMedia({ media: 'screen' })
+    }
+  }
+  await btn('Hide solution').click()
+  assert.equal(await box.locator('.checkFollowUp').count(), 0)
+}
+
 try {
   const seen = []
   let checks = 0,
@@ -97,7 +152,7 @@ try {
     if (process.env.YEAR && Number(process.env.YEAR) !== l.course.year) continue
     if (process.env.COURSE && process.env.COURSE !== l.course.id) continue
     const file = 'lessons/' + l.course.id + '/' + l.slug + '.md'
-    const c = parseChapter(readFileSync(file, 'utf8'), figures[l.slug])
+    const c = parseChapter(readFileSync(file, 'utf8'), figures[l.slug], feedback[l.slug])
     await page.goto(base + '#/lesson/' + l.slug + '?part=walkthrough')
     await page.getByRole('heading', { level: 2, name: c.walk.title, exact: true }).waitFor()
     await page.waitForFunction(() => {
@@ -202,6 +257,7 @@ try {
       await runListing(listings.nth(i), checks === 0)
       checks++
     }
+    if (process.env.ALL_FEEDBACK || !seen.length) await tryFeedback(l, !seen.length)
     if (!seen.length) {
       await page.locator('textarea').fill('Sample private reflection')
       const text = await download('Download lesson notes')
@@ -231,6 +287,7 @@ try {
         parseChapter(
           readFileSync('lessons/' + c.id + '/' + item.slug + '.md', 'utf8'),
           figures[item.slug],
+          feedback[item.slug],
         ),
       )
       assert.equal(book, courseFile(c, chapters, guides))
@@ -242,6 +299,13 @@ try {
   assert.ok(seen.length)
   console.log(checks, 'interactive listings ran,', diagrams, 'diagrams adjusted and reset')
   if (process.env.ALL_EXAMPLES && !process.env.YEAR && !process.env.COURSE) assert.equal(checks, 95)
+  if (process.env.ALL_FEEDBACK)
+    console.log(
+      seen.length * 2,
+      'specific replies and',
+      seen.length,
+      'follow-ups checked without awarding credit',
+    )
   await page.goto(base + '#/progress')
   const saved = parseBackup(await download('Export'))
   assert.deepEqual(new Set(saved.diagnosed), new Set(seen))

@@ -177,7 +177,14 @@ export function merge(a, b) {
 export function toggle(list, id) {
   return list.includes(id) ? list.filter((item) => item !== id) : [...list, id]
 }
-export function matchAnswer(value, answer) {
+export function numericAnswer(value) {
   const clean = value.trim().replace(/^−/, '-')
-  return /^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(clean) && Number(clean) === answer
+  if (!/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(clean)) return null
+  const number = Number(clean)
+  return Number.isFinite(number) ? number : null
+}
+
+export function matchAnswer(value, answer) {
+  const number = numericAnswer(value)
+  return number !== null && number === answer
 }
