@@ -1,0 +1,56 @@
+{
+  "arrays": {
+    "hint": "Draw slot 0 at address 120. Label the start of each successive slot, leaving eight bytes of space per step.",
+    "retry": {
+      "40": "This is the offset from the beginning of the array. Include the address where the array itself starts.",
+      "168": "The sixth element has index 5. From the start of slot 0, count intervening distances rather than all the slots you see."
+    },
+    "followUp": "The address 165 is inside this array. Which element owns that byte, and how far is it from the start of that element?",
+    "explanation": "Subtract 120 to find an offset of 45. Dividing by eight gives quotient five and remainder five. The byte belongs to index 5 and is five bytes past its first byte. Rounding the quotient up would move into a different slot."
+  },
+  "stacks": {
+    "hint": "Draw each new item above the previous one. Cross out one top item per pop and record the item you cross out.",
+    "retry": {
+      "3": "This value remains at the bottom after the two removals. Record the item that left on the second operation.",
+      "9": "This is the first item removed. The second pop starts with a shorter stack."
+    },
+    "followUp": "You may interleave pushes and pops but must push 3, 6 and 9 in that order. Can the first three outputs be 9, 3, 6?",
+    "explanation": "To output 9 first you must already have pushed all three and popped none. After 9 comes off, 6 lies above 3. There are no pushes left, so the proposed output is impossible."
+  },
+  "queues": {
+    "hint": "Advance by one slot for each successful removal. Write zero each time the next index would equal the capacity.",
+    "retry": {
+      "1": "Check the first transition. Starting at 5 means the first removal moves to 6. The starting position itself costs no removal.",
+      "9": "This is the head position on a line. Fold the line into a ring by subtracting the number of slots for each full lap."
+    },
+    "followUp": "At the end of the trace the tail also points at the head. Can those indices alone tell you whether there is space for another item?",
+    "explanation": "With a tail pointing to the next free position and all seven slots usable, equality can describe both an empty ring and a full ring. Store a count or a full flag, or reserve one slot and accept a lower usable capacity."
+  },
+  "trees": {
+    "hint": "Start the lookup at the root. Count every key you compare with the target, including the comparison that succeeds.",
+    "retry": {
+      "2": "There are two downward moves. Count the key at the start of the path as well as the keys you reach.",
+      "5": "A search uses ordering to skip entire branches. At the root, which side can still contain 4?"
+    },
+    "followUp": "Using the same tree, how many actual keys would you inspect to conclude that 5 is absent? Is testing an empty child another key comparison?",
+    "explanation": "Compare with 6, then 3, then 4. The right child of 4 is empty, so stop after three key comparisons. The implementation also tests a missing link. That is a different kind of operation and should be counted separately."
+  },
+  "links": {
+    "hint": "Draw numbered circles joined by arrows. Your finger starts on circle 1 before you follow any arrows.",
+    "retry": {
+      "5": "After five links, a walk that begins at node 1 has reached node 6. Check the final destination.",
+      "7": "This counts the nodes touched. The question counts only the arrows between them."
+    },
+    "followUp": "You have a direct reference to node 7 in a singly linked list. Can you remove that exact node in constant time if you have only forward links and a head reference?",
+    "explanation": "In general you need the predecessor to redirect its next link. Starting from the head may require a traversal. Copying a successor’s data changes node identities and fails for a tail. A predecessor reference would make the splice constant time."
+  },
+  "maps": {
+    "hint": "Write only keys whose remainder on division by 5 is 2. Cross off a repeated key when its old value is replaced.",
+    "retry": {
+      "1": "One bucket can hold several records. Equality of the remainders tells you where to look. The full keys decide which record changes.",
+      "4": "Check the bucket for key 4 and whether the last write creates a new key. A write can change a value in place."
+    },
+    "followUp": "The table grows to seven buckets and uses the remainder modulo seven. Do the colliding keys still have to be searched together?",
+    "explanation": "Recompute from the original keys. The new buckets of 7, 12, 17 and 4 are 0, 5, 3 and 4. They are all different. Moving the old bucket as a unit would put at least some keys in the wrong place."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "values": {
+    "hint": "Draw one box for x. Erase its old number each time a line assigns to x. Which number is in the box when the last line begins?",
+    "retry": {
+      "12": "Doubling 6 uses the opening value. Write the result of adding 4 in the box before you double it.",
+      "16": "This would fit a program that doubles first and adds 4 last. Read the two assignments from top to bottom."
+    },
+    "followUp": "Can you recover the starting value if all you have is the final value and these two instructions? What if the middle line had been x = 4?",
+    "explanation": "Reverse the last operation first. Half of 20 is 10 and taking off 4 gives 6. Assigning a constant would erase the old number. Every starting value would end at 8, so there would be no unique way back."
+  },
+  "branches": {
+    "hint": "Begin with the default fee. Say the comparison aloud, including whether the border itself passes it.",
+    "retry": {
+      "0": "The former rule accepted equality. In this version, “greater than” excludes the point exactly on the boundary.",
+      "20": "That is the order total. Trace the separate fee variable and see whether the condition changes it."
+    },
+    "followUp": "A cashier says totals above 20 and totals of at least 21 qualify the same customers. What assumption would make that true?",
+    "explanation": "If totals are whole units, 21 is the first possible amount above 20. If cents count, a total of 20.01 qualifies under the first rule alone. The input precision determines which boundary tests matter."
+  },
+  "loops": {
+    "hint": "Start the total at zero. Make a row for each i that passes the comparison before the loop body runs.",
+    "retry": {
+      "4": "Four is the number of trips around the loop. The accumulator adds the value of i on each trip.",
+      "15": "Adding 5 would make this total. Substitute i = 5 into the strict comparison before admitting that row."
+    },
+    "followUp": "A second loop starts at zero and stops at the same boundary. Can you tell which loop ran from its final sum? What extra measurement would help?",
+    "explanation": "Both totals are 10 because the new first term is zero. A counter incremented once inside the body reads five instead of four. An unchanged output can hide an extra operation."
+  },
+  "functions": {
+    "hint": "Replace just the innermost call by its returned number, leaving both outer parentheses in place. Finish the argument before invoking the outer call.",
+    "retry": {
+      "7": "The inner result plus one is the input waiting for the outer call. Apply double to that input too.",
+      "13": "This puts the plus one after both calls. Check which closing parenthesis encloses the addition."
+    },
+    "followUp": "Could double(double(n)) + 1 ever match double(double(n) + 1) for an ordinary integer n under exact arithmetic?",
+    "explanation": "The first expression gives 4n + 1. In the second, the outer call doubles the added one as well, giving 4n + 2. Their difference is always one. Moving an operation across a function call can change every result."
+  },
+  "types": {
+    "hint": "After converting the strings, draw a box around the multiplication. Which two numbers does it combine?",
+    "retry": {
+      "30": "This is what (12 + 3) × 2 would give. There are no parentheses around the addition in the original expression.",
+      "126": "Joining the characters 12 and 6 would produce that text. Check the type returned by each Number call before deciding what plus does."
+    },
+    "followUp": "Remove only the first Number call and keep the quotation marks around 12. Would a numeric equality check against 126 succeed with JavaScript’s strict equality operator?",
+    "explanation": "Multiplication still produces the number 6. Adding it to the string \"12\" joins the characters into the string \"126\". It looks like the number on screen, but strict equality compares the types too, so the check fails."
+  },
+  "debugging": {
+    "hint": "Put the intended and faulty lists of addends on separate lines. Cross out every term that appears on both lines.",
+    "retry": {
+      "21": "This is the full total produced by the faulty loop. The question asks for the gap between that total and the intended one.",
+      "28": "That is the intended total. Compare it with the terms the faulty loop actually adds."
+    },
+    "followUp": "Suppose a second bug starts the loop at 2 as well as stopping before n. Can a tester distinguish the two bugs using only n = 1? Give a separating input.",
+    "explanation": "At 1 both faulty versions execute zero times and return zero. At 2 the original faulty loop includes 1, while the doubly faulty version includes nothing. One failing test found a symptom, but another separates the causes."
+  }
+}

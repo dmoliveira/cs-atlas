@@ -1,0 +1,56 @@
+{
+  "markup": {
+    "hint": "Sketch the list as a tree. Count the button leaves under each item, then combine the groups.",
+    "retry": {
+      "5": "This counts the list items. Expand one item to see how many separate actions it contains.",
+      "15": "Including each list item along with its buttons counts all descendants. Only the buttons represent the requested actions."
+    },
+    "followUp": "Each item has Edit and Delete buttons. A screen reader lists all ten controls by name outside their rows. What problem appears, and how could the names be improved?",
+    "explanation": "Five controls sound like Edit and five sound like Delete, with no indication of the target. Include the item name in each accessible name, such as “Edit lab report”. Preserve the visible action word so a voice user can also refer to it."
+  },
+  "layout": {
+    "hint": "Draw three equal boxes and mark only the spaces between neighboring boxes. Subtract the total gap width before dividing.",
+    "retry": {
+      "280": "This leaves 100 pixels unused. Check which space the layout reserves. There is no extra outer padding in the stated width.",
+      "920": "This subtracts a single gap. Count both internal spaces, then share the remaining width among all the columns."
+    },
+    "followUp": "Each image needs a minimum width of 305 pixels. Can reducing just the gap keep all three tracks at 940 pixels? What is the largest whole-pixel gap that works?",
+    "explanation": "The images need 915 pixels together, leaving 25 for two equal gaps. The exact maximum is 12.5 pixels. A whole-pixel gap can be at most 12, leaving one pixel to distribute or keep as spare space."
+  },
+  "events": {
+    "hint": "Underline the most recent operation that replaces the entire state. Start a fresh trace at that point.",
+    "retry": {
+      "0": "That is the state immediately after reset. There is still one more event in the queue.",
+      "9": "Adding every number preserves the earlier 2 and 3. Look at which operation discards that history."
+    },
+    "followUp": "If the final two events are delivered in reverse order, do the views still agree? Can matching views alone establish correct behavior?",
+    "explanation": "Both can agree on zero if the final reset overwrites the two additions. Consistency between views checks a shared state. A separate comparison with the intended input order is needed to check the state itself."
+  },
+  "async": {
+    "hint": "Draw a timeline beginning at zero. Mark when the request starts, then move right by its full duration.",
+    "retry": {
+      "60": "Subtracting compares the two numbers as though both were clock readings. One is a duration measured forward from the other.",
+      "140": "This is how long the request runs. The timestamp is measured from a clock that was already running when the request started."
+    },
+    "followUp": "A second request starts at 100 ms. What must its duration be to finish strictly earlier? What should happen if both finish together?",
+    "explanation": "The first finishes at 220 ms. The second has to take less than 120 ms to beat it. At exactly 120 ms both have the same finish time. An interface showing the latest query should use request identity to decide which result belongs on screen."
+  },
+  "http": {
+    "hint": "Read each status separately. Mark a usable response only when it satisfies the rule in the question.",
+    "retry": {
+      "2": "There are two responses with error statuses. Count the responses left over after setting those aside.",
+      "5": "Receiving a response confirms that something came back. Check the status of each before counting usable lists."
+    },
+    "followUp": "One 200 response carries an empty list and another carries an HTML page. If the client now requires a list value, how many results are valid and why?",
+    "explanation": "The empty list is still a list. The HTML page fails the expected data shape even though its HTTP status is 200. With the remaining ordinary list there are two valid results. Treat empty data separately from a parsing or validation failure."
+  },
+  "forms": {
+    "hint": "Assign each field one label from missing, invalid or valid. Only the last category is ready to submit.",
+    "retry": {
+      "1": "A missing value is one problem. Check whether all the values already supplied are acceptable too.",
+      "3": "This counts the fields that passed. The user needs to revisit the complement of that group."
+    },
+    "followUp": "Suppose the invalid field breaks two rules. Does a count of validation messages still tell you how many fields need correction?",
+    "explanation": "The field can produce two messages and the missing field another. Three messages describe two distinct fields. Group messages by field identifier when summarizing the problems and keep the concrete corrections together beside the field."
+  }
+}

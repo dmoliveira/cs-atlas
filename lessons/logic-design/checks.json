@@ -1,0 +1,56 @@
+{
+  "binary": {
+    "hint": "Write weights above the digits from right to left, starting with 1 and doubling at each step. Skip any weight with a zero under it.",
+    "retry": {
+      "11": "That total would fit 1011. In 1101, identify the one zero and check which weight it suppresses.",
+      "1101": "These are the written digits. Evaluate the place values in base two before entering the decimal total."
+    },
+    "followUp": "You know one bit flipped and the new unsigned value is 9. Can you locate the changed position? Could a single flip have produced 10?",
+    "explanation": "The original is 13. The change to 9 loses 4, so the bit of weight 4 went from one to zero. A change of 3 cannot come from one bit, since a single flip always adds or subtracts one power of two."
+  },
+  "boolean": {
+    "hint": "List 00, 01, 10 and 11. Write two output columns and mark rows whose outputs differ.",
+    "retry": {
+      "2": "The two mixed pairs both satisfy exclusive OR. Ordinary OR also accepts those pairs. Compare the outputs row by row.",
+      "3": "Three rows make ordinary OR true. Remove any row where exclusive OR also gives the same result."
+    },
+    "followUp": "What Boolean function is true exactly when the two outputs disagree? How could you build a test signal from the outputs alone?",
+    "explanation": "Only the 11 row disagrees, which is the AND of the original inputs. If only the two outputs are available, their exclusive OR also signals exactly the differing row. The two circuits implement the same truth table."
+  },
+  "adder": {
+    "hint": "Count all three incoming ones, write the sum in binary, then read only the rightmost position.",
+    "retry": {
+      "0": "Two ones alone would produce a low zero. Include the carry entering this column before choosing the low bit.",
+      "3": "Three is the total before splitting it into output bits. The low wire can carry just one binary digit."
+    },
+    "followUp": "If you see only a high carry-out, which sums could have entered this column? What does also seeing a low output of zero tell you?",
+    "explanation": "A high carry contributes two to the total, so the sum could be two or three. A low output of zero fixes the total at two. It still leaves three choices for which input was zero."
+  },
+  "registers": {
+    "hint": "Write the states after each clock tick. Immediately after the all-ones state comes the all-zeros state.",
+    "retry": {
+      "4": "Seven is the largest stored value. Count zero as a state too when you choose the size of the cycle.",
+      "11": "This keeps the carry as a fourth bit. Use just the low three positions after the addition."
+    },
+    "followUp": "An observer sees 6 at the start and 3 at the end. Can they infer how many increments occurred if at most 20 ticks elapsed?",
+    "explanation": "The first visit to 3 takes five increments and visits repeat every eight. Both five and thirteen increments fit the time bound. A wrap counter or a tighter time bound is needed to distinguish them."
+  },
+  "multiplexers": {
+    "hint": "One select bit names two paths. Each additional bit doubles the number of distinct names. Stop as soon as all inputs have a name.",
+    "retry": {
+      "4": "Four bits can name sixteen paths. Check whether one fewer bit already reaches eight.",
+      "8": "A separate enable wire per input could use eight wires. The question asks for the length of one binary address instead."
+    },
+    "followUp": "A ninth input arrives. How many addresses would then be unused, and what should the circuit specification say about them?",
+    "explanation": "Nine choices need four bits, which provide sixteen codes. Seven codes remain unused. A specification might route those codes to a constant zero and raise an invalid-selection flag, so downstream logic can distinguish that case from a valid zero word."
+  },
+  "state-circuit": {
+    "hint": "Track the state before each push. Count an opening only when the state at that moment is Ready, then return to Locked.",
+    "retry": {
+      "1": "The last coin comes after the gate has already relocked. Trace the final coin and push as a fresh pair.",
+      "3": "There are three coins, but the machine has just one Ready state. Inspect the second coin before the first push."
+    },
+    "followUp": "A new gate stores up to two credits. What is the shortest sequence, starting empty, whose opening count distinguishes the two gates?",
+    "explanation": "Use coin, coin, push, push. The second coin can make a difference only when a credit already exists. Both gates open on the first push, and only the two-credit gate opens on the second. Fewer events cannot both store and spend the extra credit."
+  }
+}

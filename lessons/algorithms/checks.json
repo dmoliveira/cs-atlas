@@ -1,0 +1,56 @@
+{
+  "growth": {
+    "hint": "Fix a first position and count the legal choices left for the second. Every position gets a turn as the first one.",
+    "retry": {
+      "66": "This count merges the two orders of each pair. The question counts the reverse order as a separate visit.",
+      "144": "This includes the diagonal pairs whose first and second positions are equal. Remove one diagonal pair per first position."
+    },
+    "followUp": "Add a thirteenth position. Without recalculating the whole table, how many new pairs appear and why does the increment grow with the list?",
+    "explanation": "The newcomer pairs with each of the twelve old entries in both orders, adding 24 pairs. The newcomer paired with itself is still excluded. In general, adding one position to n existing ones adds 2n visits."
+  },
+  "bisection": {
+    "hint": "Put a ruler over the index positions from 2 through 7. Locate the midpoint between the endpoints and choose the smaller integer if it is between two marks.",
+    "retry": {
+      "3": "This may come from halving the upper bound alone. The retained interval starts at 2. Account for the offset of the left boundary.",
+      "5": "This is the upper of the two middle positions. The chosen rounding rule takes the lower one."
+    },
+    "followUp": "Why can a search get stuck if it uses the lower midpoint and keeps that midpoint as the new left bound after a miss on the high side?",
+    "explanation": "Try bounds 2 and 3 with a target above the value at index 2. The lower midpoint is 2, so assigning left = 2 repeats the same interval. Once that key has been ruled out, setting left = 3 makes progress."
+  },
+  "sorting": {
+    "hint": "Start at 9 and move left. Count a shift only for an existing item that must move right to make room for 4.",
+    "retry": {
+      "2": "The two entries smaller than 4 stay in place. Which entries lie on the other side of the insertion point?",
+      "4": "Writing the held 4 into its final slot is a placement. Count only the existing entries shifted out of the way."
+    },
+    "followUp": "How do the total shifts change when inserting one item at the end of an already sorted prefix of length n, compared with inserting the new minimum?",
+    "explanation": "A new maximum needs zero shifts. A new minimum must move all n entries by one. Repeatedly inserting new minima makes the shift counts grow as 1 + 2 + … + (n − 1) for an n-item sort, which explains its quadratic worst case."
+  },
+  "bfs": {
+    "hint": "Mark the start as distance zero. First list its immediate neighbors, then see which of them now have a direct connection to E.",
+    "retry": {
+      "1": "A new edge reaches E from C. Count the step needed to reach C from A as well.",
+      "3": "The old route through B and D still works. Check whether the new neighbor of E is already in the first layer."
+    },
+    "followUp": "If edge C–E takes ten minutes and all other edges take one minute, which route minimizes time? Does the breadth-first answer change?",
+    "explanation": "A–B–D–E takes three minutes. A–C–E takes eleven. Breadth-first search still minimizes hops and picks the two-edge route. If travel time is the objective, use a method that accounts for the nonnegative weights."
+  },
+  "recursion": {
+    "hint": "Write the argument of every invocation in a column. Stop after writing down the argument whose function body returns immediately.",
+    "retry": {
+      "5": "There are five additions. The function that supplies the zero at the end also has to be called.",
+      "15": "This is the sum returned to the caller. Count how many times execution enters the function, independently of the value it returns."
+    },
+    "followUp": "If the base case instead returns 1 at n = 1, is the new program equivalent for all nonnegative inputs? What test reveals the difference?",
+    "explanation": "For positive n it saves a call and returns the same sum. On input zero, recursion steps away from 1 and never reaches the new base case. Keeping zero as a second base case restores the original input range."
+  },
+  "merge": {
+    "hint": "Compare the first remaining values. Stop counting as soon as one list runs out, even if the output is incomplete.",
+    "retry": {
+      "5": "Five comparisons are possible when the inputs alternate. In these lists, which side wins every comparison?",
+      "6": "Every element is written, but the last block is copied when there is no opposing head left to compare with."
+    },
+    "followUp": "Keep both lengths at three and rearrange the six keys into two sorted lists that force the largest comparison count. How do you know it is maximal?",
+    "explanation": "Use [1, 3, 5] and [2, 4, 6]. The heads alternate until 5 is emitted on comparison five. A comparison always emits one item and needs two still available, so it cannot be performed when only one of the six remains."
+  }
+}

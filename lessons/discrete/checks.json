@@ -1,0 +1,56 @@
+{
+  "sets": {
+    "hint": "Sketch three disjoint regions for cycling only, both sports and running only. Give a person in the overlap exactly one place in your count.",
+    "retry": {
+      "15": "Removing the shared group from both rosters leaves only people who do a single sport. Dual participants still belong in the union once.",
+      "23": "Adding both rosters counts each dual participant twice. How many extra entries does the shared group contribute?"
+    },
+    "followUp": "If the organizer loses the overlap count and keeps only the two roster sizes, what is the smallest and largest possible attendance?",
+    "explanation": "At most all nine runners can already be cyclists, giving a minimum of 14. With disjoint groups the maximum is 23. Each choice of overlap from zero to nine gives a different feasible total between them."
+  },
+  "logic": {
+    "hint": "For a counterexample, the premise has to hold and the conclusion has to fail. Check each listed integer against both requirements.",
+    "retry": {
+      "2": "Two of these integers are divisible by 4. Those support the conclusion. Look at the entries left over.",
+      "5": "All five satisfy the premise. Now eliminate the ones that satisfy the conclusion too."
+    },
+    "followUp": "A friend argues that finding more supporting examples could rescue the implication. What single change to the premise would make a true statement about all integers?",
+    "explanation": "One counterexample settles the original universal claim. A sufficient new premise is that the number is twice an even integer. Then it has form 2 × 2k = 4k, so it is divisible by 4 for every integer k."
+  },
+  "counting": {
+    "hint": "Fill the three podium positions one at a time. After choosing a winner, how many runners can still take the next place?",
+    "retry": {
+      "20": "A set of medalists loses the finishing order. List the different ways one group of three can take gold, silver and bronze.",
+      "216": "Six choices in every slot permits the same runner to win several medals. Take each chosen runner out of the pool."
+    },
+    "followUp": "Two runners tie for second, so the podium has one winner and two indistinguishable silver places. How many outcomes remain?",
+    "explanation": "Pick the winner in six ways. Of the five remaining runners, choose two for silver. The twenty ordered pairs count each tie twice, so there are ten pairs per winner and 60 outcomes."
+  },
+  "graphs": {
+    "hint": "Imagine labeling both ends of every undirected edge. Relate the number of labels to the degree sum.",
+    "retry": {
+      "5": "There are five degree entries, one per vertex. The edge count depends on the sum of the entries.",
+      "12": "This counts incident ends. Trace one edge from one vertex to the other and count how many times it contributed."
+    },
+    "followUp": "Could a graph with these degrees be a tree? How can you decide without drawing the edges?",
+    "explanation": "A tree on five vertices has four edges. Starting with one vertex, each of the other four needs exactly one joining edge. Six edges exceed that count. Another way to see the obstruction is that every degree here is at least two, while a finite tree of this size has leaves."
+  },
+  "relations": {
+    "hint": "Label the buildings A through D. Write one stop choice under each letter. Can changing D alone make a different assignment?",
+    "retry": {
+      "8": "Choosing one building and one stop counts individual pairs. A complete function specifies a stop for every building at once.",
+      "14": "This count would require using both stops. Can all four buildings legally choose the same one?"
+    },
+    "followUp": "Now each stop can serve at most two buildings. How many assignments meet the capacity limit?",
+    "explanation": "With four buildings the loads must be two and two. Choose the pair for stop 1 in six ways. The remaining pair goes to stop 2. Exchanging stop labels changes the function, so keep all six assignments."
+  },
+  "induction": {
+    "hint": "Draw two neighboring squares. Count the left boundary once and then count just the new sides for each square.",
+    "retry": {
+      "36": "Three sticks per extension needs a starting boundary. Check whether the same rule would build one complete square.",
+      "48": "Twelve separate squares would use that many sticks. Each join lets two neighbors use a single shared edge."
+    },
+    "followUp": "Split the row into two separate rows of six without changing the total number of squares. How many extra sticks are needed, and why?",
+    "explanation": "Each short row needs 3 × 6 + 1 = 19 sticks, or 38 together. Breaking the shared boundary into two separate edges costs one extra stick. Each additional disconnected row creates one such cost."
+  }
+}
