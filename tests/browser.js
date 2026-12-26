@@ -226,7 +226,7 @@ try {
   await click('Continue drills')
   await current.filter({ hasText: '2' }).waitFor()
   await goto('glossary?scope=programming', 'Glossary')
-  assert.equal(await page.locator('.word').count(), 3)
+  assert.equal(await page.locator('.word').count(), 6)
   await page.getByLabel('Find a term').fill('variables')
   await click('Bookmark Variable', 'button')
   await click('Study flashcards (1)', 'button')

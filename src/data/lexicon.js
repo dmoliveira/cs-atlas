@@ -1,4 +1,4 @@
-// Term, lesson, definition and example used in both the glossary and study cards.
+// Term, lesson, definition and example in curriculum order. Preserve the permanent lesson IDs.
 export default [
   [
     'Variable',
@@ -13,10 +13,28 @@ export default [
     'For a free ticket at age five or younger, test age <= 5. Check both five and six.',
   ],
   [
+    'Accumulator',
+    'loops',
+    'A running result that a loop updates as it processes each item.',
+    'Start a total at 0. After fares of 4, 2 and 5, the total passes through 4, 6 and 11. Resetting it inside the loop would leave only 5.',
+  ],
+  [
     'Parameter',
     'functions',
     'A name in a function definition that receives a value from the caller.',
     'In fare(trips), trips is a parameter. In fare(3), the number 3 is an argument.',
+  ],
+  [
+    'Type conversion',
+    'types',
+    'Changing how a value is represented so that the next operation treats it as the intended kind of data.',
+    'In JavaScript, "7" + 2 produces "72". Number("7") + 2 produces 9. Check that the input is a valid count before using it.',
+  ],
+  [
+    'Regression test',
+    'debugging',
+    'A check kept after a fix to catch a previously observed mistake if a later change brings it back.',
+    'A ticket counter loses the last refund in a list. Keep the input [5, 2, −1] and the expected sum of 6 in the test suite.',
   ],
   [
     'Set',
@@ -25,10 +43,28 @@ export default [
     'If two routes visit stops A, B and B, C, the union contains A, B and C.',
   ],
   [
+    'Counterexample',
+    'logic',
+    'One valid case that contradicts a claim made about every member of a set. For an implication, the premise must hold and the conclusion must fail.',
+    'The claim that every multiple of three is odd fails at 6. It is divisible by three and it is even.',
+  ],
+  [
+    'Product rule for counting',
+    'counting',
+    'If there are m first choices and exactly n ways to continue each one, there are m × n possible pairs.',
+    'Choose one of three icons and then one of four colors. There are 12 colored icons. If one pairing is forbidden, 11 remain.',
+  ],
+  [
     'Vertex',
     'graphs',
     'One point in a graph. An edge connects two vertices and can carry a direction or a weight.',
     'A campus map can represent each stop as a vertex and each direct shuttle connection as an edge.',
+  ],
+  [
+    'Function',
+    'relations',
+    'A rule assigning exactly one output to each input in its domain. Distinct inputs can share an output.',
+    'Mapping each student ID to its year of entry is a function if each has one entry year. Reversing this mapping may give several IDs for a single year.',
   ],
   [
     'Induction',
@@ -43,6 +79,12 @@ export default [
     'Three independent bits have eight possible patterns, from 000 to 111.',
   ],
   [
+    'Boolean AND',
+    'boolean',
+    'A logical operation whose result is true exactly when all its inputs are true.',
+    'A device may start when ready AND enabled are true. Holding enabled at 0 makes the output 0 regardless of ready.',
+  ],
+  [
     'Exclusive OR (XOR)',
     'adder',
     'A two-input logic operation that outputs one exactly when its inputs differ.',
@@ -53,6 +95,24 @@ export default [
     'registers',
     'A small storage element that holds a fixed number of bits as a unit.',
     'An eight-bit register can keep a byte between two clock edges.',
+  ],
+  [
+    'Multiplexer',
+    'multiplexers',
+    'A circuit that forwards one of several inputs to its output according to a selection signal.',
+    'Wire a 2-to-1 selector to inputs A = 6 and B = 9. With the convention 0 selects A, changing the selection bit from 0 to 1 changes the output from 6 to 9.',
+  ],
+  [
+    'State transition',
+    'state-circuit',
+    'A change from one stored state to the next according to the current state and inputs.',
+    'A light controller in green sees a stop request. Its next clock edge moves it to yellow. A later timer event moves it to red.',
+  ],
+  [
+    'Array index',
+    'arrays',
+    'The position used to access one element of an array. In zero-based indexing the first element has index zero.',
+    'In [8, 6, 9], index 2 retrieves 9. The length is 3, so index 3 is already outside this array.',
   ],
   [
     'Stack',
@@ -73,6 +133,18 @@ export default [
     'With root 4, first look in the right subtree for key 6. An unbalanced tree may still require a long search.',
   ],
   [
+    'Linked list',
+    'links',
+    'An ordered sequence of nodes where each node contains a link to its successor, or a marker indicating the end.',
+    'To insert X between A and B, point X to B before redirecting A to X. Following the links now visits A, X, B.',
+  ],
+  [
+    'Key–value map',
+    'maps',
+    'A collection in which a key identifies a single associated value. Many different keys may hold equal values.',
+    'Putting seat 12 under key Lee and then putting 17 under Lee updates one entry. A later lookup of Lee returns 17.',
+  ],
+  [
     'Big O',
     'growth',
     'An asymptotic upper bound on how a cost grows, ignoring constant factors after a sufficiently large input size.',
@@ -85,16 +157,40 @@ export default [
     'In [2, 4, 8, 10, 12], comparison with 8 discards the entire left half when looking for 10.',
   ],
   [
+    'Insertion sort',
+    'sorting',
+    'A sorting method that grows a sorted prefix by inserting the next item into its proper position in that prefix.',
+    'With [2, 6, 9] already ordered, insert 4 by shifting 9 and 6 right. The new prefix is [2, 4, 6, 9].',
+  ],
+  [
     'Breadth-first search (BFS)',
     'bfs',
     'A traversal that visits vertices in layers of increasing edge count from a start.',
     'With unit edge costs, the first distance assigned to a stop by a standard queue-based BFS is its fewest possible hops.',
   ],
   [
+    'Base case',
+    'recursion',
+    'An input a recursive procedure can answer directly. Each chain of calls must eventually reach a stopping case.',
+    'For a sum over a list, an empty list returns 0. Removing one item before each recursive call makes the list strictly shorter.',
+  ],
+  [
+    'Merge',
+    'merge',
+    'Combining two sorted sequences by repeatedly taking the smaller remaining front item, then appending any remainder.',
+    'Merging [2, 7] with [1, 3] takes 1, 2 and 3 before appending 7. On ties, taking from the left first preserves the order across adjacent runs.',
+  ],
+  [
     'Semantic HTML',
     'markup',
     'Markup that describes the purpose or structure of content using elements with meaningful roles.',
     'Use a button for an action and a link for navigation so browser behavior fits the task.',
+  ],
+  [
+    'Layout breakpoint',
+    'layout',
+    'A threshold at which the arrangement of content changes to keep it usable at a different available width.',
+    'Two columns of at least 160 px each with a 16 px gap need 336 px of content width. At 335 px, switch to one column.',
   ],
   [
     'Event',
@@ -109,10 +205,28 @@ export default [
     'await waits for the result inside an async function while other work can continue.',
   ],
   [
+    'HTTP status code',
+    'http',
+    'A three-digit number in an HTTP response that summarizes how the server handled a request.',
+    'A page requests a schedule. A 200 response may include the schedule. With a 404 response the interface can explain that the resource was not found.',
+  ],
+  [
+    'Accessible name',
+    'forms',
+    'The text by which assistive technology identifies a control. A visible label linked to an input can supply its name.',
+    'A text box with the associated label “Departure city” keeps that name after a student types Lima. Placeholder text disappears as they type.',
+  ],
+  [
     'Program counter',
     'instructions',
     'A processor register that tracks where to fetch an instruction in the program.',
     'A taken branch redirects the next fetch to its target address.',
+  ],
+  [
+    'Two’s complement',
+    'signed',
+    'An encoding for signed integers in which the highest bit has negative weight and the other bits retain their usual positive weights.',
+    'In four bits, 1101 means −8 + 4 + 0 + 1 = −3. The same pattern interpreted as unsigned means 13.',
   ],
   [
     'Cache line',
@@ -127,6 +241,24 @@ export default [
     'One instruction can be decoded while the next is fetched. A dependency can force a wait.',
   ],
   [
+    'Branch offset',
+    'branches-cpu',
+    'A signed displacement from a specified instruction address used to compute a relative jump target.',
+    'If the base is the following instruction at byte 104 and the offset is −12 bytes, the target is byte 92. Check the unit before adding.',
+  ],
+  [
+    'Cycles per instruction (CPI)',
+    'cycles',
+    'The processor cycles spent on a run divided by its executed instruction count. An average can be fractional.',
+    'A trace of 80 instructions uses 120 cycles, so CPI is 1.5. At two billion cycles per second that trace takes 60 nanoseconds.',
+  ],
+  [
+    'UTF-8',
+    'bytes',
+    'A Unicode encoding that represents each Unicode scalar value with one to four bytes.',
+    'The letter A occupies one UTF-8 byte. The single code point é occupies two. Together these two letters need three bytes before any terminator.',
+  ],
+  [
     'Byte order',
     'endian',
     'The convention that assigns significance to consecutive bytes of a multi-byte value.',
@@ -139,10 +271,22 @@ export default [
     'A local object may cease to exist when its function returns. A reference to that object cannot extend its life in every language.',
   ],
   [
+    'Partial read',
+    'streams',
+    'A successful input operation that returns fewer bytes than requested. A stream may deliver the remaining data in later reads.',
+    'A six-byte record arrives as two bytes and then four. Keep the first two, request the missing four and decode only when the record is complete.',
+  ],
+  [
     'Alignment',
     'alignment',
     'A restriction or preference on the address where a value begins.',
     'With four-byte alignment, the next allowed start after byte 5 is byte 8.',
+  ],
+  [
+    'Resource ownership',
+    'ownership',
+    'The rule that identifies which part of a program must release a resource and when that responsibility can transfer.',
+    'A function opens a file and hands a borrowed handle to a parser. The opener closes it once, including when the parser reports an error.',
   ],
   [
     'Time slice',
@@ -157,16 +301,40 @@ export default [
     'The operating system may bring a missing page into memory and retry an allowed read.',
   ],
   [
+    'Page replacement',
+    'replacement',
+    'Choosing a resident memory page to evict when the system needs a frame and no free one is available.',
+    'With frames holding A and B, accesses A, B, A make B the least recently used. A request for a new page C would evict B under that policy.',
+  ],
+  [
+    'Block allocation',
+    'storage',
+    'Assigning fixed-size units of storage to hold a file. The final unit may have unused space.',
+    'With 4 KiB blocks and no holes or compression, 9 KiB of file data uses three blocks. That leaves 3 KiB of unused data space.',
+  ],
+  [
     'Process',
     'processes',
     'A running instance of a program with an execution context and resources managed by the operating system.',
     'Two instances of the same editor may run in separate address spaces.',
   ],
   [
+    'Blocking I/O',
+    'io-wait',
+    'An input or output operation that suspends the calling thread until the required event occurs or the operation returns with an error.',
+    'A task waits 8 ms for its read. A second ready task can use 5 ms of CPU during that wait, leaving 3 ms of the wait still to go.',
+  ],
+  [
     'Propagation delay',
     'delay',
     'The time a signal needs to travel across a link from sender to receiver.',
     'Doubling the physical path length doubles this delay if the propagation speed stays fixed.',
+  ],
+  [
+    'Path cost',
+    'paths',
+    'The combined weight of the edges along a route. In an additive delay model, each edge contributes its travel time.',
+    'A direct link takes 12 ms. Two links taking 4 and 5 ms give a total of 9 ms, so an extra hop saves 3 ms in this model.',
   ],
   [
     'Sequence number',
@@ -181,6 +349,18 @@ export default [
     'A sender allowed three outstanding packets must wait for an acknowledgment before sending a fourth if none has arrived.',
   ],
   [
+    'Protocol overhead',
+    'framing',
+    'Data a protocol adds for delivery, framing or control beyond the payload being carried.',
+    'A 100-byte transmission contains an 80-byte payload and 20 header bytes. Headers occupy 20% of the transmission, or 25% of the payload size.',
+  ],
+  [
+    'Bottleneck',
+    'queues-network',
+    'The resource that limits the sustained rate of a flow along its path under the given conditions.',
+    'A stream passes through links offering 12, 5 and 9 Mb/s. With no other traffic or overhead the path can sustain at most 5 Mb/s.',
+  ],
+  [
     'Primary key',
     'keys',
     'A selected identifier whose value uniquely identifies a row and cannot be null.',
@@ -193,10 +373,28 @@ export default [
     'One reader with two matching loans appears in two output rows of an inner join.',
   ],
   [
+    'Index fan-out',
+    'indexes',
+    'The number of child pages an internal index page can point to. Higher fan-out can reduce the number of levels needed.',
+    'With fan-out four, one root can point to four internal pages, each reaching four leaves. That gives room for 16 leaves at depth two.',
+  ],
+  [
     'Transaction',
     'transactions',
     'A group of changes handled as a single unit that can commit or roll back.',
     'A borrowing operation can create the loan and change the copy status together.',
+  ],
+  [
+    'Functional dependency',
+    'normalization',
+    'A constraint in which rows agreeing on one set of columns must also agree on another set.',
+    'If each course code determines one title, two rows with course code CS1 and different titles violate that rule. Store the title on the course record.',
+  ],
+  [
+    'Aggregation',
+    'grouping',
+    'Combining a set of rows into a summary such as a count, sum or mean, optionally once per group.',
+    'Group rides by route. Two rides on A and one on B produce counts A = 2 and B = 1. COUNT(*) includes rows with a missing fare.',
   ],
   [
     'Contract',
@@ -211,12 +409,29 @@ export default [
     'For free shipping from 20 credits, test purchases of 19, 20 and 21.',
   ],
   [
+    'Cohesion',
+    'cohesion',
+    'How closely the responsibilities within a module belong together.',
+    'A fare module checks eligibility and computes a price. Keeping receipt colors in the display module lets a designer change the theme without editing fare rules.',
+  ],
+  [
+    'Rollback',
+    'delivery',
+    'Restoring a previously working release or configuration when a change causes a problem.',
+    'A new timetable display hides connecting buses. Restore the previous build, confirm the buses reappear and keep a test for the missing connection.',
+  ],
+  [
     'Invariant',
     'invariants',
     'A property that remains true at specified points as a computation proceeds.',
     'After processing each item, a running total equals the sum of all items seen so far.',
   ],
-
+  [
+    'Dependency',
+    'dependencies',
+    'A relationship in which one component relies on another component’s behavior, data or interface.',
+    'A report reads a field called total. Renaming it to fare affects every direct reader. An adapter can keep the old field available while they migrate.',
+  ],
   [
     'Vector',
     'vectors',
@@ -230,10 +445,34 @@ export default [
     'The dot product of (1, 2) and (2, −1) is zero, so these two nonzero vectors are perpendicular.',
   ],
   [
+    'Matrix–vector product',
+    'matrices',
+    'The vector formed by weighting the columns of a matrix by the corresponding input coordinates and adding them.',
+    'A matrix has columns (2, 0) and (1, 3). For input (4, 2), add four copies of the first column and two of the second to get (10, 6).',
+  ],
+  [
+    'Determinant',
+    'composition',
+    'For a linear map of the plane, the signed factor by which it scales area. A negative sign indicates a reversal of orientation.',
+    'Scaling x by 3 and y by −2 gives determinant −6. A triangle of area 4 becomes one of area 24 with reversed orientation.',
+  ],
+  [
     'Inverse matrix',
     'inverse',
     'A matrix that reverses a square matrix transformation, producing the identity when multiplied with the original.',
     'Scaling both coordinates by two is reversed by scaling them by one half. A projection that loses a dimension cannot be reversed this way.',
+  ],
+  [
+    'Orthogonal projection',
+    'projection',
+    'The component of a vector along a line or subspace, leaving a remainder perpendicular to that subspace.',
+    'Project (3, 1) onto the line through (1, 1) and the origin. The result is (2, 2). The remainder (1, −1) has zero dot product with (1, 1).',
+  ],
+  [
+    'Sample space',
+    'outcomes',
+    'The set of all possible outcomes of a specified random experiment. Its members need not be equally likely.',
+    'Flip a coin twice and keep the order. The four outcomes are HH, HT, TH and TT. Exactly one head corresponds to HT or TH.',
   ],
   [
     'Conditional probability',
@@ -248,10 +487,22 @@ export default [
     'A fair six-sided die has expectation 3.5 even though no individual roll can equal 3.5.',
   ],
   [
+    'Standard error',
+    'sampling',
+    'The standard deviation of a statistic across repeated samples from the same sampling process.',
+    'For independent readings with a common standard deviation of 6, the mean of 9 has standard error 2. Using 36 readings reduces it to 1.',
+  ],
+  [
     'Variance',
     'variance',
     'The expected squared distance of a random variable from its mean.',
     'A variable equally likely to be 0 or 4 has mean 2 and variance 4.',
+  ],
+  [
+    'Posterior probability',
+    'bayes',
+    'The probability assigned to a hypothesis after conditioning on observed evidence.',
+    'Among 100 flagged items, 12 are actually damaged. Choosing one uniformly from that group gives a damage probability of 12% given a flag.',
   ],
   [
     'Frequency',
@@ -266,10 +517,34 @@ export default [
     'Cosines at 2 and 8 Hz give identical samples at exact tenths of a second.',
   ],
   [
+    'Quantization',
+    'quantize',
+    'Mapping a range of possible input values onto a limited set of output levels, losing distinctions within a level.',
+    'Rounding measurements to the nearest half unit maps both 2.33 and 2.47 to 2.5. The first reading changes by 0.17.',
+  ],
+  [
+    'Moving average',
+    'filter',
+    'A filter that replaces a sample with the mean of a window of neighboring values. A trailing window uses current and past samples.',
+    'For [2, 5, 8, 5], the first complete three-sample window averages to 5. Slide it one position and the new mean is 6.',
+  ],
+  [
     'Convolution',
     'convolution',
     'A weighted combination of shifted copies of an input. In discrete time each output sums products of samples and reversed, shifted kernel coefficients.',
     'A causal two-sample mean uses a kernel [0.5, 0.5] to combine the current and previous readings.',
+  ],
+  [
+    'Frequency bin',
+    'spectra',
+    'One of the discrete frequencies at which a discrete Fourier transform describes a sampled signal.',
+    'A 200-point transform of 200 samples taken at 100 Hz has 0.5 Hz between bins. Counting from bin zero, bin 8 represents 4 Hz.',
+  ],
+  [
+    'Finite state machine',
+    'automata',
+    'A model with a finite collection of states and rules for changing state as inputs arrive.',
+    'Start in Even and swap between Even and Odd on each 1. A 0 leaves the state unchanged. Reading 101 ends in Even.',
   ],
   [
     'Token',
@@ -290,6 +565,18 @@ export default [
     'An inner block can bind its own x and temporarily hide the x from the outer block.',
   ],
   [
+    'Static type checking',
+    'types-language',
+    'Checking that expressions obey a language’s type rules without running the program on its inputs.',
+    'If a function requires a number, a static checker can reject a call that supplies a string literal, even if that call is in a rarely used branch.',
+  ],
+  [
+    'Operand stack',
+    'bytecode',
+    'A last-in, first-out store used by a stack machine to hold the inputs and results of instructions.',
+    'PUSH 8 then PUSH 3 leaves 3 on top. SUB pops the right operand first and then the left, producing 8 − 3 = 5.',
+  ],
+  [
     'Race condition',
     'interleave',
     'A behavior whose correctness depends on the timing or ordering of concurrent operations.',
@@ -302,10 +589,28 @@ export default [
     'One task holds A while waiting for B. A second holds B while waiting for A. Neither releases its first resource.',
   ],
   [
+    'Lamport clock',
+    'clocks',
+    'A logical counter for ordering events so that a cause has a smaller timestamp than its effect. Counter order alone cannot prove causality.',
+    'A receiver at 4 gets a message stamped 7. It updates to max(4, 7) + 1 = 8. No wall-clock time was measured.',
+  ],
+  [
+    'Idempotence',
+    'retries',
+    'The property that repeating the same operation has the same intended effect on state as performing it once.',
+    'Setting a counter to 10 twice leaves it at 10. Adding 10 twice changes it by 20. This difference matters when a reply gets lost.',
+  ],
+  [
     'Quorum',
     'quorum',
     'A set of participants sufficient to carry out a particular protocol action.',
     'With five replicas, any two majorities of three overlap in at least one replica. What that overlap guarantees depends on the protocol.',
+  ],
+  [
+    'Backpressure',
+    'backpressure',
+    'A signal or limit that slows an upstream producer when a downstream consumer cannot keep up.',
+    'A sensor emits 8 readings per second and a writer handles 5. A buffer of 12 fills in 4 seconds at those steady rates, so the producer needs a way to slow down.',
   ],
   [
     'Residual',
@@ -314,10 +619,28 @@ export default [
     'If a trip takes 14 minutes and the model predicted 11, the observed-minus-predicted residual is 3 minutes.',
   ],
   [
+    'Mean absolute error (MAE)',
+    'loss',
+    'The arithmetic mean of the absolute differences between predictions and actual values, in the original units.',
+    'For signed errors of −3, 0 and 6 minutes, the mean absolute error is (3 + 0 + 6) / 3 = 3 minutes.',
+  ],
+  [
     'Gradient descent',
     'descent',
     'An iterative method that updates parameters in the direction opposite the gradient of a function.',
     'For a loss x² at x = 3, the derivative is 6. A step of size 0.1 moves x to 2.4.',
+  ],
+  [
+    'Generalization',
+    'evaluation',
+    'How well a learned model performs on new examples from its intended setting.',
+    'Train a bike rental model on earlier weeks and test on a later week that you left untouched during tuning. A large rise in error is worth investigating.',
+  ],
+  [
+    'Precision and recall',
+    'classification',
+    'Precision measures the fraction of positive predictions that are correct. Recall measures the fraction of actual positives found.',
+    'A detector flags 10 parts and 8 are defective. If 16 parts are defective in total, precision is 8/10 = 80% and recall is 8/16 = 50%.',
   ],
   [
     'Regularization',
@@ -338,10 +661,34 @@ export default [
     'A knapsack table records the best value for each item prefix and weight budget.',
   ],
   [
+    'Edge relaxation',
+    'shortest',
+    'Checking whether a path through the start of an edge improves the best known distance to its end, and updating the estimate if it does.',
+    'The best known cost to A is 4 and the edge from A to B costs 3. If B is currently at 9, replace that estimate with 7 and record A as its predecessor.',
+  ],
+  [
+    'Amortized cost',
+    'amortized',
+    'A bound on the cost per operation obtained by accounting for the total cost of a sequence, without assuming a probability distribution over inputs.',
+    'For eight appends starting with capacity one, doubling copies 1 + 2 + 4 = 7 items. Including the eight new writes gives 15 writes across eight operations.',
+  ],
+  [
+    '0–1 knapsack',
+    'knapsack',
+    'An optimization problem that selects each item at most once to maximize total value without exceeding a capacity.',
+    'At capacity 5, items of sizes 2 and 3 worth 4 and 5 together score 9. They beat a single size-5 item worth 8.',
+  ],
+  [
     'Directed acyclic graph (DAG)',
     'dag',
     'A graph with directed edges and no directed cycle.',
     'Course prerequisites should form a DAG if it must be possible to finish every prerequisite before its dependent course.',
+  ],
+  [
+    'Coordinate space',
+    'spaces',
+    'A reference frame with an origin, axes and units used to give a point numerical coordinates.',
+    'A vertex is at (2, 1) relative to a model’s origin. Place that origin at (5, 0) with no rotation or scaling and the world coordinates are (7, 1).',
   ],
   [
     'Perspective projection',
@@ -356,10 +703,34 @@ export default [
     'A triangle can cover the center of a pixel even when none of the triangle’s vertices fall inside that pixel.',
   ],
   [
+    'Surface normal',
+    'lighting',
+    'A vector perpendicular to a surface at a point. Its direction describes which way the surface faces.',
+    'For a unit normal (0, 0, 1) and unit direction to a light (0, 0.6, 0.8), their dot product gives a diffuse factor of 0.8.',
+  ],
+  [
     'Barycentric coordinates',
     'barycentric',
     'Weights on a triangle’s three vertices that sum to one and describe a position in its plane.',
     'Weights (0.5, 0.5, 0) give the midpoint of the first edge. A negative weight places the sample outside a nondegenerate triangle.',
+  ],
+  [
+    'Clipping',
+    'clipping',
+    'Removing portions of a geometric object outside a chosen region and creating intersection points where its edges cross the boundary.',
+    'Keep x ≥ 2 on the segment from (0, 0) to (4, 6). The boundary cuts halfway across, so the visible segment begins at (2, 3).',
+  ],
+  [
+    'Timer tick',
+    'timers',
+    'One increment of a hardware timer, with a duration set by the input clock and any divider.',
+    'A 1 MHz clock divided by 8 gives 125,000 timer ticks per second. A delay of 250 ticks lasts 2 milliseconds.',
+  ],
+  [
+    'Debouncing',
+    'debounce',
+    'Filtering a noisy switch signal so a single physical action produces a single accepted change.',
+    'Require three consecutive high samples before accepting a press. The sequence 1, 0, 1, 1, 1 first qualifies at sample five.',
   ],
   [
     'Duty cycle',
@@ -380,6 +751,12 @@ export default [
     'A timer can request that the processor run a handler to record a tick.',
   ],
   [
+    'Calibration',
+    'calibration',
+    'Estimating the relationship between an instrument’s raw readings and reference values in known units.',
+    'A raw count of 100 corresponds to 0 units and 500 corresponds to 20. A linear calibration maps count 300 to 10 units. Check another known value before relying on the line.',
+  ],
+  [
     'Throughput',
     'throughput',
     'The rate at which completed units of work leave a system.',
@@ -398,6 +775,24 @@ export default [
     'Reducing a job from 12 seconds to 3 seconds gives a speedup of four.',
   ],
   [
+    'Headroom',
+    'capacity',
+    'The unused capacity available above the current load. A percentage needs an explicit denominator.',
+    'A server can handle 200 jobs per second and currently receives 150. The spare 50 jobs per second represent 25% of its capacity.',
+  ],
+  [
+    'Warm-up',
+    'warmup',
+    'The initial period in which measured behavior changes as resources are initialized, caches fill or code is optimized.',
+    'The first request takes 90 ms and the next three take 12, 11 and 13 ms. Report the cold start separately from the 12 ms mean of the later requests.',
+  ],
+  [
+    'Batching',
+    'batching',
+    'Grouping several operations so they can share a fixed cost, often adding waiting time for the earliest arrival.',
+    'A setup takes 6 ms and each item takes 1 ms. Four separate setups cost 28 ms including work. One batch completes the same service work in 10 ms.',
+  ],
+  [
     'State',
     'state',
     'A description containing the information needed to determine the available actions and their effects in a model.',
@@ -410,10 +805,28 @@ export default [
     'Manhattan distance is admissible on a grid with four-direction moves of unit cost. A diagonal shortcut of unit cost would change the argument.',
   ],
   [
+    'Minimax',
+    'minimax',
+    'A decision rule for a two-player zero-sum game that chooses the move with the highest payoff guaranteed against an optimal opponent.',
+    'If an opponent can leave you 3 or 9 after move A and 5 or 6 after move B, the guaranteed scores are 3 and 5. Choose B.',
+  ],
+  [
     'Discounted return',
     'returns',
     'A sum of rewards in which later rewards are weighted by successive powers of a discount factor.',
     'A reward of 2 now and 8 one step later have a combined return of 6 at a discount of one half.',
+  ],
+  [
+    'Expected utility',
+    'uncertainty',
+    'A probability-weighted average of the utilities assigned to possible outcomes of a decision.',
+    'An action gives utility 12 with probability 0.75 and 0 otherwise. Its expected utility is 9. A certain utility of 10 would be preferable by this criterion.',
+  ],
+  [
+    'Bellman update',
+    'bellman',
+    'An update that evaluates each action using its immediate reward and discounted expected next value. For optimal reward, keep the largest result.',
+    'With discount 0.5, action A gives 2 now and next value 8. Action B gives 4 now and next value 2. The resulting values are 6 and 5, so keep 6.',
   ],
   [
     'Acceptance criterion',
@@ -422,15 +835,33 @@ export default [
     'At least 95 of 100 fixed searches must finish within 200 ms on the reference device.',
   ],
   [
+    'Baseline model',
+    'model',
+    'A simple reference method whose results help judge whether a more complex approach earns its extra cost.',
+    'Predict the same 10-minute wait for every stop. Compare a new predictor against this baseline on exactly the same arrivals and with the same error measure.',
+  ],
+  [
     'Paired comparison',
     'experiments',
     'A comparison in which both methods are measured on matching cases and differences are computed within each pair.',
     'Replay each day’s arrival log under both shuttle schedules before averaging differences in waiting time.',
   ],
   [
+    'Reproducibility',
+    'communication',
+    'The ability to obtain a reported result again using the specified inputs, code, environment and procedure.',
+    'Save the route file, simulator version, random seed and run command. A classmate can repeat the calculation and compare the same travel-time summary.',
+  ],
+  [
     'Pareto dominance',
     'tradeoffs',
     'One design dominates another when it is at least as good on every objective and better on at least one.',
     'A design using 50 MB in 10 ms dominates one using 60 MB in 12 ms when both costs should be minimized.',
+  ],
+  [
+    'Usability test',
+    'user-study',
+    'A structured observation of how people carry out a realistic task with an interface, used to identify obstacles.',
+    'Ask a volunteer to find the last shuttle without giving directions. If they keep opening the map instead of the timetable, try a clearer label and repeat the task.',
   ],
 ]

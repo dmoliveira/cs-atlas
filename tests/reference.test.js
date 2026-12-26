@@ -1,13 +1,20 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { courses } from '../src/catalog.js'
+import { courses, lessons } from '../src/catalog.js'
 import { glossary, lookup, prepareSearch, filterEntries, drawCards } from '../src/reference.js'
 import { blank, parseBackup } from '../src/study.js'
 
-test('Every course has three illustrated study cards on different lessons', () => {
-  assert.equal(new Set(glossary.map((item) => item.key)).size, 72)
-  assert.equal(new Set(glossary.map((item) => item.title)).size, 72)
-  for (const course of courses) assert.equal(filterEntries('', course.id, []).length, 3, course.id)
+test('Every lesson has one searchable term, worked example and study card', () => {
+  assert.equal(new Set(glossary.map((item) => item.key)).size, lessons.length)
+  assert.equal(new Set(glossary.map((item) => item.title)).size, lessons.length)
+  for (const course of courses)
+    assert.deepEqual(
+      filterEntries('', course.id, [])
+        .map((g) => g.lesson.slug)
+        .sort(),
+      course.lessons.map((l) => l.slug).sort(),
+      course.id,
+    )
   for (const g of glossary) {
     assert.ok(g.definition.length > 30 && g.example.length > 25, g.title)
     assert.equal(lookup(g.title)[0], g)
@@ -37,8 +44,8 @@ test('Saved and filtered decks do not change the alphabetical list or repeat a c
     filterEntries('', 'saved', saved).map((i) => i.title),
     ['Variable'],
   )
-  assert.equal(filterEntries('', '4', saved).length, 18)
-  assert.equal(filterEntries('', 'all', saved).length, 72)
+  assert.equal(filterEntries('', '4', saved).length, 36)
+  assert.equal(filterEntries('', 'all', saved).length, lessons.length)
   assert.deepEqual(parseBackup(JSON.stringify({ ...blank(), saved })).saved, saved)
   const order = glossary.slice()
   const cards = drawCards(glossary, 12, () => 0.45)
