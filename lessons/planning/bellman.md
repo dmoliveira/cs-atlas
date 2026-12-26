@@ -28,6 +28,15 @@ function sweep({ depot, bay }, gamma = 0.8) {
 }
 ~~~
 
+~~~try
+// Change the discount from 0.8 to 0.4. Will the robot ever prefer the bay? Compare the printed values with the short job.
+let values = { depot: 0, bay: 0 }
+for (let step = 1; step <= 6; step++) {
+  values = sweep(values, 0.8)
+  console.log(step, values)
+}
+~~~
+
 Why expect these estimates to settle? Suppose two old tables differ by at most e at every state. A probability-weighted average of their differences has magnitude at most e. Multiplication by 0.8 shrinks that bound to 0.8e. Even when the maximizing action changes, no action score moves by more than this amount, so neither can the maximum. Repeating this contraction drives the error toward zero for our bounded rewards and fixed discount below one.
 
 ## Watch the preferred delivery change

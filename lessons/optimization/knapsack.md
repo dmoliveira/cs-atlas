@@ -32,6 +32,12 @@ function bestScore(items, capacity) {
 }
 ~~~
 
+~~~try
+// Sweep the budget from zero through seven. Change the inner loop to count upwards. Which capacities now reuse an item?
+const items = [[2, 3], [3, 5], [4, 7], [5, 8]]
+console.log(Array.from({ length: 8 }, (_, c) => bestScore(items, c)))
+~~~
+
 Because the smaller capacity has not yet been updated for this item, it still represents the preceding row. The running time is called pseudo-polynomial. C itself is a number in the input, and its written binary representation requires only about log₂ C bits. Doubling C can double the work even though the representation grows by just one bit.
 
 ## Choose a build under a seven-hour cap

@@ -28,6 +28,13 @@ function project([x, y, z], width, height, f, near) {
 }
 ~~~
 
+~~~try
+// Double the depth with x and y fixed. What happens to the pixel offset from the image center? Try a point closer than the near plane.
+for (const z of [4, 8, 0.05]) {
+  console.log(project([1, 0.5, z], 800, 600, 400, 0.1))
+}
+~~~
+
 Assume a positive near distance. This function projects a point after a depth check. It does not clip an entire triangle whose vertices straddle the plane. Dropping that triangle would erase its visible portion. A later lesson constructs the new vertices at the crossing.
 
 Changing f while keeping the camera position fixed scales the image around the principal point. Moving the camera changes the depth of each object by a displacement. Objects at different distances therefore change their relative sizes differently. Matching one object’s size by changing both camera position and focal length need not reproduce the rest of the picture.

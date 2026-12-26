@@ -30,6 +30,14 @@ function barycentric(a, b, c, p) {
 }
 ~~~
 
+~~~try
+// Move the sample onto an edge and then beyond it. Which weight becomes zero first? Compare the sum of all three weights.
+const a = [1, 1], b = [5, 1], c = [1, 3]
+for (const point of [[2, 2], [3, 2], [4, 2]]) {
+  console.log(barycentric(a, b, c, point))
+}
+~~~
+
 Near-degenerate geometry can be sensitive to rounding even when the exact-zero test passes. A production renderer needs a consistent numerical coverage policy for neighboring triangles. The code illustrates the geometry for well-separated coordinates.
 
 An attribute that varies linearly over this flat triangle can use the same weights. For attributes defined on a three-dimensional surface seen under perspective, the screen weights require an adjustment by the vertex depths. Equal steps in the image can correspond to unequal distances on the original surface.

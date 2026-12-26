@@ -33,6 +33,11 @@ function shuttle(cost) {
 }
 ~~~
 
+~~~try
+// Increase the cost of stop four. At what cost does it disappear from the chosen route? Check the tie rule.
+console.log(shuttle([0, 4, 2, 7, 3, 1, 6]))
+~~~
+
 Use a nonempty cost array containing a dummy zero at index zero. Equal predecessor costs favor the longer jump. Each of n stops uses constant work and the table uses linear space. If only the final cost matters, two previous costs suffice. The parent array supplies a witness for the actual route, useful when someone must follow or audit the recommendation.
 
 ## Solve a six-stop trip

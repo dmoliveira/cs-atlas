@@ -32,6 +32,13 @@ function waits(arrivals, departures, capacity) {
 }
 ~~~
 
+~~~try
+// Try the same departures with only two seats. Which riders are still waiting at the cutoff? Compare zero waits with missing waits.
+const arrivals = [0, 1, 1, 3, 5]
+console.log(waits(arrivals, [2, 5], 3))
+console.log(waits(arrivals, [2, 5], 2))
+~~~
+
 An unfilled slot means a rider has yet to board when the observation ends. Recording zero would turn a failure to serve someone into the fastest possible trip. Compare the code with a hand trace before using it to evaluate any timetable.
 
 ## Account for five riders at the stop

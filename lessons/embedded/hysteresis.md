@@ -14,6 +14,15 @@ function updateFan(running, temperature) {
 }
 ~~~
 
+~~~try
+// The trace visits 28 degrees three times. Predict which visits keep the fan on. Change the initial state and compare the sequence.
+let on = false
+console.log([28, 30, 29, 28, 26, 28, 31].map(t => {
+  on = updateFan(on, t)
+  return on
+}))
+~~~
+
 Assume a valid finite reading. The boundaries are inclusive and distinct, so exactly one of the three branches applies. Initialization matters if the first reading is 28. Starting stopped and starting running can produce different outputs until the signal reaches a boundary. Write the startup policy explicitly instead of leaving the initial value to chance.
 
 Draw temperature on a horizontal axis and the command on a vertical axis. As temperature rises from below 26, the stopped state continues until 30. As it falls from above 30, the running state continues until 26. The two paths form a loop. The same x coordinate in the middle can correspond to two y values.

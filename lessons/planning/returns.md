@@ -24,6 +24,12 @@ function discounted(rewards, gamma) {
 }
 ~~~
 
+~~~try
+// Increase the discount factor until the return crosses zero. Which rewards become more influential as the factor grows?
+console.log([0, 0.5, 0.6, 0.9, 1].map(g =>
+  discounted([-2, -1, 4, 8], g)))
+~~~
+
 For a constant reward r repeated forever, the same tail reappears after one step. Solving G = r + γG gives G = r/(1 − γ) for 0 ≤ γ < 1. If the magnitude of every reward is at most R, the magnitude of the ignored tail after H rewards is bounded by Rγᴴ/(1 − γ). This bound makes the approximation cost of a finite planning horizon explicit.
 
 A discount factor is defined per step. If one planning step changes from one second to half a second, applying the old factor twice per second changes the preference. To preserve the same one-second weight, use the square root of the original factor per half-second.

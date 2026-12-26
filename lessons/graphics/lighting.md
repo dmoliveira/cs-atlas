@@ -19,6 +19,13 @@ function diffuse(n, light) {
 }
 ~~~
 
+~~~try
+// Scale the light vector without changing its direction. Then turn it behind the surface. Which change affects the diffuse factor?
+const n = [0, 0, 1]
+console.log(diffuse(n, [0, 4, 3]))
+console.log(diffuse(n, [0, 8, 6]))
+~~~
+
 Assume finite three-component vectors with comparable numerical scale. The division removes lengths, and the upper clamp handles tiny rounding overshoots.
 
 ## Keep the vectors in the same space

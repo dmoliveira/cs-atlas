@@ -20,6 +20,13 @@ function minimax(tree, maximizing) {
 }
 ~~~
 
+~~~try
+// Raise the largest leaf from nine to ninety. Does the chosen move change? Then raise the smallest leaf instead.
+const tree = [[3, 9], [4, 5]]
+console.log(tree.map(reply => minimax(reply, false)))
+console.log(minimax(tree, true))
+~~~
+
 Represent each leaf by a number and every decision by a nonempty array of children. A leaf’s guarantee is its written payoff. Assume the child values correctly describe all shorter games. At a MAX node the player can choose a child attaining the largest guarantee. At a MIN node the opponent can force the smallest of the child values, so promising anything larger would be unjustified. This induction covers a finite game tree.
 
 The number of leaves can grow exponentially with depth. If every decision has b actions and there are d levels, a full tree has bᵈ leaves. A practical search may stop early and substitute an evaluation function. That changes the interpretation. The backed-up score is now based on estimates, and an unseen reply just beyond the cutoff can overturn the result.

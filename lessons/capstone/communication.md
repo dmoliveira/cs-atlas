@@ -34,6 +34,14 @@ function report(rows) {
 }
 ~~~
 
+~~~try
+// Remove the tie on trip E and predict the change in the mean. Restore the row, then try giving it a duplicate ID.
+console.log(report([
+  ['A',8,6], ['B',10,11], ['C',12,9],
+  ['D',14,8], ['E',6,6]
+]))
+~~~
+
 To rehearse the calculation, save the function as `report.mjs`, append the following call and run `node report.mjs` from that folder. This small example has no package dependencies. Record the runtime version used for your own release.
 
 ~~~text

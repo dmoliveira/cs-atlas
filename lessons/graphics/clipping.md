@@ -27,6 +27,13 @@ function crossing(a, b, near) {
 }
 ~~~
 
+~~~try
+// Reverse the segment endpoints. Does the intersection move? Try another near plane between the endpoint depths.
+const a = [0, 0, 1], b = [8, 0, 5]
+console.log(crossing(a, b, 2))
+console.log(crossing(b, a, 2))
+~~~
+
 Call this helper only for an actual transition with different depths. If vertices carry a surface attribute varying linearly along the original edge, use the same t for that attribute before projection. Keeping the output in boundary order preserves the winding of a nondegenerate clipped polygon and makes it straightforward to split a convex quadrilateral into two triangles.
 
 A vertex exactly on the plane belongs to the visible region in this convention. Adjacent edges can then emit identical consecutive points. Remove duplicates and avoid rasterizing a zero-area triangle. Projection happens after the remaining vertices have a valid depth.

@@ -28,6 +28,12 @@ function calibration(r1, y1, r2, y2) {
 }
 ~~~
 
+~~~try
+// Swap the two calibration pairs and test the midpoint. What happens if both measurements come from the same raw count?
+const convert = calibration(320, 10, 1120, 50)
+console.log([320, 720, 1120].map(convert))
+~~~
+
 For a fixed exact slope of 0.05 mm per count, an input uncertainty of ±2 counts contributes ±0.1 mm to the prediction. That estimate includes only the effect of the input error. Uncertainty in reference measurements, fitted slope and offset, drift and model mismatch must be considered separately.
 
 Keep full precision in the calculation and round when preparing a display or a specified stored representation. On an integer-only implementation, dividing the slope numerator by the denominator before multiplying could round the factor to zero. Plan the arithmetic order, range and units together.

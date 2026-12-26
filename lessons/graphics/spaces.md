@@ -28,6 +28,12 @@ function place2([x, y], angle, [tx, ty], w = 1) {
 }
 ~~~
 
+~~~try
+// Compare a point and a direction after the same quarter turn. Change only the translation and predict the difference between the results.
+console.log(place2([2, 1], Math.PI/2, [5, 3], 1))
+console.log(place2([2, 1], Math.PI/2, [5, 3], 0))
+~~~
+
 Use radians for the rotation. Choose w = 0 for a displacement. Test a translation with no rotation and a rotation with no translation before combining them. A wrong order can disappear when one of the operations is the identity.
 
 ## Follow a point through a scene graph

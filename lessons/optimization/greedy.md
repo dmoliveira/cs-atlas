@@ -23,6 +23,12 @@ function schedule(talks) {
 }
 ~~~
 
+~~~try
+// Extend the first talk by one minute. Does the best schedule still contain three talks? Check the case where one ends exactly as another begins.
+const talks = [[1, 2], [2, 4], [1, 5], [4, 6]]
+console.log(schedule(talks.map(([start, end]) => ({start, end}))))
+~~~
+
 Sorting can take O(n log n) time with a suitable comparison sort, followed by a linear scan. The running time is easy to explain. Correctness requires a separate argument that committing to a talk never reduces the best achievable count.
 
 ## Exchange the first talk of an optimum

@@ -24,6 +24,15 @@ function button(k) {
 }
 ~~~
 
+~~~try
+// Lower the stability threshold from three samples to two. Predict whether the trace gains a press or changes only its timing.
+const sample = button(3)
+const trace = '010111101000111'
+console.log(Array.from(trace, (x, i) =>
+  sample(x === '1').press ? i + 1 : null
+).filter(Boolean))
+~~~
+
 Pass Boolean samples and a positive integer k. A release changes stable back to false without issuing a press. The rest of the program can continue between samples because the function performs a small update and returns immediately.
 
 ## Put time bounds on a sample-count rule

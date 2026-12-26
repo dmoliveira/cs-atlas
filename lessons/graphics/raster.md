@@ -27,6 +27,13 @@ function shadeOpaque(pixel, fragment) {
 }
 ~~~
 
+~~~try
+// Reverse the drawing order of the fragments. Then give them equal depth. When does drawing order change the visible color?
+const a = {depth:2, color:'blue'}
+const b = {depth:3, color:'red'}
+console.log(shadeOpaque(a, b), shadeOpaque(b, a))
+~~~
+
 After every accepted or rejected fragment, the stored depth is the smallest encountered so far including the clear value. Induction on the number of fragments proves this minimum property. For distinct eligible depths it gives an order-independent nearest opaque surface. Equal depths retain the first winner, and a candidate exactly at the clear depth fails this particular test.
 
 Transparency changes the question. A translucent foreground surface can transmit some background color, so selecting only the nearest fragment loses part of the intended result. The simple minimum rule addresses opaque visibility.

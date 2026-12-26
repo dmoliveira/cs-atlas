@@ -26,6 +26,12 @@ function pwm(tickRate, n, request) {
 }
 ~~~
 
+~~~try
+// Request the same duty fraction with eight ticks and with a hundred. Which setting gets closer, and what happens to frequency?
+console.log(pwm(100000, 8, 0.3))
+console.log(pwm(100000, 100, 0.3))
+~~~
+
 For a clock of 100000 ticks per second and N = 100, the signal repeats at 1000 Hz and adjacent duty settings differ by one percentage point. Doubling N gives half-percentage-point steps at 500 Hz. With a fixed tick rate, finer control of width trades against repetition frequency.
 
 Verify the endpoints on the intended timer. The abstract comparison can represent K = N for constantly high output, even when a particular register field might store only values through N − 1. A real peripheral may provide separate endpoint handling. This simulation uses the mathematical comparison directly.

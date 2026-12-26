@@ -25,6 +25,11 @@ function speedup(fraction, factor, overhead = 0) {
 }
 ~~~
 
+~~~try
+// Make the accelerated portion a hundred times faster. How close is the whole program to the limit set by serial work and overhead?
+console.log([1, 4, 10, 100].map(k => speedup(0.8, k, 0.05)))
+~~~
+
 Use fractions between zero and one, positive speedup factors and nonnegative overhead. If the improved work and the supposedly fixed work overlap in time, their durations may sum to more than the observed elapsed time. Trace the critical path before applying a simple additive formula.
 
 The fraction p must come from the baseline for this comparison. After an improvement, the remaining time shares change. Reprofile the new program before predicting the benefit of another optimization. An experiment that increases the problem size with the number of workers asks a different scaling question from this fixed-work model.

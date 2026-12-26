@@ -16,6 +16,12 @@ function percentile(times, p) {
 }
 ~~~
 
+~~~try
+// Add one slow observation to the sample. Which percentile changes most? Compare the median with the 95th percentile.
+const times = [9, 10, 10, 11, 11, 12, 12, 14, 18]
+console.log([0.5, 0.9, 0.95, 1].map(p => percentile(times, p)))
+~~~
+
 Assume finite measured times. The numeric comparison in sort keeps 100 after 20. The copy preserves the original arrival order for later analysis. Different software can interpolate between ranks, producing different answers on the same short sample. Report the convention, sample size, measurement unit and treatment of timeouts.
 
 For ten observations the nearest-rank 99th percentile selects the maximum. For a hundred observations it selects the second-largest observation. A single especially large delay can therefore disappear from the latter statistic. Percentiles describe locations in the observed distribution. They do not place an upper bound on every request.
