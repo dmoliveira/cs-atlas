@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { lessons, courses } from '../src/catalog.js'
 import { challenges } from '../src/challenges.js'
+import { terms } from '../src/data/terms.js'
 import { guides } from '../src/practice.js'
 import demos from '../src/data/demos.json' with { type: 'json' }
 import { labs } from '../src/models.js'
@@ -170,9 +171,25 @@ try {
   await click('Run input', 'button')
   await page.getByText('Returned 9').waitFor()
   await audit()
+  const term = terms[0]
+  await goto('term/1', term.title)
+  const downloadCase = page.waitForEvent('download')
+  await click('Download dataset', 'button')
+  const dataset = JSON.parse(await readFile(await (await downloadCase).path(), 'utf8'))
+  assert.deepEqual(dataset.rows, term.rows)
+  assert.equal(dataset.questions.length, 3)
+  const form = page.locator('.termCheck form').first()
+  await form.locator('input').fill('0')
+  await form.locator('button').click()
+  await page.getByText(term.checks[0][2]).waitFor()
+  await form.locator('input').fill('54')
+  await form.locator('button').click()
+  await page.getByText('1 of 3 checks passed').waitFor()
+  await audit()
   await click('My progress')
   await page.getByText('1 / ' + lessons.length + ' lessons').waitFor()
   await page.getByText(/1 \/ 72 project/).waitFor()
+  await page.getByText('1 of 24 checks passed').waitFor()
   const pending = page.waitForEvent('download')
   await click('Export', 'button')
   const data = await readFile(await (await pending).path())
@@ -189,6 +206,7 @@ try {
   await upload.setInputFiles({ name: 'test.json', mimeType: 'application/json', buffer: data })
   await restored.getByText('1 / ' + lessons.length + ' lessons').waitFor()
   await restored.getByText(/1 \/ 72 project milestones · 2 bookmarks/).waitFor()
+  await restored.getByText('1 of 24 checks passed').waitFor()
   await restored.goto(base + '#/lesson/values')
   assert.equal(await restored.locator('textarea').inputValue(), 'My trace: 6 → 10 → 20')
   await restored.goto(base + '#/code/programming')
@@ -210,6 +228,9 @@ try {
     ['practice', 'Practice'],
     ['practice/missed', 'Practice'],
     ['community', 'Community'],
+    ['terms', 'All eight terms'],
+    ['term/8', terms[7].title],
+    ['progress', 'My progress'],
     ['projects', 'Projects'],
     ['project/programming', 'Build a fare calculator'],
     ['course/programming', 'Programming Foundations'],

@@ -1,0 +1,119 @@
+.termSection {
+  margin-top: 40px;
+}
+.termSection > p {
+  margin: 12px 0 20px;
+  max-width: 690px;
+}
+.termChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.termChoice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #fff6, #fff0), var(--bg);
+  padding: 23px;
+  justify-content: space-between;
+}
+.termChoice .art {
+  height: 106px;
+}
+.termChoice small,
+.termChoice span {
+  color: var(--fg);
+}
+.termChoice span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 670;
+  font-size: 14px;
+}
+.termChoice strong {
+  display: block;
+  margin: 9px 0 15px;
+  font: 780 20px/1.27 var(--title);
+  letter-spacing: -0.035em;
+}
+.termChoice:hover span {
+  text-decoration: underline;
+}
+.termPage > div {
+  min-width: 0;
+}
+.dataset h2,
+.deliver h2 {
+  margin-top: 12px;
+}
+.scrollTable {
+  overflow: auto;
+  margin: 17px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.scrollTable table {
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+  border-collapse: collapse;
+}
+.scrollTable :is(td, th) {
+  padding: 12px 15px;
+  white-space: nowrap;
+}
+.scrollTable thead {
+  background: var(--wash);
+  color: #472ca4;
+}
+.scrollTable tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+.termCheck.quiz {
+  margin-top: 18px;
+}
+.termCheck .solution {
+  background: white;
+}
+.termCheck .solution p {
+  margin: 0;
+}
+.termCheck summary {
+  display: list-item;
+  font-size: 15px;
+}
+.deliver {
+  margin-top: 24px;
+}
+@media (max-width: 960px) {
+  .termChoice .art {
+    height: 80px;
+  }
+  .termChoice {
+    padding: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .termChoices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .termChoice strong {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  .scrollTable :is(td, th) {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .scrollTable .shortTable :is(td, th) {
+    white-space: normal;
+    text-wrap: balance;
+    padding: 9px;
+    font-size: 13px;
+  }
+}

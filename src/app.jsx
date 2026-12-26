@@ -45,6 +45,19 @@ import {
 } from './study.js'
 import reading from './data/reading.json'
 import { labs } from './models.js'
+import { terms as termList } from './data/terms.js'
+import {
+  CourseStart,
+  CourseTrail,
+  IllustratedHeading,
+  LessonStatus,
+  nextLesson,
+  Overview,
+  Resume,
+  ResultArt,
+  Spotlight,
+} from './Journey.jsx'
+import Term, { TermGrid } from './Terms.jsx'
 const Labs = lazy(() => import('./Labs.jsx'))
 import { challenges } from './challenges.js'
 const Code = lazy(() => import('./Code.jsx'))
@@ -65,6 +78,12 @@ const menu = [
 ]
 const index = [
   ...courses.map((c) => ({ key: 'course/' + c.id, title: c.name, kind: 'Course', body: c.summary })),
+  ...termList.map((t) => ({
+    key: 'term/' + t.number,
+    title: t.title,
+    kind: 'Term challenge',
+    body: 'Term ' + t.number + ' ' + t.brief + ' ' + t.deliver,
+  })),
   ...lessons.map((l) => ({
     key: 'lesson/' + l.slug,
     title: l.title,
@@ -91,6 +110,7 @@ function Results({ items }) {
     <div className="rows">
       {items.map(({ key, title, kind, body }) => (
         <a className="row" key={key} href={href(key)}>
+          <ResultArt item={key} />
           <div>
             <small>
               {kind}
@@ -174,9 +194,14 @@ function Header({ section }) {
     [open, setOpen] = useState(false)
   const { s } = useStudy()
   const active =
-    { course: 'curriculum', lesson: 'curriculum', lab: 'labs', project: 'projects', code: 'projects' }[
-      section
-    ] ?? section
+    {
+      course: 'curriculum',
+      term: 'curriculum',
+      lesson: 'curriculum',
+      lab: 'labs',
+      project: 'projects',
+      code: 'projects',
+    }[section] ?? section
   useEffect(() => {
     function handle(e) {
       if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) {
@@ -285,7 +310,7 @@ function CourseCard({ c }) {
     </article>
   )
 }
-function YearTabs() {
+function YearTabs({ section }) {
   const { s, patch } = useStudy()
   return (
     <div className="years" aria-label="Select year">
@@ -294,7 +319,10 @@ function YearTabs() {
           key={name}
           aria-pressed={s.year === i + 1}
           title={name}
-          onClick={() => patch({ year: i + 1 })}
+          onClick={() => {
+            patch({ year: i + 1 })
+            if (section) location.hash = href(section + '/' + (i + 1))
+          }}
         >
           Year {i + 1}
         </button>
@@ -305,9 +333,7 @@ function YearTabs() {
 function Home() {
   const { s } = useStudy()
   const current = lessonById[s.last]
-  const next =
-    lessons.slice(Math.max(0, lessons.indexOf(current))).find((l) => !s.completed[l.slug]) ||
-    lessons.find((l) => !s.completed[l.slug])
+  const next = nextLesson(s)
   return (
     <>
       <section className="hero">
@@ -321,8 +347,8 @@ function Home() {
             <em>&amp; Engineering</em>
           </h1>
           <p>
-            From first principles to advanced systems. Learn by doing with interactive lessons, labs, and
-            real-world projects.
+            Trace a program, simulate a processor, and build a route planner through hands-on lessons and
+            labs.
           </p>
           <div className="actions">
             <a className="btn primary" href={next ? href('lesson/' + next.slug) : '#/progress'}>
@@ -336,6 +362,7 @@ function Home() {
           </div>
         </div>
       </section>
+      <Resume />
       <div className="pathHead">
         <h2>Learning path</h2>
         <YearTabs />
@@ -352,6 +379,7 @@ function Home() {
           Full curriculum <ArrowRight />
         </a>
       </div>
+      <Spotlight />
       <div className="band">
         <div>
           <h2>Build alongside other learners</h2>
@@ -365,8 +393,11 @@ function Home() {
     </>
   )
 }
-function Curriculum({ projects }) {
-  const { s } = useStudy()
+function Curriculum({ projects, year }) {
+  const { s, patch } = useStudy()
+  useEffect(() => {
+    if (year >= 1 && year <= 4) patch({ year: Number(year) })
+  }, [year])
   return (
     <>
       <Heading
@@ -398,7 +429,7 @@ function Curriculum({ projects }) {
           <ArrowRight />
         </a>
       )}
-      <YearTabs />
+      <YearTabs section={projects ? 'projects' : 'curriculum'} />
       <h2 className="sectionTitle">{years[s.year - 1]}</h2>
       {!projects && (
         <details className="panel pace">
@@ -431,7 +462,10 @@ function Curriculum({ projects }) {
           {courses
             .filter((c) => c.year === s.year)
             .map((c) => (
-              <article key={c.id} className="panel linkCard">
+              <article key={c.id} className={'panel linkCard projectCard tone' + tones[c.art]}>
+                <div className="projectArt">
+                  <Art n={c.art} />
+                </div>
                 <div className="split">
                   <small>{c.name}</small>
                   <Save item={'project/' + c.id} />
@@ -466,19 +500,28 @@ function Curriculum({ projects }) {
             ))}
         </div>
       )}
+      <TermGrid year={s.year} />
     </>
   )
 }
 function Course({ c }) {
   const book = reading[c.id]
-  const { s } = useStudy()
+  const { s, patch } = useStudy()
+  useEffect(() => {
+    patch({ year: c.year })
+  }, [c.year])
   const linked = labs.filter((a) => c.lessons.some((l) => l.lab === a.id))
   return (
     <>
-      <Back path="curriculum">Curriculum</Back>
-      <Heading tag={'Year ' + c.year + ' / Course ' + pad(c.number)} title={c.name} desc={c.summary}>
+      <Back path={'curriculum/' + c.year}>Year {c.year} curriculum</Back>
+      <IllustratedHeading
+        c={c}
+        tag={'Year ' + c.year + ' / Course ' + pad(c.number)}
+        title={c.name}
+        desc={c.summary}
+      >
         <Save item={'course/' + c.id} />
-      </Heading>
+      </IllustratedHeading>
       <div className="columns">
         <div>
           <h2>Lessons</h2>
@@ -488,7 +531,7 @@ function Course({ c }) {
                 <span className="square">{s.completed[l.slug] ? <Check /> : pad(i + 1)}</span>
                 <div>
                   <strong>{l.title}</strong>
-                  <p>{l.idea.split('. ')[0]}.</p>
+                  <p>{l.idea.match(/^.*?[.!?](?= |$)/)?.[0] || l.idea}</p>
                 </div>
                 <ChevronRight />
               </a>
@@ -496,6 +539,7 @@ function Course({ c }) {
           </div>
         </div>
         <aside>
+          <CourseStart c={c} />
           <div className="panel">
             <small>
               <ListChecks size={18} /> Course practice
@@ -538,6 +582,7 @@ function Course({ c }) {
               ))}
             </div>
           )}
+          <CourseTrail c={c} />
         </aside>
       </div>
     </>
@@ -630,12 +675,14 @@ function Lesson({ l }) {
   return (
     <>
       <Back path={'course/' + c.id}>{c.name}</Back>
-      <Heading
+      <IllustratedHeading
+        c={c}
+        compact
         tag={'Year ' + c.year + ' / Lesson ' + l.number + ' of ' + c.lessons.length}
         title={l.title}
       >
         <Save item={'lesson/' + l.slug} />
-      </Heading>
+      </IllustratedHeading>
       <div className="columns">
         <div className="reading">
           <p className="lead">{l.idea}</p>
@@ -694,10 +741,12 @@ function Lesson({ l }) {
         <aside>
           <div className="panel">
             <small>In this course</small>
+            <LessonStatus c={c} l={l} />
             {c.lessons.map((item, i) => (
               <a
                 className={'outlineLink ' + (item.slug === l.slug ? 'active' : '')}
                 key={item.slug}
+                aria-current={item.slug === l.slug ? 'page' : undefined}
                 href={href('lesson/' + item.slug)}
               >
                 {s.completed[item.slug] ? <CircleCheck className="green" size={17} /> : pad(i + 1)}{' '}
@@ -732,10 +781,15 @@ function Project({ c }) {
   const next = courses[c.number]
   return (
     <>
-      <Back path="projects">All projects</Back>
-      <Heading tag={c.name} title={c.project.title} desc="Check off each milestone as you work.">
+      <Back path={'projects/' + c.year}>All projects</Back>
+      <IllustratedHeading
+        c={c}
+        tag={c.name}
+        title={c.project.title}
+        desc={s.milestones.filter((k) => k.startsWith(c.id + '/')).length + ' of 3 milestones complete'}
+      >
         <Save item={'project/' + c.id} />
-      </Heading>
+      </IllustratedHeading>
       <div className="columns">
         <div className="reading">
           <a className="codeInvite" href={href('code/' + c.id)}>
@@ -787,6 +841,9 @@ function Project({ c }) {
           </p>
           <a className="textLink" href={href('course/' + c.id)}>
             Revisit lessons <ArrowRight />
+          </a>
+          <a className="textLink" href={href('term/' + Math.ceil(c.number / 3))}>
+            Try the term challenge <ArrowRight />
           </a>
         </aside>
       </div>
@@ -925,10 +982,9 @@ function Backup() {
 }
 function Progress() {
   const { s } = useStudy()
-  const due = dueLessons(s),
-    count = doneCount(s, lessons)
+  const due = dueLessons(s)
   const [view, set] = useState('Review')
-  const next = lessons.find((l) => !s.completed[l.slug])
+  const next = nextLesson(s)
   const groups = {
     Review: due,
     Completed: lessons.filter((l) => s.completed[l.slug]),
@@ -940,26 +996,19 @@ function Progress() {
         title="My progress"
         desc="Answer a lesson check correctly to complete it. Review it after 1, 3, 7, 14 and then every 30 days."
       />
+      <Overview />
       <div className="columns">
         <div>
-          <section className="panel stats">
-            <div className="split">
-              <h2>
-                {count} / {lessons.length} lessons
-              </h2>
-              <strong>{Math.round((count / lessons.length) * 100)}%</strong>
-            </div>
-            <progress aria-label="Course completion" max={lessons.length} value={count} />
-            <p>
-              {s.milestones.length} / {courses.length * projectSteps.length} project milestones ·{' '}
-              {s.saved.length} bookmarks
-            </p>
-            {next && (
-              <a className="textLink" href={href('lesson/' + next.slug)}>
-                Next up · {next.title} <ArrowRight />
-              </a>
-            )}
-          </section>
+          {next && (
+            <a className="row suggested" href={href('lesson/' + next.slug)}>
+              <ResultArt item={'lesson/' + next.slug} />
+              <div>
+                <small>Next up · {next.course.name}</small>
+                <strong>{next.title}</strong>
+              </div>
+              <ChevronRight />
+            </a>
+          )}
           <div className="years views">
             {Object.keys(groups).map((key) => (
               <button key={key} aria-pressed={view === key} onClick={() => set(key)}>
@@ -994,19 +1043,13 @@ function Progress() {
         </div>
         <aside>
           <section className="panel">
-            <h3>Coursework by year</h3>
-            {years.map((year, i) => (
-              <p className="split" key={year}>
-                {year}
-                <strong>
-                  {doneCount(
-                    s,
-                    lessons.filter((l) => l.course.year === i + 1),
-                  )}
-                  /{lessons.filter((l) => l.course.year === i + 1).length}
-                </strong>
-              </p>
-            ))}
+            <small>Term challenges</small>
+            <p>
+              {s.termChecks.length} of {termList.length * 3} checks passed
+            </p>
+            <a className="textLink" href="#/terms">
+              See all challenges <ArrowRight />
+            </a>
           </section>
           <section className="panel">
             <small>
@@ -1052,9 +1095,11 @@ function route(path) {
     case '':
       return [<Home />, 'Computer Science & Engineering']
     case 'curriculum':
-      return [<Curriculum />, 'Curriculum']
+      if (!id || /^[1-4]$/.test(id)) return [<Curriculum year={id} />, 'Curriculum']
+      break
     case 'projects':
-      return [<Curriculum projects />, 'Projects']
+      if (!id || /^[1-4]$/.test(id)) return [<Curriculum projects year={id} />, 'Projects']
+      break
     case 'labs':
       return [<Labs />, 'Labs']
     case 'practice':
@@ -1065,6 +1110,26 @@ function route(path) {
       return [<Progress />, 'My progress']
     case 'saved':
       return [<Saved />, 'Bookmarks']
+    case 'term': {
+      const t = termList.find((v) => String(v.number) === id)
+      if (t)
+        return [
+          <Term t={t}>
+            <Save item={'term/' + t.number} />
+          </Term>,
+          t.title,
+        ]
+      break
+    }
+    case 'terms':
+      return [
+        <>
+          <Back path="curriculum">Curriculum</Back>
+          <h1>All eight terms</h1>
+          <TermGrid />
+        </>,
+        'Term challenges',
+      ]
     case 'community':
       return [<Community />, 'Community']
     case 'course':

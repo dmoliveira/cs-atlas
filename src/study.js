@@ -1,3 +1,4 @@
+import { terms } from './data/terms.js'
 import { courses, lessons, lessonById } from './catalog.js'
 import { labs } from './models.js'
 export const storageKey = 'cs-atlas.v1'
@@ -8,6 +9,7 @@ export function blank() {
     concepts: {},
     drafts: {},
     solved: [],
+    termChecks: [],
     saved: [],
     completed: {},
     notes: {},
@@ -30,7 +32,9 @@ export function dueLessons(state, now = Date.now()) {
 }
 export const projectSteps = ['build', 'verify', 'extend']
 const courseIds = new Set(courses.map((c) => c.id))
+const termKeys = new Set(terms.flatMap((t) => t.checks.map((_, i) => t.number + '/' + i)))
 const validSaves = new Set([
+  ...terms.map((t) => 'term/' + t.number),
   ...labs.map((a) => 'lab/' + a.id),
   ...courses.map((c) => 'code/' + c.id),
   ...lessons.map((l) => 'lesson/' + l.slug),
@@ -80,6 +84,10 @@ export function parseBackup(text) {
       clean.drafts[id] = value
     }
   }
+  if (Object.hasOwn(data, 'termChecks')) {
+    requireValue(Array.isArray(data.termChecks) && data.termChecks.every((k) => termKeys.has(k)))
+    clean.termChecks = [...new Set(data.termChecks)]
+  }
   if (Object.hasOwn(data, 'solved')) {
     requireValue(Array.isArray(data.solved) && data.solved.every((id) => courseIds.has(id)))
     clean.solved = [...new Set(data.solved)]
@@ -109,6 +117,7 @@ export function merge(a, b) {
     concepts,
     last: a.last || b.last,
     drafts: { ...b.drafts, ...a.drafts },
+    termChecks: [...new Set([...a.termChecks, ...b.termChecks])],
     solved: [...new Set([...a.solved, ...b.solved])],
     notes: { ...b.notes, ...a.notes },
     saved: [...new Set([...a.saved, ...b.saved])],

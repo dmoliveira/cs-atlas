@@ -1,0 +1,454 @@
+.illustrated {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  isolation: isolate;
+  padding: 26px 44px 26px 34px;
+  margin: 0 0 32px;
+  min-height: 184px;
+  gap: 18px;
+  border-radius: 21px;
+  background: linear-gradient(96deg, #ffffff6b 0 38%, #fff0 80%), var(--bg);
+}
+.illustrated::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background: radial-gradient(circle, #2724531f 1px, transparent 1.25px) 0 0/16px 16px;
+  mask-image: linear-gradient(90deg, transparent 46%, black);
+}
+.illustrated .art {
+  height: 180px;
+  margin: -18px 16px -18px 0;
+}
+.illustrated .eyebrow {
+  color: var(--fg);
+}
+.illustrated h1 {
+  font-size: clamp(33px, 3.5vw, 46px);
+  margin-top: 9px;
+  max-width: 735px;
+}
+.illustrated p {
+  color: #414256;
+  font-size: 17px;
+  margin-top: 13px;
+  max-width: 680px;
+}
+.illustrated .save {
+  position: absolute;
+  right: 17px;
+  top: 17px;
+  border: 0;
+  border-radius: 50%;
+}
+.illustrated.compact {
+  min-height: 150px;
+}
+.illustrated.compact .art {
+  height: 141px;
+}
+.illustrated.compact h1 {
+  font-size: clamp(30px, 3.25vw, 41px);
+}
+.thumb {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--bg);
+}
+.thumb .art {
+  height: 62px;
+}
+.rows .thumb {
+  height: 52px;
+  width: 52px;
+  border-radius: 12px;
+}
+.rows .thumb .art {
+  height: 52px;
+}
+.resume,
+.resumeTitle strong,
+.feature strong,
+.courseStart > div,
+.overviewTop,
+.overviewYears a > div,
+.lessonPath,
+.lessonPath a {
+  display: flex;
+  align-items: center;
+}
+.resume {
+  gap: 17px;
+  border: 1px solid var(--line);
+  padding: 15px 19px;
+  margin-top: 20px;
+  border-radius: 18px;
+  box-shadow: 0 3px 9px #251b5005;
+}
+.resumeTitle {
+  flex: 1;
+}
+.resumeTitle small {
+  color: var(--fg);
+  font-size: 11px;
+}
+.resumeTitle strong {
+  font: 800 19px var(--title);
+  letter-spacing: -0.035em;
+  gap: 6px;
+  margin-top: 5px;
+}
+.resumeTitle:hover strong {
+  color: var(--purple);
+}
+.resumeCount {
+  width: min(21vw, 212px);
+  margin-right: 18px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 630;
+}
+.resumeCount progress {
+  margin-top: 9px;
+}
+.resume .btn {
+  min-height: 43px;
+  font-size: 14px;
+}
+.more {
+  margin: 52px 0 40px;
+}
+.more h2 {
+  margin-bottom: 21px;
+}
+.feature {
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff55, #ffffff05), var(--bg);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.feature .square {
+  background: #ffffffcb;
+  color: var(--fg);
+}
+.feature h3 {
+  margin: 17px 0 7px;
+}
+.feature p {
+  color: #43465a;
+  font-size: 15px;
+  margin: 0 0 22px;
+}
+.feature strong {
+  gap: 8px;
+  color: var(--fg);
+  font-size: 15px;
+  margin-top: auto;
+}
+.feature:hover strong {
+  text-decoration: underline;
+}
+.courseStart > div,
+.overviewYears a > div {
+  justify-content: space-between;
+  gap: 12px;
+}
+.courseStart .btn {
+  margin-top: 19px;
+}
+.trail .outlineLink {
+  display: block;
+}
+.trail .outlineLink span {
+  display: block;
+  font-weight: 520;
+  font-size: 13px;
+  margin-bottom: 3px;
+  color: var(--muted);
+}
+.overview {
+  border: 1px solid #e4dffc;
+  border-radius: 19px;
+  background: linear-gradient(115deg, #f3efff, #faf9ff);
+  padding: 24px 26px;
+  margin-bottom: 29px;
+}
+.overviewTop {
+  gap: 21px;
+}
+.overviewTop h2 {
+  margin-top: 7px;
+  font-size: 29px;
+}
+.overviewTop p {
+  margin-top: 6px;
+}
+.overviewTop .btn {
+  margin-left: auto;
+}
+.ring {
+  position: relative;
+  width: 109px;
+  height: 109px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ring svg {
+  position: absolute;
+  inset: 0;
+}
+.ring circle {
+  stroke-width: 8;
+}
+.ring strong {
+  font: 800 23px var(--title);
+  color: #5230c9;
+}
+.overviewYears {
+  margin-top: 23px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+.overviewYears a {
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #e9e5fa;
+}
+.overviewYears a:hover {
+  border-color: #a995f4;
+}
+.overviewYears a > div {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 620;
+  margin-bottom: 6px;
+}
+.overviewYears strong {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.lessonPath {
+  gap: 8px;
+  margin: 18px 0 9px;
+}
+.lessonPath a {
+  height: 33px;
+  width: 33px;
+  justify-content: center;
+  background: #f4f4f8;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.lessonPath a.done {
+  background: #d8f5ed;
+  color: #096148;
+}
+.lessonPath a[aria-current] {
+  color: #fff;
+  background: var(--purple);
+}
+.lessonPath a:hover {
+  box-shadow: 0 0 0 2px #aa92f9;
+}
+.outlineLink[aria-current='page'] {
+  font-weight: 730;
+}
+@media (max-width: 950px) {
+  .overviewYears {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .resumeCount {
+    display: none;
+  }
+  .illustrated .art {
+    height: 146px;
+  }
+  .illustrated {
+    padding: 24px;
+    min-height: 166px;
+  }
+  .illustrated .save {
+    top: 11px;
+    right: 11px;
+  }
+  .illustrated.compact .art {
+    height: 130px;
+  }
+}
+@media (max-width: 680px) {
+  .illustrated,
+  .illustrated.compact {
+    display: block;
+    padding: 22px 19px;
+    min-height: 0;
+    margin-bottom: 24px;
+    border-radius: 17px;
+  }
+  .illustrated .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 1.1px;
+    min-height: 20px;
+    margin-right: 84px;
+    line-height: 1.5;
+  }
+  .illustrated h1,
+  .illustrated.compact h1 {
+    font-size: 29px;
+    line-height: 1.19;
+    margin: 12px 50px 0 0;
+  }
+  .illustrated p {
+    font-size: 16px;
+    margin: 14px 0 0;
+  }
+  .illustrated .art,
+  .illustrated.compact .art {
+    position: absolute;
+    height: 70px;
+    right: 0;
+    top: 43px;
+    margin: 0;
+    z-index: -1;
+  }
+  .illustrated .save {
+    width: 31px;
+    height: 31px;
+  }
+  .resume {
+    padding: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .resumeTitle strong {
+    font-size: 16px;
+  }
+  .resume .thumb,
+  .resume .thumb .art {
+    height: 50px;
+    width: 50px;
+  }
+  .resumeTitle small {
+    font-size: 10px;
+  }
+  .resume .btn {
+    min-height: 39px;
+    font-size: 13px;
+    padding: 0 13px;
+  }
+  .more {
+    margin: 34px 0;
+  }
+  .feature {
+    padding: 20px;
+  }
+  .overview {
+    padding: 15px;
+  }
+  .overviewTop {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .overviewTop h2 {
+    font-size: 22px;
+  }
+  .overviewTop .btn {
+    margin: 3px 0 0;
+    width: 100%;
+    min-height: 42px;
+  }
+  .overviewTop > :nth-child(2) {
+    flex: 1;
+  }
+  .overviewTop p {
+    font-size: 14px;
+  }
+  .overviewYears {
+    margin-top: 16px;
+    gap: 9px;
+  }
+  .overviewYears a {
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+  }
+  .overviewYears strong {
+    font-size: 14px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .overviewYears a > div {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .overviewYears progress {
+    margin-top: auto;
+  }
+  .ring {
+    width: 74px;
+    height: 74px;
+  }
+  .ring strong {
+    font-size: 17px;
+  }
+  .rows .thumb,
+  .rows .thumb .art {
+    height: 41px;
+    width: 41px;
+  }
+}
+@media (min-width: 1151px) and (max-width: 1270px) {
+  .hero p {
+    max-width: 38vw;
+  }
+}
+
+.projectCard .projectArt {
+  height: 104px;
+  margin: -25px -25px 17px;
+  background:
+    radial-gradient(circle, #17172816 1px, transparent 1.2px) 0 0/15px 15px,
+    var(--bg);
+  display: flex;
+  justify-content: center;
+}
+.projectCard .projectArt .art {
+  height: 109px;
+}
+.projectCard .split {
+  gap: 4px;
+}
+.projectCard .split small {
+  font-size: 11px;
+}
+.suggested {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+@media (max-width: 1150px) {
+  .projectCard .projectArt {
+    margin-top: -21px;
+  }
+}
+@media (max-width: 680px) {
+  .projectCard .projectArt {
+    margin-top: -16px;
+  }
+  .illustrated:not(.compact) h1 {
+    min-height: 67px;
+  }
+}
