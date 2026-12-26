@@ -35,8 +35,61 @@ async function layout() {
   })
   assert.deepEqual(issue, [], page.url() + ' ' + JSON.stringify(issue))
 }
+async function runListing(box, first) {
+  const action = (name) => box.getByRole('button', { name, exact: true })
+  await action('Edit and run').click()
+  const editor = box.getByLabel('Edit lesson example')
+  const original = await editor.inputValue()
+  assert.ok(original.includes('console.log('))
+  await action('Run example').click()
+  await box.locator('.trialOutput b').waitFor()
+  assert.equal(await box.locator('.trialOutput b').textContent(), 'Output', page.url())
+  assert.ok(await box.locator('.trialOutput pre').textContent())
+  await layout()
+  if (first) {
+    const { violations } = await new AxeBuilder({ page }).analyze()
+    assert.deepEqual(
+      violations.map((v) => [v.id, v.nodes[0].target]),
+      [],
+    )
+    const scratch = 'console.log("Temporary example", 5 + 7)'
+    await editor.fill(scratch)
+    await editor.press('Control+Enter')
+    await box.getByText('Temporary example 12', { exact: true }).waitFor()
+    await action('Reset').click()
+    assert.equal(await editor.inputValue(), original)
+    await action('Undo reset').click()
+    assert.equal(await editor.inputValue(), scratch)
+    assert.ok(!(await download('Download lesson notes')).includes('Temporary example'))
+    await page.emulateMedia({ media: 'print' })
+    try {
+      assert.ok(!(await editor.isVisible()))
+      assert.ok(await box.locator('.sourceListing').isVisible())
+      assert.ok(await box.locator('.paperAnswer').isVisible())
+      assert.equal(
+        await page.locator('.walkTable tbody tr:visible').count(),
+        await page.locator('.walkTable tbody tr').count(),
+      )
+      assert.ok(await page.locator('.paperChecks').isVisible())
+      assert.ok(!(await page.locator('.note').isVisible()))
+    } finally {
+      await page.emulateMedia({ media: 'screen' })
+    }
+    await editor.fill('console.log(')
+    await action('Run example').click()
+    await box.getByText('Check your code').waitFor()
+    await action('Reset').click()
+    await editor.fill('while (true) {}')
+    await action('Run example').click()
+    await action('Stop').dispatchEvent('click')
+    await action('Run example').waitFor()
+  }
+  await action('Close editor').click()
+}
+
 try {
   const seen = []
+  let checks = 0
   for (const l of lessons) {
     if (process.env.YEAR && Number(process.env.YEAR) !== l.course.year) continue
     if (process.env.COURSE && process.env.COURSE !== l.course.id) continue
@@ -64,6 +117,13 @@ try {
     await btn('Show model solution').click()
     assert.equal(await page.locator('.part-challenge .revealedText').count(), 2)
     await layout()
+    const listings = page.locator('.inlineExample')
+    const count = await listings.count()
+    assert.equal(count, c.markdown.match(/^~~~try/gm)?.length || 0, l.slug)
+    for (let i = 0; i < count && (process.env.ALL_EXAMPLES || !checks); i++) {
+      await runListing(listings.nth(i), checks === 0)
+      checks++
+    }
     if (!seen.length) {
       await page.locator('textarea').fill('Sample private reflection')
       const text = await download('Download lesson notes')
@@ -86,6 +146,8 @@ try {
     if (seen.length % 6 === 0) console.log(l.course.name, 'passed,', seen.length, 'chapters checked')
   }
   assert.ok(seen.length)
+  console.log(checks, 'interactive listings ran')
+  if (process.env.ALL_EXAMPLES && !process.env.YEAR && !process.env.COURSE) assert.equal(checks, 92)
   await page.goto(base + '#/progress')
   const saved = parseBackup(await download('Export'))
   assert.deepEqual(new Set(saved.diagnosed), new Set(seen))

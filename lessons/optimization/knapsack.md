@@ -33,9 +33,10 @@ function bestScore(items, capacity) {
 ~~~
 
 ~~~try
-// Sweep the budget from zero through seven. Change the inner loop to count upwards. Which capacities now reuse an item?
+// Check the full menu and a single feature. Then count up from time to capacity in the inner loop. Which input exposes a forbidden second copy?
 const items = [[2, 3], [3, 5], [4, 7], [5, 8]]
 console.log(Array.from({ length: 8 }, (_, c) => bestScore(items, c)))
+console.log(bestScore([[2, 3]], 4))
 ~~~
 
 Because the smaller capacity has not yet been updated for this item, it still represents the preceding row. The running time is called pseudo-polynomial. C itself is a number in the input, and its written binary representation requires only about log₂ C bits. Doubling C can double the work even though the representation grows by just one bit.

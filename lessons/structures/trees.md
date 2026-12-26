@@ -36,7 +36,7 @@ function lookup(root, wanted) {
 ~~~
 
 ~~~try
-// Move the smaller key to the right child. What does the search report about a key that is still present?
+// Swap the left and right children. What does the search report about a key that is still present?
 const tree = { key: 5, left: { key: 2 }, right: { key: 9 } }
 console.log(lookup(tree, 2), lookup(tree, 7))
 ~~~

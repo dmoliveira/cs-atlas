@@ -32,6 +32,7 @@ function readBlocks(text, firstListing) {
       if (setup === listing.code) throw Error('Cannot include a listing twice')
       listing.trial = {
         prompt: prompt.slice(3).trim(),
+        sample: sample.join('\n'),
         source: [setup, listing.code, sample.join('\n')].filter(Boolean).join('\n\n'),
       }
     } else result.push({ language, code })

@@ -1,4 +1,4 @@
-import React, { useState, useId } from 'react'
+import React, { useRef, useState, useId } from 'react'
 import { CodeXml, Play, RotateCcw, Square, Undo2, X } from 'lucide-react'
 import Highlight from './Highlight.jsx'
 import { useRunner } from './useRunner.js'
@@ -6,13 +6,14 @@ import { lessonRun } from './evaluator.js'
 import './example.css'
 
 export default function Example({ listing }) {
-  const { prompt, source } = listing.trial
+  const { prompt, source, sample } = listing.trial
   const [editing, setEditing] = useState(false)
   const [text, setText] = useState(source)
   const [undo, remember] = useState(null)
   const [output, show] = useState(null)
   const { busy, start, stop } = useRunner(source)
   const label = useId()
+  const box = useRef(null)
   function change(code, previous = null) {
     remember(previous)
     setText(code)
@@ -32,9 +33,16 @@ export default function Example({ listing }) {
   function toggle() {
     stop()
     setEditing(!editing)
+    requestAnimationFrame(() => {
+      const el = box.current
+      if (!el) return
+      if (!editing) el.querySelector('textarea')?.focus({ preventScroll: true })
+      const rect = el.getBoundingClientRect()
+      if (rect.top < 65 || rect.bottom > innerHeight) el.scrollIntoView({ block: 'start' })
+    })
   }
   return (
-    <div className={'inlineExample' + (editing ? ' editingExample' : '')}>
+    <div ref={box} className={'inlineExample' + (editing ? ' editingExample' : '')}>
       <pre className="sourceListing">
         <code>
           <Highlight code={listing.code} />
@@ -47,6 +55,9 @@ export default function Example({ listing }) {
           {editing ? 'Close editor' : text === source ? 'Edit and run' : 'Resume editing'}
         </button>
       </div>
+      <pre className="paperAnswer">
+        <code>{sample}</code>
+      </pre>
       {editing && (
         <div className="trialEditor">
           <textarea

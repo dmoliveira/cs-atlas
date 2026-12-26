@@ -153,6 +153,11 @@ try {
     .locator('.revealedText')
     .getByText(/Equal starting scores/)
     .waitFor()
+  const listing = page.locator('.inlineExample').first()
+  await listing.getByRole('button', { name: 'Edit and run' }).click()
+  await listing.getByRole('button', { name: 'Run example' }).click()
+  await listing.getByText(/Missing 2/).waitFor()
+  await listing.getByRole('button', { name: 'Close editor' }).click()
   await button('Next step').click()
   await page.locator('.bindings').getByText('seats = 5', { exact: true }).waitFor()
   await page.locator('audio').evaluate(async (a) => {

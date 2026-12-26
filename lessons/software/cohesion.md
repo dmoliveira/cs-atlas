@@ -20,7 +20,7 @@ function formatReport(rows) {
 
 ~~~try
 // Change only the report separator. Which part of the program should you inspect to verify the same loans were selected?
-const loans = [{tool:'Meter',dueDay:2}, {tool:'Lamp',dueDay:4},
+const loans = [{tool:'Meter',dueDay:2,returned:false}, {tool:'Lamp',dueDay:4,returned:false},
                {tool:'Saw',dueDay:5,returned:true}]
 const late = overdue(loans, 6)
 console.log(late, formatReport(late))
