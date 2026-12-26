@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { chromium, webkit } from 'playwright'
 import { preview } from 'vite'
 import AxeBuilder from '@axe-core/playwright'
@@ -113,6 +114,17 @@ try {
   await page.getByText('Correct.', { exact: true }).waitFor()
   await reload('drill/values/1')
   await page.getByRole('link', { name: 'Variation 2, solved' }).waitFor()
+  await reload('paths')
+  const book = page.waitForEvent('download', { timeout: 15000 })
+  await page.getByRole('link', { name: 'Workbook PDF', exact: true }).click()
+  const pdf = await readFile(await (await book).path())
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-')
+  assert.ok(pdf.includes('/AcroForm'))
+  assert.ok(
+    pdf.equals(await readFile(new URL('../public/workbook.pdf', import.meta.url))),
+    'Offline workbook matches the published file',
+  )
+  console.log('Downloaded fillable workbook offline,', pdf.length, 'bytes')
   await reload('path/weather/3')
   await page.getByRole('link', { name: 'Open lab with these settings' }).click()
   await page.locator('.readout:not(:empty)').waitFor()

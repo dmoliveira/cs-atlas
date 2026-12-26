@@ -124,6 +124,13 @@
   width: 100%;
   margin-top: 18px;
 }
+.pathGoal a.workbookLink {
+  margin: 20px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  justify-content: center;
+  width: 100%;
+}
 .pathGoal p.sheetFormat {
   text-align: center;
   font-size: 13px;
@@ -236,6 +243,9 @@
   .pathGoal button {
     max-width: 320px;
   }
+  .pathGoal a.workbookLink {
+    justify-content: flex-start;
+  }
   .pathGoal p.sheetFormat {
     text-align: left;
   }
@@ -276,5 +286,23 @@
   .stageFooter .btn {
     font-size: 14px;
     padding: 0 12px;
+  }
+}
+
+.workbookDownload {
+  flex: none;
+  max-width: 235px;
+}
+.workbookDownload span {
+  font-size: 14px;
+  display: block;
+}
+.workbookDownload span:not(:empty) {
+  margin-top: 8px;
+}
+@media (max-width: 700px) {
+  .heading:has(.workbookDownload) {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

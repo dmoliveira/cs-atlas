@@ -9,6 +9,7 @@ import {
   CircleCheck,
   Download,
   FlaskConical,
+  FileText,
   Lightbulb,
   Route,
 } from 'lucide-react'
@@ -22,6 +23,41 @@ import { useStudy, Back, Heading, href, Art, tones } from './shared.jsx'
 import NumericExercise from './NumericExercise.jsx'
 import './paths.css'
 
+function Workbook() {
+  const [status, show] = useState('')
+  async function download(e) {
+    // Some engines bypass the service worker for a native download link.
+    // Fetch the response in-page when the offline library is active.
+    if (!navigator.serviceWorker?.controller || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    if (status === 'Preparing workbook…') return
+    show('Preparing workbook…')
+    try {
+      const response = await fetch('./workbook.pdf')
+      if (!response.ok) throw Error()
+      const file = await response.blob()
+      if ((await file.slice(0, 5).text()) !== '%PDF-') throw Error()
+      downloadFile('cs-atlas-workbook.pdf', file, 'application/pdf')
+      show('')
+    } catch {
+      show('Reconnect or update your offline copy to get the workbook.')
+    }
+  }
+  return (
+    <div className="workbookDownload">
+      <a
+        className="btn secondary"
+        href="./workbook.pdf"
+        download="cs-atlas-workbook.pdf"
+        onClick={download}
+      >
+        <Download />
+        Workbook PDF
+      </a>
+      <span role="status">{status}</span>
+    </div>
+  )
+}
 function Library({ Save }) {
   const { s } = useStudy()
   return (
@@ -31,7 +67,9 @@ function Library({ Save }) {
         tag="Study by goal"
         title="Guided paths"
         desc="Choose a project and follow it across four years. Each stage pairs two lessons with a lab and a prediction. Lessons you’ve already completed count here too."
-      />
+      >
+        <Workbook />
+      </Heading>
       <div className="grid pathLibrary">
         {paths.map((p) => {
           const count = pathCount(s, p)
@@ -115,6 +153,7 @@ function Investigation({ path, number, Save }) {
   const before = path.steps[step.number - 2],
     after = path.steps[step.number]
   const complete = pathCount(s, path) === 12
+  const sheetPage = paths.indexOf(path) * 4 + step.number
   function takeWorksheet() {
     const base = new URL('./', location.href).href
     downloadFile(path.id + '-worksheet.md', worksheet(path, base), 'text/markdown;charset=utf-8')
@@ -222,6 +261,14 @@ function Investigation({ path, number, Save }) {
             Get worksheet
           </button>
           <p className="sheetFormat">All 4 stages · Markdown</p>
+          <a
+            className="textLink workbookLink"
+            href={'./workbook.pdf#page=' + sheetPage}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FileText /> Workbook PDF · Page {sheetPage} <ArrowUpRight />
+          </a>
         </div>
       </div>
     </>

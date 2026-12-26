@@ -12,6 +12,7 @@ function list(dir = '') {
 }
 // A single download per small bundle saves hundreds of round trips on a phone.
 const types = {
+  pdf: 'application/pdf',
   webp: 'image/webp',
   css: 'text/css',
   js: 'text/javascript',

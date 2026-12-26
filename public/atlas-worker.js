@@ -62,7 +62,7 @@ self.addEventListener('fetch', (event) => {
   } else if (
     !url.search &&
     req.cache !== 'no-store' &&
-    /^(assets\/|audio\/|art\/|video\/|licenses\/|mark\.svg$|atlas\.webmanifest$|icon-\d+\.png$)/.test(
+    /^(assets\/|audio\/|art\/|video\/|licenses\/|workbook\.pdf$|mark\.svg$|atlas\.webmanifest$|icon-\d+\.png$)/.test(
       path,
     )
   ) {

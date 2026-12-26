@@ -49,6 +49,11 @@ try {
       await firstHeading.filter({ hasText: step.title }).waitFor()
       assert.equal(await current.getAttribute('href'), '#/path/' + step.key)
       await checkLayout()
+      const sheetPage = 4 * paths.indexOf(path) + step.number
+      assert.equal(
+        await page.locator('.workbookLink').getAttribute('href'),
+        './workbook.pdf#page=' + sheetPage,
+      )
       if (i === 0) {
         const downloaded = page.waitForEvent('download')
         await button('Get worksheet').click()
