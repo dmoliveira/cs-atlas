@@ -34,6 +34,12 @@ The parameter ranges and pure calculations live in `src/models.js` and `src/expe
 
 Run the [local checks](README.md) before submitting changes. The browser test uses a new profile and a local build. The optional command `ENGINE=webkit npm run test:browser` needs the matching Playwright WebKit installation.
 
+## Test offline study
+
+Run `npm run build` and `npm run preview` to try downloads locally. The development server has no production inventory. Keep the service worker scoped to this project and registration optional. The build generates `dist/offline-pack.json` from the files Vite actually produced. The browser stages and checks each file before activating a copy. Changing the app mark also requires rendering the two home-screen icons with `node scripts/icons.js`.
+
+Use `npm run test:offline` to check cancellation, installation, a failed upgrade, media ranges, a cold reload, running code without a connection and removal in an isolated profile. Keep progress and unrelated caches intact.
+
 ## Media production
 
 All published media is already included. Regeneration is optional.

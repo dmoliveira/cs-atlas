@@ -51,6 +51,12 @@ Progress lives in this browser’s local storage. Use **My progress → Export**
 
 The exercise editor runs synchronous JavaScript inside QuickJS in a Web Worker when you press Run. It has no browser or network APIs. Each case has an 8 MB memory limit and a 300 ms execution budget. Passing examples is feedback for self-study. Try additional inputs to test your reasoning.
 
+## 📥 Study offline
+
+Open [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) on the device you want to use. Select **Save offline** and leave the page open until the download finishes. The complete copy includes the lessons, interactive diagrams, coding engine, glossary, audio and videos. Budget about 37 MB. The page shows the exact size before downloading.
+
+Reopen the same address in the same browser. Return to **Study offline** while connected to check for updates or remove the copy. Failed downloads leave the previous copy in place. Linked readings, GitHub Discussions and donations need a connection. A browser may reclaim local storage, so keep an exported progress backup.
+
 ## 💬 Learn together
 
 [Ask a question](https://github.com/dmoliveira/cs-atlas/discussions/categories/q-a) · [Show your project](https://github.com/dmoliveira/cs-atlas/discussions/categories/show-and-tell) · [Suggest a lab](https://github.com/dmoliveira/cs-atlas/discussions/categories/ideas) · [Report a correction](https://github.com/dmoliveira/cs-atlas/issues/new)
@@ -75,6 +81,7 @@ npm test
 npm run build
 npx playwright install chromium --only-shell
 npm run test:browser
+npm run test:offline
 ```
 
 [GitHub Actions](.github/workflows/pages.yml) checks pull requests and deploys successful builds of `main` to Pages. The [commit history](https://github.com/dmoliveira/cs-atlas/commits/main/) separates curriculum, media, simulations, interface and release work.
