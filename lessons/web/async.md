@@ -75,12 +75,13 @@ A new user intention can invalidate earlier work even when it starts no network 
 
 ### Solution
 
-Advance the ticket first. Directly after `const ticket = ++latest`, insert the following branch inside the search function.
+Advance the ticket first. Directly after `const ticket = ++latest`, add `if (clearIfEmpty(query, show)) return` inside the search function. Define the helper alongside makeSearch.
 
-~~~javascript
-if (query.trim() === '') {
+~~~js
+function clearIfEmpty(query, show) {
+  if (query.trim() !== '') return false
   show({ phase: 'empty', query: '' })
-  return
+  return true
 }
 ~~~
 
