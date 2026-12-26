@@ -17,13 +17,28 @@ export const glossary = entries
   })
   .sort((a, b) => a.title.localeCompare(b.title, 'en'))
 
-const normalize = (value) =>
+export const normalize = (value) =>
   value
     .normalize('NFKD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}+#]+/gu, ' ')
     .trim()
+
+export const sectionKind = 'Lesson section'
+
+export function sectionResults(rows) {
+  return rows.map(([slug, part, title, words]) => {
+    const lesson = lessonById[slug]
+    return {
+      key: 'lesson/' + slug + '?part=' + part,
+      kind: sectionKind,
+      title,
+      lesson,
+      body: lesson.title + ' ' + lesson.course.name + ' ' + slug + ' ' + words,
+    }
+  })
+}
 
 // Match whole tokens, word prefixes and short plural variants. A literal title wins.
 export function prepareSearch(items) {

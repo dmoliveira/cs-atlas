@@ -179,6 +179,22 @@ try {
     [206, 'bytes ' + (size - 11) + '-' + (size - 1) + '/' + size, 11],
     [416, 'bytes */' + size, 0],
   ])
+  await reload('course/programming')
+  const courseNotes = page.waitForEvent('download')
+  await button('Download course notes').click()
+  const notesText = await readFile(await (await courseNotes).path(), 'utf8')
+  assert.ok(notesText.includes('## Answer key') && notesText.includes('## Lesson 6'))
+  assert.ok(!notesText.includes('offline note'))
+  await page.keyboard.press('Control+k')
+  await page.getByLabel('Result type').selectOption('Lesson section')
+  await page.getByLabel('Search the atlas').fill('adjusted edge weights')
+  await page.locator('dialog a[href="#/lesson/heuristics?part=method"]').click()
+  await page.getByRole('heading', { name: 'Know when a state can stay closed' }).waitFor()
+  await page.waitForFunction(() => {
+    const top = document.querySelector('#read-method')?.getBoundingClientRect().top
+    return top >= 0 && top < 135
+  })
+  console.log('Downloaded the six-lesson course and found a proof by its text offline')
   await reload('drill/values/2')
   await page.getByLabel('Drill answer').fill('10')
   await page.getByLabel('Drill answer').press('Enter')

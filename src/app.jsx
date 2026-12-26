@@ -75,7 +75,7 @@ const Studio = lazy(() => import('./Studio.jsx'))
 const Code = lazy(() => import('./Code.jsx'))
 
 import { Study, useStudy, href, Back, Heading, Art, tones } from './shared.jsx'
-import { glossary, prepareSearch } from './reference.js'
+import { glossary, prepareSearch, sectionKind, sectionResults } from './reference.js'
 const Glossary = lazy(() => import('./Glossary.jsx'))
 const Practice = lazy(() => import('./Practice.jsx'))
 const LessonPractice = lazy(() => import('./Practice.jsx').then((m) => ({ default: m.LessonPractice })))
@@ -102,7 +102,7 @@ const index = [
     key: 'lesson/' + l.slug,
     title: l.title,
     kind: 'Lesson',
-    body: l.course.name + ' ' + l.idea + ' ' + l.example,
+    body: l.course.name + ' ' + l.slug + ' ' + l.idea + ' ' + l.example,
   })),
   ...courses.map((c) => ({
     key: 'code/' + c.id,
@@ -132,18 +132,30 @@ const index = [
   })),
 ]
 const search = prepareSearch(index)
-const kinds = [...new Set(index.map((i) => i.kind))]
+const kinds = [...new Set(index.map((i) => i.kind)), sectionKind]
+let fullSearch
+function extendSearch() {
+  fullSearch ??= import('virtual:reading-index')
+    .then(({ default: rows }) => prepareSearch([...index, ...sectionResults(rows)]))
+    .catch(() => {
+      fullSearch = undefined
+      return null
+    })
+  return fullSearch
+}
+
 function Results({ items }) {
   const { s } = useStudy()
   return (
     <div className="rows">
-      {items.map(({ key, title, kind, body }) => (
+      {items.map(({ key, title, kind, lesson }) => (
         <a className="row" key={key} href={href(key)}>
-          <ResultArt item={key} />
+          <ResultArt item={key.split('?')[0]} />
           <div>
             <small>
               {kind}
               {kind === 'Lesson' ? ' · ' + lessonById[key.slice(7)].course.name : ''}
+              {kind === sectionKind ? ' · ' + lesson.title : ''}
             </small>
             <strong>{title}</strong>
           </div>
@@ -161,12 +173,29 @@ function SearchBox({ close }) {
   const dialog = useRef(null)
   const [q, set] = useState('')
   const [kind, filter] = useState('')
+  const [lookup, setLookup] = useState(undefined)
+  const [limit, setLimit] = useState(32)
+  const needsSections = !kind || kind === sectionKind
+  useEffect(() => {
+    let closed = false
+    extendSearch().then((fn) => {
+      if (!closed) setLookup(() => fn)
+    })
+    return () => {
+      closed = true
+    }
+  }, [])
+  useEffect(() => {
+    setLimit(32)
+    dialog.current.querySelector('.scroll').scrollTop = 0
+  }, [q, kind])
   useEffect(() => {
     dialog.current.showModal()
     dialog.current.querySelector('input').focus()
   }, [])
   const active = q.trim() || kind
-  const result = active ? search(q, kind) : index.slice(0, 6)
+  const result = active ? (lookup || search)(q, kind) : index.slice(0, 6)
+  const waiting = active && needsSections && lookup === undefined
   return (
     <dialog
       aria-label="Search CS Atlas"
@@ -181,7 +210,7 @@ function SearchBox({ close }) {
           <Search />
           <input
             aria-label="Search the atlas"
-            placeholder="Search topics and activities"
+            placeholder="Search topics, sections and activities"
             value={q}
             onChange={(e) => set(e.target.value)}
             onKeyDown={(e) => {
@@ -198,7 +227,11 @@ function SearchBox({ close }) {
         <div className="scroll">
           <div className="split searchTypes">
             <p role="status">
-              {active ? result.length + (result.length === 1 ? ' match' : ' matches') : 'Year 1 courses'}
+              {waiting
+                ? 'Searching lessons…'
+                : active
+                  ? result.length + (result.length === 1 ? ' match' : ' matches')
+                  : 'Year 1 courses'}
             </p>
             <select value={kind} onChange={(e) => filter(e.target.value)} aria-label="Result type">
               <option value="">All results</option>
@@ -209,8 +242,16 @@ function SearchBox({ close }) {
               ))}
             </select>
           </div>
-          {!result.length && <p>Try a shorter search or select All results.</p>}
-          <Results items={result} />
+          {lookup === null && needsSections && (
+            <p role="alert">Full text is unavailable. You can still search the catalog.</p>
+          )}
+          {!waiting && !result.length && <p>Try a shorter search or select All results.</p>}
+          <Results items={result.slice(0, limit)} />
+          {result.length > limit && (
+            <button className="textLink moreMatches" onClick={() => setLimit((n) => n + 32)}>
+              Show more results
+            </button>
+          )}
         </div>
       </div>
     </dialog>

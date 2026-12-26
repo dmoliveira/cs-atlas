@@ -1622,3 +1622,13 @@ body:has(dialog[open]) {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.moreMatches {
+  display: block;
+  padding: 12px 0;
+  margin: 8px auto 0;
+}
+.scroll .row > div:not(.thumb) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

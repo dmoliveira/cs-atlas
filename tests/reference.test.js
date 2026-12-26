@@ -1,5 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readingIndex } from '../scripts/reading-index.js'
+import { sectionResults, sectionKind } from '../src/reference.js'
+import { parts } from '../src/chapters.js'
 import { courses, lessons } from '../src/catalog.js'
 import { glossary, lookup, prepareSearch, filterEntries, drawCards } from '../src/reference.js'
 import { blank, parseBackup } from '../src/study.js'
@@ -52,4 +55,21 @@ test('Saved and filtered decks do not change the alphabetical list or repeat a c
   assert.equal(new Set(cards).size, 12)
   assert.deepEqual(glossary, order)
   assert.deepEqual(drawCards([cards[0]]), [cards[0]])
+})
+
+test('Every chapter section is searchable by text and targets a valid reading location', () => {
+  const results = sectionResults(readingIndex())
+  assert.equal(results.length, lessons.length * 6)
+  const keys = new Set(results.map((i) => i.key))
+  assert.equal(keys.size, results.length)
+  for (const l of lessons)
+    for (const part of parts.slice(1, 7)) assert.ok(keys.has('lesson/' + l.slug + '?part=' + part))
+  const find = prepareSearch([...glossary, ...results])
+  assert.equal(find('adjusted edge weights')[0].key, 'lesson/heuristics?part=method')
+  assert.equal(find('weighted progress', sectionKind)[0].key, 'lesson/heuristics?part=challenge')
+  assert.equal(find('KNAPSACK forbidden second copy')[0].key, 'lesson/knapsack?part=method')
+  assert.equal(find('debounce trace')[0].key.startsWith('lesson/debounce?part='), true)
+  assert.equal(find('binary search tree')[0].kind, 'Glossary')
+  assert.ok(find('bay depot').length > 1)
+  assert.equal(find('bay depot', 'Glossary').length, 0)
 })
