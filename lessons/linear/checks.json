@@ -1,0 +1,56 @@
+{
+  "vectors": {
+    "hint": "Track a single horizontal number line. Place the initial x first, then move according to the first entry in each displacement.",
+    "retry": {
+      "3": "This is the final vertical coordinate. Use the first entry in each pair to answer the horizontal question.",
+      "4": "This is the net horizontal movement. Translate it by the starting coordinate to locate the endpoint."
+    },
+    "followUp": "A second tracker starts at (−2, 5) and ends at the same point as the original. What displacement must it report? Could either displacement tell you how many turns were taken?",
+    "explanation": "The original ends at (6, 3). Subtract the second starting point to get (8, −2). A displacement specifies the change between endpoints. A straight trip and a trip with an extra closed loop have the same change."
+  },
+  "dot": {
+    "hint": "Make three signed products by pairing entries in the same position. The result must be a single scalar after addition.",
+    "retry": {
+      "3": "This is the partial sum of the first two products. Include the contribution from the third coordinate as well.",
+      "19": "This adds a positive five from the middle pair. Check the sign of the first vector’s second entry."
+    },
+    "followUp": "Only the middle component of the second vector may change. What value makes the two vectors perpendicular? Does that value depend on normalizing either vector?",
+    "explanation": "Write the new dot product as 8 − t + 6. It vanishes at t = 14. Scaling either completed vector by a nonzero factor multiplies the dot product by that factor, so a zero dot product stays zero. Normalization preserves perpendicularity."
+  },
+  "matrices": {
+    "hint": "Scale the first column by 2 and the second by 5. Select the first entry from each scaled column before adding.",
+    "retry": {
+      "4": "This is the first column’s contribution alone. The second column also points partly along the x axis.",
+      "5": "The y coordinate happens to pass through unchanged. For the x coordinate, include the horizontal effect of both columns."
+    },
+    "followUp": "You observe the output (9, 5) but lose the input. How can the shape of the two columns let you recover the original pair without a general matrix inverse?",
+    "explanation": "The first column has vertical component zero and the second has vertical component one. Thus the output y is already the second input, 5. Subtract its contribution of 5 from 9 and divide by the first column’s horizontal scale of 2. That recovers (2, 5)."
+  },
+  "composition": {
+    "hint": "Draw a unit tile inside the rectangle and scale its width and height separately. Find how many old tiles one new tile covers before applying that factor to the whole area.",
+    "retry": {
+      "6": "This is the area multiplier. There were already six units of area in the rectangle before the scaling.",
+      "30": "Adding the scale factors would give a factor of five. A rectangle’s area is the product of its side lengths, so work out the new product."
+    },
+    "followUp": "Reflect the stretched rectangle across the y axis. What changes in the area calculation if the figure is an ordered polygon whose orientation matters?",
+    "explanation": "The ordinary area stays 36. Reflection reverses the order from clockwise to counterclockwise or vice versa. Its determinant is −1, so the signed area changes sign. A polygon starting with signed area +6 now has signed area −36."
+  },
+  "inverse": {
+    "hint": "Trace the forward rule as two boxes, scale followed by translation. Work backward from the output through those boxes in reverse order.",
+    "retry": {
+      "7.5": "Dividing 30 by four assumes that the output contains no translation. Remove the final addition first.",
+      "5.5": "Dividing first and subtracting two reverses the operations in the wrong order. Substitute this input in the original rule to locate the mismatch."
+    },
+    "followUp": "Suppose a display rounds 4x + 2 to the nearest integer, with half values rounded upward. Can you still recover a unique real x from a displayed 30?",
+    "explanation": "The unrounded output could be any value from 29.5 inclusive to 30.5 exclusive. Subtract two and divide by four to obtain 6.875 ≤ x < 7.125. An integer input would narrow that interval to 7, but real inputs are ambiguous."
+  },
+  "projection": {
+    "hint": "Use direction (1, 1). Take the dot product with the point and divide by the direction’s squared length. Both coordinates of the projected point are equal.",
+    "retry": {
+      "8": "Keeping x unchanged moves vertically onto the diagonal. The closest point requires the discarded displacement to be perpendicular to the diagonal.",
+      "12": "This is the dot product before accounting for the length of the direction. Divide by the direction dotted with itself."
+    },
+    "followUp": "The diagonal is now a finite segment from (0, 0) to (5, 5). Is the previous projection still the closest permitted point? Justify your replacement.",
+    "explanation": "The line projection (6, 6) is outside the segment. Along (t, t) the squared distance is 2(t − 6)² + 8. On the permitted interval from zero to five, this decreases as t approaches five. The closest allowed point is (5, 5)."
+  }
+}

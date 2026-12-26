@@ -1,0 +1,56 @@
+{
+  "automata": {
+    "hint": "Start by writing the current state. For each digit write the next state alongside it. Mark a change only when the two states differ.",
+    "retry": {
+      "1": "A single final parity bit tells you where the machine ended. Count every individual flip along the way.",
+      "7": "Every digit triggers a transition, but a transition may return to the same state. Check what happens on zeros."
+    },
+    "followUp": "You may insert one extra bit anywhere in the string. Which insertion preserves acceptance, and does the insertion position matter?",
+    "explanation": "The string contains an odd number of ones, so the even-parity machine rejects it. An extra zero preserves that decision anywhere. A one toggles the final parity and makes the string accepted. The position affects the path but leaves the final parity rule unchanged."
+  },
+  "tokens": {
+    "hint": "Group all consecutive digits that belong to a single number. Give each operator and each parenthesis its own box. Ignore spaces.",
+    "retry": {
+      "5": "Three numbers and two operators account for five tokens. The parser also needs to know where the parentheses occur.",
+      "9": "This counts 1, 2 and 3 separately. The scanner consumes the longest run of digits as a single integer here."
+    },
+    "followUp": "Does inserting a space between 12 and 3 inside the original number necessarily cause a lexical error? What might fail later?",
+    "explanation": "Both 12 and 3 are legal integer tokens. A scanner that skips whitespace can return them separately. An expression grammar requiring an operator between consecutive numbers will then reject the sequence during parsing. A language with implicit multiplication might give a different meaning."
+  },
+  "parsing": {
+    "hint": "Process the parentheses as one child expression. Then identify which operation binds more tightly outside it.",
+    "retry": {
+      "16": "This fits removing the parentheses and subtracting 1 at the end. Here the subtraction produces an operand of multiplication.",
+      "36": "This multiplies the sum of 7 and 2 by the parenthesized value. Check whether the addition actually belongs inside that product."
+    },
+    "followUp": "Remove the parentheses around the difference. Which node becomes the root of the new expression tree if addition and subtraction associate left to right?",
+    "explanation": "The expression becomes (7 + (2 × 5)) − 1. Its root is subtraction and its value is 16. The original root was addition. A single pair of parentheses changed both the tree structure and the computed value."
+  },
+  "scope": {
+    "hint": "Draw one frame for maker and another for the call of addFive. Resolve the free name x by following the definition environment of the returned function.",
+    "retry": {
+      "10": "That fits the earlier maker(3) example. Check which value the new function captured when maker(5) ran.",
+      "107": "That uses the caller’s x. The closure retains a route to the binding created by maker even when another x is visible to the caller."
+    },
+    "followUp": "Create addTwo with maker(2) after addFive already exists. If both receive 7, can the second construction change the first result? What design would cause that bug?",
+    "explanation": "Separate calls to maker create distinct parameter bindings. The functions return 12 and 9. If both instead read one shared variable overwritten on each construction, both could return 9. Interleaving calls to independently created adders exposes that mistake."
+  },
+  "types-language": {
+    "hint": "Examine the types of both arguments before any conversion. A negative number and zero are still numbers.",
+    "retry": {
+      "1": "Look again at the pair containing zero and a negative number. The contract specifies types and does not impose a positive range.",
+      "4": "This accepts inputs that some arithmetic operators would coerce. Check whether a string or Boolean already has the required type."
+    },
+    "followUp": "The contract is tightened to require a nonzero second number. Do these tests establish that the new rule is enforced? Which call would separate the contracts?",
+    "explanation": "All currently valid pairs have a nonzero second argument, and the other pairs already fail on type. Add (3, 0). The old contract accepts it and the new one rejects it. A type-correct input can cross a separate value boundary."
+  },
+  "bytecode": {
+    "hint": "After MUL, draw the two remaining slots from bottom to top. The first item popped by SUB is its right operand.",
+    "retry": {
+      "21": "This evaluates the subtraction before the multiplication. Look for which instruction first consumes the two most recent values.",
+      "-3": "The subtraction appears reversed. Write the older, lower entry on the left and the newer, higher entry on the right."
+    },
+    "followUp": "Can a stack with capacity two evaluate this precise instruction sequence without spilling? Could another sequence compute the same value with that capacity?",
+    "explanation": "The third push needs a third slot before MUL can execute. With constants known in advance, replacing the product by 6 gives PUSH 9, PUSH 6, SUB. This uses at most two slots and preserves the result. Such folding assumes the removed computation has no observable side effects."
+  }
+}

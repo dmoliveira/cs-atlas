@@ -1,0 +1,56 @@
+{
+  "prediction": {
+    "hint": "Identify the variable part of the estimate and the fixed time paid even at zero distance. Evaluate both before reporting minutes.",
+    "retry": {
+      "24": "This is the distance-dependent contribution alone. Include the fixed time represented by the intercept.",
+      "32": "This treats the intercept as a per-distance rate. The fixed four minutes appear only once per trip."
+    },
+    "followUp": "A driver completes two separate trips of distance 4 instead of one trip of distance 8. Does the predicted total stay the same? Identify the modeling assumption behind the difference.",
+    "explanation": "Two trips cost 2 × (3 × 4 + 4) = 32 minutes, four more than the single trip. The distance contribution is unchanged. The model charges the start-up time once per trip, which only makes sense if the second trip really requires another start-up."
+  },
+  "loss": {
+    "hint": "Turn each residual into a distance from zero before combining them. Divide by the number of observations, including the zero residual.",
+    "retry": {
+      "3": "This averages only the two nonzero distances. The exact prediction with zero error also occupies a place in the dataset.",
+      "6": "This is the total absolute error. The statistic in the question is a per-observation average."
+    },
+    "followUp": "A new observation has residual zero. Has the model improved on any of the original cases? How does the reported score change?",
+    "explanation": "All three original residuals stay exactly the same. The new mean absolute error is 6/4 = 1.5 because a fourth observation shares the denominator. A lower score on a changed evaluation set does not establish an improvement on the original cases."
+  },
+  "descent": {
+    "hint": "Evaluate the derivative at the old weight. Multiply the slope by the learning rate, then move downhill from the original weight.",
+    "retry": {
+      "2": "That is the step size in weight units. The requested number is the position after moving by this amount.",
+      "9": "A positive slope means the loss grows to the right at this weight. Check the direction of a descent update."
+    },
+    "followUp": "If the same rate is used for a second step, is the loss reduced by the same amount or the same fraction? Explain the pattern for any starting weight.",
+    "explanation": "The weight moves from 7 to 5 to 4. Losses are 16, 4 and 1. The update subtracts half the error w − 3, so the remaining error halves and its square is quartered. The absolute loss reduction therefore shrinks with each step."
+  },
+  "evaluation": {
+    "hint": "Separate training and held-out device identifiers first. Only after choosing the training devices should you expand them into individual readings.",
+    "retry": {
+      "20": "That is the number of devices left for training, and also the number of held-out readings by coincidence. Count every reading of every retained device.",
+      "95": "This removes just five rows. Each excluded device contributes a full group of readings that must all be set aside."
+    },
+    "followUp": "One device produced forty readings while the other 24 still produced four each. Does a five-device holdout always represent the same fraction of rows?",
+    "explanation": "There are 136 readings. Excluding the busy device and four others holds out 56 rows. Excluding five ordinary devices holds out 20. The group boundary prevents overlap, but the test size and the influence of each device still depend on the split."
+  },
+  "classification": {
+    "hint": "Make a row for all alerts the model actually issued. Divide the correct alerts by that row’s total and express the result per hundred.",
+    "retry": {
+      "40": "This is the false share among the alerts. Find the fraction that correspond to real delays.",
+      "75": "This is the fraction of real delays that were found. Precision asks about the alerts the model issued, including false ones."
+    },
+    "followUp": "The team removes six false alerts but loses three correct alerts in the process. Would a dispatcher who can investigate only 22 alerts now be able to inspect them all? What happens to precision?",
+    "explanation": "There are 15 correct and six false alerts left, a total of 21. All fit the budget. Precision rises to 15/21, about 71.4 percent. The system now misses nine of the 24 real delays, so the operational trade-off needs to be considered too."
+  },
+  "regularization": {
+    "hint": "Square the slope and scale it by the penalty weight. Add that contribution to the unpenalized loss.",
+    "retry": {
+      "4": "This is the penalty term alone. Keep the original training loss when evaluating the combined objective.",
+      "7": "This uses the magnitude of the slope directly. Check whether the stated penalty uses the slope or its square."
+    },
+    "followUp": "Measure the feature in units twice as large, so every numeric input halves. Which slope preserves the predictions and which penalty weight preserves the old objective?",
+    "explanation": "Doubling the slope to 8 compensates for the halved input. Its square is now 64. To keep the penalty at four the weight must fall to 4/64 = 0.0625. A fixed regularization weight depends on the feature scale."
+  }
+}

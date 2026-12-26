@@ -1,0 +1,56 @@
+{
+  "interleave": {
+    "hint": "Write down the local number saved by each task before considering any write. A write replaces the shared value with one task’s computed result.",
+    "retry": {
+      "10": "The writes conflict, but at least one computed value is still stored. Evaluate what a task writes from its saved copy.",
+      "13": "Serialized increments would give that count. In this schedule none of the tasks reads an earlier task’s updated value."
+    },
+    "followUp": "Can three tasks that each increment once leave a smaller value than a value previously visible during the same run? Give a schedule without the original all-read-first restriction.",
+    "explanation": "Yes. Let C read 10 and wait. A reads 10 and writes 11. B reads 11 and writes 12. C now writes its saved 10 plus one, replacing 12 with 11. Even the visible sequence need not be monotone."
+  },
+  "deadlock": {
+    "hint": "Follow the outgoing wait edge from each worker. A worker lies on a cycle only if the path can return to that same worker.",
+    "retry": {
+      "2": "A wait cycle can involve more than two workers. Follow B’s edge through C and continue until a worker repeats.",
+      "4": "D is blocked as well, but look for a path from the others back to D before placing it on the cycle."
+    },
+    "followUp": "A supervisor cancels D and releases everything D holds. Does that remove the wait cycle? Which single cancellation could break it in the stated graph?",
+    "explanation": "No edge in the cycle ends at D, so cancelling it leaves A, B and C blocked. Cancelling C and releasing its resources removes a cycle member and frees B’s awaited resource. The conclusion assumes these are the only waits and cancellation actually releases the resources."
+  },
+  "clocks": {
+    "hint": "Take the larger of the local and received timestamps first. Then account for the receive event itself.",
+    "retry": {
+      "8": "The message stamp plus one is safe only if the local clock is no larger than the stamp. Avoid going backward from the receiver’s current value.",
+      "11": "This selects the larger clock but leaves the receiver unchanged. A new local event must advance its clock."
+    },
+    "followUp": "The receiver now gets a different message stamped 11. Can the two numeric stamps alone establish that the send with stamp 7 caused the send with stamp 11?",
+    "explanation": "The receiver advances from 12 to 13. The two sends may be on different processes with unrelated histories. A causal path would require increasing timestamps, but increasing timestamps are also possible without such a path. You need additional message or process ordering evidence."
+  },
+  "retries": {
+    "hint": "Maintain a set of identifiers seen so far. Make a mark only when adding a new member to the set.",
+    "retry": {
+      "2": "The identifiers 4 and 8 recur. Also include operations that appear just once when counting distinct effects.",
+      "6": "This is the number of deliveries. Repeated deliveries of a known identifier use its previous result in this model."
+    },
+    "followUp": "Two independent clients both start numbering their requests at 1. Why could a receiver that stores only the number lose a valid operation? What key would help?",
+    "explanation": "The second client’s first operation would look like a retry of the first client’s first operation. Include a stable client identifier and that client’s operation number in the key. If numbers reset on restart, add a durable generation or preserve the counter."
+  },
+  "quorum": {
+    "hint": "Start by marking all five writers. Let the reader take every unmarked replica it can before it touches the marked ones.",
+    "retry": {
+      "0": "Only two replicas are outside the write set. A four-replica read cannot be made entirely from those outsiders.",
+      "4": "That is possible if the reader chooses only writers. Minimize overlap by filling the read set with outsiders first."
+    },
+    "followUp": "One replica in the overlap returns an old value, another returns a new value. Does a guaranteed intersection alone tell the reader which response to use?",
+    "explanation": "The intersection proves that some replicas participate in both operations. It gives no ordering rule for different versions or concurrent writes. A protocol also needs semantics for completed writes and for comparing or reconciling versions. Choosing the first reply can ignore the relevant copy."
+  },
+  "backpressure": {
+    "hint": "Track the change in occupancy during one second while the queue has space. Divide the available slots by the net gain per second.",
+    "retry": {
+      "15": "This is a rate measured in items per second. Find the number of seconds required at that rate to use the free capacity.",
+      "1.8": "This is the fill time if the consumer does no work. Account for what leaves during each second of arrivals."
+    },
+    "followUp": "The producer can run at 50 items per second or pause completely. What is the largest long-run fraction of time it can run without unbounded backlog or dropping work?",
+    "explanation": "If f is the fraction running, the average arrival rate is 50f. It must be no greater than 35, which gives f ≤ 0.7. Running seven seconds continuously from empty would already overflow the 90-item buffer. Shorter cycles such as 3.5 seconds on and 1.5 off fit the fluid model."
+  }
+}

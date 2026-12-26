@@ -1,0 +1,56 @@
+{
+  "period": {
+    "hint": "One second contains a thousand milliseconds and fifty equally spaced cycles. Share that time among the cycles.",
+    "retry": {
+      "50": "Hertz describes how many cycles fit into a second. The period asks for the time taken by just one cycle.",
+      "0.02": "The reciprocal gives the duration in seconds. Convert it to milliseconds before entering the value."
+    },
+    "followUp": "A camera takes one sample every 5 ms. How many distinct phases of the ideal 50 Hz wave does it visit? Could it see fewer distinct amplitudes?",
+    "explanation": "A cycle lasts 20 ms, so the phase advances by a quarter cycle each sample and repeats after four. An ideal sine sampled starting at zero gives 0, 1, 0, −1. Four distinct phases then give only three distinct heights."
+  },
+  "alias": {
+    "hint": "Measure the phase advance in turns per sample. A cosine makes the same height when you reflect a position around one complete turn.",
+    "retry": {
+      "6": "This is the boundary of the base band. Measure the distance of the original tone above the boundary and reflect it equally far below.",
+      "-3": "The negative frequency describes the apparent reverse rotation. Cosine is even, so report the equivalent nonnegative frequency."
+    },
+    "followUp": "If the original 9 Hz cosine starts with phase π/4, can the lower tone always keep that same phase? Use a sample away from time zero to test your claim.",
+    "explanation": "The advance of 9/12 turns is equivalent to −3/12 turns. Reflecting the entire argument changes the phase to −π/4. At sample one the original gives cos(7π/4), while the 3 Hz tone with unchanged phase gives cos(3π/4), the opposite sign."
+  },
+  "quantize": {
+    "hint": "Imagine adding one binary digit to every existing code. Count how many distinct labels that produces at each of six steps.",
+    "retry": {
+      "12": "Adding two per bit misses combinations. Each new bit can extend every existing code in two different ways.",
+      "63": "This is the largest unsigned label when numbering starts at zero. Count the label zero as a bin too."
+    },
+    "followUp": "A six-bit instrument reserves both end codes for out-of-range readings. What is the width of each remaining equal bin for an input span of 31 units?",
+    "explanation": "Two reserved codes leave 62 ordinary bins. Dividing 31 by 62 gives a width of 0.5 units. Reserving exceptional codes changes resolution even though the transmitted bit width stays fixed."
+  },
+  "filter": {
+    "hint": "Write the updated window before adding. The width stays four, so every arriving sample has to displace an old one.",
+    "retry": {
+      "4": "That is the original window’s mean. Update its total by subtracting the outgoing sample and adding the incoming one.",
+      "5": "This is the average of all five values together. The sample at the oldest end must leave when the new one enters."
+    },
+    "followUp": "A sensor transmits only successive four-sample means, first 4 then 6. Can a receiver determine the incoming sample uniquely?",
+    "explanation": "The window sum rose by 4 × (6 − 4) = 8, so the incoming sample is eight above the outgoing one. Both 1 leaving with 9 arriving and 2 leaving with 10 arriving fit suitable windows. Without the outgoing value the new reading is ambiguous."
+  },
+  "convolution": {
+    "hint": "Pair one coefficient with each sample in the specified order. Multiply each pair, then add all products without dividing.",
+    "retry": {
+      "3": "Dividing by the sum of the weights would give a smoothed average. Here the output is requested before that division.",
+      "9": "This is the unweighted sum. The middle coefficient gives the previous sample a second contribution."
+    },
+    "followUp": "Could these particular weights reveal a bug that feeds the three samples to the filter in reverse order? Design a better test.",
+    "explanation": "The weights read the same backward, so every triple would mask the reversal. Try weights [1, 2, 3] on the same samples. Newest first gives 4 + 6 + 6 = 16. Reversing the samples gives 2 + 6 + 12 = 20."
+  },
+  "spectra": {
+    "hint": "Find the observation duration by dividing the sample count by the rate. Adjacent bins differ by one cycle over that duration.",
+    "retry": {
+      "512": "Half the sample rate gives the Nyquist frequency. Bin spacing also depends on the number of samples in the transform.",
+      "0.25": "That is the length of the recording in seconds. A frequency is measured in cycles per second. Take the reciprocal of the duration."
+    },
+    "followUp": "Would appending 256 zeros before a 512-point transform provide the same information as recording another 256 real samples?",
+    "explanation": "Both transforms place frequency bins two hertz apart. Zero padding samples the original short record’s spectrum more densely. Recording actual additional data doubles the observation time and can help separate nearby tones. Padding alone gives no new observations."
+  }
+}

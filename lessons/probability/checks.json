@@ -1,0 +1,56 @@
+{
+  "outcomes": {
+    "hint": "Make one row for each possible face of the first die. For every row, check whether the number needed on the second die lies from 1 through 6.",
+    "retry": {
+      "3": "This merges a pair such as (2, 5) with its reverse. The first and second dice have distinct roles.",
+      "36": "That is the full sample space. Keep only outcomes whose two entries sum to seven."
+    },
+    "followUp": "You learn that the first die is even. Does this information change the probability that the sum is 7? Show the new denominator as well as the favorable count.",
+    "explanation": "Three even first faces leave 18 ordered outcomes under the condition. The favorable pairs are (2, 5), (4, 3) and (6, 1). The fraction 3/18 equals the original 6/36. The condition changes the sample space and preserves this particular probability."
+  },
+  "conditional": {
+    "hint": "Make a table containing only cached requests. Use the number of failures in this table as the numerator, then convert the fraction to a percentage.",
+    "retry": {
+      "85": "That percentage describes the cached requests that succeeded. Check which subset the question names.",
+      "0.15": "That is the probability written as a fraction of one. The answer box asks how many per hundred."
+    },
+    "followUp": "Twenty uncached requests have ten failures. Is the overall failure percentage the arithmetic mean of the two category percentages? Explain using counts.",
+    "explanation": "The two groups contain 40 and 20 requests. Pooling the failures gives 16/60, about 26.7 percent. Averaging 15 and 50 percent equally gives 32.5 percent and treats different group sizes as equal. Weight each rate by its share of requests."
+  },
+  "expectation": {
+    "hint": "Imagine ten lookups with eight hits. Add the cost of all ten and spread the total across the ten requests.",
+    "retry": {
+      "2": "This is the earlier average with nine hits in ten. In the new mix, one more lookup out of ten takes the expensive path.",
+      "6": "A plain average of 1 and 11 gives equal weight to hits and misses. Use the stated proportions as the weights."
+    },
+    "followUp": "One design halves the miss cost from 11 to 5.5 ms. Another raises the hit rate from 80 to 90 percent. Which has the lower mean if hits still cost 1 ms?",
+    "explanation": "The first design gives 0.8 × 1 + 0.2 × 5.5 = 1.9 ms. The second gives 0.9 × 1 + 0.1 × 11 = 2 ms. Reducing miss cost wins by 0.1 ms for this workload. The comparison would need repeating for a different mix."
+  },
+  "sampling": {
+    "hint": "Averaging reduces standard deviation by the square root of the number of independent observations. Compare the new sample size with the earlier 36.",
+    "retry": {
+      "2": "This is the standard error for 36 observations. The sample is now four times as large, so recompute the square-root factor.",
+      "12": "That is the spread of individual draws. The question concerns the spread of their average across repeated samples."
+    },
+    "followUp": "An analyst starts with 36 independent readings and copies each one four times to make 144 rows. What is the standard error of the new mean?",
+    "explanation": "Every original reading gets identical weight, so the mean is exactly the original sample mean on every repetition. Its standard error stays 12/√36 = 2. Counting duplicate rows as independent would incorrectly promise extra precision."
+  },
+  "variance": {
+    "hint": "Compute the distance of each value from the mean, square those distances and divide their sum by the full population size.",
+    "retry": {
+      "2": "This is the magnitude of each deviation and also the standard deviation in this example. Variance uses squared units.",
+      "16": "This is the sum of the four squared deviations. Find their population average to finish."
+    },
+    "followUp": "A sensor adds 10 to every reading and then multiplies each adjusted reading by 3. How do the mean and population variance change?",
+    "explanation": "The new mean is 3 × (3 + 10) = 39. Adding ten shifts every value and its mean together, leaving deviations unchanged. Tripling multiplies deviations by three and squared deviations by nine. The new variance is 9 × 4 = 36."
+  },
+  "bayes": {
+    "hint": "Draw one box for every flagged message, whether ordinary or urgent. Use just the contents of that box as the population for this percentage.",
+    "retry": {
+      "6": "This is the percentage of all 500 messages that are both flagged and urgent. Narrow the denominator to the flagged group.",
+      "75": "This divides flagged urgent messages by all urgent messages. The question starts from flagged messages, a different population."
+    },
+    "followUp": "A stricter filter flags 24 urgent and 6 ordinary messages from the same batch. Which measure improves and what is the cost?",
+    "explanation": "The share of flags needing attention rises to 24/30 = 80 percent. The share of urgent messages found falls to 24/40 = 60 percent from 75 percent. The queue contains fourteen fewer false alarms and misses six additional urgent messages."
+  }
+}
