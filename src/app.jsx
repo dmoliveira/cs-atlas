@@ -741,7 +741,7 @@ function Project({ c }) {
           </div>
         </div>
         <aside className="panel">
-          <h3>Prepare a walkthrough</h3>
+          <h2>Prepare a walkthrough</h2>
           <p>
             Include a working example, one failed test you fixed, and a decision you would revisit with
             more time.
@@ -823,10 +823,10 @@ function Labs() {
           <article className="card linkCard" key={a.id}>
             <Canvas lab={a} values={a.initial} />
             <div className="cardBody">
-              <h3>
+              <h2>
                 <a href={href('lab/' + a.id)}>{a.title}</a>
                 <ArrowUpRight size={19} />
-              </h3>
+              </h2>
               <p>{a.summary}</p>
               <div className="meta">
                 {a.id === 'cube' ? <Box /> : <SlidersHorizontal />}
@@ -957,9 +957,9 @@ function Community() {
             <span className="square">
               <Icon />
             </span>
-            <h3>
+            <h2>
               <a href={discussions + '/categories/' + slug}>{title}</a> <ArrowUpRight />
-            </h3>
+            </h2>
             <p>{body}</p>
           </article>
         ))}
@@ -996,7 +996,7 @@ function Saved() {
       ) : (
         <div className="panel empty">
           <Bookmark />
-          <h3>Save your first topic</h3>
+          <h2>Save your first topic</h2>
           <p>Use the bookmark icon on a course, lesson or project to return to it here.</p>
           <a className="btn primary" href="#/curriculum">
             Browse curriculum <ArrowRight />

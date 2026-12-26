@@ -96,7 +96,7 @@ nav,
 .eyebrow,
 .pathHead,
 .years,
-.card h3,
+.card :is(h2, h3),
 .meta,
 .split,
 .band,
@@ -404,8 +404,8 @@ h3 {
   border-color: #cdc6ea;
   transform: translateY(-2px);
 }
-.card h3 a:after,
-.linkCard h3 a:after {
+.card :is(h2, h3) a:after,
+.linkCard :is(h2, h3) a:after {
   content: '';
   position: absolute;
   inset: 0;
@@ -504,14 +504,14 @@ h3 {
 .cardBody {
   padding: 21px 22px 20px;
 }
-.card h3,
-.linkCard h3 {
+.card :is(h2, h3),
+.linkCard :is(h2, h3) {
   justify-content: space-between;
   gap: 6px;
   font-size: clamp(18px, 1.55vw, 22px);
 }
-.card h3 svg,
-.linkCard h3 svg {
+.card :is(h2, h3) svg,
+.linkCard :is(h2, h3) svg {
   color: #696a81;
 }
 .card p,
@@ -1109,7 +1109,7 @@ body:has(dialog[open]) {
   .cover {
     height: 130px;
   }
-  .card h3 {
+  .card :is(h2, h3) {
     font-size: 18px;
   }
   .card p {
@@ -1301,7 +1301,7 @@ body:has(dialog[open]) {
   .cover {
     height: 152px;
   }
-  .card h3 {
+  .card :is(h2, h3) {
     font-size: 20px;
   }
   .card p {
@@ -1437,4 +1437,12 @@ body:has(dialog[open]) {
   * {
     transition: none !important;
   }
+}
+
+.panel > h2:not(.sectionTitle) {
+  font-size: 21px;
+}
+.linkCard .square + h2,
+.empty > h2 {
+  margin-top: 12px;
 }
