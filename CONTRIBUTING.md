@@ -12,6 +12,12 @@ Use [Questions](https://github.com/dmoliveira/cs-atlas/discussions/categories/q-
 4. For a course reading, edit `src/data/reading.json` and include a direct source link and an original activity. Link to third-party material and respect its license.
 5. Keep the introduction and spoken track in sync. Submit a focused pull request with the lesson URL, reasoning, and checks run. An issue with a proposed correction is welcome if you cannot render the media.
 
+## Write a definition or a term case
+
+Glossary entries in `src/data/lexicon.js` each use a distinct lesson slug as a permanent bookmark key. Pair a precise definition with a short, concrete example. Check the term in search, on its own page and in flashcard practice.
+
+Each case study in `src/data/terms.js` includes a small dataset, one question per course, hints, reasoning, a deliverable and a follow-up. Preserve term numbers and question order so existing progress carries over. Derive expected answers independently in `tests/terms.test.js`. Check that the downloaded data includes the questions without the solutions.
+
 ## Add an exercise
 
 Keep each course’s JavaScript challenge in the matching `src/data/codeN.js` file. Include an incomplete starter, an example-based prompt, a hint, a solution and tests. Use pairs of argument arrays and expected JSON values. Include boundaries, ordinary cases and common mistakes. The QuickJS tests run every solution and check that each starter leaves work for the learner. Never evaluate a learner’s draft in the host page.

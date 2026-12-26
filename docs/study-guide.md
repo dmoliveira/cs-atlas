@@ -17,6 +17,12 @@ Begin with a browser, a text editor and a notebook. A page with a script tag is 
 | 7 | Advanced algorithms | Graphics | Embedded systems | A recurrence proof, a rendered scene and controller traces |
 | 8 | Performance | AI planning | Engineering capstone | Matched runs, a route planner and a public demonstration |
 
+## Using a term challenge
+
+Open the [eight challenges](https://dmoliveira.github.io/cs-atlas/#/terms) and select your term. Download its JSON dataset and make a working copy. Before reading a hint, predict the answer to each of the three questions on paper. Label the rows, units and assumptions you used. Write a small program or spreadsheet that reproduces one result. Change one input, predict the difference and run the experiment again.
+
+The three checks record progress in this browser. Your final deliverable and extension are for peer review. Include the original data, your changed input and an explanation of what changed. If a classmate cannot reproduce the result, compare the first point at which your traces differ. Use the [glossary](https://dmoliveira.github.io/cs-atlas/#/glossary) to check terminology and bookmark terms for another pass.
+
 ## A sample week in the algorithms course
 
 Use the week on [binary search](https://dmoliveira.github.io/cs-atlas/#/lesson/bisection) as a pattern.

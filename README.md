@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://dmoliveira.github.io/cs-atlas/"><img src="docs/banner.png" width="100%" alt="CS Atlas — Computer Science and Engineering. Four years, 24 courses and 12 interactive labs."></a>
+  <a href="https://dmoliveira.github.io/cs-atlas/"><img src="docs/banner.png" width="100%" alt="CS Atlas — Computer Science and Engineering. Four years, 24 courses and 32 interactive labs."></a>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 
 **What happens when a program runs?** Start with a single variable, trace instructions through a processor, then build a simulator that moves people across a campus. CS Atlas is a free, self-paced study path for computer science and engineering students.
 
-[**Start the first lesson →**](https://dmoliveira.github.io/cs-atlas/#/lesson/values) · [Browse the curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum) · [Practice](https://dmoliveira.github.io/cs-atlas/#/practice) · [Open the labs](https://dmoliveira.github.io/cs-atlas/#/labs) · [Track progress](https://dmoliveira.github.io/cs-atlas/#/progress)
+[**Start the first lesson →**](https://dmoliveira.github.io/cs-atlas/#/lesson/values) · [Browse the curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum) · [Practice](https://dmoliveira.github.io/cs-atlas/#/practice) · [Flashcards](https://dmoliveira.github.io/cs-atlas/#/glossary) · [Open the labs](https://dmoliveira.github.io/cs-atlas/#/labs) · [Track progress](https://dmoliveira.github.io/cs-atlas/#/progress)
 
 ## 🧭 Pick a starting point
 
@@ -25,7 +25,7 @@
 | 3 · Applied computing | Linear algebra, statistics, signals, languages, concurrent systems and machine learning | [Write an expression interpreter](https://dmoliveira.github.io/cs-atlas/#/project/languages) |
 | 4 · Advanced engineering | Optimization, graphics, embedded systems, performance, planning and experimental design | [Deliver a campus transit lab](https://dmoliveira.github.io/cs-atlas/#/project/capstone) |
 
-The four years are a suggested pace for independent study. Each of the eight terms pairs three courses with their projects. Study two lessons per week for three weeks, build a project during week four and reserve week five for verification, extension and peer review. The [study guide](docs/study-guide.md) includes a sample week and a rubric.
+The four years are a suggested pace for independent study. Each of the [eight terms](https://dmoliveira.github.io/cs-atlas/#/terms) brings three courses together in a case study. Study two lessons per week for three weeks, build a project during week four and reserve week five for verification, extension and peer review. The [study guide](docs/study-guide.md) includes a sample week and a rubric.
 
 ## 🧪 Try a ten-minute experiment
 
@@ -41,10 +41,12 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 - **144 concept questions** form [custom practice rounds](https://dmoliveira.github.io/cs-atlas/#/practice). Choose by year, course, bookmarks or completed lessons. Revisit misses until you can explain each answer.
 - **24 [JavaScript exercises](https://dmoliveira.github.io/cs-atlas/#/code)** include starter code, hints, 141 test cases in total, custom inputs and explained solutions. [Try the fare calculator](https://dmoliveira.github.io/cs-atlas/#/code/programming). Use Ctrl/⌘ Enter to run, or download your draft as a JavaScript file.
 - **24 projects** have build, verification and extension milestones. Take your exercise into a local editor when you need a full project environment.
-- **12 interactive labs** pair live 2D or 3D diagrams with silent MP4 walkthroughs. Each lesson has a synthetic spoken introduction and the corresponding text.
+- **32 [interactive labs](https://dmoliveira.github.io/cs-atlas/#/labs)** pair 2D and 3D diagrams with narrated videos and English captions. Open a video transcript to jump to a chapter or recreate any of 128 steps. Copy a link to your exact settings. Each lesson also has a spoken introduction. All narration uses a synthetic voice.
+- **8 [term challenges](https://dmoliveira.github.io/cs-atlas/#/terms)** include downloadable datasets, 24 graded checks with hints and worked answers, and open extensions. [Test a transit pass](https://dmoliveira.github.io/cs-atlas/#/term/1) or [investigate the final engineering case](https://dmoliveira.github.io/cs-atlas/#/term/8).
+- **72 [glossary entries](https://dmoliveira.github.io/cs-atlas/#/glossary)** connect each definition to an example and a lesson. Filter flashcards by course or year, bookmark difficult terms and retry the ones you missed.
 - **Personal study tools** include search with Ctrl/⌘ K, bookmarks, notes and reviews after 1, 3, 7, 14 and then every 30 days. Solving the check records completion. Projects are self-assessed.
 
-Progress lives in this browser’s local storage. Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, latest concept answers and completion records, keeping existing notes and code drafts on conflicts. The backup contains your notes and code. Keep it private.
+Progress lives in this browser’s local storage. Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, term checks, latest concept answers and completion records, keeping existing notes and code drafts on conflicts. The backup contains your notes and code. Keep it private.
 
 The exercise editor runs synchronous JavaScript inside QuickJS in a Web Worker when you press Run. It has no browser or network APIs. Each case has an 8 MB memory limit and a 300 ms execution budget. Passing examples is feedback for self-study. Try additional inputs to test your reasoning.
 
