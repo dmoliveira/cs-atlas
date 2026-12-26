@@ -1,0 +1,78 @@
+import { courses, lessons, lessonById } from './catalog.js'
+export const storageKey = 'cs-atlas.v1'
+export const day = 86400000
+export function blank() {
+  return { version: 1, saved: [], completed: {}, notes: {}, milestones: [], last: '', year: 1 }
+}
+export function record(state, id, now = Date.now()) {
+  const old = state.completed[id]
+  if (old?.due > now) return state
+  const stage = Math.min((old?.stage ?? -1) + 1, 4)
+  const due = now + [1, 3, 7, 14, 30][stage] * day
+  return { ...state, completed: { ...state.completed, [id]: { stage, due } } }
+}
+export function dueLessons(state, now = Date.now()) {
+  return lessons
+    .filter((l) => state.completed[l.slug]?.due <= now)
+    .sort((a, b) => state.completed[a.slug].due - state.completed[b.slug].due)
+}
+export const projectSteps = ['build', 'verify', 'extend']
+const validSaves = new Set([
+  ...lessons.map((l) => 'lesson/' + l.slug),
+  ...courses.map((c) => 'course/' + c.id),
+  ...courses.map((c) => 'project/' + c.id),
+])
+const steps = new Set(courses.flatMap((c) => projectSteps.map((s) => c.id + '/' + s)))
+export function parseBackup(text) {
+  const data = JSON.parse(text)
+  const requireValue = (ok) => {
+    if (!ok) throw new Error('Invalid CS Atlas backup')
+  }
+  const isObject = (value) => value && typeof value === 'object' && !Array.isArray(value)
+  const known = (id) => Object.hasOwn(lessonById, id)
+  requireValue(data?.version === 1 && isObject(data.notes) && isObject(data.completed))
+  requireValue([1, 2, 3, 4].includes(data.year) && (data.last === '' || known(data.last)))
+  const clean = blank()
+  for (const [id, item] of Object.entries(data.completed)) {
+    requireValue(
+      known(id) &&
+        isObject(item) &&
+        Number.isSafeInteger(item.due) &&
+        item.due > 0 &&
+        item.due < 8640000000000000 &&
+        [0, 1, 2, 3, 4].includes(item.stage),
+    )
+    clean.completed[id] = { stage: item.stage, due: item.due }
+  }
+  for (const [id, note] of Object.entries(data.notes)) {
+    requireValue(known(id) && typeof note === 'string' && note.length <= 8000)
+    clean.notes[id] = note
+  }
+  for (const [key, set] of [
+    ['saved', validSaves],
+    ['milestones', steps],
+  ]) {
+    requireValue(Array.isArray(data[key]) && data[key].every((v) => set.has(v)))
+    clean[key] = [...new Set(data[key])]
+  }
+  return { ...clean, year: data.year, last: data.last }
+}
+export function merge(a, b) {
+  const completed = { ...b.completed }
+  for (const [id, v] of Object.entries(a.completed)) if (!(completed[id]?.due > v.due)) completed[id] = v
+  return {
+    ...a,
+    completed,
+    last: a.last || b.last,
+    notes: { ...b.notes, ...a.notes },
+    saved: [...new Set([...a.saved, ...b.saved])],
+    milestones: [...new Set([...a.milestones, ...b.milestones])],
+  }
+}
+export function toggle(list, id) {
+  return list.includes(id) ? list.filter((item) => item !== id) : [...list, id]
+}
+export function matchAnswer(value, answer) {
+  const clean = value.trim().replace(/^−/, '-')
+  return /^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(clean) && Number(clean) === answer
+}

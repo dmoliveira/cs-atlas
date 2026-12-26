@@ -60,7 +60,7 @@ test('Both camera models keep vertices on screen and sort faces by depth', () =>
   for (const ortho of [0, 1])
     for (let a = 0; a <= 360; a += 10)
       for (let b = -80; b <= 80; b += 10) {
-        const faces = project(a, b, labs.find(l => l.id === "cube").controls[2][1], ortho)
+        const faces = project(a, b, labs.find((l) => l.id === 'cube').controls[2][1], ortho)
         for (const [i, f] of faces.entries()) {
           if (i) assert.ok(f.z <= faces[i - 1].z)
           for (const [x, y] of f.vertices) assert.ok(x > 0 && x < 800 && y > 0 && y < 320)

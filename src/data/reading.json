@@ -1,0 +1,122 @@
+{
+  "programming": {
+    "title": "Eloquent JavaScript",
+    "task": "Trace a loop and then rewrite it as a function. Compare your version with a chapter exercise.",
+    "url": "https://eloquentjavascript.net/"
+  },
+  "discrete": {
+    "title": "Discrete Mathematics, an Open Introduction",
+    "task": "Choose a proof about graphs. List what it assumes and test each assumption on a drawing.",
+    "url": "https://discrete.openmathbooks.org/dmoi4.html"
+  },
+  "logic-design": {
+    "title": "Nand2Tetris projects",
+    "task": "Work through Boolean logic and arithmetic. Compare the gate counts for two adders.",
+    "url": "https://www.nand2tetris.org/course"
+  },
+  "structures": {
+    "title": "Open Data Structures",
+    "task": "Compare the resizing costs of an array stack with the pointer cost of linked nodes.",
+    "url": "https://opendatastructures.org/"
+  },
+  "algorithms": {
+    "title": "MIT 6.006, Introduction to Algorithms",
+    "task": "Pair a lecture with its problem set. Justify a runtime bound before using a timer.",
+    "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+  },
+  "web": {
+    "title": "MDN Learn Web Development",
+    "task": "Use the accessibility material to audit your planner with only a keyboard.",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+  },
+  "architecture": {
+    "title": "Nand2Tetris computer architecture",
+    "task": "Compare this CPU design with your simulator. Track the path of a single instruction.",
+    "url": "https://www.nand2tetris.org/project05"
+  },
+  "systems": {
+    "title": "Beej’s Guide to C Programming",
+    "task": "Trace array access and pointer lifetime. Label which operations depend on element size.",
+    "url": "https://beej.us/guide/bgc/"
+  },
+  "os": {
+    "title": "Operating Systems, Three Easy Pieces",
+    "task": "Choose a scheduling or paging exercise. Predict the trace before running its simulator.",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+  },
+  "networks": {
+    "title": "An Introduction to Computer Networks",
+    "task": "Draw a window of outstanding packets. Compare the model with a worked transport example.",
+    "url": "https://intronetworks.cs.luc.edu/"
+  },
+  "databases": {
+    "title": "PostgreSQL tutorial",
+    "task": "Repeat your lending queries in PostgreSQL. Record any change needed for the SQL dialect.",
+    "url": "https://www.postgresql.org/docs/current/tutorial.html"
+  },
+  "software": {
+    "title": "MIT Missing Semester",
+    "task": "Apply version control and debugging techniques to isolate a failed regression test.",
+    "url": "https://missing.csail.mit.edu/"
+  },
+  "linear": {
+    "title": "3Blue1Brown, Linear Algebra",
+    "task": "Pause before each transformation and sketch both basis vectors. Rebuild the result in your editor.",
+    "url": "https://www.3blue1brown.com/topics/linear-algebra"
+  },
+  "probability": {
+    "title": "OpenIntro Statistics",
+    "task": "Choose a dataset. Report a statistic and explain how the sampling design limits its interpretation.",
+    "url": "https://www.openintro.org/book/os/"
+  },
+  "signals": {
+    "title": "The Scientist and Engineer’s Guide to Digital Signal Processing",
+    "task": "Compare your moving average with another filter. Plot the output after a single impulse.",
+    "url": "https://www.dspguide.com/"
+  },
+  "languages": {
+    "title": "Eloquent JavaScript, A Programming Language",
+    "task": "Trace an expression through the parser and evaluator. Identify where adding a new operator would change the code.",
+    "url": "https://eloquentjavascript.net/12_language.html"
+  },
+  "distributed": {
+    "title": "Distributed Systems for Fun and Profit",
+    "task": "Draw a failure timeline. Identify the observations available to each participant before a retry.",
+    "url": "https://book.mixu.net/distsys/"
+  },
+  "ml": {
+    "title": "An Introduction to Statistical Learning",
+    "task": "Compare a regression exercise with the trip predictor. Keep feature choice separate from final evaluation.",
+    "url": "https://www.statlearning.com/"
+  },
+  "optimization": {
+    "title": "Jeff Erickson, Algorithms",
+    "task": "Attempt a dynamic programming exercise. Prove your recurrence covers every valid last move.",
+    "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+  },
+  "graphics": {
+    "title": "LearnOpenGL",
+    "task": "Compare the coordinate transforms in your renderer with a graphics pipeline. Track one vertex all the way to the screen.",
+    "url": "https://learnopengl.com/"
+  },
+  "embedded": {
+    "title": "Arduino built-in examples",
+    "task": "Compare a debouncing example with your state diagram. Test recorded inputs in the simulator.",
+    "url": "https://docs.arduino.cc/built-in-examples/"
+  },
+  "performance": {
+    "title": "Brendan Gregg, The USE Method",
+    "task": "List utilization, saturation and errors for each simulated resource. Identify one missing measurement.",
+    "url": "https://www.brendangregg.com/usemethod.html"
+  },
+  "planning": {
+    "title": "Berkeley CS 188 textbook",
+    "task": "Solve the same grid with two search strategies. Compare frontier sizes and optimality conditions.",
+    "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/"
+  },
+  "capstone": {
+    "title": "Software Carpentry, Version Control with Git",
+    "task": "Have a peer reconstruct a tagged result from your repository and record any missing steps.",
+    "url": "https://swcarpentry.github.io/git-novice/"
+  }
+}
