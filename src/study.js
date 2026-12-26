@@ -1,3 +1,4 @@
+import { paths } from './paths.js'
 import { glossary } from './reference.js'
 import { terms } from './data/terms.js'
 import { courses, lessons, lessonById } from './catalog.js'
@@ -12,6 +13,7 @@ export function blank() {
     journals: {},
     solved: [],
     drills: [],
+    pathChecks: [],
     termChecks: [],
     saved: [],
     completed: {},
@@ -42,7 +44,9 @@ export const drillLink = (s, l) =>
 const drillKeys = new Set(lessons.flatMap((l) => variants.map((n) => drillKey(l.slug, n))))
 const courseIds = new Set(courses.map((c) => c.id))
 const termKeys = new Set(terms.flatMap((t) => t.checks.map((_, i) => t.number + '/' + i)))
+const pathKeys = new Set(paths.flatMap((p) => p.steps.map((step) => step.key)))
 const validSaves = new Set([
+  ...paths.map((p) => 'path/' + p.id),
   ...glossary.map((g) => g.key),
   ...terms.map((t) => 'term/' + t.number),
   ...labs.map((a) => 'lab/' + a.id),
@@ -115,6 +119,10 @@ export function parseBackup(text) {
     requireValue(Array.isArray(data.termChecks) && data.termChecks.every((k) => termKeys.has(k)))
     clean.termChecks = [...new Set(data.termChecks)]
   }
+  if (Object.hasOwn(data, 'pathChecks')) {
+    requireValue(Array.isArray(data.pathChecks) && data.pathChecks.every((id) => pathKeys.has(id)))
+    clean.pathChecks = [...new Set(data.pathChecks)]
+  }
   if (Object.hasOwn(data, 'drills')) {
     requireValue(Array.isArray(data.drills) && data.drills.every((id) => drillKeys.has(id)))
     clean.drills = [...new Set(data.drills)]
@@ -152,6 +160,7 @@ export function merge(a, b) {
     last: a.last || b.last,
     drafts: { ...b.drafts, ...a.drafts },
     termChecks: [...new Set([...a.termChecks, ...b.termChecks])],
+    pathChecks: [...new Set([...a.pathChecks, ...b.pathChecks])],
     drills: [...new Set([...a.drills, ...b.drills])],
     solved: [...new Set([...a.solved, ...b.solved])],
     notes: { ...b.notes, ...a.notes },
