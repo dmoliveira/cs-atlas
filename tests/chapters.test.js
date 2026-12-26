@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { courses, lessons, lessonById } from '../src/catalog.js'
 import { chapterFile, parseChapter } from '../src/chapters.js'
@@ -10,16 +10,14 @@ import { Script } from 'node:vm'
 const chapters = new Map()
 for (const lesson of lessons) {
   const file = 'lessons/' + lesson.course.id + '/' + lesson.slug + '.md'
-  if (existsSync(file)) {
-    try {
-      chapters.set(lesson.slug, parseChapter(readFileSync(file, 'utf8')))
-    } catch (e) {
-      throw new Error('Cannot parse ' + file, { cause: e })
-    }
+  try {
+    chapters.set(lesson.slug, parseChapter(readFileSync(file, 'utf8')))
+  } catch (e) {
+    throw new Error('Cannot parse ' + file, { cause: e })
   }
 }
 
-test('Each expanded course contains six distinct, complete chapters', () => {
+test('Every course contains six distinct full chapters with practice and a solution', () => {
   const texts = new Set()
   let words = 0,
     rows = 0,
@@ -30,18 +28,18 @@ test('Each expanded course contains six distinct, complete chapters', () => {
     assert.equal((value.match(/`/g) || []).length % 2, 0, id + ' unmatched code marker')
     assert.equal((value.match(/\*\*/g) || []).length % 2, 0, id + ' unmatched emphasis')
   }
-  assert.ok(chapters.size >= 6)
+  assert.equal(chapters.size, lessons.length)
   assert.equal(
     readdirSync('lessons', { recursive: true }).filter((n) => n.endsWith('.md')).length,
     chapters.size,
   )
   for (const course of courses) {
-    const ids = course.lessons.filter((l) => chapters.has(l.slug))
-    assert.ok(ids.length === 0 || ids.length === course.lessons.length, course.id)
+    assert.equal(course.lessons.length, 6, course.id)
   }
   for (const [slug, c] of chapters) {
     const l = lessonById[slug]
     const { walk, diagnosis, challenge } = c
+    assert.ok(c.words >= 600, slug + ' needs a full reading')
     words += c.words
     rows += walk.rows.length
     assert.ok(!texts.has(c.question), slug)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright'
 import { preview } from 'vite'
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { lessons } from '../src/catalog.js'
 import { parseChapter, chapterFile } from '../src/chapters.js'
 import { guides } from '../src/practice.js'
@@ -41,7 +41,6 @@ try {
     if (process.env.YEAR && Number(process.env.YEAR) !== l.course.year) continue
     if (process.env.COURSE && process.env.COURSE !== l.course.id) continue
     const file = 'lessons/' + l.course.id + '/' + l.slug + '.md'
-    if (!existsSync(file)) continue
     const c = parseChapter(readFileSync(file, 'utf8'))
     await page.goto(base + '#/lesson/' + l.slug + '?part=walkthrough')
     await page.getByRole('heading', { level: 2, name: c.walk.title, exact: true }).waitFor()

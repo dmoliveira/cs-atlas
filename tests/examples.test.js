@@ -8,7 +8,7 @@ import { lessons } from '../src/catalog.js'
 // Each listing gets a new scope, even if a previous example used the same names.
 const blocks = new Map()
 const exercised = new Set()
-for (const l of lessons.slice(0, 108)) {
+for (const l of lessons) {
   const md = readFileSync('lessons/' + l.course.id + '/' + l.slug + '.md', 'utf8')
   for (const [i, m] of [...md.matchAll(/^~~~js\n([\s\S]*?)\n~~~$/gm)].entries())
     blocks.set(l.slug + (i + 1), m[1])
@@ -539,7 +539,138 @@ test('Model measurements, descent iterates, grouped splits and threshold sweep a
   assert.equal(metrics(rows, 0.7).recall, 0.75)
 })
 
-test('Every JavaScript listing in 108 lessons has a behavior check', () => {
+test('Optimization choices return feasible schedules, paths and single-use items', () => {
+  const schedule = example('greedy1', 'schedule')
+  const talks = [
+    [1, 9],
+    [4, 6],
+    [1, 2],
+    [2, 4],
+    [2, 7],
+    [5, 8],
+  ].map(([start, end]) => ({ start, end }))
+  assert.deepEqual(structuredClone(schedule(talks)), [talks[2], talks[3], talks[1]])
+  assert.equal(talks[0].end, 9)
+  expect('dynamic1', 'shuttle([0,4,2,7,3,1,6])', { total: 11, path: [0, 2, 4, 6] })
+  expect('dynamic1', 'shuttle([0])', { total: 0, path: [0] })
+  const best = example('knapsack1', 'bestScore')
+  const items = [
+    [2, 3],
+    [3, 5],
+    [4, 7],
+    [5, 8],
+  ]
+  assert.equal(best(items, 7), 12)
+  for (let capacity = 0; capacity <= 15; capacity++) {
+    const subsets = Array.from({ length: 1 << items.length }, (_, mask) =>
+      items.filter((_, i) => mask & (1 << i)),
+    )
+    const sum = (rows, j) => rows.reduce((s, r) => s + r[j], 0)
+    const optimal = Math.max(
+      ...subsets.filter((rows) => sum(rows, 0) <= capacity).map((rows) => sum(rows, 1)),
+    )
+    assert.equal(best(items, capacity), optimal)
+  }
+})
+
+test('Rendering examples respect homogeneous directions, visibility and geometry', () => {
+  const place = example('spaces1', 'place2')
+  const point = place([2, 1], Math.PI / 2, [5, 3])
+  const vector = place([2, 1], Math.PI / 2, [5, 3], 0)
+  assert.ok(Math.hypot(point[0] - 4, point[1] - 5) < 1e-12)
+  assert.ok(Math.hypot(vector[0] + 1, vector[1] - 2) < 1e-12)
+  expect('perspective1', 'project([1,.5,4],800,600,400,.1)', [500, 250])
+  expect('perspective1', 'project([0,0,.01],800,600,400,.1)', null)
+  const shade = example('raster1', 'shadeOpaque')
+  const front = { color: 'blue', depth: 2 },
+    back = { color: 'red', depth: 3 }
+  assert.equal(shade(front, back), front)
+  assert.equal(shade(front, { ...back, depth: 2 }), front)
+  assert.deepEqual(structuredClone(shade(back, front)), front)
+  const diffuse = example('lighting1', 'diffuse')
+  assert.equal(diffuse([0, 0, 2], [0, 4, 3]), 0.6)
+  assert.equal(diffuse([0, 0, 2], [0, 0, -1]), 0)
+  assert.throws(() => diffuse([0, 0, 0], [0, 0, 1]), /Direction/)
+  expect('barycentric1', 'barycentric([1,1],[5,1],[1,3],[2,2])', [0.25, 0.25, 0.5])
+  assert.throws(
+    () => example('barycentric1', 'barycentric')([1, 1], [2, 2], [3, 3], [1, 1]),
+    /Degenerate/,
+  )
+  expect('clipping1', 'crossing([0,0,1],[8,0,5],2)', [2, 0, 2])
+  expect('clipping1', 'crossing([8,0,5],[0,0,1],2)', [2, 0, 2])
+})
+
+test('Embedded listings distinguish press events from levels and preserve thresholds and units', () => {
+  const sample = example('debounce1', 'button')(3)
+  const events = Array.from('010111101000111', (v, i) =>
+    sample(v === '1').press ? i + 1 : null,
+  ).filter(Boolean)
+  assert.deepEqual(events, [6, 15])
+  expect('duty1', 'pwm(100000,100,.3)', { high: 30, actual: 0.3, frequency: 1000 })
+  expect('duty1', '[-1,0.75,2].map(x=>pwm(100,10,x).high)', [0, 8, 10])
+  const fan = example('hysteresis1', 'updateFan')
+  let running = false
+  assert.deepEqual(
+    [28, 30, 29, 28, 26, 28, 31].map((t) => (running = fan(running, t))),
+    [false, true, true, true, false, false, true],
+  )
+  const calibration = example('calibration1', 'calibration')
+  const temp = calibration(320, 10, 1120, 50)
+  assert.deepEqual([320, 720, 1120].map(temp), [10, 30, 50])
+  assert.throws(() => calibration(320, 10, 320, 50), /Distinct/)
+})
+
+test('Performance and decision examples match tails, discounted costs and fixed points', () => {
+  const percentile = example('tails1', 'percentile')
+  const times = [18, 11, 10, 10, 11, 9, 12, 12, 14]
+  assert.deepEqual(
+    [0.01, 0.5, 0.95, 1].map((p) => percentile(times, p)),
+    [9, 11, 18, 18],
+  )
+  assert.throws(() => percentile(times, 0), /fraction/)
+  assert.equal(times[0], 18)
+  const speedup = example('speedup1', 'speedup')
+  assert.ok(Math.abs(speedup(0.8, 4, 0.05) - 1 / 0.45) < 1e-12)
+  expect('minimax1', 'minimax([[3,9],[4,5]],true)', 4)
+  expect('minimax1', 'minimax([[3,9],[4,5]],false)', 5)
+  expect('returns1', '[0,.5,1].map(gamma=>discounted([-2,-1,4,8],gamma))', [-2, -0.5, 9])
+  const sweep = example('bellman1', 'sweep')
+  let state = { depot: 0, bay: 0 }
+  for (const [depot, bay] of [
+    [4, 10],
+    [7, 11.6],
+    [8.28, 12.8],
+    [9.24, 13.312],
+  ]) {
+    state = sweep(state)
+    assert.ok(Math.abs(state.depot - depot) < 1e-12 && Math.abs(state.bay - bay) < 1e-12)
+  }
+  for (let i = 0; i < 80; i++) state = sweep(state)
+  assert.ok(Math.abs(state.depot - 175 / 17) < 1e-12 && Math.abs(state.bay - 240 / 17) < 1e-12)
+})
+
+test('The capstone retains unserved riders, regressions and ties in its reference calculations', () => {
+  expect('model1', 'waits([0,1,1,3,5],[2,5],3)', [2, 1, 1, 2, 0])
+  expect('model1', 'waits([0,0,0,0,1],[2],3)', [2, 2, 2, null, null])
+  expect('communication1', "report([['A',8,6],['B',10,11],['C',12,9],['D',14,8],['E',6,6]])", {
+    trips: 5,
+    saved: 2,
+    worse: ['B'],
+  })
+  const report = example('communication1', 'report')
+  assert.throws(() => report([]), /Empty trial/)
+  assert.throws(
+    () =>
+      report([
+        ['A', 1, 1],
+        ['A', 1, 1],
+      ]),
+    /ID/,
+  )
+  assert.throws(() => report([['A', 1, null]]), /wait/)
+})
+
+test('Every JavaScript listing in 144 lessons has a behavior check', () => {
   assert.deepEqual(
     [...blocks.keys()].filter((id) => !exercised.has(id)),
     [],
