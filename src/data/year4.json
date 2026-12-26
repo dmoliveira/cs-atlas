@@ -152,7 +152,7 @@
         "example": "A signal high for 3 of 12 ticks has duty cycle 25 percent. With levels zero and four, the average is one.",
         "question": "A signal is high for 7 of every 20 ticks. What is its duty cycle in percent?",
         "answer": 35,
-        "why": "Compute 100 × 7 ÷ 20.",
+        "why": "Seven of twenty ticks are high. Divide 7 by 20 and multiply by 100 to get 35 percent.",
         "task": "Draw two signals with the same duty cycle and different periods. Explain what a slowly averaging sensor would observe."
       },
       {
