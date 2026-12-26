@@ -1,4 +1,4 @@
-import React, { useState, useEffect, createContext, useContext, useRef } from 'react'
+import React, { useState, useEffect, Suspense, lazy, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Search,
@@ -51,9 +51,9 @@ import reading from './data/reading.json'
 import { labs } from './models.js'
 import { draw } from './draw.js'
 
-const Study = createContext(null)
-const useStudy = () => useContext(Study)
-const href = (key) => '#/' + key
+import { Study, useStudy, href, Back, Heading, Art, tones } from './shared.jsx'
+const Practice = lazy(() => import('./Practice.jsx'))
+const LessonPractice = lazy(() => import('./Practice.jsx').then((m) => ({ default: m.LessonPractice })))
 const discussions = repo + '/discussions'
 const pad = (n) => String(n).padStart(2, '0')
 const doneCount = (s, list) => list.filter((l) => s.completed[l.slug]).length
@@ -61,6 +61,7 @@ const menu = [
   ['', 'Home'],
   ['curriculum', 'Curriculum'],
   ['labs', 'Labs'],
+  ['practice', 'Practice'],
   ['projects', 'Projects'],
   ['community', 'Community'],
 ]
@@ -249,37 +250,6 @@ function Save({ item }) {
     </button>
   )
 }
-function Back({ path = '', children = 'Home' }) {
-  return (
-    <a className="back" href={href(path)}>
-      <ArrowLeft size={17} />
-      {children}
-    </a>
-  )
-}
-function Heading({ tag, title, desc, children }) {
-  return (
-    <div className="heading">
-      <div>
-        {tag && <div className="eyebrow">{tag}</div>}
-        <h1>{title}</h1>
-        {desc && <p>{desc}</p>}
-      </div>
-      {children}
-    </div>
-  )
-}
-function Art({ n }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="art"
-      style={{ backgroundPosition: (n % 3) * 50 + '% ' + (n % 6 >= 3 ? 100 : 0) + '%' }}
-      data-sheet={Math.floor(n / 6)}
-    />
-  )
-}
-const tones = [0, 1, 2, 3, 4, 5, 3, 4, 5, 2, 0, 3, 4, 1, 0, 1, 2, 3, 3, 0, 1, 4, 5, 2]
 function CourseCard({ c }) {
   const { s } = useStudy(),
     count = doneCount(s, c.lessons)
@@ -506,6 +476,18 @@ function Course({ c }) {
         </div>
         <aside>
           <div className="panel">
+            <small>
+              <ListChecks size={18} /> Course practice
+            </small>
+            <p>
+              Test your reasoning across all {c.lessons.length} lessons. Get feedback after each
+              question.
+            </p>
+            <a className="textLink" href={href('practice/' + c.id)}>
+              Practice this course <ArrowRight />
+            </a>
+          </div>
+          <div className="panel">
             <small>Course project</small>
             <h3>{c.project.title}</h3>
             <p>{c.project.build}</p>
@@ -645,8 +627,12 @@ function Lesson({ l }) {
               src={'./audio/' + l.slug + '.mp3'}
             />
           </div>
-          <h2>Worked example</h2>
-          <p>{l.example}</p>
+          <div className="example">
+            <h2>
+              <Lightbulb size={22} /> Worked example
+            </h2>
+            <p>{l.example}</p>
+          </div>
           {l.lab && (
             <a className="labLink" href={href('lab/' + l.lab)}>
               <FlaskConical />
@@ -654,8 +640,9 @@ function Lesson({ l }) {
             </a>
           )}
           <Checkpoint l={l} />
-          <h2>Practice on your own</h2>
-          <p>{l.task}</p>
+          <Suspense fallback={<p role="status">Opening practice…</p>}>
+            <LessonPractice l={l} />
+          </Suspense>
           <label className="note">
             <NotebookPen size={18} />
             My notes
@@ -693,6 +680,9 @@ function Lesson({ l }) {
                 {item.title}
               </a>
             ))}
+            <a className="outlineLink" href={href('practice/' + c.id)}>
+              <ListChecks size={17} /> Course practice
+            </a>
             <a className="outlineLink" href={href('project/' + c.id)}>
               <FolderKanban size={17} />
               Project
@@ -1148,6 +1138,23 @@ function Progress() {
               </p>
             ))}
           </section>
+          <section className="panel">
+            <small>
+              <ListChecks size={18} /> Concept practice
+            </small>
+            <p>
+              {Object.keys(s.concepts).length} of {lessons.length} questions tried ·{' '}
+              {Object.values(s.concepts).filter((a) => !a.correct).length} to revisit
+            </p>
+            <a
+              className="textLink"
+              href={
+                Object.values(s.concepts).some((a) => !a.correct) ? '#/practice/missed' : '#/practice'
+              }
+            >
+              Open practice <ArrowRight />
+            </a>
+          </section>
           <Backup />
         </aside>
       </div>
@@ -1168,6 +1175,10 @@ function route(path) {
       return [<Curriculum projects />, 'Projects']
     case 'labs':
       return [<Labs />, 'Labs']
+    case 'practice':
+      if (!id || c || ['missed', 'saved', 'all', 'studied', '1', '2', '3', '4'].includes(id))
+        return [<Practice scope={id || ''} />, 'Practice']
+      break
     case 'progress':
       return [<Progress />, 'My progress']
     case 'saved':
@@ -1269,7 +1280,7 @@ function App() {
         className={'wrap ' + (!path ? 'home' : 'inner')}
         key={path}
       >
-        {page}
+        <Suspense fallback={<p role="status">Opening study material…</p>}>{page}</Suspense>
       </main>
       <footer>
         <div className="wrap">

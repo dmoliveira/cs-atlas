@@ -2,7 +2,16 @@ import { courses, lessons, lessonById } from './catalog.js'
 export const storageKey = 'cs-atlas.v1'
 export const day = 86400000
 export function blank() {
-  return { version: 1, saved: [], completed: {}, notes: {}, milestones: [], last: '', year: 1 }
+  return {
+    version: 1,
+    concepts: {},
+    saved: [],
+    completed: {},
+    notes: {},
+    milestones: [],
+    last: '',
+    year: 1,
+  }
 }
 export function record(state, id, now = Date.now()) {
   const old = state.completed[id]
@@ -44,6 +53,20 @@ export function parseBackup(text) {
     )
     clean.completed[id] = { stage: item.stage, due: item.due }
   }
+  if (Object.hasOwn(data, 'concepts')) {
+    requireValue(isObject(data.concepts))
+    for (const [id, entry] of Object.entries(data.concepts)) {
+      requireValue(
+        known(id) &&
+          isObject(entry) &&
+          typeof entry.correct === 'boolean' &&
+          Number.isSafeInteger(entry.at) &&
+          entry.at >= 0 &&
+          entry.at < 8640000000000000,
+      )
+      clean.concepts[id] = { at: entry.at, correct: entry.correct }
+    }
+  }
   for (const [id, note] of Object.entries(data.notes)) {
     requireValue(known(id) && typeof note === 'string' && note.length <= 8000)
     clean.notes[id] = note
@@ -58,11 +81,15 @@ export function parseBackup(text) {
   return { ...clean, year: data.year, last: data.last }
 }
 export function merge(a, b) {
+  const concepts = { ...a.concepts }
+  for (const [id, answer] of Object.entries(b.concepts))
+    if (!concepts[id] || concepts[id].at < answer.at) concepts[id] = answer
   const completed = { ...b.completed }
   for (const [id, v] of Object.entries(a.completed)) if (!(completed[id]?.due > v.due)) completed[id] = v
   return {
     ...a,
     completed,
+    concepts,
     last: a.last || b.last,
     notes: { ...b.notes, ...a.notes },
     saved: [...new Set([...a.saved, ...b.saved])],

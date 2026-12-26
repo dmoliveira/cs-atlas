@@ -14,7 +14,7 @@
 
 **What happens when a program runs?** Start with a single variable, trace instructions through a processor, then build a simulator that moves people across a campus. CS Atlas is a free, self-paced study path for computer science and engineering students.
 
-[**Start the first lesson →**](https://dmoliveira.github.io/cs-atlas/#/lesson/values) · [Browse the curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum) · [Open the labs](https://dmoliveira.github.io/cs-atlas/#/labs) · [Track progress](https://dmoliveira.github.io/cs-atlas/#/progress)
+[**Start the first lesson →**](https://dmoliveira.github.io/cs-atlas/#/lesson/values) · [Browse the curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum) · [Practice](https://dmoliveira.github.io/cs-atlas/#/practice) · [Open the labs](https://dmoliveira.github.io/cs-atlas/#/labs) · [Track progress](https://dmoliveira.github.io/cs-atlas/#/progress)
 
 ## 🧭 Pick a starting point
 
@@ -37,12 +37,13 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 
 ## 📚 Study, practice and return
 
-- **144 short lessons** include worked examples, numeric checks with explained solutions and open practice tasks. Each course links to a longer reading and a specific activity.
+- **144 short lessons** include worked examples, numeric checks with explained solutions and open tasks with sample solutions. Each course links to a longer reading and a specific activity.
+- **144 concept questions** form [custom practice rounds](https://dmoliveira.github.io/cs-atlas/#/practice). Choose by year, course, bookmarks or completed lessons. Revisit misses until you can explain each answer.
 - **24 projects** have build, verification and extension milestones. Bring your own editor for coding assignments.
 - **12 interactive labs** pair live 2D or 3D diagrams with silent MP4 walkthroughs. Each lesson has a synthetic spoken introduction and the corresponding text.
 - **Personal study tools** include search with Ctrl/⌘ K, bookmarks, notes and reviews after 1, 3, 7, 14 and then every 30 days. Solving the check records completion. Projects are self-assessed.
 
-Progress lives in this browser’s local storage. Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones and completion records, keeping existing notes on conflicts. The backup contains your notes. Keep it private.
+Progress lives in this browser’s local storage. Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, latest concept answers and completion records, keeping existing notes on conflicts. The backup contains your notes. Keep it private.
 
 ## 💬 Learn together
 

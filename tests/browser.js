@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { lessons, courses } from '../src/catalog.js'
+import { guides } from '../src/practice.js'
 import { labs } from '../src/models.js'
 
 const remote = process.env.ATLAS_URL
@@ -65,6 +66,27 @@ try {
   assert.equal(await page.locator('textarea').inputValue(), 'My trace: 6 → 10 → 20')
   await page.getByText(/Next review/).waitFor()
   await audit()
+  await page.locator('.solution summary').click()
+  await page.getByText(guides.values.walkthrough, { exact: true }).waitFor()
+  const answers = page.locator('.choice')
+  await answers.nth(0).click()
+  await page.locator('.choice.wrong').waitFor()
+  await page.reload()
+  await click('Practice')
+  await page.getByRole('button', { name: 'Missed questions 1' }).click()
+  await click('Start practice', 'button')
+  await page.getByText(guides.values.ask).waitFor()
+  await answers.nth(0).click()
+  await audit()
+  await click('See results', 'button')
+  await page.getByText('0 of 1', { exact: true }).waitFor()
+  await click('Retry missed (1)', 'button')
+  await answers.nth(guides.values.correct).click()
+  await click('See results', 'button')
+  await page.getByText('1 of 1', { exact: true }).waitFor()
+  await audit()
+  await click('Choose another round', 'button')
+  await page.getByRole('button', { name: 'Missed questions 0' }).waitFor()
   await click('Bookmarks')
   await page.getByRole('heading', { name: 'Bookmarks', level: 1 }).waitFor()
   assert.equal(await page.locator('.row').count(), 2)
@@ -125,6 +147,8 @@ try {
   for (const [path, title] of [
     ['', 'Computer Science'],
     ['labs', 'Labs'],
+    ['practice', 'Practice'],
+    ['practice/missed', 'Practice'],
     ['community', 'Community'],
     ['projects', 'Projects'],
     ['project/programming', 'Build a fare calculator'],
