@@ -11,6 +11,7 @@ export function blank() {
     drafts: {},
     journals: {},
     solved: [],
+    drills: [],
     termChecks: [],
     saved: [],
     completed: {},
@@ -33,6 +34,12 @@ export function dueLessons(state, now = Date.now()) {
     .sort((a, b) => state.completed[a.slug].due - state.completed[b.slug].due)
 }
 export const projectSteps = ['build', 'verify', 'extend']
+export const variants = [1, 2, 3, 4]
+export const drillKey = (slug, n) => slug + '/' + n
+export const drillCount = (s, l) => variants.filter((n) => s.drills.includes(drillKey(l.slug, n))).length
+export const drillLink = (s, l) =>
+  'drill/' + l.slug + '/' + (variants.find((n) => !s.drills.includes(drillKey(l.slug, n))) || 1)
+const drillKeys = new Set(lessons.flatMap((l) => variants.map((n) => drillKey(l.slug, n))))
 const courseIds = new Set(courses.map((c) => c.id))
 const termKeys = new Set(terms.flatMap((t) => t.checks.map((_, i) => t.number + '/' + i)))
 const validSaves = new Set([
@@ -41,6 +48,7 @@ const validSaves = new Set([
   ...labs.map((a) => 'lab/' + a.id),
   ...courses.map((c) => 'code/' + c.id),
   ...lessons.map((l) => 'lesson/' + l.slug),
+  ...lessons.map((l) => 'drill/' + l.slug),
   ...courses.map((c) => 'course/' + c.id),
   ...courses.map((c) => 'project/' + c.id),
 ])
@@ -107,6 +115,10 @@ export function parseBackup(text) {
     requireValue(Array.isArray(data.termChecks) && data.termChecks.every((k) => termKeys.has(k)))
     clean.termChecks = [...new Set(data.termChecks)]
   }
+  if (Object.hasOwn(data, 'drills')) {
+    requireValue(Array.isArray(data.drills) && data.drills.every((id) => drillKeys.has(id)))
+    clean.drills = [...new Set(data.drills)]
+  }
   if (Object.hasOwn(data, 'solved')) {
     requireValue(Array.isArray(data.solved) && data.solved.every((id) => courseIds.has(id)))
     clean.solved = [...new Set(data.solved)]
@@ -140,6 +152,7 @@ export function merge(a, b) {
     last: a.last || b.last,
     drafts: { ...b.drafts, ...a.drafts },
     termChecks: [...new Set([...a.termChecks, ...b.termChecks])],
+    drills: [...new Set([...a.drills, ...b.drills])],
     solved: [...new Set([...a.solved, ...b.solved])],
     notes: { ...b.notes, ...a.notes },
     saved: [...new Set([...a.saved, ...b.saved])],
