@@ -41,7 +41,6 @@ import {
   toggle,
   record,
   dueLessons,
-  projectSteps,
 } from './study.js'
 import reading from './data/reading.json'
 import { labs } from './models.js'
@@ -61,6 +60,7 @@ import Term, { TermGrid } from './Terms.jsx'
 const Labs = lazy(() => import('./Labs.jsx'))
 import { challenges } from './challenges.js'
 const Trace = lazy(() => import('./Trace.jsx'))
+const Studio = lazy(() => import('./Studio.jsx'))
 const Code = lazy(() => import('./Code.jsx'))
 
 import { Study, useStudy, href, Back, Heading, Art, tones } from './shared.jsx'
@@ -104,7 +104,7 @@ const index = [
     key: 'project/' + c.id,
     title: c.project.title,
     kind: 'Project',
-    body: c.name + ' ' + c.project.build,
+    body: 'Workshop experiment report ' + c.name + ' ' + c.project.build + ' ' + c.project.verify,
   })),
   ...glossary,
 ]
@@ -419,7 +419,7 @@ function Curriculum({ projects, year }) {
         title={projects ? 'Projects' : 'Curriculum'}
         desc={
           projects
-            ? 'Build something for each course. Track the build, verification and extension separately.'
+            ? 'Follow a worked example, download starter files and record your results for each course.'
             : courses.length +
               ' courses, ' +
               lessons.length +
@@ -808,80 +808,6 @@ function Lesson({ l }) {
     </>
   )
 }
-function Project({ c }) {
-  const { s, update } = useStudy()
-  const next = courses[c.number]
-  return (
-    <>
-      <Back path={'projects/' + c.year}>All projects</Back>
-      <IllustratedHeading
-        c={c}
-        tag={c.name}
-        title={c.project.title}
-        desc={s.milestones.filter((k) => k.startsWith(c.id + '/')).length + ' of 3 milestones complete'}
-      >
-        <Save item={'project/' + c.id} />
-      </IllustratedHeading>
-      <div className="columns">
-        <div className="reading">
-          <a className="codeInvite" href={href('code/' + c.id)}>
-            <span className="square">
-              <CodeXml />
-            </span>
-            <div>
-              <small>{s.solved.includes(c.id) ? 'Exercise solved' : 'Try it in your browser'}</small>
-              <strong>{challenges[c.id].title}</strong>
-            </div>
-            <ArrowRight />
-          </a>
-          {projectSteps.map((step, i) => {
-            const key = c.id + '/' + step
-            return (
-              <label key={key} className="panel milestone">
-                <input
-                  type="checkbox"
-                  checked={s.milestones.includes(key)}
-                  onChange={() => update((v) => ({ ...v, milestones: toggle(v.milestones, key) }))}
-                />
-                <span>
-                  <b>{['Build', 'Verify', 'Extend'][i]}</b>
-                  {c.project[step]}
-                </span>
-              </label>
-            )
-          })}
-          <div className="actions">
-            <a className="btn primary" href={discussions + '/categories/show-and-tell'}>
-              Share your work <ArrowUpRight />
-            </a>
-            {next ? (
-              <a className="btn secondary" href={href('course/' + next.id)}>
-                Next course <ArrowRight />
-              </a>
-            ) : (
-              <a className="btn secondary" href="#/progress">
-                My progress
-              </a>
-            )}
-          </div>
-        </div>
-        <aside className="panel">
-          <h2>Prepare a walkthrough</h2>
-          <p>
-            Include a working example, one failed test you fixed, and a decision you would revisit with
-            more time.
-          </p>
-          <a className="textLink" href={href('course/' + c.id)}>
-            Revisit lessons <ArrowRight />
-          </a>
-          <a className="textLink" href={href('term/' + Math.ceil(c.number / 3))}>
-            Try the term challenge <ArrowRight />
-          </a>
-        </aside>
-      </div>
-    </>
-  )
-}
 function Community() {
   return (
     <>
@@ -982,7 +908,7 @@ function Backup() {
       if (file.size > 6000000) throw Error()
       const incoming = parseBackup(await file.text())
       update((v) => merge(v, incoming))
-      setMessage('Backup merged. Existing notes and code drafts were kept.')
+      setMessage('Backup merged. Existing notes, reports and code drafts were kept.')
     } catch {
       setMessage('Could not read this CS Atlas backup. Your data is unchanged.')
     }
@@ -992,7 +918,7 @@ function Backup() {
       <h3>Take your progress with you</h3>
       <p>
         Data lives in this browser. Export before clearing site data or changing devices. Import combines
-        progress and bookmarks, keeping existing notes and code drafts on conflicts.
+        progress and bookmarks, keeping existing notes, report fields and code drafts on conflicts.
       </p>
       <div className="actions">
         <button className="btn secondary" onClick={download}>
@@ -1014,6 +940,7 @@ function Progress() {
   const due = dueLessons(s)
   const [view, set] = useState('Review')
   const next = nextLesson(s)
+  const reports = courses.filter((c) => Object.values(s.journals[c.id] || {}).some((t) => t.trim()))
   const groups = {
     Review: due,
     Completed: lessons.filter((l) => s.completed[l.slug]),
@@ -1108,6 +1035,19 @@ function Progress() {
               Open coding exercises <ArrowRight />
             </a>
           </section>
+          {reports.length > 0 && (
+            <section className="panel">
+              <small>
+                <NotebookPen size={18} /> Project reports
+              </small>
+              {reports.map((c) => (
+                <a className="textLink" key={c.id} href={href('project/' + c.id + '?view=report')}>
+                  {c.name}
+                  <ArrowRight />
+                </a>
+              ))}
+            </section>
+          )}
           <Backup />
         </aside>
       </div>
@@ -1178,14 +1118,23 @@ function route(path) {
     case 'lesson':
       if (l) return [<Lesson l={l} />, l.title]
       break
-    case 'project':
-      if (c) return [<Project c={c} />, c.project.title]
+    case 'project': {
+      const section = new URLSearchParams(query).get('view')
+      const view = ['workshop', 'report'].includes(section) ? section : ''
+      if (c)
+        return [
+          <Studio c={c} view={view}>
+            <Save item={'project/' + c.id} />
+          </Studio>,
+          (view ? (view === 'workshop' ? 'Workshop · ' : 'My report · ') : '') + c.project.title,
+        ]
       break
+    }
     case 'code':
       if (!id) return [<Code />, 'Coding exercises']
       if (c)
         return [
-          <Code c={c}>
+          <Code c={c} project={new URLSearchParams(query).get('example') === 'project'}>
             <Save item={'code/' + c.id} />
           </Code>,
           challenges[c.id].title,

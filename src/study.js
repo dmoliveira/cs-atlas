@@ -9,6 +9,7 @@ export function blank() {
     version: 1,
     concepts: {},
     drafts: {},
+    journals: {},
     solved: [],
     termChecks: [],
     saved: [],
@@ -86,6 +87,22 @@ export function parseBackup(text) {
       clean.drafts[id] = value
     }
   }
+  if (Object.hasOwn(data, 'journals')) {
+    requireValue(isObject(data.journals))
+    for (const [id, entries] of Object.entries(data.journals)) {
+      requireValue(courseIds.has(id) && isObject(entries))
+      const fields = {}
+      for (const [key, value] of Object.entries(entries)) {
+        requireValue(
+          ['prediction', 'evidence', 'reflection'].includes(key) &&
+            typeof value === 'string' &&
+            value.length <= 4000,
+        )
+        fields[key] = value
+      }
+      clean.journals[id] = fields
+    }
+  }
   if (Object.hasOwn(data, 'termChecks')) {
     requireValue(Array.isArray(data.termChecks) && data.termChecks.every((k) => termKeys.has(k)))
     clean.termChecks = [...new Set(data.termChecks)]
@@ -108,6 +125,8 @@ export function parseBackup(text) {
   return { ...clean, year: data.year, last: data.last }
 }
 export function merge(a, b) {
+  const journals = { ...b.journals }
+  for (const [id, entries] of Object.entries(a.journals)) journals[id] = { ...journals[id], ...entries }
   const concepts = { ...a.concepts }
   for (const [id, answer] of Object.entries(b.concepts))
     if (!concepts[id] || concepts[id].at < answer.at) concepts[id] = answer
@@ -117,6 +136,7 @@ export function merge(a, b) {
     ...a,
     completed,
     concepts,
+    journals,
     last: a.last || b.last,
     drafts: { ...b.drafts, ...a.drafts },
     termChecks: [...new Set([...a.termChecks, ...b.termChecks])],

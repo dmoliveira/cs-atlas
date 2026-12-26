@@ -154,6 +154,25 @@ try {
   assert.equal(await page.locator('.labCard').count(), 1)
   await goto('project/programming', 'Build a fare calculator')
   await page.getByRole('checkbox').first().check()
+  await click('Start workshop')
+  await page.getByRole('heading', { name: 'Where should the daily cap go?' }).waitFor()
+  await audit()
+  const kit = page.waitForEvent('download')
+  await click('Download inputs', 'button')
+  assert.deepEqual(
+    JSON.parse(await readFile(await (await kit).path(), 'utf8')).inputs.trips,
+    [2, 5, 0, 4, 1, 6, 3],
+  )
+  await click('Open input in editor')
+  assert.equal(await page.getByLabel('Custom arguments').inputValue(), '[5]')
+  await click('Back to workshop')
+  await click('Write my report')
+  await page.getByLabel(/Prediction/).fill('Saturday costs 12')
+  const journal = page.waitForEvent('download')
+  await click('Download report', 'button')
+  assert.match(await readFile(await (await journal).path(), 'utf8'), /Saturday costs 12/)
+  await audit()
+  await click('Brief')
   await page.getByRole('link', { name: new RegExp(challenges.programming.title) }).click()
   const editor = page.getByLabel('JavaScript editor')
   await editor.waitFor()
@@ -242,6 +261,8 @@ try {
   await restored.getByText('1 / ' + lessons.length + ' lessons').waitFor()
   await restored.getByText(/1 \/ 72 project milestones · 3 bookmarks/).waitFor()
   await restored.getByText('1 of 24 checks passed').waitFor()
+  await restored.getByRole('link', { name: 'Programming Foundations', exact: true }).click()
+  assert.equal(await restored.getByLabel(/Prediction/).inputValue(), 'Saturday costs 12')
   await restored.goto(base + '#/glossary?scope=saved')
   await restored.getByRole('link', { name: 'Variable', exact: true }).waitFor()
   await restored.goto(base + '#/lesson/values')
@@ -272,6 +293,8 @@ try {
     ['progress', 'My progress'],
     ['projects', 'Projects'],
     ['project/programming', 'Build a fare calculator'],
+    ['project/graphics?view=workshop', 'Write a software renderer'],
+    ['project/os?view=report', 'Make a scheduling simulator'],
     ['course/programming', 'Programming Foundations'],
     ['saved', 'Bookmarks'],
   ]) {

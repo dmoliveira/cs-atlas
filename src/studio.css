@@ -1,0 +1,172 @@
+.studioNav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  margin: -6px 0 28px;
+}
+.studioNav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 670;
+  padding: 12px 18px 15px;
+  border-bottom: 3px solid transparent;
+  color: #515469;
+}
+.studioNav a:hover,
+.studioNav [aria-current] {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+.studio > *,
+.studio aside > * {
+  min-width: 0;
+}
+.workshopIntro {
+  background: linear-gradient(120deg, #f3f0ff, #faf9ff);
+  border-color: #e4dcff;
+}
+.studio .panel.workshopIntro h2,
+.studio .panel.resources h2 {
+  margin-top: 12px;
+  font-size: 21px;
+}
+.workshop .scrollTable {
+  margin: 24px 0;
+}
+.workshop .scrollTable th,
+.workshop .scrollTable td {
+  font-size: 15px;
+  padding: 13px 16px;
+}
+.studio :is(pre, code) {
+  font:
+    14px/1.6 ui-monospace,
+    'SFMono-Regular',
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.studio :is(.resources > code, .studioSample pre) {
+  display: block;
+  padding: 13px 15px;
+  background: #222041;
+  color: #f3f1ff;
+  border-radius: 12px;
+}
+.studio .resources > code {
+  font-size: 13px;
+}
+.studio .resources p {
+  font-size: 15px;
+}
+.studio .resources p:nth-last-child(2) {
+  margin-top: 22px;
+}
+.workshop > p {
+  font-size: 18px;
+  line-height: 1.72;
+  margin: 16px 0 0;
+  color: #3d4056;
+}
+.workshop h3 {
+  font-size: 23px;
+  line-height: 1.34;
+}
+.workshop .pitfall {
+  background: #fff6e5;
+  padding: 20px 24px;
+  border-radius: 15px;
+  margin: 22px 0;
+}
+.pitfall h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #7d420a;
+  font-size: 19px;
+}
+.pitfall p {
+  margin-top: 8px;
+  color: #594637;
+  line-height: 1.65;
+}
+.studioSample {
+  border: 1px solid var(--line);
+  padding: 21px 24px;
+  border-radius: 17px;
+  margin: 22px 0 30px;
+}
+.studioSample pre {
+  margin: 14px 0;
+}
+.studioSample .textLink {
+  margin-top: 13px;
+}
+.studioSample code {
+  font-weight: 550;
+}
+.workshop > .btn {
+  margin: 22px 0;
+  width: fit-content;
+}
+.journal > p {
+  margin: 12px 0 25px;
+}
+.journal label {
+  display: block;
+  margin: 0 0 24px;
+}
+.journal label strong {
+  display: block;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  margin-bottom: 5px;
+}
+.journal label span {
+  display: block;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.journal textarea {
+  margin-top: 12px;
+}
+@media (max-width: 610px) {
+  .studioNav {
+    gap: 0;
+    justify-content: space-between;
+    margin-top: -8px;
+  }
+  .studioNav a {
+    font-size: 14px;
+    padding: 12px 8px;
+    gap: 6px;
+  }
+  .studioNav svg {
+    width: 15px;
+  }
+  .workshop > p {
+    font-size: 17px;
+  }
+  .workshop .pitfall,
+  .studioSample {
+    padding: 17px;
+  }
+  .workshop .scrollTable th,
+  .workshop .scrollTable td {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 415px) {
+  .studioNav a {
+    justify-content: center;
+    flex: auto;
+  }
+  .studioNav svg {
+    display: none;
+  }
+}

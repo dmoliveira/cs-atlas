@@ -117,3 +117,17 @@
     font-size: 13px;
   }
 }
+
+.scrollHint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #5a5670;
+  font-size: 13px;
+  font-weight: 620;
+  margin-top: 19px;
+}
+.scrollHint + .scrollTable,
+.workshop .scrollHint + .scrollTable {
+  margin-top: 9px;
+}

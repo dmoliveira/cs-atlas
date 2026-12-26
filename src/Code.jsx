@@ -1,4 +1,5 @@
 import Highlight from './Highlight.jsx'
+import { workshops } from './workshops.js'
 import React, { useEffect, useState, useRef } from 'react'
 import {
   ArrowRight,
@@ -162,13 +163,14 @@ function TestList({ exercise: e, rows }) {
     </ol>
   )
 }
-function Workspace({ c, children }) {
+function Workspace({ c, project, children }) {
   const { s, update, error: storageError, patch } = useStudy()
   const e = challenges[c.id],
     code = s.drafts[c.id] ?? e.starter
   const [original, saveOriginal] = useState(null)
   const [copied, setCopied] = useState('')
-  const [args, setArgs] = useState(JSON.stringify(e.cases[0][0]))
+  const sample = project ? workshops[c.id].sample : e.cases[0]
+  const [args, setArgs] = useState(JSON.stringify(sample[0]))
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
   const [trial, setTrial] = useState(null)
@@ -348,7 +350,7 @@ function Workspace({ c, children }) {
               </div>
             )}
           </div>
-          <details className="codeDetail">
+          <details className="codeDetail" open={project || undefined}>
             <summary>
               <Terminal /> Try your own input <ChevronRight />
             </summary>
@@ -358,6 +360,14 @@ function Workspace({ c, children }) {
                 run(true)
               }}
             >
+              {project && (
+                <p>
+                  Workshop input · Expected result <code>{JSON.stringify(sample[1])}</code>.{' '}
+                  <a href={href('project/' + c.id + '?view=workshop')} className="textLink">
+                    Back to workshop <ArrowRight />
+                  </a>
+                </p>
+              )}
               <label>
                 Arguments for <code>{e.signature}</code>
                 <textarea
@@ -439,6 +449,12 @@ function Workspace({ c, children }) {
     </>
   )
 }
-export default function Code({ c, children }) {
-  return c ? <Workspace c={c}>{children}</Workspace> : <Catalog />
+export default function Code({ c, project, children }) {
+  return c ? (
+    <Workspace c={c} project={project}>
+      {children}
+    </Workspace>
+  ) : (
+    <Catalog />
+  )
 }

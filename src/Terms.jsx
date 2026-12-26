@@ -13,7 +13,7 @@ import {
 import { terms } from './data/terms.js'
 import { courses, lessonById, repo } from './catalog.js'
 import { matchAnswer } from './study.js'
-import { Back, Art, tones, href, useStudy } from './shared.jsx'
+import { DataTable, Back, Art, tones, href, useStudy } from './shared.jsx'
 import { IllustratedHeading } from './Journey.jsx'
 import './terms.css'
 
@@ -162,34 +162,7 @@ export default function Term({ t, children }) {
             <small>Fictional dataset</small>
             <h2>Inputs and assumptions</h2>
             <p>{t.setup}</p>
-            <div className="scrollTable" tabIndex={0} role="region" aria-label="Scrollable input table">
-              <table className={t.table.length <= 4 ? 'shortTable' : ''} aria-label={t.title + ' data'}>
-                <thead>
-                  <tr>
-                    {t.table.map((h, i) => (
-                      <th key={i} scope="col">
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {t.rows.map((row, j) => (
-                    <tr key={j}>
-                      {row.map((val, k) =>
-                        k === 0 ? (
-                          <th key={k} scope="row">
-                            {val}
-                          </th>
-                        ) : (
-                          <td key={k}>{String(val)}</td>
-                        ),
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <DataTable title={t.title + ' data'} columns={t.table} rows={t.rows} />
             <button className="btn secondary" onClick={() => download(t)}>
               <Download /> Download dataset
             </button>

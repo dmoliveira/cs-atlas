@@ -83,3 +83,30 @@ test('Drafts, passed exercises, lab and code bookmarks survive old backups and i
   ])
     assert.throws(() => parseBackup(JSON.stringify({ ...s, ...bad })))
 })
+
+test('Journal fields combine without displacing current work and old backups stay readable', () => {
+  const earlier = blank()
+  delete earlier.journals
+  assert.deepEqual(parseBackup(JSON.stringify(earlier)), blank())
+  const journals = {
+    ml: { prediction: 'I expect a large error on the busiest route.', evidence: '5/3' },
+  }
+  const stored = parseBackup(JSON.stringify({ ...blank(), journals }))
+  assert.deepEqual(stored.journals, journals)
+  const incoming = {
+    ...blank(),
+    journals: { ml: { evidence: 'older', reflection: 'More stops' }, web: { evidence: 'Reloaded' } },
+  }
+  assert.deepEqual(merge(stored, incoming).journals, {
+    ml: { ...journals.ml, reflection: 'More stops' },
+    web: { evidence: 'Reloaded' },
+  })
+  for (const bad of [
+    { unknown: {} },
+    { ml: null },
+    { web: { prediction: true } },
+    { web: { other: 'x' } },
+    { web: { evidence: 'A'.repeat(4001) } },
+  ])
+    assert.throws(() => parseBackup(JSON.stringify({ ...blank(), journals: bad })))
+})
