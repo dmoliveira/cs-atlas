@@ -244,7 +244,7 @@ export default function Practice({ scope }) {
         tag="Study sessions"
         desc="Test your understanding, one question at a time. New questions come first, followed by ones you missed."
       >
-        <div className="practiceModes">
+        <div className="libraryLinks">
           <a
             href={href('drills/' + (topicCourse?.year || Number(topic) || s.year))}
             className="btn secondary"

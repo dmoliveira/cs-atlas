@@ -33,7 +33,9 @@ export function Art({ n }) {
     />
   )
 }
-export const tones = [0, 1, 2, 3, 4, 5, 3, 4, 5, 2, 0, 3, 4, 1, 0, 1, 2, 3, 3, 0, 1, 4, 5, 2]
+export const tones = [
+  0, 1, 2, 3, 4, 5, 3, 4, 5, 2, 0, 3, 4, 1, 0, 1, 2, 3, 3, 0, 1, 4, 5, 2, 1, 0, 3, 4, 2, 5,
+]
 
 export function DataTable({ title, columns, rows }) {
   const wrapper = useRef(null)

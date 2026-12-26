@@ -322,7 +322,7 @@ function Simulation({ a, values, change, playing, run, expanded, expand }) {
   )
 }
 
-function Lab({ a, query, children }) {
+function Lab({ a, query, children, via }) {
   const [values, set] = useState(() => labSettings(a, query))
   const [playing, play] = useState(false)
   const [selected, select] = useState(null)
@@ -397,7 +397,13 @@ function Lab({ a, query, children }) {
   )
   return (
     <>
-      <Back path="labs">All labs</Back>
+      {via ? (
+        <Back path={'path/' + via.step.key}>
+          {via.path.title} · Stage {via.step.number}
+        </Back>
+      ) : (
+        <Back path="labs">All labs</Back>
+      )}
       <Heading
         title={a.title}
         tag={(a.is3D ? '3D' : '2D') + ' lab / ' + labSubject[a.id]}

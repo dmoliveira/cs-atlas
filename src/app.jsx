@@ -25,6 +25,7 @@ import {
   Heart,
   CircleCheck,
   FolderKanban,
+  Route,
   MessageCircleQuestion,
   Lightbulb,
   ListChecks,
@@ -67,6 +68,8 @@ import { challenges } from './challenges.js'
 const Trace = lazy(() => import('./Trace.jsx'))
 const Offline = lazy(() => import('./Offline.jsx'))
 const Drills = lazy(() => import('./Drills.jsx'))
+import { paths, pathContext } from './paths.js'
+const Paths = lazy(() => import('./Paths.jsx'))
 const Studio = lazy(() => import('./Studio.jsx'))
 const Code = lazy(() => import('./Code.jsx'))
 
@@ -112,6 +115,12 @@ const index = [
     title: c.project.title,
     kind: 'Project',
     body: 'Workshop experiment report ' + c.name + ' ' + c.project.build + ' ' + c.project.verify,
+  })),
+  ...paths.map((p) => ({
+    key: 'path/' + p.id,
+    title: p.title,
+    kind: 'Guided path',
+    body: [p.summary, ...p.steps.map((t) => t.title + ' ' + t.course.name)].join(' '),
   })),
   ...glossary,
   ...lessons.map((l) => ({
@@ -221,6 +230,8 @@ function Header({ section }) {
   const active =
     {
       course: 'curriculum',
+      paths: 'curriculum',
+      path: 'curriculum',
       term: 'curriculum',
       terms: 'curriculum',
       glossary: 'practice',
@@ -403,9 +414,13 @@ function Home() {
             <CourseCard key={c.id} c={c} />
           ))}
       </div>
-      <div className="center">
+      <div className="center actions">
         <a className="btn secondary" href="#/curriculum">
           Full curriculum <ArrowRight />
+        </a>
+        <a className="btn secondary" href="#/paths">
+          <Route />
+          Guided paths
         </a>
       </div>
       <Spotlight />
@@ -444,10 +459,16 @@ function Curriculum({ projects, year }) {
         }
       >
         {!projects && (
-          <a className="btn secondary" href="#/glossary">
-            <BookOpen />
-            Glossary
-          </a>
+          <div className="libraryLinks">
+            <a className="btn secondary" href="#/paths">
+              <Route />
+              Guided paths
+            </a>
+            <a className="btn secondary" href="#/glossary">
+              <BookOpen />
+              Glossary
+            </a>
+          </div>
         )}
       </Heading>
       {projects && (
@@ -541,6 +562,8 @@ function Curriculum({ projects, year }) {
   )
 }
 function Course({ c }) {
+  const guided = paths.find((p) => p.steps.some((t) => t.course === c))
+  const stage = guided?.steps.find((t) => t.course === c)
   const book = reading[c.id]
   const { s, patch } = useStudy()
   useEffect(() => {
@@ -602,6 +625,19 @@ function Course({ c }) {
               <CodeXml /> Try the coding exercise
             </a>
           </div>
+          {stage && (
+            <div className="panel">
+              <small>
+                <Route size={18} />
+                Guided path · Stage {stage.number}
+              </small>
+              <a className="textLink" href={href('path/' + stage.key)}>
+                {guided.title}
+                <ArrowRight />
+              </a>
+              <p>{guided.summary}</p>
+            </div>
+          )}
           <div className="panel">
             <small>Further reading</small>
             <a className="textLink" href={book.url}>
@@ -708,7 +744,10 @@ function Checkpoint({ l }) {
     </section>
   )
 }
-function Lesson({ l }) {
+function Lesson({ l, via }) {
+  const pathPage = via && 'path/' + via.step.key
+  const second =
+    via?.step.lessons[0] === l ? 'lesson/' + via.step.lessons[1].slug + '?path=' + via.path.id : null
   const { s, update, patch } = useStudy()
   const c = l.course,
     next = c.lessons[l.number],
@@ -718,7 +757,13 @@ function Lesson({ l }) {
   }, [l.slug])
   return (
     <>
-      <Back path={'course/' + c.id}>{c.name}</Back>
+      {via ? (
+        <Back path={pathPage}>
+          {via.path.title} · Stage {via.step.number}
+        </Back>
+      ) : (
+        <Back path={'course/' + c.id}>{c.name}</Back>
+      )}
       <IllustratedHeading
         c={c}
         compact
@@ -754,7 +799,10 @@ function Lesson({ l }) {
             </Suspense>
           )}
           {l.lab && (
-            <a className="labLink" href={href('lab/' + l.lab)}>
+            <a
+              className="labLink"
+              href={href('lab/' + l.lab + (via?.step.lab === l.lab ? '?path=' + via.path.id : ''))}
+            >
               <FlaskConical />
               Try the {labs.find((a) => a.id === l.lab).title} lab <ArrowRight />
             </a>
@@ -777,15 +825,27 @@ function Lesson({ l }) {
               }}
             />
           </label>
-          <div className="split">
-            <a className="textLink" href={href(prev ? 'lesson/' + prev.slug : 'course/' + c.id)}>
-              <ArrowLeft />
-              {prev ? 'Previous' : 'Course'}
-            </a>
-            <a className="btn primary" href={href(next ? 'lesson/' + next.slug : 'project/' + c.id)}>
-              {next ? 'Next lesson' : 'Course project'} <ArrowRight />
-            </a>
-          </div>
+          {via ? (
+            <div className="split actions">
+              <a className="textLink" href={href('course/' + c.id)}>
+                <BookOpen />
+                Full course
+              </a>
+              <a className="btn primary" href={href(second || pathPage)}>
+                {second ? 'Next path lesson' : 'Return to path'} <ArrowRight />
+              </a>
+            </div>
+          ) : (
+            <div className="split">
+              <a className="textLink" href={href(prev ? 'lesson/' + prev.slug : 'course/' + c.id)}>
+                <ArrowLeft />
+                {prev ? 'Previous' : 'Course'}
+              </a>
+              <a className="btn primary" href={href(next ? 'lesson/' + next.slug : 'project/' + c.id)}>
+                {next ? 'Next lesson' : 'Course project'} <ArrowRight />
+              </a>
+            </div>
+          )}
         </div>
         <aside>
           <div className="panel">
@@ -1015,6 +1075,16 @@ function Progress() {
         </div>
         <aside>
           <section className="panel">
+            <small>Guided paths</small>
+            <p>
+              {s.pathChecks.length} of {paths.reduce((n, p) => n + p.steps.length, 0)} predictions
+              verified
+            </p>
+            <a className="textLink" href="#/paths">
+              See guided paths <ArrowRight />
+            </a>
+          </section>
+          <section className="panel">
             <small>Term challenges</small>
             <p>
               {s.termChecks.length} of {termList.length * 3} checks passed
@@ -1103,6 +1173,15 @@ function route(path) {
       break
     case 'labs':
       return [<Labs />, 'Labs']
+    case 'paths':
+      if (!id) return [<Paths Save={Save} />, 'Guided paths']
+      break
+    case 'path': {
+      const p = paths.find((p) => p.id === id)
+      if (p && extra === undefined && (part === undefined || /^[1-4]$/.test(part)))
+        return [<Paths path={p} number={Number(part) || undefined} Save={Save} />, p.title]
+      break
+    }
     case 'drill':
       if (l && extra === undefined && (part === undefined || /^[1-4]$/.test(part)))
         return [
@@ -1163,7 +1242,7 @@ function route(path) {
       if (c) return [<Course c={c} />, c.name]
       break
     case 'lesson':
-      if (l) return [<Lesson l={l} />, l.title]
+      if (l) return [<Lesson l={l} via={pathContext(query, 'lesson', id)} />, l.title]
       break
     case 'project': {
       const section = new URLSearchParams(query).get('view')
@@ -1190,7 +1269,7 @@ function route(path) {
     case 'lab':
       if (a)
         return [
-          <Labs a={a} query={query}>
+          <Labs a={a} query={query} via={pathContext(query, 'lab', id)}>
             <Save item={'lab/' + a.id} />
           </Labs>,
           a.title,
@@ -1266,7 +1345,7 @@ function App() {
       >
         Skip to content
       </a>
-      <Header section={path.split('/')[0]} />
+      <Header section={path.split(/[/?]/)[0]} />
       {error && (
         <div className="warning" role="alert">
           Browser storage unavailable. Export your progress before leaving.

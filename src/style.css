@@ -86,7 +86,7 @@ header {
 }
 .bar,
 .brand,
-nav,
+header nav,
 .tools,
 .search,
 .icon,
@@ -126,21 +126,21 @@ small,
   letter-spacing: -1.35px;
   white-space: nowrap;
 }
-nav {
+header nav {
   align-self: stretch;
   gap: clamp(20px, 2vw, 34px);
   font-weight: 580;
   font-size: 15px;
   color: #43445b;
 }
-nav a {
+header nav a {
   height: 100%;
   display: grid;
   align-items: center;
   position: relative;
 }
-nav a[aria-current],
-nav a:hover,
+header nav a[aria-current],
+header nav a:hover,
 footer a:hover,
 .icon:hover,
 .row:hover strong,
@@ -148,7 +148,7 @@ footer a:hover,
 .save[aria-pressed='true'] {
   color: var(--purple);
 }
-nav a[aria-current]:after {
+header nav a[aria-current]:after {
   content: '';
   position: absolute;
   inset: auto 0 -1px;
@@ -1080,7 +1080,7 @@ body:has(dialog[open]) {
   .progressLink span {
     display: none;
   }
-  nav {
+  header nav {
     gap: 16px;
     font-size: 14px;
   }
@@ -1127,7 +1127,7 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 840px) {
-  nav {
+  header nav {
     display: none;
   }
   .menu {
@@ -1139,7 +1139,7 @@ body:has(dialog[open]) {
   .bar {
     height: 66px;
   }
-  nav.open {
+  header nav.open {
     display: grid;
     position: absolute;
     top: 100%;
@@ -1151,11 +1151,11 @@ body:has(dialog[open]) {
     padding: 10px 4%;
     box-shadow: 0 22px 32px #1a173714;
   }
-  nav a {
+  header nav a {
     padding: 13px;
     font-size: 16px;
   }
-  nav a[aria-current]:after {
+  header nav a[aria-current]:after {
     display: none;
   }
   .grid {
@@ -1455,6 +1455,9 @@ body:has(dialog[open]) {
 .art[data-sheet='3'] {
   background-image: url('/art/advanced.webp');
 }
+.art[data-sheet='4'] {
+  background-image: url('/art/paths.webp');
+}
 
 .codeInvite {
   display: flex;
@@ -1520,4 +1523,41 @@ body:has(dialog[open]) {
   .heading:has(> .btn) {
     flex-direction: column;
   }
+}
+
+.libraryLinks {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+@media (max-width: 950px) {
+  .heading:has(.libraryLinks) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 520px) {
+  .libraryLinks {
+    gap: 6px;
+  }
+  .libraryLinks .btn {
+    font-size: 14px;
+    padding: 0 11px;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .libraryLinks svg {
+    width: 17px;
+  }
+}
+
+.visuallyHidden {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

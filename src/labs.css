@@ -237,15 +237,6 @@ canvas.drag.rotate:active {
 .transcript .textLink:last-child {
   font-size: 14px;
 }
-.visuallyHidden {
-  width: 1px;
-  height: 1px;
-  position: absolute;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 @media (max-width: 1030px) {
   .labSearch {
     flex: auto;

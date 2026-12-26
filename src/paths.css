@@ -1,0 +1,280 @@
+.pathLibrary .card {
+  display: flex;
+  flex-direction: column;
+}
+.pathLibrary .cover .art {
+  height: 93%;
+}
+.pathLibrary .cardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.pathLibrary .cardBody p {
+  flex: 1;
+}
+.pathScore {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+.pathScore b {
+  flex: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+.pathScore progress {
+  margin: 0;
+}
+.columns.pathLayout {
+  display: grid;
+  grid-template-areas: 'stage roadmap' 'stage goal';
+  grid-template-rows: auto 1fr;
+  gap: 20px 34px;
+}
+.stageBody {
+  grid-area: stage;
+}
+.stageBody > h2 {
+  margin: 10px 0 12px;
+  font-size: clamp(25px, 2.7vw, 34px);
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.stageBody > p,
+.extension p {
+  font-size: 18px;
+  line-height: 1.72;
+  color: #393952;
+}
+.roadmap {
+  grid-area: roadmap;
+}
+.roadmap progress {
+  margin: 14px 0 18px;
+}
+.roadmap .split strong {
+  font-size: 14px;
+}
+.routeSteps {
+  display: grid;
+  gap: 4px;
+}
+.routeSteps a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 13px;
+  margin: 0 -10px;
+}
+.routeSteps a[aria-current],
+.routeSteps a:hover {
+  background: #f3f0ff;
+}
+.routeSteps b,
+.routeSteps a div span {
+  display: block;
+}
+.routeSteps b {
+  font-size: 15px;
+  line-height: 1.26;
+}
+.routeSteps a div span {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.stepNumber {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+}
+.stepNumber.done {
+  position: relative;
+  background: #def6eb;
+  color: #076446;
+  border-color: #beeedb;
+}
+.stepNumber.done svg {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  background: #086e52;
+  border: 1px solid white;
+  border-radius: 50%;
+  color: white;
+}
+.routeSteps a[aria-current] .stepNumber {
+  color: white;
+  background: var(--purple);
+  border-color: var(--purple);
+}
+.pathGoal {
+  grid-area: goal;
+}
+.pathGoal button {
+  width: 100%;
+  margin-top: 18px;
+}
+.pathGoal p.sheetFormat {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.stageLessons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0;
+}
+.stageLessons a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.stageLessons a > svg:first-child {
+  color: var(--purple);
+}
+.stageLessons a:hover {
+  border-color: #c6bbe6;
+  color: var(--purple);
+}
+.stageLessons a > svg:last-child {
+  margin-left: auto;
+}
+.pathLab {
+  display: flex;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--bg);
+}
+.pathLab > span {
+  display: grid;
+  place-items: center;
+  color: var(--fg);
+  background: white;
+  border-radius: 12px;
+  height: 44px;
+  width: 44px;
+  flex: none;
+}
+.pathLab h3 {
+  font-size: 21px;
+}
+.pathLab p {
+  color: var(--ink);
+  margin: 8px 0 14px;
+}
+.extension {
+  margin: 26px 0;
+}
+.extension p {
+  font-size: 16px;
+  margin: 7px 0;
+}
+.stageFooter {
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+@media (max-width: 900px) {
+  .columns.pathLayout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'roadmap' 'stage' 'goal';
+    grid-template-rows: auto;
+    gap: 24px;
+  }
+  .roadmap.panel {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .routeSteps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .routeSteps a {
+    margin: 0;
+    padding: 3px;
+    border: 1px solid var(--line);
+    justify-content: center;
+  }
+  .routeSteps a[aria-current] {
+    border-color: #bbaee7;
+  }
+  .routeSteps a div {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .stepNumber {
+    border: none;
+  }
+  .roadmap progress {
+    margin: 10px 0 12px;
+  }
+  .pathGoal button {
+    max-width: 320px;
+  }
+  .pathGoal p.sheetFormat {
+    text-align: left;
+  }
+}
+@media (max-width: 570px) {
+  .stageLessons {
+    grid-template-columns: 1fr;
+    margin: 18px 0;
+  }
+  .stageBody > p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .pathLab {
+    padding: 18px;
+    display: block;
+  }
+  .pathLab > span {
+    float: left;
+    width: 32px;
+    height: 32px;
+    margin-right: 10px;
+  }
+  .pathLab > span svg {
+    width: 19px;
+  }
+  .pathLab h3 {
+    line-height: 32px;
+    font-size: 19px;
+  }
+  .pathLab p {
+    clear: both;
+  }
+  .pathLab .textLink,
+  .stageFooter .textLink {
+    font-size: 14px;
+  }
+  .stageFooter .btn {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+}

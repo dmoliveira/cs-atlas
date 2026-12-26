@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { courses, lessons, lessonById, years } from './catalog.js'
 import { dueLessons, projectSteps } from './study.js'
+import { paths } from './paths.js'
 import { Art, href, tones, useStudy } from './shared.jsx'
 import './journey.css'
 
@@ -263,9 +264,12 @@ export function LessonStatus({ c, l }) {
 }
 export function ResultArt({ item }) {
   const [kind, id] = item.split('/')
-  const c = ['lesson', 'glossary', 'drill'].includes(kind)
-    ? lessonById[id]?.course
-    : courses.find((v) => v.id === id)
+  const c =
+    kind === 'path'
+      ? paths.find((p) => p.id === id)
+      : ['lesson', 'glossary', 'drill'].includes(kind)
+        ? lessonById[id]?.course
+        : courses.find((v) => v.id === id)
   if (c)
     return (
       <div className={'thumb tone' + tones[c.art]}>
