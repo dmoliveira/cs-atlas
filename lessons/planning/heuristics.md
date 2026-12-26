@@ -36,15 +36,15 @@ A’s estimate is optimistic by seven, which leads to an extra expansion. It is 
 
 A map now permits a diagonal move from (0, 0) to (1, 1) costing √2.
 
-1. Manhattan distance to that goal is two.
-2. The old Manhattan heuristic remains admissible because there are still horizontal and vertical moves.
-3. The shortest route must therefore cost at least two.
+1. The displacement is one row and one column, so the Manhattan estimate is two.
+2. A path of two straight moves remains legal and costs two.
+3. This confirms that the Manhattan estimate never exceeds the cheapest legal cost.
 
 ### Feedback
 
-1. Adding the absolute coordinate differences gives two. The issue is whether that number remains a lower bound.
-2. **First error.** The new action reaches the goal for √2, below two. Removing walls from the old movement model no longer gives a relaxation of the new one.
-3. The diagonal route itself disproves the proposed lower bound. Derive a bound that accounts for every allowed move.
+1. The sum of the absolute coordinate differences is 1 + 1. This still computes Manhattan distance correctly.
+2. A feasible path supplies an upper bound on the optimum. Its existence alone gives no lower bound.
+3. **First error.** One diagonal covers both differences for √2, which is less than two. The heuristic already overestimates on this single example. The relaxation must preserve the new shortcut.
 
 ## Derive a bound for an eight-direction grid
 

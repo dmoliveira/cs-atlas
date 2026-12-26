@@ -37,15 +37,15 @@ A position-only visited set could reject the pickup itself because P was already
 
 A developer stores the complete list of past moves inside every visited key on a map with two neighboring squares and no goal reachable.
 
-1. Returning to the starting square by two moves produces a new history.
-2. Keeping every distinct history guarantees that the search will terminate because there are only two squares.
-3. The visited set can therefore hold at most two entries.
+1. A two-square map limits the visited set to two distinct keys.
+2. Every round trip returns to the same square with two more steps in the history.
+3. After the first two insertions, every new visit will be rejected as a duplicate.
 
 ### Feedback
 
-1. The histories differ even though the physical situation repeats. Determine whether the old actions affect any future action.
-2. **First error.** Repeated trips back and forth create arbitrarily long distinct histories. A finite map alone cannot bound a key that includes an unbounded path.
-3. Use the two positions as state keys if no other facts matter. Keep parent links separately when a route must be recovered.
+1. **First error.** The key includes the history. A visit to A with an empty path and a return to A after A → B → A produce different keys. The bound on squares does not bound path lengths.
+2. That describes exactly how distinct keys keep appearing. Compare the first three visits to A after zero, two and four moves.
+3. The history keeps growing, so the search may never exhaust its frontier. If no future rule depends on the history, use a position key and store a separate parent link for reconstruction.
 
 ## Decide how many battery states matter
 

@@ -52,15 +52,15 @@ The nine smaller values sum to 107. Increasing the final observation by a thousa
 
 Two hours have different traffic volumes. The first contains one request at 500 ms. The second contains ninety-nine requests at 10 ms.
 
-1. The two hourly 95th percentiles are 500 and 10 ms.
-2. Their arithmetic mean of 255 ms is the 95th percentile across all requests.
-3. Most requests therefore experienced hundreds of milliseconds of delay.
+1. The 95th percentile of all requests is the arithmetic mean of the two hourly 95th percentiles.
+2. The two hourly 95th percentiles are 500 ms and 10 ms.
+3. The arithmetic mean of those values is 255 ms, so report that as the pooled percentile.
 
 ### Feedback
 
-1. Each hour has only one distinct value, so its percentile equals that value regardless of the chosen rank.
-2. **First error.** Percentiles cannot generally be averaged to recover a pooled percentile. In the combined hundred observations, rank 95 is 10 ms.
-3. Ninety-nine requests took ten milliseconds. Retain the raw measurements or an appropriate mergeable distribution summary to combine time windows.
+1. **First error.** A percentile selects a rank in the combined observations. Hourly summaries alone generally lack the information needed for that selection, even with equal traffic volumes.
+2. The first hour has a single value and the second has only copies of 10 ms. Each hourly percentile is therefore clear.
+3. The arithmetic gives 255, but no request took that long. Under the nearest-rank rule, rank 95 in this pooled list still belongs to the 99 copies of 10 ms.
 
 ## Detect a rare pause with repeated trials
 

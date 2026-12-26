@@ -39,15 +39,15 @@ Among synchronization tickets the urgent fraction is 36/90 = 40 percent. Among u
 
 A teammate wants the overall urgent fraction in the ticket log.
 
-1. The urgent rate is 36/90 for synchronization and 24/210 for other topics.
-2. Taking the simple arithmetic mean of those two rates gives the urgent fraction for a uniformly selected ticket.
-3. The overall urgent fraction is therefore about 25.7 percent.
+1. For a uniformly chosen ticket, synchronization and all other topics are equally likely.
+2. Within the two groups, the urgent fractions are 36/90 and 24/210.
+3. The simple average of the two fractions gives an overall urgent rate near 25.7%.
 
 ### Feedback
 
-1. Each rate uses the correct group total. The two groups differ substantially in size.
-2. **First error.** The arithmetic mean gives each topic group equal weight. A uniformly selected ticket belongs to the groups with probabilities 90/300 and 210/300.
-3. Weighting by the two group sizes gives (36 + 24)/300 = 20 percent. The proposed mean describes a different sampling procedure.
+1. **First error.** The groups contain 90 and 210 tickets. Uniform sampling gives them weights 90/300 and 210/300, respectively. Equal group weights would describe a different experiment.
+2. Both conditional rates use the correct denominators. Keep them, but reconsider how likely each group is to be selected.
+3. That average would follow from tossing a fair coin to pick a group first. Sampling tickets directly yields (36 + 24)/300 = 20%.
 
 ## Explain a reversal after combining workloads
 

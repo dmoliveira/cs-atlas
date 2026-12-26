@@ -38,17 +38,17 @@ The first extra job stretches the interval past 30 µs, allowing a second arriva
 
 ## A comparison based on average service
 
-A student measures mean handler time of 8 µs and mean waiting time of 5 µs over a run.
+In a separate run, response time consists of waiting followed by execution. A student measures a mean execution time of 8 µs and a mean wait of 5 µs.
 
-1. The mean combined time for those same observations is 13 µs.
-2. Therefore every individual response was below 38 µs.
-3. The run proves that all future release patterns meet the deadline.
+1. For the same observations, mean waiting plus mean handler time is 13 µs.
+2. The mean response is 25 µs below a deadline of 38 µs.
+3. Every individual response in this run must therefore be on time.
 
 ### Feedback
 
-1. The mean of the paired sums equals the sum of the means. This correctly describes the observed average.
-2. **First error.** A mean can hide an occasional long wait. Inspect the individual maximum and its blocking and interference history.
-3. Even an observed maximum below the deadline would cover only the tested schedules. State the assumptions and derive or test the relevant limiting cases.
+1. Sum the two columns row by row, then divide the total by the number of rows. Addition of the two means gives the same result.
+2. The difference of 38 and 13 is 25. This is a statement about the mean, even when both times are highly variable.
+3. **First error.** Consider eight calls that each execute for 8 µs. Seven wait zero and one waits 40 µs. The means are exactly as stated, yet that last response takes 48 µs. Inspect individual deadlines and study the worst allowed interference.
 
 ## Move work out of the handler
 

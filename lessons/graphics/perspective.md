@@ -52,19 +52,19 @@ Use an 800 by 600 display, centered at (400, 300), with f = 400 pixels. Each mar
 
 Each doubling halves both offsets from the principal point. The projected coordinates can be fractional. Rasterization later decides which pixel samples are covered by geometry. Rounding vertices prematurely can cause small objects to jump between pixels and can change the shape of thin triangles.
 
-## The pixel with a unique depth
+## How many depths fit one pixel?
 
 A programmer observes a marker at (500, 250) using the same camera.
 
-1. The horizontal and vertical offsets imply x/z = 0.25 and y/z = 0.125.
-2. The location must therefore be exactly (1, 0.5, 4).
-3. Any other three-dimensional coordinate would produce a different pixel.
+1. The pixel offsets give x/z = 0.25 and y/z = 0.125.
+2. Setting z = 4 gives (1, 0.5, 4), which projects onto the marker.
+3. The marker therefore has depth 4.
 
 ### Feedback
 
-1. Subtracting the center and dividing by the focal length recovers the two ratios, including the vertical sign.
-2. **First error.** That point is one solution. Multiplying all three coordinates by the same positive factor preserves both ratios.
-3. The point (2, 1, 8) gives the identical pixel. A single pixel specifies a viewing ray until a depth or geometric constraint is supplied.
+1. A horizontal offset of 100 and an upward offset of 50, each divided by 400, give these ratios.
+2. Substitution checks this point. Keep track of which values the camera supplied and which you chose.
+3. **First error.** Choosing 8 for z produces (2, 1, 8), with the same ratios. The pixel fixes a ray. You need another constraint such as a known surface to select one point on it.
 
 ## Recover a point on a known floor
 

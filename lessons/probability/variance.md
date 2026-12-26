@@ -40,15 +40,15 @@ For this complete four-task batch the variance is 36/4 = 9 seconds squared and t
 
 A measurement has a standard deviation of 3 seconds, and the team switches to milliseconds.
 
-1. Every individual deviation is multiplied by 1000.
-2. Each squared deviation is therefore multiplied by 1000.
-3. The new variance equals 9000 squared milliseconds.
+1. A reading of 3 seconds would be written as 3000 milliseconds.
+2. The standard deviation is now 3000 milliseconds.
+3. The original variance was 9, so the new variance must be 9000 squared milliseconds.
 
 ### Feedback
 
-1. A difference of three seconds is a difference of three thousand milliseconds. The same linear conversion applies to all deviations.
-2. **First error.** Squaring the scaled difference multiplies its square by 1000² = 1000000.
-3. A variance of 9 seconds squared becomes 9000000 milliseconds squared. Its square root is 3000 ms, providing an independent unit check.
+1. Each individual time is scaled by 1000.
+2. Standard deviation has the same units as the measurements. It also scales by 1000.
+3. **First error.** Square the new standard deviation. The result is 3000² = 9,000,000 ms². You can also multiply the old variance by 1000² to convert both factors of time.
 
 ## Find equal spread with different deadline risks
 

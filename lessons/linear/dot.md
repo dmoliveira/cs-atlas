@@ -55,15 +55,15 @@ The horizontal force contributes 48 joules and the downward force contributes �
 
 A student uses d = (6, 8) to describe the same rail and computes the component of F = (8, −1) along it.
 
-1. F · d equals 48 − 8 = 40.
-2. The component of the force along this direction must be 40 newtons.
-3. Using the longer arrow for the rail has increased the effective force tenfold.
+1. The dot product is 8 × 6 + (−1) × 8 = 40.
+2. The vector d has length √(36 + 64) = 10.
+3. The force along the rail is therefore 40 newtons.
 
 ### Feedback
 
-1. The raw dot product is forty. Its geometric formula still contains the length of d.
-2. **First error.** Divide by the direction length ten, or use a unit vector first. The signed component is four newtons, consistent with a force of total length √65.
-3. Changing a direction’s drawing scale cannot alter the physical force. The unnormalized dot product measured an extra factor of ten.
+1. The coordinate products sum to 40. This number changes when you rescale the direction vector.
+2. The norm is ten. Dividing d by ten gives the unit direction (0.6, 0.8).
+3. **First error.** Divide the dot product by the direction length. The signed component is 4 N. A second check is that 40 N exceeds the magnitude √65 N of the entire force.
 
 ## Compare three search results by direction
 

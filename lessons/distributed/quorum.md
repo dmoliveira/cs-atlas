@@ -41,15 +41,15 @@ The second and third rows both guarantee at least one common replica but distrib
 
 Replicas A, B and C acknowledge version 8. D and E still store version 7. A reader obtains responses from C, D and E under the single-writer assumptions.
 
-1. The read set intersects the completed write set in C.
-2. Since a majority of the read replies carry version 7, a majority vote on their contents must return the newest value.
-3. The reader should display version 7.
+1. The write and read sets share only replica C.
+2. Two of the three replies carry version 7.
+3. Returning the most common version, 7, recovers the latest completed write.
 
 ### Feedback
 
-1. C belongs to both sets. The counting guarantee has been met exactly.
-2. **First error.** The intersection can be a single replica. A majority of the replies may still be stale. Under the given assumptions choose the greatest committed version.
-3. Version 8 is present in C’s response. Returning 7 would ignore the only evidence of the latest completed update in this read.
+1. The intersection of {A, B, C} and {C, D, E} is {C}. This is precisely the one shared member guaranteed by 3 + 3 − 5.
+2. D and E are both behind. A majority of the replies can still be stale.
+3. **First error.** Quorum overlap guarantees a witness under the stated assumptions. C reports version 8, the highest committed version. Choosing by frequency would discard the information that the overlap provided.
 
 ## Design a seven-replica policy with asymmetric requirements
 

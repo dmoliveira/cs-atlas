@@ -53,15 +53,15 @@ The two sends both have timestamp two. A path between distinct events with equal
 
 An operator sees a local event X with timestamp four on A and a local event Y with timestamp seven on an independent process D.
 
-1. The label on X is smaller than the label on Y.
-2. The logical clock condition therefore proves that X happened before Y.
-3. Investigators should report X as an input to Y.
+1. For logical timestamps, a smaller number always implies a causal path to a larger one.
+2. Four is less than seven, so X has the smaller label.
+3. The report should name X as an input to Y.
 
 ### Feedback
 
-1. The numeric comparison is valid. It could also determine a position in a sorted log.
-2. **First error.** A causal path implies increasing labels, while increasing labels alone do not supply a path. D could have advanced seven times in isolation.
-3. To claim an influence, follow a chain of local order and message delivery. A sorted display can place independent events side by side.
+1. **First error.** The clock rule runs in the other direction. A causal path implies increasing timestamps. Independent local work can also produce unequal timestamps.
+2. The comparison is correct. It tells us that Y cannot causally precede X under this clock rule. That still permits concurrency.
+3. To support this conclusion, reconstruct an actual path of local steps and messages. Process D could have executed seven local events without receiving anything from A.
 
 ## Compare histories with two-component clocks
 

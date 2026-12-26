@@ -63,15 +63,15 @@ At the four-inspection limit, threshold 0.70 finds three faults and spends one i
 
 In a second fleet, only five of a hundred printers are faulty. A model labels all one hundred as working.
 
-1. The model gives 95 correct decisions out of 100.
-2. Its recall for faults must therefore be 95 percent.
-3. Only five percent of real faults were missed.
+1. All 95 working printers receive the correct label.
+2. Overall accuracy is 95/100 = 95%.
+3. The model therefore catches 95% of real faults.
 
 ### Feedback
 
-1. The 95 working printers are all true negatives, so the stated accuracy is correct.
-2. **First error.** Recall counts detected faults divided by actual faults. Here zero of five were detected, giving zero recall.
-3. All five real faults were missed. A strong majority class can give high overall accuracy to a rule that never finds a positive.
+1. Those are true negatives when the positive class is a fault.
+2. Accuracy counts correct decisions across the whole fleet. Here all correct decisions came from the working group.
+3. **First error.** Recall divides true positives by all actual positives. None of the five faulty printers was flagged, so recall is 0/5. A maintenance team would miss every repair despite high overall accuracy.
 
 ## Put a cost on each kind of mistake
 

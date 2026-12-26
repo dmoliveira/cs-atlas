@@ -56,15 +56,15 @@ A has the lower average absolute miss. B has the lower squared loss and a smalle
 
 An analyst wants RMSE for errors 0 and 6 minutes.
 
-1. Square the two errors to get 0 and 36.
-2. Take the square root of each squared error and then average the results.
-3. Report an RMSE of three minutes.
+1. The order of averaging and taking a square root is interchangeable for nonnegative squares.
+2. The two squared errors are 0 and 36 square minutes.
+3. Taking the roots separately and averaging gives an RMSE of three minutes.
 
 ### Feedback
 
-1. These are the right squared contributions. The order of the remaining operations matters.
-2. **First error.** RMSE takes the square root after averaging the squares. Taking it separately turns each contribution into an absolute error.
-3. Three minutes is the MAE. The MSE is eighteen and its square root is about 4.24 minutes.
+1. **First error.** The square root is nonlinear. For 0 and 36, the square root of the average is √18, while the average of their roots is 3.
+2. Both squares and their units are right. Their mean is 18 square minutes.
+3. That calculation gives mean absolute error. RMSE is √18 minutes, about 4.24 minutes. If both magnitudes had been 3, these two measures would have agreed.
 
 ## Choose a forecast when late arrivals cost more
 

@@ -65,15 +65,15 @@ The deepest point has three entries. The waiting 12 survives every instruction i
 
 A proposed verifier counts pushes and binary operations for the program PUSH 4, ADD, PUSH 9.
 
-1. There are two pushes and one binary operation, giving net height change +1.
-2. Since the final height calculation is one, the program must be executable from an empty stack.
-3. The verifier may skip checking intermediate heights.
+1. Both PUSH instructions together contribute +2 to the stack height.
+2. A successful ADD removes two values and pushes one, giving a net change of −1.
+3. The net change is +1, so this program can execute from an empty stack and leave one result.
 
 ### Feedback
 
-1. The net effect count is correct if every instruction’s preconditions hold. Check whether they do.
-2. **First error.** At ADD only the literal four is available. The later push of nine cannot supply a missing earlier operand.
-3. Verify the required height before each operation as well as the final height. A single bad prefix invalidates the program.
+1. Each PUSH adds one value if execution reaches it.
+2. This is the correct effect of a legal ADD. Its minimum required input height is still two.
+3. **First error.** Just before ADD the stack contains only 4. A later PUSH cannot supply a missing earlier operand. The order PUSH 4, PUSH 9, ADD has the same net change and passes the intermediate check.
 
 ## Predict the peak before executing
 

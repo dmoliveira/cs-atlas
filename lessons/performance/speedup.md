@@ -52,15 +52,15 @@ The eight-worker configuration has the smallest time among those tested. Going f
 
 A programmer halves a stage that accounted for 60 percent of an original 100 ms run. The resulting run takes 70 ms.
 
-1. The improved stage now takes 30 ms.
-2. The stage still accounts for 60 percent of the new run because it is the same code region.
-3. Halving it again should save 21 ms.
+1. The original stage took 60 ms. The first improvement reduces this to 30 ms.
+2. The other stages still take 40 ms, making the new total 70 ms.
+3. Halving that same stage again saves half of 60% of 70 ms, or 21 ms.
 
 ### Feedback
 
-1. The first reduction takes the stage from sixty to thirty milliseconds. The remaining forty stay fixed.
-2. **First error.** The new share is 30/70, about 42.9 percent. Shares depend on both the numerator and the current total.
-3. Halving thirty saves fifteen milliseconds. The next total is 55 ms, which you can check by adding 40 and 15.
+1. The original fraction of 60% belongs to the original total of 100 ms.
+2. The remaining work has stayed fixed in this example. It now accounts for more than half the elapsed time.
+3. **First error.** The stage now occupies 30/70 of the run, about 42.9%. Halving its current 30 ms saves 15 ms. The next total becomes 40 + 15 = 55 ms.
 
 ## Decide if a latency goal is feasible
 

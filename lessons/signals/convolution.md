@@ -58,15 +58,15 @@ The five values sum to twelve. Independently, the input sums to six and the resp
 
 A student implements h = [2, −1] for x = [3, 5, 4], with zero prehistory.
 
-1. At time one, the current sample is 5 and the preceding sample is 3.
-2. Multiply the older sample by the first coefficient and the current sample by the second.
-3. The result is 2 × 3 − 5 = 1.
+1. The first coefficient always multiplies the oldest sample in a left-to-right window.
+2. At index one, the window in chronological order is [3, 5].
+3. The output is 2 × 3 − 5 = 1.
 
 ### Feedback
 
-1. The sample times are correct. The next question is which coefficient belongs to age zero.
-2. **First error.** The first coefficient h[0] multiplies x[n]. At time one the calculation is 2 × 5 − 3.
-3. One is the result for the reversed coefficient assignment. The stated filter gives seven. An impulse input would reveal the reversal immediately.
+1. **First error.** In this causal convolution the coefficient index is the delay. Index zero means the current sample, so 2 multiplies 5 here.
+2. That is the correct window. Its order matters when you pair entries with coefficients listed by increasing delay.
+3. That arithmetic implements the earlier reversed assignment. Label delays 0 and 1 explicitly to get 2 × 5 − 3 = 7.
 
 ## Replace two stages with one
 

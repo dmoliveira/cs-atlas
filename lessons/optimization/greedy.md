@@ -58,15 +58,15 @@ The greedy schedule contains A, C and E. Starting with B can yield B, D and F, a
 
 Consider talks A = [0, 4), B = [4, 8) and C = [3, 5). A reviewer proposes choosing the shortest available talk first.
 
-1. C is shortest, using two hours compared with four for either alternative.
-2. Replacing the first talk of any optimal schedule by C must preserve all later talks because C is shorter.
-3. Choosing C therefore leaves an optimal continuation.
+1. Among the three proposals, the shortest must also finish earliest.
+2. C lasts two hours, while A and B each last four hours.
+3. Replacing A with C in the schedule A then B keeps the second slot available.
 
 ### Feedback
 
-1. The duration comparison is correct. Duration and finish time capture different properties.
-2. **First error.** The schedule A then B fits two talks. C finishes at five, after B has begun, so exchanging it for A invalidates the continuation.
-3. C overlaps both alternatives and leaves only one selected talk. The safe exchange required an earlier or equal finish.
+1. **First error.** C lasts only two hours but ends at 5. A lasts four hours and ends at 4. The start times differ, so duration alone cannot order the finish times.
+2. Those durations are correct. Place all three on one axis to see why lengths hide a conflict.
+3. B starts at 4, an hour before C ends. The proposed exchange loses B. A then B fits two talks while selecting C leaves room for neither alternative.
 
 ## Test a change in the objective
 

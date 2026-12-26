@@ -42,15 +42,15 @@ A target standard error of at most 3 ms requires √n ≥ 8, or n ≥ 64. This i
 
 A researcher collects ten independent response times, then copies each measured value into a spreadsheet ten times.
 
-1. The new sheet contains one hundred entries and the same mean.
-2. The standard error is now one tenth of the population standard deviation because the sheet has one hundred rows.
-3. Recopying the sheet could therefore meet any precision target.
+1. The sheet now contains one hundred entries.
+2. The new average equals the old average for every possible set of measurements.
+3. Because there are now one hundred rows, the standard error has fallen from σ/√10 to σ/10.
 
 ### Feedback
 
-1. Repeating every entry equally leaves the arithmetic mean unchanged. The sheet is longer.
-2. **First error.** Copies are perfectly dependent on the original observations. The repeated average is exactly the same random variable as the ten-observation average, with the same uncertainty.
-3. Duplicating existing values provides no new information. Collect independent observations under a suitable design to reduce sampling variation.
+1. Ten measured values appear in ten rows each. Count entries separately from independent observations.
+2. Each measurement contributes ten times to the numerator while the denominator increases by the same factor. The mean stays identical.
+3. **First error.** Identical averages in every possible sample have identical sampling distributions. Ten copies of one measurement move together. You need more independent observations to justify the smaller standard error.
 
 ## Combine two sampling periods deliberately
 

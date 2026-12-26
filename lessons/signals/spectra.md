@@ -56,15 +56,15 @@ The magnitude is two at frequency 8/4 = 2 Hz. The zero bin sums to zero. Bin thr
 
 A student collects 100 samples at 200 Hz and pads them with 900 zeros before computing a thousand-point transform.
 
-1. The displayed grid now has spacing 200/1000 = 0.2 Hz.
-2. The instrument has therefore observed the motor for five seconds.
-3. Two close vibrations will necessarily be distinguishable because the grid is finer.
+1. The original block contains half a second’s worth of measurements.
+2. Padding makes the displayed grid spacing 200/1000 = 0.2 Hz.
+3. The finer grid provides five seconds of observed motion, so nearby tones are guaranteed to separate.
 
 ### Feedback
 
-1. Padding gives more evaluation positions for the frequency response of the available data. The grid spacing calculation is correct.
-2. **First error.** The actual observation block covers 100/200 = 0.5 seconds. The final 900 entries are chosen zeros without new measurements.
-3. A denser grid can reveal the shape of an existing peak. It cannot guarantee separation when the finite data and noise do not support it.
+1. At 200 samples per second, 100 measured values cover a block of duration 100/200 seconds.
+2. The spacing formula uses all transform inputs. Padding evaluates the same finite record on a finer grid of frequencies.
+3. **First error.** Only the first 100 inputs came from the sensor. No observation distinguishes the padded zeros from other possible continuations. To test a claim about longer observation, actually collect a longer trace.
 
 ## Plan a measurement for two nearby tones
 

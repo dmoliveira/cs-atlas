@@ -35,15 +35,15 @@ The signal policy costs (580 + 420) / 100 = 10 minutes on average. Its one-minut
 
 A teammate estimates the probability of blockage after seeing the light turn on.
 
-1. The light turns on during 20 of the 25 blocked mornings.
-2. Therefore a driver seeing the light on has an 80% chance of encountering a blockage.
-3. The expected bridge time with the light on is 0.8 × 20 + 0.2 × 8 = 17.6 minutes.
+1. Once the light is known to be on, use the 25 blocked mornings as the reference group.
+2. On 20 of the 25 blocked mornings, the light was on.
+3. With the light on, the expected bridge time is 0.8 × 20 + 0.2 × 8 = 17.6 minutes.
 
 ### Feedback
 
-1. This fraction measures how often the indication appears when a blockage is already known. The denominator contains all blocked mornings.
-2. **First error.** Select the 35 mornings with the observed indication. Of these, 20 are blocked. The relevant probability is 20/35.
-3. The arithmetic follows from the reversed conditional. Divide the total of 520 bridge minutes by 35 to get about 14.86 minutes.
+1. **First error.** Condition on what the driver observes. The 35 mornings with a light are the reference group, including 15 false alarms.
+2. This counts the true detections. Dividing 20 by 25 answers how often the light turns on when blocked. The inverse question needs the same numerator and a different denominator.
+3. That arithmetic uses the earlier reversed probability. Weight the times by the observed-light group to get (20 × 20 + 15 × 8)/35 = 520/35 minutes, about 14.86.
 
 ## Find the point at which a signal changes your route
 

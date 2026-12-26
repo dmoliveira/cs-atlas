@@ -63,15 +63,15 @@ The final end equals the length of the input. The token lengths add to nine beca
 
 The language is extended with a reserved word `if`. A student checks for that prefix before scanning an identifier.
 
-1. The source `ifReady` starts with the two letters of the keyword.
-2. Emit the keyword immediately and resume scanning at the R.
-3. The result is an if keyword followed by a name Ready.
+1. Any occurrence of the letters `if` at the beginning of a candidate name must be a separate token.
+2. The first two letters of `ifReady` spell `if`.
+3. Emit a keyword followed by an identifier named `Ready`.
 
 ### Feedback
 
-1. The prefix comparison succeeds. The full token boundary is still unknown.
-2. **First error.** The longest identifier continues through Ready. Scan the whole candidate first and then compare its exact spelling with the keyword list.
-3. This split would make it impossible to use a legal identifier beginning with those letters. The single token should have lexeme ifReady.
+1. **First error.** The longest valid identifier can extend beyond a keyword prefix. First scan all permitted name characters, then compare the entire spelling against the reserved words.
+2. The prefix comparison succeeds, but the following uppercase R is also a legal identifier character. The token boundary has not been reached.
+3. This split follows the earlier prefix rule. The correct token is one identifier named `ifReady`. In `if Ready`, a space would end the first candidate and make it a keyword.
 
 ## Introduce decimals without swallowing a range operator
 
