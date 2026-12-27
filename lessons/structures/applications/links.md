@@ -97,3 +97,55 @@ function detach(prev, next, node) {
 The code mutates the arrays it receives. With the node index already available, the splice touches a constant number of fields. Finding the record by title alone could require a scan. The last test stores the path in the order 1, 2, 0, so arithmetic on the node index cannot replace reading the links.
 
 In a complete history model, update the head, tail and current-visit references as well. The arrays alone do not identify which isolated record remains active after the operation.
+
+## Repair a list whose storage order differs from visit order
+
+A history list has four nodes numbered zero through three. Their visit order is 2, 0, 3, 1. The previous and next arrays use these numbers as addresses, so neighboring visits need not have neighboring indices.
+
+Start from the head at node two. Check that next[2] is zero and prev[0] is two. Follow each pointer and check the reverse relationship. At each end the missing pointer is represented by −1.
+
+Each trial removes one node from a fresh copy of the original list. Identify the neighbors by reading the input arrays. Then predict which entries must change to join the two surviving sides.
+
+A mistaken repair that assumes visit order matches array order can pass tests for sequential lists. This example forces the code to follow the stored links.
+
+### Inputs
+
+~~~json
+[
+  ["Remove the head",[[2,3,-1,0],[3,-1,0,1],2]],
+  ["Remove node zero",[[2,3,-1,0],[3,-1,0,1],0]],
+  ["Remove node three",[[2,3,-1,0],[3,-1,0,1],3]],
+  ["Remove the tail",[[2,3,-1,0],[3,-1,0,1],1]]
+]
+~~~
+
+### Predict
+
+When node zero is removed, enter the previous and next indices of its new neighbors as they appear in forward traversal order.
+
+### Hint
+
+Read the sequence 2, 0, 3, 1 and remove zero. Which two nodes now touch at the splice?
+
+### Answer
+
+**2, 3**. The predecessor of the removed node is two and its successor is three. The repair sets next[2] to three and prev[3] to two.
+
+### Observations
+
+~~~json
+[
+  [[[-1,3,-1,0],[3,-1,-1,1]],"Node zero becomes the head. Its previous link is cleared."],
+  [[[-1,3,-1,2],[-1,-1,3,1]],"The new neighbor pair is two and three."],
+  [[[2,0,-1,-1],[1,-1,0,-1]],"Zero now points forward to one. One points back to zero."],
+  [[[2,-1,-1,0],[3,-1,0,-1]],"Node three becomes the tail. Its next link is cleared."]
+]
+~~~
+
+### Transfer
+
+A test checks that the removed node has two links of −1. Give a case where this test passes even though the surviving list is broken. What additional check would detect the problem?
+
+### Worked solution
+
+Remove node zero by clearing only its own entries. Node two still points to zero, and node three still points back to zero. A walk from the head stops early. Check that forward traversal reaches every surviving node exactly once, and that each forward edge is mirrored by the corresponding previous link.

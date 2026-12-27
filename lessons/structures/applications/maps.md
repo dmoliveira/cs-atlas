@@ -97,3 +97,55 @@ function historyFacts(visits, queries) {
 Each visit changes one entry and each query looks up one entry. With ordinary hash-map performance the expected work grows with the combined lengths of both arrays. The index stores one pair per distinct page.
 
 In the project, rebuild this index from the active path after each action. Compare it with an incrementally maintained version. The simplest independent model is often a good way to test a faster one.
+
+## Distinguish an unseen page from an early visit
+
+A browser’s history index returns a pair for every query. The first component is the number of visits. The second is the latest zero-based position. An unseen page gets [0, −1].
+
+Start with a single visit to Home. Each new run appends one more visit. Ask for Home and Map in that order. The requested page names never change.
+
+A learner uses the last index alone to decide whether a page has been seen. In JavaScript the number zero behaves as false and the number −1 behaves as true in a Boolean test. This would classify the earliest possible visit as absent and a missing page as present.
+
+Compare the pairs and find a field that expresses presence directly. Then check that the other field still supplies useful information for locating the most recent visit.
+
+### Inputs
+
+~~~json
+[
+  ["Home alone",[["Home"],["Home","Map"]]],
+  ["Open Map",[["Home","Map"],["Home","Map"]]],
+  ["Visit Map again",[["Home","Map","Map"],["Home","Map"]]],
+  ["Return to Home",[["Home","Map","Map","Home"],["Home","Map"]]]
+]
+~~~
+
+### Predict
+
+In how many runs do the two pages have equal positive visit counts?
+
+### Hint
+
+Compare the first component of each returned pair. Both counts must be greater than zero.
+
+### Answer
+
+**2**. In the second trial each page has one visit. In the fourth each has two. The other trials give unequal counts.
+
+### Observations
+
+~~~json
+[
+  [[[1,0],[0,-1]],"Home occupies position zero. Map has no recorded visit."],
+  [[[1,0],[1,1]],"Map first appears at index one. Home stays at zero."],
+  [[[1,0],[2,2]],"The count for Map grows to two and its last index advances."],
+  [[[2,3],[2,2]],"Both counts are two, but their last positions differ."]
+]
+~~~
+
+### Transfer
+
+The query list now contains [Map, Home, Map] and the visits are [Home, Map, Map, Home]. Write the result and explain why dropping duplicate queries could break a caller.
+
+### Worked solution
+
+The result is [[2, 2], [2, 3], [2, 2]]. Both requests for Map must have their own answer at the matching position. A caller that aligns responses by index would attach a later answer to the wrong request if a duplicate were removed.

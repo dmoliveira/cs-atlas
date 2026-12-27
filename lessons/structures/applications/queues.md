@@ -111,3 +111,55 @@ function waiting(events, capacity) {
 Every accepted request is written just after the logical tail. A removal advances the head and shortens the active range. Updating these fields takes constant work per event. Returning a snapshot requires one read per waiting item.
 
 Use this queue to drive the tab simulator in your project. Keep loading requests separate from completed navigation. A failed page request should not create a completed visit merely because it entered the queue.
+
+## Use a burst to expose a lost request
+
+A page reader has a queue of three waiting slots. It receives requests for A, B, C and D. A null event represents completion of the oldest queued request.
+
+Consider a request that arrives just as a slot is freed. A simulator must decide whether the request or the completion is processed first. The queue can be full at the beginning of the timestamp and still have room by the end.
+
+Each trial uses the same four arrivals. The first two place one completion on opposite sides of D. The other two complete two requests. Trace the queue after each event and record any request that never entered.
+
+Compare the surviving pages in service order. Equal queue lengths can hide different losses, so a report that stores only the length would omit important evidence.
+
+### Inputs
+
+~~~json
+[
+  ["D arrives first",[["A","B","C","D",null],3]],
+  ["A leaves first",[["A","B","C",null,"D"],3]],
+  ["Two early departures",[["A","B",null,"C",null,"D"],3]],
+  ["Two late departures",[["A","B","C","D",null,null],3]]
+]
+~~~
+
+### Predict
+
+How many runs admit all four requests?
+
+### Hint
+
+D is the only request that can be lost here. It remains waiting whenever it was admitted.
+
+### Answer
+
+**2**. The second and third runs have room for D. The first and last reject it while A, B and C occupy all three positions.
+
+### Observations
+
+~~~json
+[
+  [["B","C"],"D finds a full queue. A then leaves."],
+  [["B","C","D"],"The newly freed slot can hold D."],
+  [["C","D"],"A and B have completed. Both later pages were admitted."],
+  [["C"],"D was dropped before both A and B left."]
+]
+~~~
+
+### Transfer
+
+Can an empty final queue distinguish a run in which all four pages were served from one in which D was dropped? Construct two event sequences that show the problem.
+
+### Worked solution
+
+With capacity three, [A, B, C, D, null, null, null, null] drops D and ends empty. Sending [A, B, C, null, D, null, null, null] serves all four and also ends empty. Count accepted and rejected arrivals separately. The first run has three admissions and one rejection, while the second has four admissions.

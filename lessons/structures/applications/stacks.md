@@ -123,3 +123,55 @@ function navigate(actions) {
 A successful move preserves the number of stored visits. A fresh visit adds an entry and can discard old forward visits. Each entry is pushed and removed a bounded number of times per action, and each discarded entry was previously created. A whole history of n actions therefore requires linear total stack work.
 
 Compare the active path from the array version by joining Back, the current page and a reversed copy of Forward. The resulting array should match the previous lesson’s unbounded history.
+
+## Find where a forward history disappears
+
+A user opens pages A, B and C from Home, then presses Back twice. The current page is A. Back contains Home and Forward contains C followed by B, with B on top.
+
+A new visit from A creates a branch. Returning with Forward would instead follow the existing branch. These actions can land on the same page and still leave different states.
+
+Replay the shared prefix and compare the next action. In two trials the visible page becomes B. Look closely at the remaining Forward stack in each case. The page identity alone cannot tell you how the user got there.
+
+A useful debugger displays all three components together. It can show when a stack was cleared even when the current page looks correct.
+
+### Inputs
+
+~~~json
+[
+  ["Pause at A",[["A","B","C","back","back"]]],
+  ["Use Forward",[["A","B","C","back","back","forward"]]],
+  ["Open B directly",[["A","B","C","back","back","B"]]],
+  ["Then try Forward",[["A","B","C","back","back","B","forward"]]]
+]
+~~~
+
+### Predict
+
+Among the trials ending at B, how many allow an immediate Forward move to C?
+
+### Hint
+
+Inspect the rightmost element of the third component of each output.
+
+### Answer
+
+**1**. Only the second run reaches B by following Forward. The new visit to B discards C, so a later Forward request has no effect.
+
+### Observations
+
+~~~json
+[
+  [[["Home"],"A",["C","B"]],"The next Forward move will restore B."],
+  [[["Home","A"],"B",["C"]],"Forward removes B but keeps C available."],
+  [[["Home","A"],"B",[]],"A fresh visit clears the entire forward branch."],
+  [[["Home","A"],"B",[]],"The attempted Forward has no entry to restore."]
+]
+~~~
+
+### Transfer
+
+From the second and third trial states, press Back once. Do the resulting states now agree? Show all three components.
+
+### Worked solution
+
+Both return to A with [Home] on Back. The second trial restores [C, B] on Forward, while the third has only [B]. The two states still disagree because navigating backward records the current page without recreating the discarded history.

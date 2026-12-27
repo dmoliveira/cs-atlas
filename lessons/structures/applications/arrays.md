@@ -93,3 +93,55 @@ function visit(history, cursor, page, capacity) {
 The first slice makes a fresh prefix including the current page. Appending creates the new path. A negative start in the final slice keeps at most the last capacity entries. The two copies can take time proportional to the active path length.
 
 Check the duplicate visit test before replacing the history with a set. Sets record membership. A history also records repeated events and order. When the project changes to two stacks, this array version can serve as an independent reference.
+
+## Follow a new visit after stepping backward
+
+A browser keeps a list of visited pages and a cursor pointing to the current page. It can remember only four entries. A user visits a new page X after navigating backward.
+
+The original history is [Home, News, Map, Help]. When the cursor is at News, the forward entries are Map and Help. Opening X removes that forward branch, then adds X after News. The browser can still return to Home.
+
+For each trial, change only the cursor. The function first trims the forward branch, then appends the new visit. If the result exceeds capacity, it discards the oldest entries.
+
+The order of those operations matters. A browser that discards the oldest page whenever it sees a full array would sometimes lose a page it could have kept.
+
+### Inputs
+
+~~~json
+[
+  ["At Home",[["Home","News","Map","Help"],0,"X",4]],
+  ["At News",[["Home","News","Map","Help"],1,"X",4]],
+  ["At Map",[["Home","News","Map","Help"],2,"X",4]],
+  ["At Help",[["Home","News","Map","Help"],3,"X",4]]
+]
+~~~
+
+### Predict
+
+How many trials still allow the browser to return to Home after opening X?
+
+### Hint
+
+Check which resulting arrays retain Home before the new visit.
+
+### Answer
+
+**3**. The first three visits discard enough forward history to fit X. Only the last case evicts Home.
+
+### Observations
+
+~~~json
+[
+  [["Home","X"],"Three forward visits disappear. The new branch needs only two slots."],
+  [["Home","News","X"],"The retained prefix has two visits. Adding X leaves one spare slot."],
+  [["Home","News","Map","X"],"Dropping Help creates exactly one free slot."],
+  [["News","Map","Help","X"],"The entire prefix survives until X is appended. Capacity then evicts Home."]
+]
+~~~
+
+### Transfer
+
+A capacity of two replaces the capacity of four. With the cursor at Map, which two visits remain after opening X? What is the new cursor index?
+
+### Worked solution
+
+The active prefix is [Home, News, Map]. The append gives [Home, News, Map, X]. Keeping the two latest entries yields [Map, X]. The cursor now points to X at index one. Keeping the old index of two would point beyond the stored history.

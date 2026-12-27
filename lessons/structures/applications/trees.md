@@ -103,3 +103,55 @@ function firstVisit(node, time) {
 The starter was an equality search. It could miss an answer whenever the query falls between two stored times. The revised code retains a candidate until it finds a better one. It takes work proportional to the height of the tree and uses a fixed number of local variables.
 
 To test the history index, compare it with a direct scan of sorted visit times for every query from just before the earliest visit to just after the latest. Include the gaps between adjacent times. Those gaps distinguish lower-bound search from equality search.
+
+## Locate the gaps between recorded visits
+
+A browser records visits at minutes 10, 25 and 40. A search asks for the first visit at or after a selected time. The tree has root 25, left child 10 and right child 40.
+
+Think of the result as a step function of the query. Every query up to ten gives the same answer. From just after ten through twenty-five, the next visit is twenty-five. The precise placement of each endpoint follows from the inclusive comparison.
+
+The experiments hold the tree fixed and place queries around two of these endpoints. Follow the path through the tree and record any candidate that must be kept when a child is missing.
+
+If a developer changes the comparison to strictly greater than, only an exact match will expose that change. Boundary queries let you test the rule without examining the implementation.
+
+### Inputs
+
+~~~json
+[
+  ["Just before root",[[25,[10,null,null],[40,null,null]],24]],
+  ["At the root",[[25,[10,null,null],[40,null,null]],25]],
+  ["Just after root",[[25,[10,null,null],[40,null,null]],26]],
+  ["After all visits",[[25,[10,null,null],[40,null,null]],41]]
+]
+~~~
+
+### Predict
+
+How many of the four queries would return a different answer under a strictly greater-than rule?
+
+### Hint
+
+Only a query equal to an existing visit can distinguish these two rules.
+
+### Answer
+
+**1**. A query of twenty-five would advance to forty. The other three queries are absent from the tree and already require a later visit.
+
+### Observations
+
+~~~json
+[
+  [25,"The left child is too early. The remembered root remains the answer."],
+  [25,"Equality qualifies. No smaller key can reach the target."],
+  [40,"The root is too early. The right child is the next visit."],
+  [null,"Every key falls below the query."]
+]
+~~~
+
+### Transfer
+
+Suppose a visit at minute 30 is inserted. Which integer query times now give a different answer? Explain why all other queries are unaffected.
+
+### Worked solution
+
+The changed queries are 26 through 30 inclusive. Those queries previously used forty and can now use thirty. Up to twenty-five there is still an earlier qualifying visit. Above thirty the inserted key is too early to qualify.
