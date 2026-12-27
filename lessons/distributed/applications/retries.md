@@ -104,3 +104,55 @@ function commits(events) {
 At most one submission can change the completed flag from false to true. Once it does, no subsequent event can restore permission to commit. In a real system the update and effect must share the same atomic boundary or an equivalent deduplication mechanism at the destination.
 
 This simulator represents expiry by issuing a new generation. To model a strict time deadline too, add the expiration time to the state and require the destination to check it before accepting a submission.
+
+## Distinguish a late result from a repeated submission
+
+A render service issues generation one of a job. A timeout leads to generation two. The workers may both finish, and the second worker may submit the same result again after losing its acknowledgment.
+
+At each save the service checks whether the result belongs to the latest issued generation and whether the job is incomplete. The first successful save records completion. Further issues for that job are ignored.
+
+Compare the first two trials. They contain the same two issued generations and the same three submissions. A change in arrival order moves the successful save to a different position in the output.
+
+The last trials move an issue across a save. An issue just before a save can invalidate it. An issue just after a successful save has no effect. The commit decision depends on both the generation and the completion flag.
+
+### Inputs
+
+~~~json
+[
+  ["Old worker arrives first",[[["issue"],["issue"],["save",1],["save",2],["save",2]]]],
+  ["New worker arrives first",[[["issue"],["issue"],["save",2],["save",1],["save",2]]]],
+  ["Another timeout before saving",[[["issue"],["issue"],["issue"],["save",2],["save",3],["save",3]]]],
+  ["Another timeout after saving",[[["issue"],["issue"],["save",2],["issue"],["save",3],["save",3]]]]
+]
+~~~
+
+### Predict
+
+Replay the third trial without either submission from generation three. How many effects have been applied after a further submission from generation two?
+
+### Hint
+
+Rejection leaves the job incomplete. Check which generation is still current when the older worker retries.
+
+### Answer
+
+**0**. Generation three remains current even without a result. Both submissions from two are stale, so the service has applied no effect.
+
+### Observations
+
+~~~json
+[
+  [[false,true,false],"Generation one is stale. The first submission of two completes the job and the retry finds it complete."],
+  [[true,false,false],"The first submission commits. Both later submissions are rejected after completion."],
+  [[false,true,false],"Issuing generation three invalidates two. Only the first save from three applies."],
+  [[true,false,false],"The save from two closes the job. The attempted issue of three is ignored."]
+]
+~~~
+
+### Transfer
+
+An acknowledgment is lost after the second trial’s first save. The worker repeats the request and receives false. Can it tell from that reply alone whether its earlier save succeeded? Design a more informative response that keeps the effect single.
+
+### Worked solution
+
+False could also mean that the generation was stale from the start. Record the winning generation and the committed result together with the completion flag. A repeat from the winner can then receive the saved success receipt without applying the effect again. A submission from a different generation can receive a distinct stale or already-completed response.

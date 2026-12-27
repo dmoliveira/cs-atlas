@@ -107,3 +107,55 @@ function blocked(free, workers) {
 The set starts in index order and only loses members. Each successful pass removes at least one worker, so the algorithm terminates. With w workers and r resource types, at most w + 1 passes scan at most w demands of length r.
 
 For your queue simulator, record the indices as they leave the set. That trace explains why a wait that looked permanent can clear when an earlier worker finally receives a device.
+
+## Choose which spare device can unblock a whole queue
+
+A workshop has three device types, a scanner, a printer and a cutter. Worker zero holds a scanner and needs a printer. Worker one holds a printer and needs a cutter. Worker two holds a cutter and needs a scanner. A fourth worker holds nothing and needs two scanners at once.
+
+Initially every device is held. Each of the first three workers waits for a device held by the next worker. The fourth worker is waiting for a combination that the current inventory cannot supply even after everybody else finishes.
+
+The manager can borrow one device. Try each type in turn. A worker that can finish returns the unit it held, so a single additional device can trigger several completions.
+
+Distinguish two reasons an index can appear in the result. Some workers are part of a circular wait. Others simply need more units of a resource than the workshop owns.
+
+### Inputs
+
+~~~json
+[
+  ["No spare devices",[[0,0,0],[[[1,0,0],[0,1,0]],[[0,1,0],[0,0,1]],[[0,0,1],[1,0,0]],[[0,0,0],[2,0,0]]]]],
+  ["Borrow a cutter",[[0,0,1],[[[1,0,0],[0,1,0]],[[0,1,0],[0,0,1]],[[0,0,1],[1,0,0]],[[0,0,0],[2,0,0]]]]],
+  ["Borrow a printer",[[0,1,0],[[[1,0,0],[0,1,0]],[[0,1,0],[0,0,1]],[[0,0,1],[1,0,0]],[[0,0,0],[2,0,0]]]]],
+  ["Borrow a scanner",[[1,0,0],[[[1,0,0],[0,1,0]],[[0,1,0],[0,0,1]],[[0,0,1],[1,0,0]],[[0,0,0],[2,0,0]]]]]
+]
+~~~
+
+### Predict
+
+With a borrowed scanner, how many workers must finish before the fourth worker can obtain its two scanners?
+
+### Hint
+
+Find who holds the original scanner and trace the chain of releases that lets that worker finish.
+
+### Answer
+
+**3**. Worker two needs the spare scanner to free the cutter. Worker one can then free the printer. Only after worker zero finishes are both scanners available.
+
+### Observations
+
+~~~json
+[
+  [[0,1,2,3],"None of the three holding workers can finish. The fourth also lacks both scanners."],
+  [[3],"Worker one can release the printer, then zero releases the scanner and two releases the cutter. There is still only one scanner."],
+  [[3],"Worker zero can finish first. The resulting chain frees the other devices but cannot satisfy the two-scanner request."],
+  [[],"Worker two releases the cutter, one releases the printer and zero releases the original scanner. The last worker can now use both scanners."]
+]
+~~~
+
+### Transfer
+
+Keep the borrowed cutter and change the fourth worker’s request to one scanner and one cutter. Can all four finish? Give a completion order and the final free counts.
+
+### Worked solution
+
+Yes. Worker one borrows the cutter, finishes and releases the printer. Worker zero uses that printer and frees the scanner. Worker two can then finish and release its cutter. The fourth worker can borrow a scanner and a cutter and return them on completion. The final free vector is [1, 1, 2].

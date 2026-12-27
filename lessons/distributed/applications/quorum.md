@@ -87,3 +87,55 @@ function readSize(n, writes, failures) {
 A smaller read could fit entirely outside the write set. The returned size rules that out. When that minimum exceeds the live population, increasing it cannot help. The same live population must be sufficient for the fixed write requirement.
 
 Try each possible write size for seven replicas. The feasible values change with the failure target. Record the assumptions under which the largest returned committed version represents the latest completed write.
+
+## Allocate replicas between reads and writes
+
+A service stores each record on eight replicas. Up to two may be unavailable. A completed write has reached the chosen number of replicas. Each read must include at least one replica from that write, regardless of which available replicas respond first.
+
+The worst allowed failure leaves six live replicas. A write can use at most six, and the read size must be at most six as well. Together the two sizes must exceed eight to force a shared replica.
+
+Try four write sizes. For each, the smallest safe read size is the number outside the write set plus one. Increasing the write size by one lets the service read from one fewer replica.
+
+These are counts of participating replicas. A service that allows concurrent updates still needs a rule for deciding which version to return when the read finds several different values.
+
+### Inputs
+
+~~~json
+[
+  ["Write to three",[8,3,2]],
+  ["Write to four",[8,4,2]],
+  ["Write to five",[8,5,2]],
+  ["Write to six",[8,6,2]]
+]
+~~~
+
+### Predict
+
+Under the same failure bound, what is the largest write size that still lets a read finish with only two responses? Enter zero if none works.
+
+### Hint
+
+For a read of size two, the write size would have to exceed six. Compare this with the number of live replicas.
+
+### Answer
+
+**0**. A write to seven or eight would force overlap with two responses, but either could require an unavailable replica. No size satisfies both conditions.
+
+### Observations
+
+~~~json
+[
+  [6,"Five replicas may lack the completed write. Reading from six forces the sixth to overlap the write set."],
+  [5,"The read needs five responses because a set of four could avoid the four writers entirely."],
+  [4,"There are at most three replicas outside the write set. Four responses force overlap."],
+  [3,"A write uses all six available replicas in the worst case. A read still needs three to cover arbitrary choices of replicas."]
+]
+~~~
+
+### Transfer
+
+The service now needs to tolerate three unavailable replicas. It expects four times as many reads as writes and charges one unit per participating replica. Which write and read sizes minimize the cost of four reads and one write while preserving overlap?
+
+### Worked solution
+
+Only five replicas may be available. The feasible minimal pairs are four writes with five reads, or five writes with four reads. The costs are 4 + 4 × 5 = 24 and 5 + 4 × 4 = 21. Choose five replicas for a write and four for a read. A larger read adds cost without improving the required guarantee.

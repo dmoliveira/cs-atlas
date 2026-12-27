@@ -113,3 +113,55 @@ function claims(jobs, events) {
 Every successful claim consumes exactly one position and advances the version. A snapshot can succeed only while it refers to that position. The model takes constant expected work per event using a map and indexed reads.
 
 Run two schedules with reversed commit orders. Compare the successful IDs and the worker assignments separately. The correct queue can assign jobs differently while preserving the set of jobs claimed.
+
+## Measure the cost of keeping an old queue snapshot
+
+Two workers share a queue containing jobs 31, 32 and 33. Each worker reads the current version, then tries to claim the first unassigned job. A successful claim advances the version. An unsuccessful one consumes the worker’s snapshot without changing the queue.
+
+The first three trials contain the same four operations. Only the relative timing changes. In the first trial both workers see version zero. In the second, one worker finishes its claim before the other even takes a snapshot.
+
+The third trial reverses who wins the race. The returned IDs are still listed in order of attempts, so the caller must keep the event log to identify the successful worker.
+
+The final trial adds a retry. A fresh read is essential because the rejected worker’s snapshot is gone. Trace the version after every event, including reads and failed attempts.
+
+### Inputs
+
+~~~json
+[
+  ["Both read first",[[31,32,33],[["A","read"],["B","read"],["A","claim"],["B","claim"]]]],
+  ["Read after the first claim",[[31,32,33],[["A","read"],["A","claim"],["B","read"],["B","claim"]]]],
+  ["B wins the race",[[31,32,33],[["A","read"],["B","read"],["B","claim"],["A","claim"]]]],
+  ["Refresh after rejection",[[31,32,33],[["A","read"],["B","read"],["B","claim"],["A","claim"],["A","read"],["A","claim"]]]]
+]
+~~~
+
+### Predict
+
+At the end of the last trial, how many additional claim attempts by B can succeed before B performs another read?
+
+### Hint
+
+Find the most recent event that used B’s snapshot. Does a successful claim keep the snapshot?
+
+### Answer
+
+**0**. B consumed its snapshot when it took job 31. A remaining job is available, but B needs a new read before it can claim anything.
+
+### Observations
+
+~~~json
+[
+  [[31,null],"A takes job 31 and advances the version to one. B presents version zero and fails."],
+  [[31,32],"B reads version one after A succeeds. Its claim takes the next job."],
+  [[31,null],"B takes job 31. A fails on the stale snapshot and job 32 remains available."],
+  [[31,null,32],"A reads version one on the retry and claims job 32. The queue now has version two."]
+]
+~~~
+
+### Transfer
+
+Three workers all read version zero, then claim in order A, B, C. The losers both read again and claim in order B, C. Finally C reads again and claims. List the six results. How many failed attempts does a serial schedule avoid?
+
+### Worked solution
+
+The first round produces 31, null, null. The second produces 32, null. The last claim takes 33. A serial schedule gives each worker a fresh read immediately before its claim and produces 31, 32, 33 with no failure. It avoids three rejected attempts while assigning exactly the same jobs.

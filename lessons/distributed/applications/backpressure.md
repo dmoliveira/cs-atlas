@@ -101,3 +101,55 @@ function firstError(grants, events) {
 For each legal event the sum for that producer stays fixed. The guard prevents a negative count, which would allow the model to invent capacity. The function checks quantities only. Two distinct completions and a repeated completion could have identical counts, so a production ledger also needs job identities.
 
 In the queue project, draw the three counts as adjacent bars and pause on the first rejected event. The bar that has reached zero explains why that action cannot proceed.
+
+## Find the event that returns permission to send
+
+Two producers submit jobs to a worker. Producer zero starts with one credit. Producer one starts with two. Credits belong to individual producers and travel back to them after their jobs finish.
+
+Follow producer zero’s credit through three places. It starts available, becomes tied to an outstanding job when sent and moves into transit when the job finishes. Delivery makes it available again.
+
+The first two trials vary the order of the last send and the credit delivery. A completed job may free capacity at the worker before the sender learns about it. The sender must wait for delivery.
+
+The other trials change the initial allocation or the producer receiving the credit. Both changes test whether the implementation tracks a separate balance for each producer.
+
+### Inputs
+
+~~~json
+[
+  ["Delivery before reuse",[[1,2],[[0,"send"],[1,"send"],[0,"finish"],[0,"deliver"],[0,"send"]]]],
+  ["Reuse before delivery",[[1,2],[[0,"send"],[1,"send"],[0,"finish"],[0,"send"],[0,"deliver"]]]],
+  ["Give zero another credit",[[2,1],[[0,"send"],[1,"send"],[0,"finish"],[0,"send"],[0,"deliver"]]]],
+  ["Deliver to the wrong producer",[[1,2],[[0,"send"],[1,"send"],[0,"finish"],[1,"deliver"],[0,"send"]]]]
+]
+~~~
+
+### Predict
+
+After the third trial, enter producer zero’s available credits, outstanding jobs and credits in transit, in that order.
+
+### Hint
+
+Track the first credit through all three stages. The second credit was spent and its job has yet to finish.
+
+### Answer
+
+**1, 1, 0**. The first credit has returned and the second is tied to an outstanding job. Their sum is the original grant of two.
+
+### Observations
+
+~~~json
+[
+  [-1,"The delivery restores zero’s only credit before the second send. Every event is valid."],
+  [3,"The second send appears at index three. Zero’s credit is still in transit, so the trace fails there."],
+  [-1,"Zero spends its second credit while the first is in transit. The delayed delivery then restores one credit."],
+  [3,"Only zero has a credit in transit. The job from producer one is still outstanding, so its credit cannot be delivered yet."]
+]
+~~~
+
+### Transfer
+
+Return to the first trial. Append a new send by each producer, starting with producer one. Which send first fails and at what index? Give the shortest sequence of extra events that would let both sends succeed in that order.
+
+### Worked solution
+
+Producer one still has a spare credit, so its send at index five succeeds. Producer zero used its restored credit at index four, so its send at index six fails. Insert a finish and a delivery for zero before that send. Both events are necessary because the credit must pass through transit before it can be spent.

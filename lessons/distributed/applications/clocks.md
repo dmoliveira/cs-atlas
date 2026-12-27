@@ -109,3 +109,55 @@ function stamps(size, events) {
 Copying each vector keeps earlier events stable. In the third test a delayed message arrives after a newer one from the same origin. The receiver retains the larger count and increments its own entry.
 
 A vector costs one counter per process. For a fixed group this is a practical way to explore causal histories. For a larger group, consider the cost of sending and storing these counters before choosing what to log.
+
+## Reconstruct what a message tells its receiver
+
+Three processes exchange messages. Process zero records a local event. Process one does the same independently. Process two then receives a message from event zero. Finally process one receives a message from process two.
+
+A vector entry counts how many events from that process are known to the event being stamped, including its own local tick. After the first four events, process one knows about all three processes. Process zero still knows only its own first event.
+
+Vary the fifth event at process zero. It can be local, or it can receive a message carrying an earlier stamp. The sender can send an old snapshot even if it has since learned more.
+
+Read the last vector of each trial as a record of the knowledge that reached zero. A later delivery time alone says little about the contents of a message.
+
+### Inputs
+
+~~~json
+[
+  ["Local event",[3,[[0],[1],[2,0],[1,2],[0]]]],
+  ["Early message from one",[3,[[0],[1],[2,0],[1,2],[0,1]]]],
+  ["Message from two",[3,[[0],[1],[2,0],[1,2],[0,2]]]],
+  ["Later message from one",[3,[[0],[1],[2,0],[1,2],[0,3]]]]
+]
+~~~
+
+### Predict
+
+In the final trial, process zero next receives the older message from event one. Enter the three components of the new stamp in process order.
+
+### Hint
+
+Merge [2, 2, 1] with [0, 1, 0] using componentwise maxima. Then count the receive as an event at zero.
+
+### Answer
+
+**3, 2, 1**. Every component of the older message is already covered by the receiver’s vector. Only the new receive advances a counter, taking the first component to three.
+
+### Observations
+
+~~~json
+[
+  [[[1,0,0],[0,1,0],[1,0,1],[1,2,1],[2,0,0]],"The last event advances zero’s own counter only. It has learned nothing from the other two processes."],
+  [[[1,0,0],[0,1,0],[1,0,1],[1,2,1],[2,1,0]],"The older snapshot contributes one event from process one and no knowledge of two."],
+  [[[1,0,0],[0,1,0],[1,0,1],[1,2,1],[2,0,1]],"The message brings news of process two. Its record of zero’s initial event is already known locally."],
+  [[[1,0,0],[0,1,0],[1,0,1],[1,2,1],[2,2,1]],"Process zero learns about both events at one and indirectly about the event at two."]
+]
+~~~
+
+### Transfer
+
+Compare event three with event four in the third trial. Are the two events causally ordered? Give a pair of vector components that proves your answer and identify the shared earlier event.
+
+### Worked solution
+
+The vectors are [1, 2, 1] and [2, 0, 1]. Event three knows more about process one, while event four knows more about process zero. Neither vector is componentwise below the other, so the two events are concurrent. Both received the stamp [1, 0, 1] from event two. Sharing a cause does not force an order between its effects.
