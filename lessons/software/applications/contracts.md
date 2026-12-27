@@ -92,3 +92,55 @@ function canMove(events, id, start, end) {
 The first condition rejects an unknown target or an empty interval. The second states a complete disjointness test for each other event. It also treats a move to the old position as valid.
 
 Use this pure validation function before producing a new schedule. Keep the original records available for a failure-path test.
+
+## Find every legal start for a two-hour booking
+
+A timetable contains A from hour one to three and B from hour six to eight. A user wants to move A to a two-hour interval near B.
+
+The move replaces A’s existing booking. Its old interval must be ignored during the conflict check. Otherwise even moving A a single hour later could appear to clash with itself.
+
+Try four starts from four through seven. The proposed end is always two hours after the start. Because intervals are half-open, a proposed end equal to B’s start is allowed.
+
+For each trial write the actual intersection with B. An intersection of positive length means the proposal must be rejected. Then compare your decisions with the validator’s Boolean result.
+
+### Inputs
+
+~~~json
+[
+  ["Ends at six",[[["A",1,3],["B",6,8]],"A",4,6]],
+  ["Starts at five",[[["A",1,3],["B",6,8]],"A",5,7]],
+  ["Starts at six",[[["A",1,3],["B",6,8]],"A",6,8]],
+  ["Starts at seven",[[["A",1,3],["B",6,8]],"A",7,9]]
+]
+~~~
+
+### Predict
+
+Among integer starts from four through seven, how many proposals are legal?
+
+### Hint
+
+Look for a proposed end no later than six or a start no earlier than eight.
+
+### Answer
+
+**1**. The first proposal ends exactly when B begins. Every other proposal overlaps B by at least one hour.
+
+### Observations
+
+~~~json
+[
+  [true,"The intervals touch at six without sharing any occupied time."],
+  [false,"The interval from six to seven overlaps B."],
+  [false,"The proposed booking occupies the same interval as B."],
+  [false,"The interval from seven to eight is already reserved."]
+]
+~~~
+
+### Transfer
+
+The room closes at ten. Allow any integer starting hour from zero onward. List all feasible two-hour starts for A, ignoring its old booking and keeping B in place.
+
+### Worked solution
+
+A can start at zero, one, two, three or four and finish by six. It can also start at eight and finish exactly at closing. Starts five through seven overlap B, while a start of nine would end after closing. The room’s closing rule is an extra constraint the caller must check.

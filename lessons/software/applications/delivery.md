@@ -85,3 +85,55 @@ function upgrade(version, rows) {
 Each output row has the same ID and start. The end is calculated only for version 1. Applying the function again to its result preserves the document, which you can test by calling `upgrade(...upgrade(1, rows))`.
 
 The function builds a candidate document. A caller still needs to validate its interval constraints and handle a storage failure before reporting a successful migration.
+
+## Check a migration using records that look identical
+
+Version one stores a start time and a duration. Version two stores a start and an end time. The same three numbers can be valid under both schemas while describing different bookings.
+
+Take a row [4, 3, 7]. Under version one it begins at three and lasts seven, ending at ten. Under version two it ends at seven and lasts four.
+
+Feed identical bytes to the migration function with different version tags. A correct migration depends on the declared format. It should convert version one once, preserve version two and reject an unknown version.
+
+The final run uses a start of zero. For that particular record, adding the start to the duration does not change the number. A test suite containing only such rows could miss a repeated migration.
+
+### Inputs
+
+~~~json
+[
+  ["Duration format",[1,[[4,3,7]]]],
+  ["End-time format",[2,[[4,3,7]]]],
+  ["Unknown format",[9,[[4,3,7]]]],
+  ["Starts at zero",[1,[[4,0,7]]]]
+]
+~~~
+
+### Predict
+
+How many hours longer is the booking in the first run than in the second?
+
+### Hint
+
+Subtract the common start from each converted end time.
+
+### Answer
+
+**3**. The first booking lasts seven hours and the second lasts four. The version determines what the third input field means.
+
+### Observations
+
+~~~json
+[
+  [[2,[[4,3,10]]],"Version one requires adding the duration to the start."],
+  [[2,[[4,3,7]]],"Version two already records the intended end time."],
+  [null,"The migration cannot interpret an unfamiliar schema."],
+  [[2,[[4,0,7]]],"The duration and end happen to be equal because the start is zero."]
+]
+~~~
+
+### Transfer
+
+A broken importer changes the data from version one to version two but leaves the version tag at one. What end time would it produce on a second import of the first row? Give a test that detects the failure.
+
+### Worked solution
+
+The first migration produces [4, 3, 10]. Interpreting ten as a duration on the second pass yields end thirteen. Run the migration on a nonzero start, then pass its returned version and rows to the same function again. Both results must be identical.

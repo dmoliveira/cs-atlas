@@ -103,3 +103,55 @@ function affected(edges, changed) {
 The queue expands all clients of each reached provider. Each component enters once, so cycles cannot make the search repeat indefinitely. Scanning all edges for every affected component is simple for small graphs. For larger projects, build a provider-to-clients index once and traverse its lists.
 
 Compare the output with the actual imports in your planner. An unrecorded dependency can leave a necessary test outside the proposed set.
+
+## Measure how far a date change travels
+
+A planner contains five modules. The editor and calendar both use the date library. The screen uses both the editor and calendar. An exporter uses the calendar. Each input pair lists the client first and its provider second.
+
+A change to the date library can affect both direct clients and the modules that depend on those clients. Changing the screen itself has a smaller reach because no other module uses it in this graph.
+
+Try a change at four different locations. Follow edges from each provider to its clients, marking every affected component only once. The screen is reachable along two routes from the date library but still counts as a single component.
+
+The output includes the changed component itself. The number estimates a testing scope and does not establish that every client actually contains a bug.
+
+### Inputs
+
+~~~json
+[
+  ["Change dates",[[["editor","dates"],["calendar","dates"],["screen","editor"],["screen","calendar"],["export","calendar"]],"dates"]],
+  ["Change calendar",[[["editor","dates"],["calendar","dates"],["screen","editor"],["screen","calendar"],["export","calendar"]],"calendar"]],
+  ["Change editor",[[["editor","dates"],["calendar","dates"],["screen","editor"],["screen","calendar"],["export","calendar"]],"editor"]],
+  ["Change screen",[[["editor","dates"],["calendar","dates"],["screen","editor"],["screen","calendar"],["export","calendar"]],"screen"]]
+]
+~~~
+
+### Predict
+
+How many additional modules beyond dates itself are reached when the date library changes?
+
+### Hint
+
+Subtract the changed module from the total reported in the first row.
+
+### Answer
+
+**4**. The editor, calendar, screen and export modules all depend directly or indirectly on dates.
+
+### Observations
+
+~~~json
+[
+  [5,"Both direct clients and their two downstream consumers are affected."],
+  [3,"The calendar has two clients, screen and export."],
+  [2,"Only the editor and its screen client are reached."],
+  [1,"The screen has no downstream clients in this graph."]
+]
+~~~
+
+### Transfer
+
+Add a dependency in which the editor now uses the screen. If the screen changes, how many distinct modules are affected? Why does a visited set matter?
+
+### Worked solution
+
+The affected set is {screen, editor}. The screen depends on the editor and the editor now depends on the screen. Each leads back to the other. Marking visited modules prevents the traversal from repeating indefinitely. Neither module’s providers become affected merely because they supply those modules.

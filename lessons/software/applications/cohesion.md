@@ -90,3 +90,55 @@ function nextName(events, now) {
 The retained row is the earliest qualifying event among the rows examined so far. The strict improvement comparison preserves input order for ties. The selector needs one pass and constant extra space.
 
 Give the formatter a separate test for an empty result. The selector should return the same value whether the interface prints a sentence, renders a card or creates a reminder.
+
+## Test a scheduler when two events start together
+
+A timetable has three events. Lab begins at nine, Review at eleven and Seminar at nine. Rows are stored in the order Lab, Review, Seminar. The selection function should return the earliest event beginning at or after the query time.
+
+When two events share an earliest start, the first row wins. A separate display component might later sort the rows alphabetically. If it changes the source array in place, the selection rule could begin producing different answers.
+
+The first two trials change only the order of the tied rows. The next trials advance the query time. Observe when a row order change matters and when the time alone determines the answer.
+
+Keep the selection rule in a pure function. Then the interface can test its own display ordering separately from the choice of which event comes next.
+
+### Inputs
+
+~~~json
+[
+  ["Lab listed first",[[["Lab",9],["Review",11],["Seminar",9]],9]],
+  ["Seminar listed first",[[["Seminar",9],["Review",11],["Lab",9]],9]],
+  ["One hour later",[[["Lab",9],["Review",11],["Seminar",9]],10]],
+  ["After the last event",[[["Lab",9],["Review",11],["Seminar",9]],12]]
+]
+~~~
+
+### Predict
+
+How many trials choose an event starting at nine?
+
+### Hint
+
+Both Lab and Seminar begin at nine. Count the runs choosing either.
+
+### Answer
+
+**2**. The two lists at time nine each select one of the tied events. The later searches exclude both.
+
+### Observations
+
+~~~json
+[
+  ["Lab","The two nine o’clock events tie. Lab comes first."],
+  ["Seminar","The first matching row changes while the start time stays nine."],
+  ["Review","Both tied events are now too early."],
+  [null,"No event begins at or after the query."]
+]
+~~~
+
+### Transfer
+
+The product owner wants selection to be independent of the display order. Give a deterministic secondary rule and explain how the first two trials would change.
+
+### Worked solution
+
+Choose the earliest start, then break ties by a stable event identifier. If Lab has ID 12 and Seminar ID 22, Lab wins both trials. The comparison must use those IDs from the underlying records, because positions in an alphabetically sorted view can change.

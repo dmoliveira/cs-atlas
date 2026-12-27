@@ -90,3 +90,55 @@ function preserved(before, after, moved) {
 Each matched original is removed from the map, so a duplicate result fails on its second occurrence. The final size check catches omitted records. The moved record must exist, but its new times are intentionally left to a separate check.
 
 Combine this checker with a test of the requested new interval and a test of schedule legality. A preservation check alone cannot catch a moved record placed at the wrong time.
+
+## Separate schedule preservation from conflict checking
+
+Event A occupies [1, 4) and B occupies [6, 9). The user moves B. A preservation check asks whether all original IDs remain present exactly once and whether every other event retains its endpoints.
+
+A valid result may change row order. It may also pass this particular check while placing the moved event on top of another booking. Detecting overlap is a separate responsibility.
+
+The four trials illustrate the distinction. Inspect the unchanged event first. Then check identity and finally look at the moved interval. The Boolean result covers only the preservation rule.
+
+Using small checks with explicit responsibilities helps locate the source of a failure. A passing preservation result tells you that unrelated records survived the operation.
+
+### Inputs
+
+~~~json
+[
+  ["B moved earlier",[[["A",1,4],["B",6,9]],[["A",1,4],["B",4,7]],"B"]],
+  ["Rows reordered",[[["A",1,4],["B",6,9]],[["B",4,7],["A",1,4]],"B"]],
+  ["Overlap introduced",[[["A",1,4],["B",6,9]],[["A",1,4],["B",3,6]],"B"]],
+  ["Other event shifted",[[["A",1,4],["B",6,9]],[["A",0,3],["B",4,7]],"B"]]
+]
+~~~
+
+### Predict
+
+How many trials satisfy preservation and also have a conflict-free final schedule?
+
+### Hint
+
+Check A’s endpoints and whether B begins at or after A’s end. The final row changed A.
+
+### Answer
+
+**2**. The first two schedules preserve A and place B immediately after it. The third overlaps A. The fourth edits the wrong event as well.
+
+### Observations
+
+~~~json
+[
+  [true,"A is unchanged and B is the only edited row."],
+  [true,"Changing the display order preserves both event identities."],
+  [true,"A is still intact. A separate overlap check must reject this proposal."],
+  [false,"A moved even though the request named only B."]
+]
+~~~
+
+### Transfer
+
+A move request is rejected. The resulting array differs from the original only in B’s end time. Would the preservation function catch the error? Give a stronger check for failed moves.
+
+### Worked solution
+
+The preservation function permits B to change, so it can return true. A rejected move must preserve all records, including B. Compare the full set of ID-to-interval mappings before and after the attempt. This catches an unintended partial edit even if the row order changes.

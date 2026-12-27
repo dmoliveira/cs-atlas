@@ -91,3 +91,55 @@ function distinguish(pairs) {
 ~~~
 
 The chosen indices expose the difference between the two implementations. For each such row, use the occupied-slot model to decide which result matches the contract. Keep one example touching on the left and one touching on the right when you build the project suite.
+
+## Build a test that distinguishes two overlap rules
+
+A booking validator uses half-open intervals. Someone changes its overlap condition from strict inequalities to inclusive ones. A collection of ordinary examples still passes because most intervals either visibly overlap or are separated by a gap.
+
+Keep the first interval fixed at [3, 7). Place a second interval of length two before, against and across its boundaries. Each trial contains two candidate pairs. The checker returns the zero-based indices where the two rules disagree.
+
+A useful test makes the faulty rule predict a different outcome from the correct one. Finding a case where both rules reject a conflict gives evidence about ordinary behavior but cannot detect this particular mutation.
+
+Look for a pair of intervals that share an endpoint and occupy no common time. Reverse the order of the intervals to see whether the disagreement depends on which interval comes first.
+
+### Inputs
+
+~~~json
+[
+  ["Clear gaps",[[[3,7,0,2],[3,7,8,10]]]],
+  ["Touching endpoints",[[[3,7,1,3],[3,7,7,9]]]],
+  ["Partial overlaps",[[[3,7,2,4],[3,7,6,8]]]],
+  ["Reverse the pairs",[[[1,3,3,7],[7,9,3,7]]]]
+]
+~~~
+
+### Predict
+
+How many individual test pairs in the four runs detect the inclusive mutant?
+
+### Hint
+
+Count the returned indices across all four runs.
+
+### Answer
+
+**4**. Two endpoint contacts in the second run and their two reversed versions in the fourth distinguish the two rules.
+
+### Observations
+
+~~~json
+[
+  [[],"Both pairs have gaps. Both implementations report no overlap."],
+  [[0,1],"The two boundary contacts distinguish strict comparisons from inclusive ones."],
+  [[],"Each pair shares one unit of time, so both rules report a conflict."],
+  [[0,1],"Reversing the roles of the intervals preserves the boundary disagreement."]
+]
+~~~
+
+### Transfer
+
+A different bug changes only the first comparison from a < d to a ≤ d. Which of [3, 7, 1, 3] and [3, 7, 7, 9] will detect this one-sided error?
+
+### Worked solution
+
+In the first pair, a and d both equal three. The strict test fails while the changed one succeeds, and c < b is true. In the second pair, c equals b, so the unchanged second comparison still fails. Testing both orientations helps locate which comparison was altered.
