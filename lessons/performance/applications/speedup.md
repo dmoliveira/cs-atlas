@@ -101,3 +101,55 @@ function dispatchTime(jobs, workers) {
 Selecting the smallest load reproduces the next available worker because all jobs begin waiting at time zero. The strict comparison retains the lower index on a tie. With integer durations the finish time is an integer, so rounding the work bound upward is safe.
 
 In the simulator, shuffle a fixed workload and compare the observed finish times. This isolates scheduling effects while keeping the total amount of work identical.
+
+## Identify a long job that starts too late
+
+A batch contains five jobs of three milliseconds each, followed by one job of nine milliseconds. All are available at time zero. The dispatcher assigns the next job to the least loaded worker.
+
+The total work is 24 worker-milliseconds. The longest job takes nine milliseconds. With three workers the average-load bound is eight, so the nine-millisecond job becomes the stronger bound.
+
+A lower bound can be attainable even if this particular dispatch order misses it. With three workers, the short jobs leave loads of six, six and three. The long job starts at time three and finishes at twelve.
+
+Try adding workers without changing the order. Until a worker is still free at time zero when the long job is assigned, its start is delayed.
+
+### Inputs
+
+~~~json
+[
+  ["Two workers",[[3,3,3,3,3,9],2]],
+  ["Three workers",[[3,3,3,3,3,9],3]],
+  ["Five workers",[[3,3,3,3,3,9],5]],
+  ["Six workers",[[3,3,3,3,3,9],6]]
+]
+~~~
+
+### Predict
+
+How many worker-milliseconds are idle across the five-worker pool before the final job completes?
+
+### Hint
+
+Multiply the finish time by the worker count and subtract the total work of the six jobs.
+
+### Answer
+
+**36**. Five workers supply 5 × 12 = 60 worker-milliseconds. The workload uses 24, so 36 are idle.
+
+### Observations
+
+~~~json
+[
+  [[15,12],"The short jobs leave loads of nine and six. The long job starts at six and ends at fifteen."],
+  [[12,9],"The long job starts at three. The pool has enough total capacity to finish sooner with a better order."],
+  [[12,9],"Each worker receives one short job. The long job still waits three milliseconds."],
+  [[9,9],"The long job starts immediately on the sixth worker. The schedule reaches the lower bound."]
+]
+~~~
+
+### Transfer
+
+Dispatch the nine-millisecond job first and keep the five short jobs in order. Find the finish time for two workers and for three workers. Show how each schedule attains its lower bound.
+
+### Worked solution
+
+With two workers, the long job occupies the first for nine milliseconds. The second completes three short jobs in that time. The last two short jobs divide evenly, leaving loads of twelve and twelve. With three workers, the other two divide the short work into loads of nine and six. The long job finishes at nine. Both schedules reach their respective bounds.

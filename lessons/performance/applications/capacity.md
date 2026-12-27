@@ -104,3 +104,55 @@ function peakWaiting(arrivals, workers, duration) {
 Equal service durations keep start and completion times in the same order. Each start at or before the current arrival is removed from the waiting count. The pointer advances at most once per job, giving linear work across the trace.
 
 The method assumes identical durations. For variable service times, track each worker’s next free time instead. Compare the queue depth from your simulator with this reference on fixed-duration workloads first.
+
+## Find which service duration overflows a waiting room
+
+Ten requests arrive in pairs at seconds zero, one, two, four and five. Two workers serve them in arrival order. The queue has space for four waiting requests beyond the two in service.
+
+A pair can start together when both workers become free. With one-second jobs, every pair finishes before or at the next arrival. A longer duration lets multiple groups collect before the next service starts.
+
+The simulation admits every request. Use its peak to find how much space would be necessary to avoid rejection. A peak greater than four tells you that the proposed queue is too small for this trace.
+
+At a shared timestamp, count starts before reading the number waiting. The pair that enters service immediately does not require two waiting slots.
+
+### Inputs
+
+~~~json
+[
+  ["One second per job",[[0,0,1,1,2,2,4,4,5,5],2,1]],
+  ["Two seconds per job",[[0,0,1,1,2,2,4,4,5,5],2,2]],
+  ["Three seconds per job",[[0,0,1,1,2,2,4,4,5,5],2,3]],
+  ["Six seconds per job",[[0,0,1,1,2,2,4,4,5,5],2,6]]
+]
+~~~
+
+### Predict
+
+With three-second jobs, when does the waiting count first exceed four? Enter the time in seconds.
+
+### Hint
+
+Check arrivals at seconds two, four and five. One pair leaves the queue to start service at second three.
+
+### Answer
+
+**5**. Four requests wait at second two. A pair starts at three, then two arrive at four to bring the queue back to four. The last pair raises it to six at second five.
+
+### Observations
+
+~~~json
+[
+  [0,"The workers can accept each arriving pair immediately. No queue is needed."],
+  [4,"At second five, six jobs have started and ten have arrived. Four remain waiting."],
+  [6,"Only the pairs starting at zero and three have entered service by second five. Six jobs are waiting."],
+  [8,"The first pair still occupies both workers when the last pair arrives. All eight later jobs are waiting."]
+]
+~~~
+
+### Transfer
+
+Keep the three-second service time and add just one worker. Calculate the new peak waiting count and the time of the last completion. Can the four-slot queue now hold the full trace?
+
+### Worked solution
+
+The workers start two jobs at zero and one at one. The next three starts occur at 3, 3 and 4. By second five, six requests have started and four are waiting. The peak is four, so the queue fits. The last four starts are at 6, 6, 7 and 9. The final completion is at second twelve.

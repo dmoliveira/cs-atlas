@@ -105,3 +105,55 @@ function windowStats(jobs, start, end) {
 The half-open window assigns each departure at a shared boundary to exactly one reporting interval. Areas are also additive across adjacent windows because a single boundary instant contributes zero elapsed time.
 
 For your benchmark, split one trace into adjacent windows. Add the counts and areas to check the full run. To combine means, weight them by departure count.
+
+## Rebuild a performance report from adjacent windows
+
+A service processes one long request that stays from second zero through second sixteen. Four shorter requests arrive and depart while it runs. The dashboard divides time into four consecutive windows of four seconds.
+
+Count departures in each half-open window. A request leaving at the end boundary belongs to the next report. Its time in the system still contributes to occupancy up to that boundary.
+
+The request that spans all four windows contributes four job-seconds to each. Its full latency appears only in a window that includes the departure at second sixteen. The last window can therefore show positive occupancy and no completed requests.
+
+When combining reports, add the job-seconds and departure counts. To combine mean latencies, recover each window’s total completed lifetime by multiplying its mean by its departure count.
+
+### Inputs
+
+~~~json
+[
+  ["Seconds zero through four",[[[0,16],[1,3],[2,6],[5,9],[8,10]],0,4]],
+  ["Seconds four through eight",[[[0,16],[1,3],[2,6],[5,9],[8,10]],4,8]],
+  ["Seconds eight through twelve",[[[0,16],[1,3],[2,6],[5,9],[8,10]],8,12]],
+  ["Seconds twelve through sixteen",[[[0,16],[1,3],[2,6],[5,9],[8,10]],12,16]]
+]
+~~~
+
+### Predict
+
+Across the combined window from zero up to but excluding sixteen, what is the mean number of jobs in the system?
+
+### Hint
+
+Add the four job-second totals and divide by the combined duration of sixteen seconds.
+
+### Answer
+
+**1.75**. The areas sum to 8 + 9 + 7 + 4 = 28 job-seconds. Dividing by sixteen gives an average occupancy of 1.75 jobs.
+
+### Observations
+
+~~~json
+[
+  [[1,8,2],"The long job contributes four seconds. The two short overlaps contribute two each. Only the request ending at three departs."],
+  [[1,9,4],"The three overlaps have lengths four, two and three. The request ending at six had a full lifetime of four."],
+  [[2,7,3],"Two departures with lifetimes four and two give a mean of three. The long request is still running."],
+  [[0,4,null],"The long request occupies the whole window. Its departure at sixteen is excluded and the mean is undefined."]
+]
+~~~
+
+### Transfer
+
+Extend the combined window to [0, 17). Find its departure count, total job-seconds and mean full latency. Why does one more second change the latency report without changing the area?
+
+### Worked solution
+
+The new interval includes the departure at sixteen, giving five completed requests. Their full lifetimes are 16, 2, 4, 4 and 2 seconds. The total is 28 and the mean is 5.6 seconds. No job occupies the system after sixteen, so the area stays at 28 job-seconds. The reporting change comes from including a departure at the previous boundary.

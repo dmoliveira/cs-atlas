@@ -102,3 +102,55 @@ function sessionTimes(sessions, a, b) {
 The loop uses matched sessions for both versions. No sessions means no setup work. Equal total time over the workload can still hide different outcomes for individual sessions.
 
 In your benchmark, log the process boundaries alongside request counts and individual latencies. Then compare the measurements with this idealized model to see whether startup really behaves like a fixed charge.
+
+## Choose a runtime using the number of restarts
+
+Two processing engines handle 24 requests. Engine A takes 24 milliseconds to initialize and six milliseconds per request. Engine B starts immediately and takes ten milliseconds per request.
+
+Every process lifetime pays its own setup cost. If the requests are split into k sessions, A spends 144 milliseconds processing requests and 24k milliseconds on startup. B spends 240 milliseconds regardless of the split.
+
+For a single session of n requests, A wins when 24 + 6n is less than 10n. A session of exactly six requests is a tie, so it contributes no win.
+
+Vary the number of sessions while keeping the total request count fixed. The total time depends only on the number of restarts. The win count also depends on the distribution of requests across sessions.
+
+### Inputs
+
+~~~json
+[
+  ["One long session",[[24],[24,6],[0,10]]],
+  ["Two equal sessions",[[12,12],[24,6],[0,10]]],
+  ["Four equal sessions",[[6,6,6,6],[24,6],[0,10]]],
+  ["Six equal sessions",[[4,4,4,4,4,4],[24,6],[0,10]]]
+]
+~~~
+
+### Predict
+
+What is the largest number of sessions into which 24 requests can be split while A still has a strictly smaller total time?
+
+### Hint
+
+Solve 144 + 24k < 240. A tie does not satisfy the requirement.
+
+### Answer
+
+**3**. The inequality gives k < 4. Three sessions cost 216 milliseconds with A and 240 with B.
+
+### Observations
+
+~~~json
+[
+  [[168,240,1],"A pays setup once and saves 96 milliseconds in per-request work. The net saving is 72."],
+  [[192,240,2],"Each session saves 24 milliseconds with A. Both sessions count as wins."],
+  [[240,240,0],"Every session ties at sixty milliseconds. Neither engine has an aggregate advantage."],
+  [[288,240,0],"Each session is too short to repay the setup cost. A loses eight milliseconds per session."]
+]
+~~~
+
+### Transfer
+
+Split the requests into sessions of 2, 2, 2 and 18. Find the total time for each engine and the number of sessions won by A. What would a report based only on the win count miss?
+
+### Worked solution
+
+A takes 36 milliseconds for each short session and 132 for the long one, totaling 240. B takes 20 for each short one and 180 for the long one, also totaling 240. A wins just one session. Its 48-millisecond saving there cancels three losses of sixteen. Counting wins alone hides the sizes of the differences.

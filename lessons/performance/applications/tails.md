@@ -90,3 +90,55 @@ function report(times, deadline, percentile) {
 The on-time fraction uses all requests as its denominator. The percentile uses only successful responses. The function makes the empty-success case explicit instead of interpreting a missing value as a fast response.
 
 Try decreasing the timeout in the service simulator. If slow requests disappear from the successful subset, the reported percentile can improve while the fraction of users receiving a timely answer falls.
+
+## Detect an apparent speedup caused by shorter timeouts
+
+A service sees eight requests with underlying completion times of 9, 10, 12, 12, 15, 18, 40 and 60 milliseconds. A benchmark repeats the same workload with progressively shorter client timeouts. Any request that would finish beyond the timeout is recorded as null.
+
+The service target is a response within 20 milliseconds. The first six requests meet this target when the client waits long enough. The two slower requests can move from late successes to timeouts without changing how many meet the target.
+
+The 90th percentile uses only completed responses. With eight or fewer successes, the nearest-rank 90th percentile is the largest successful time. Removing the slowest success can therefore make the percentile look better even when the workload has stayed exactly the same.
+
+Compare the first and third reports. Which measurement would make the service appear to have improved? Which measurement tells you what happened to the users?
+
+### Inputs
+
+~~~json
+[
+  ["Wait for all responses",[[9,10,12,12,15,18,40,60],20,90]],
+  ["Timeout at fifty",[[9,10,12,12,15,18,40,null],20,90]],
+  ["Timeout at twenty",[[9,10,12,12,15,18,null,null],20,90]],
+  ["Timeout at sixteen",[[9,10,12,12,15,null,null,null],20,90]]
+]
+~~~
+
+### Predict
+
+In the third trial, what percentage of all requests both succeed and take longer than the 20-millisecond deadline?
+
+### Hint
+
+Count successful times above twenty. A timeout is a failed request even if its underlying service might eventually finish.
+
+### Answer
+
+**0**. Every recorded success took at most eighteen milliseconds. The other two observations are timeouts, so there are no late successes.
+
+### Observations
+
+~~~json
+[
+  [[0.75,0,60],"Six of eight requests meet the deadline. All eight complete and the largest successful time is sixty."],
+  [[0.75,1,40],"The sixty-millisecond response disappears from the percentile. The on-time fraction stays fixed."],
+  [[0.75,2,18],"All remaining successes are on time. Two users still received no successful response."],
+  [[0.625,3,15],"A previously on-time request now times out. The reported percentile drops again as fewer users succeed."]
+]
+~~~
+
+### Transfer
+
+Compare the first and third trials with a relaxed deadline of 50 milliseconds. Find the on-time fraction for each. Is there evidence that the server itself became faster?
+
+### Worked solution
+
+In the first trial seven of eight requests meet the new deadline, for 87.5 percent. In the third, only the six retained successes qualify, for 75 percent. The 40-millisecond response would meet the relaxed target but the client stopped waiting. The underlying completion times were fixed. The shorter timeout changed which responses could reach the client.
