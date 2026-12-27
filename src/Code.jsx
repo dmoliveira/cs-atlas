@@ -74,7 +74,7 @@ function Catalog() {
   )
 }
 
-function Editor({ code, change, run, disabled }) {
+export function Editor({ code, change, run, disabled }) {
   const editor = useRef(null),
     painted = useRef(null),
     gutter = useRef(null)
@@ -119,7 +119,7 @@ function Editor({ code, change, run, disabled }) {
     </div>
   )
 }
-function TestList({ exercise: e, rows }) {
+export function TestList({ exercise: e, rows }) {
   return (
     <ol className="testList">
       {e.cases.map(([args, expected], i) => {

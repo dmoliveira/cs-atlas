@@ -19,12 +19,12 @@ import Highlight from './Highlight.jsx'
 import { useStudy } from './shared.jsx'
 import { readChapter } from './library.js'
 import { lessonById } from './catalog.js'
-import { chapterFile, courseFile, parts } from './chapters.js'
+import { chapterFile, courseFile, parts, applicationParts } from './chapters.js'
 import { downloadFile } from './files.js'
 import { guides } from './practice.js'
 import './reader.css'
 
-function Inline({ text }) {
+export function Inline({ text }) {
   return text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((value, i) => {
     if (i % 2 === 0) return value
     return value.startsWith('`') ? (
@@ -35,7 +35,7 @@ function Inline({ text }) {
   })
 }
 
-function Prose({ blocks }) {
+export function Prose({ blocks }) {
   return blocks.map((block, i) =>
     typeof block === 'string' ? (
       <p key={i}>
@@ -92,7 +92,7 @@ export function CourseNotes({ course }) {
   )
 }
 
-function jump(part) {
+export function jump(part) {
   const node = document.getElementById('read-' + part)
   if (!node) return
   node.focus({ preventScroll: true })
@@ -103,6 +103,7 @@ export function ReaderBar({ l, chapter, initial }) {
   const [active, mark] = useState('start')
   const [share, show] = useState(null)
   const bar = useRef(null)
+  const sections = chapter.application ? parts : parts.filter((id) => !applicationParts.includes(id))
   const titles = [
     'Introduction',
     chapter.question,
@@ -110,6 +111,7 @@ export function ReaderBar({ l, chapter, initial }) {
     'Walkthrough · ' + chapter.walk.title,
     'Find the first mistake',
     'Challenge · ' + chapter.challenge.title,
+    ...(chapter.application?.sections.map((item) => item.title) ?? []),
     'Example and checks',
     'My notes',
   ]
@@ -118,7 +120,7 @@ export function ReaderBar({ l, chapter, initial }) {
     const measure = () => {
       frame = undefined
       const offset = bar.current.offsetHeight + 25
-      const visible = parts.filter(
+      const visible = sections.filter(
         (id) => document.getElementById('read-' + id)?.getBoundingClientRect().top <= offset,
       )
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3
@@ -130,7 +132,7 @@ export function ReaderBar({ l, chapter, initial }) {
     const observer = new ResizeObserver(schedule)
     observer.observe(bar.current.parentElement)
     addEventListener('scroll', schedule, { passive: true })
-    if (parts.includes(initial))
+    if (sections.includes(initial))
       frame = requestAnimationFrame(() => {
         jump(initial)
         measure()
@@ -176,7 +178,7 @@ export function ReaderBar({ l, chapter, initial }) {
             value={active}
             onChange={(e) => jump(e.target.value)}
           >
-            {parts.map((p, i) => (
+            {sections.map((p, i) => (
               <option key={p} value={p}>
                 {titles[i]}
               </option>
@@ -184,7 +186,7 @@ export function ReaderBar({ l, chapter, initial }) {
           </select>
         </label>
         <span className="readingTime" title="Estimated reading time before exercises">
-          {Math.ceil(chapter.words / 200)} min read
+          {Math.ceil((chapter.words + (chapter.application?.words ?? 0)) / 200)} min read
         </span>
         <button type="button" title="Copy section link" aria-label="Copy section link" onClick={copy}>
           <Link2 />
@@ -223,7 +225,7 @@ export function ReaderBar({ l, chapter, initial }) {
     </nav>
   )
 }
-function Part({ name, label, icon: Icon, title, children }) {
+export function Part({ name, label, icon: Icon, title, children }) {
   return (
     <section className={'chapter part-' + name} aria-labelledby={'heading-' + name}>
       <div id={'read-' + name} className="readerTarget" tabIndex={-1}>

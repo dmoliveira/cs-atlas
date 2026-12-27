@@ -1,0 +1,142 @@
+.caseLinks {
+  margin: 12px 0 20px;
+  padding: 4px 0 4px 14px;
+  border-left: 3px solid #a491ef;
+  display: grid;
+  gap: 4px;
+}
+.caseLinks button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  color: #5234b4;
+  font-size: 16px;
+  font-weight: 660;
+  line-height: 1.4;
+  padding: 6px 0;
+  width: fit-content;
+  min-height: 34px;
+}
+.caseLinks button:hover {
+  text-decoration: underline;
+}
+.caseLinks svg {
+  flex: none;
+}
+.part-case,
+.part-variation,
+.part-implementation {
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.prediction {
+  margin: 24px 0;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid #ded8f5;
+  background: #faf9ff;
+}
+.prediction > p {
+  margin: 9px 0 16px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.prediction input {
+  width: min(100%, 235px);
+  min-height: 46px;
+  border: 1px solid #c9c5db;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: white;
+}
+.prediction .btn {
+  min-height: 46px;
+}
+.prediction .btn[aria-pressed='true'] {
+  border-color: var(--purple);
+  background: #e8e2ff;
+}
+.prediction .textLink,
+.codingHelp .textLink {
+  min-height: 40px;
+}
+.prediction .checkTools {
+  margin-top: 7px;
+}
+.predictionControls > p:last-child,
+.predictionControls [role='status'] p {
+  margin-bottom: 0;
+}
+.prediction .caseHint,
+.codingHelp .caseHint {
+  padding: 10px 15px;
+  border-radius: 10px;
+  background: #ede8ff;
+}
+.codingHelp .caseHint p {
+  margin: 0;
+}
+.part-implementation small.green {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.lessonEditor {
+  margin-top: 18px;
+}
+.lessonEditor .editorTools span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lessonEditor .testList {
+  padding: 0;
+  margin: 14px 0 0;
+}
+.lessonEditor .testList code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.lessonEditor .report p {
+  font-size: 15px;
+}
+.codingHelp {
+  margin-top: 12px;
+}
+.codingHelp .textLink[aria-expanded='true'] svg.lucide-chevron-right {
+  transform: rotate(90deg);
+}
+.codingHelp .checkTools {
+  margin-bottom: 8px;
+}
+@media (max-width: 480px) {
+  .prediction {
+    padding: 16px;
+  }
+  .prediction input {
+    width: 100%;
+  }
+  .prediction .checkTools {
+    gap: 0 14px;
+  }
+  .openLessonEditor {
+    padding: 8px 12px;
+    text-align: left;
+  }
+}
+@media print {
+  .caseLinks,
+  .predictionControls,
+  .openLessonEditor,
+  .lessonEditor,
+  .codingHelp .checkTools {
+    display: none;
+  }
+  .prediction {
+    padding: 9pt;
+    background: white;
+    border: 1px solid #888;
+    break-inside: avoid;
+  }
+}

@@ -1,3 +1,4 @@
+import { reading } from './readings.js'
 import { checks as feedback } from './feedback.js'
 import { bookLink } from '../src/editions.js'
 import { figures } from '../src/figures/index.js'
@@ -5,8 +6,8 @@ import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright'
 import { preview } from 'vite'
 import { readFileSync } from 'node:fs'
-import { lessons } from '../src/catalog.js'
-import { parseChapter, chapterFile, courseFile } from '../src/chapters.js'
+import { lessons, lessonById } from '../src/catalog.js'
+import { chapterFile, courseFile } from '../src/chapters.js'
 import { guides } from '../src/practice.js'
 import { parseBackup } from '../src/study.js'
 import AxeBuilder from '@axe-core/playwright'
@@ -144,15 +145,96 @@ async function tryFeedback(l, full) {
   assert.equal(await box.locator('.checkFollowUp').count(), 0)
 }
 
+async function tryApplication(l, application, first) {
+  const select = page.getByLabel('Jump to lesson section')
+  const [one, two, task] = application.sections
+  if (first) {
+    await page.getByRole('button', { name: one.title, exact: true }).click()
+    await page.waitForFunction(
+      () => document.querySelector('#read-case')?.getBoundingClientRect().top < 130,
+    )
+  }
+  for (const item of [one, two]) {
+    const target = page.locator('.part-' + item.part)
+    const prompt = target.locator('.prediction')
+    const value = item.expected
+    const isChoice = typeof value === 'string'
+    await select.selectOption(item.part)
+    assert.equal(await target.locator('h2').textContent(), item.title)
+    const submit = async (response) => {
+      if (isChoice) {
+        await prompt.getByRole('button', { name: response, exact: true }).click()
+      } else {
+        await prompt.getByLabel('Your prediction').fill(response)
+        await prompt.getByLabel('Your prediction').press('Enter')
+      }
+    }
+    if (first) {
+      await submit(
+        isChoice ? (value === 'yes' ? 'No' : 'Yes') : Array(value.length).fill('9999999').join(','),
+      )
+      await prompt.getByText(/Try again/).waitFor()
+      await prompt.getByRole('button', { name: 'Show hint' }).click()
+      await prompt.locator('.caseHint').waitFor()
+      await prompt.getByRole('button', { name: 'Check the reasoning' }).click()
+      await prompt.getByRole('button', { name: 'Hide answer' }).click()
+      await prompt.getByText('Make a prediction', { exact: true }).waitFor()
+    }
+    await submit(isChoice ? (value === 'yes' ? 'Yes' : 'No') : value.join(', ').replaceAll('-', '−'))
+    await prompt.getByText('Prediction checked', { exact: true }).waitFor()
+    await prompt.getByText('Correct.', { exact: true }).waitFor()
+    await layout()
+  }
+  await select.selectOption('implementation')
+  await page.locator('.openLessonEditor').click()
+  const editor = page.getByLabel('JavaScript editor')
+  assert.equal(await editor.inputValue(), task.starter)
+  await btn('Run tests').click()
+  await page.locator('.lessonEditor .report.retry').waitFor()
+  await editor.fill(task.solution)
+  await editor.press('Control+Enter')
+  await page.locator('.lessonEditor .report.success').waitFor()
+  assert.equal(
+    await page.locator('.lessonEditor .testList [aria-label=Passed]').count(),
+    task.cases.length,
+  )
+  await btn('Show reference solution').click()
+  await layout()
+  if (first) {
+    await btn('Reset starter').click()
+    await btn('Undo reset').click()
+    assert.equal(await editor.inputValue(), task.solution)
+    const draft = task.solution + '\n// Private draft text'
+    await editor.fill(draft)
+    assert.ok(!(await download('Download lesson notes')).includes('Private draft text'))
+    const { violations } = await new AxeBuilder({ page }).analyze()
+    assert.deepEqual(
+      violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]),
+      [],
+    )
+    await page.emulateMedia({ media: 'print' })
+    try {
+      assert.ok(!(await editor.isVisible()))
+      assert.ok(await page.locator('.part-case .paperAnswer').isVisible())
+      assert.ok(await page.locator('.part-implementation .paperAnswer').isVisible())
+    } finally {
+      await page.emulateMedia({ media: 'screen' })
+    }
+    await page.goto(base + '#/lesson/' + l.slug + '?part=implementation')
+    assert.equal(await editor.inputValue(), draft)
+    await page.getByText('Tests passed', { exact: true }).waitFor()
+  }
+}
+
 try {
+  const applied = []
   const seen = []
   let checks = 0,
     diagrams = 0
   for (const l of lessons) {
     if (process.env.YEAR && Number(process.env.YEAR) !== l.course.year) continue
     if (process.env.COURSE && process.env.COURSE !== l.course.id) continue
-    const file = 'lessons/' + l.course.id + '/' + l.slug + '.md'
-    const c = parseChapter(readFileSync(file, 'utf8'), figures[l.slug], feedback[l.slug])
+    const c = reading(l)
     await page.goto(base + '#/lesson/' + l.slug + '?part=walkthrough')
     await page.getByRole('heading', { level: 2, name: c.walk.title, exact: true }).waitFor()
     await page.waitForFunction(() => {
@@ -276,6 +358,10 @@ try {
         () => document.querySelector('#read-checks')?.getBoundingClientRect().top < 135,
       )
     }
+    if (c.application && (process.env.ALL_APPLICATIONS || !applied.length)) {
+      await tryApplication(l, c.application, applied.length === 0)
+      applied.push(l.slug)
+    }
     seen.push(l.slug)
     if (l.number === 6) {
       const c = l.course
@@ -283,13 +369,7 @@ try {
       await page.getByRole('heading', { level: 1, name: c.name, exact: true }).waitFor()
       assert.equal(await page.locator('.coursePDF').getAttribute('href'), bookLink(c))
       const book = await download('Download course notes')
-      const chapters = c.lessons.map((item) =>
-        parseChapter(
-          readFileSync('lessons/' + c.id + '/' + item.slug + '.md', 'utf8'),
-          figures[item.slug],
-          feedback[item.slug],
-        ),
-      )
+      const chapters = c.lessons.map((item) => reading(lessonById[item.slug]))
       assert.equal(book, courseFile(c, chapters, guides))
       assert.ok(!book.includes('Sample private reflection'))
       await layout()
@@ -310,6 +390,12 @@ try {
   const saved = parseBackup(await download('Export'))
   assert.deepEqual(new Set(saved.diagnosed), new Set(seen))
   assert.deepEqual(saved.completed, {})
+  assert.deepEqual(new Set(saved.implemented), new Set(applied))
+  assert.deepEqual(
+    new Set(saved.predictions),
+    new Set(applied.flatMap((id) => [id + '/case', id + '/variation'])),
+  )
+  console.log(applied.length, 'applied sessions passed with saved predictions and code')
   assert.deepEqual(errors, [])
   console.log('All', seen.length, 'chapters passed at 320px with error diagnosis and backup')
 } finally {

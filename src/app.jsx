@@ -1,9 +1,10 @@
 import { downloadFile } from './files.js'
 import { Chapter, CourseNotes, PrintReview, ReaderBar } from './Reader.jsx'
+import { Application, CaseLinks } from './Application.jsx'
 import Checkpoint from './Checkpoint.jsx'
 import PdfDownload from './PdfDownload.jsx'
 import { bookLink, bookPage, bookPath, fileFor } from './editions.js'
-import { hasChapter, readChapter } from './library.js'
+import { hasApplication, hasChapter, readChapter } from './library.js'
 import React, { use, useState, useEffect, Suspense, lazy, useRef, useSyncExternalStore } from 'react'
 import { createProgressStore } from './progressStore.js'
 import { createRoot } from 'react-dom/client'
@@ -779,6 +780,7 @@ function Lesson({ l, via, initial }) {
           <p id="read-start" tabIndex={-1} className="lead readerTarget">
             {l.idea}
           </p>
+          {chapter?.application && <CaseLinks application={chapter.application} />}
           <div className="lessonTools">
             <div className="listen">
               <span>
@@ -795,6 +797,9 @@ function Lesson({ l, via, initial }) {
             <LessonTerm lesson={l} />
           </div>
           {chapter && <Chapter chapter={chapter} l={l} />}
+          {chapter?.application && (
+            <Application application={chapter.application} slug={l.slug} initial={initial} />
+          )}
           <div id="read-checks" tabIndex={-1} className="example readerTarget">
             <h2>
               <Lightbulb size={22} /> Worked example
@@ -1043,6 +1048,33 @@ function DiagnosisProgress() {
     </>
   )
 }
+function ApplicationProgress() {
+  const { s } = useStudy()
+  const available = lessons.filter(hasApplication)
+  if (!available.length) return null
+  const next =
+    available.find((l) => !s.implemented.includes(l.slug) && Object.hasOwn(s.lessonDrafts, l.slug)) ||
+    available.find((l) => !s.implemented.includes(l.slug))
+  return (
+    <section className="panel">
+      <small>
+        <CodeXml size={18} /> Lesson exercises
+      </small>
+      <p>
+        {s.predictions.length} of {available.length * 2} predictions checked
+      </p>
+      <p>
+        {s.implemented.length} of {available.length} implementations passed
+      </p>
+      <a
+        className="textLink"
+        href={href('lesson/' + (next || available[0]).slug + '?part=implementation')}
+      >
+        {next ? next.title : 'Revisit the first exercise'} <ArrowRight />
+      </a>
+    </section>
+  )
+}
 function Progress() {
   const { s } = useStudy()
   const due = dueLessons(s)
@@ -1149,6 +1181,7 @@ function Progress() {
             </a>
             <DiagnosisProgress />
           </section>
+          <ApplicationProgress />
           <section className="panel">
             <small>
               <CodeXml size={18} /> JavaScript

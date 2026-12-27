@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { lessons } from '../src/catalog.js'
+import { parseApplication } from '../src/applications.js'
 import { parseChapter, parts } from '../src/chapters.js'
 import { figures } from '../src/figures/index.js'
 import { figureNotes } from '../src/figures/model.js'
@@ -13,7 +14,7 @@ export function readingIndex(watch = () => {}) {
     const path = resolve('lessons', l.course.id, l.slug + '.md')
     watch(path)
     const { markdown } = parseChapter(readFileSync(path, 'utf8'))
-    return markdown
+    const rows = markdown
       .split(/^#{1,2} /m)
       .slice(1)
       .map((part, i) => {
@@ -25,6 +26,16 @@ export function readingIndex(watch = () => {}) {
         const words = [...new Set(normalize(body).split(' '))].join(' ')
         return [l.slug, parts[i + 1], title, words]
       })
+    const file = resolve('lessons', l.course.id, 'applications', l.slug + '.md')
+    if (existsSync(file)) {
+      watch(file)
+      const { sections } = parseApplication(readFileSync(file, 'utf8'))
+      for (const { part, title, question } of sections) {
+        const words = [...new Set(normalize(question).split(' '))].join(' ')
+        rows.push([l.slug, part, title, words])
+      }
+    }
+    return rows
   })
 }
 

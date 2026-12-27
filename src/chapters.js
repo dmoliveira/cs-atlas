@@ -2,7 +2,7 @@ import { figureNotes } from './figures/model.js'
 
 // The same Markdown is readable in the repository and on the site. Only a
 // small set of blocks is needed. The reader renders plain text and React nodes.
-function readBlocks(text, firstListing) {
+export function readBlocks(text, firstListing) {
   const result = []
   const prose = (part) => {
     if (part.includes('~~~')) throw Error('Check code fences and language labels')
@@ -49,7 +49,7 @@ function ordered(text) {
     throw Error('Expected three numbered lines')
   return lines.map((line) => line.slice(3))
 }
-function split(text, separator) {
+export function split(text, separator) {
   const pieces = text.split(separator)
   if (pieces.length !== 2) throw Error('Expected one ' + separator.trim())
   return pieces.map((x) => x.trim())
@@ -119,6 +119,7 @@ export function parseChapter(source, figure = null, check) {
   }
 }
 
+export const applicationParts = ['case', 'variation', 'implementation']
 export const parts = [
   'start',
   'idea',
@@ -127,6 +128,7 @@ export const parts = [
   'walkthrough',
   'diagnosis',
   'challenge',
+  ...applicationParts,
   'checks',
   'notes',
 ]
@@ -171,6 +173,7 @@ export function chapterFile(l, chapter, guide) {
       '# ' + l.title,
       l.idea,
       printable(chapter).replace(/^(#{1,3}) /gm, '#$1 '),
+      ...(chapter.application ? [chapter.application.markdown.replace(/^(#{1,3}) /gm, '#$1 ')] : []),
       ...reviewQuestions(l, guide, chapter.check),
       '## Check your work',
       ...reviewAnswers(l, guide, chapter.check),
@@ -190,6 +193,7 @@ export function courseFile(course, chapters, guides) {
     if (!chapter) throw Error('Missing reading for ' + l.title)
     const n = i + 1
     const guide = guides[l.slug]
+    const applications = chapter.application?.sections ?? []
     const [main, withFeedback] = split(printable(chapter), '### Feedback')
     const [feedback, exercises] = split(withFeedback, '\n## ')
     const [exercise, solution] = split(exercises, '### Solution')
@@ -200,6 +204,9 @@ export function courseFile(course, chapters, guides) {
       l.idea,
       main.replace(/^(#{1,2}) /gm, '##$1 '),
       '#### ' + exercise.replace(/^### Hint/m, '##### Hint'),
+      ...applications.map(
+        ({ title, question }) => '#### ' + title + '\n\n' + question.replace(/^### /gm, '##### '),
+      ),
       ...reviewQuestions(l, guide, chapter.check).map((v) => v.replace(/^## /, '#### ')),
       '[Check your answers](#answers-' +
         n +
@@ -214,6 +221,9 @@ export function courseFile(course, chapters, guides) {
       feedback,
       '#### ' + chapter.challenge.title,
       solution,
+      ...applications.map(
+        ({ title, answer, reference }) => '#### ' + title + '\n\n' + (answer || reference),
+      ),
       ...reviewAnswers(l, guide, chapter.check),
       '[Return to lesson ' + n + '](#lesson-' + n + ')',
     )

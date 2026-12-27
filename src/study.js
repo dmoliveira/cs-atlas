@@ -10,6 +10,9 @@ export function blank() {
     version: 1,
     concepts: {},
     drafts: {},
+    lessonDrafts: {},
+    implemented: [],
+    predictions: [],
     journals: {},
     solved: [],
     drills: [],
@@ -43,6 +46,7 @@ export const drillCount = (s, l) => variants.filter((n) => s.drills.includes(dri
 export const drillLink = (s, l) =>
   'drill/' + l.slug + '/' + (variants.find((n) => !s.drills.includes(drillKey(l.slug, n))) || 1)
 const drillKeys = new Set(lessons.flatMap((l) => variants.map((n) => drillKey(l.slug, n))))
+const predictionKeys = new Set(lessons.flatMap((l) => [l.slug + '/case', l.slug + '/variation']))
 const courseIds = new Set(courses.map((c) => c.id))
 const termKeys = new Set(terms.flatMap((t) => t.checks.map((_, i) => t.number + '/' + i)))
 const pathKeys = new Set(paths.flatMap((p) => p.steps.map((step) => step.key)))
@@ -92,6 +96,21 @@ export function parseBackup(text) {
       )
       clean.concepts[id] = { at: entry.at, correct: entry.correct }
     }
+  }
+  if (Object.hasOwn(data, 'lessonDrafts')) {
+    requireValue(isObject(data.lessonDrafts))
+    for (const [id, value] of Object.entries(data.lessonDrafts)) {
+      requireValue(known(id) && typeof value === 'string' && value.length <= 16000)
+      clean.lessonDrafts[id] = value
+    }
+  }
+  for (const [key, valid] of [
+    ['implemented', known],
+    ['predictions', (id) => predictionKeys.has(id)],
+  ]) {
+    if (!Object.hasOwn(data, key)) continue
+    requireValue(Array.isArray(data[key]) && data[key].every(valid))
+    clean[key] = [...new Set(data[key])]
   }
   if (Object.hasOwn(data, 'drafts')) {
     requireValue(isObject(data.drafts))
@@ -164,6 +183,9 @@ export function merge(a, b) {
     journals,
     last: a.last || b.last,
     drafts: { ...b.drafts, ...a.drafts },
+    lessonDrafts: { ...b.lessonDrafts, ...a.lessonDrafts },
+    implemented: [...new Set([...a.implemented, ...b.implemented])],
+    predictions: [...new Set([...a.predictions, ...b.predictions])],
     diagnosed: [...new Set([...a.diagnosed, ...b.diagnosed])],
     termChecks: [...new Set([...a.termChecks, ...b.termChecks])],
     pathChecks: [...new Set([...a.pathChecks, ...b.pathChecks])],

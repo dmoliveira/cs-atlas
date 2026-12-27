@@ -37,6 +37,32 @@ test('Portable progress merges without erasing local notes or unrelated work', (
   assert.equal(Object.keys(result.completed).length, 2)
   assert.deepEqual(merge(result, parsed), result)
 })
+test('Case predictions and lesson code survive backups without changing course results', () => {
+  const prior = blank()
+  delete prior.lessonDrafts
+  delete prior.predictions
+  delete prior.implemented
+  assert.deepEqual(parseBackup(JSON.stringify(prior)), blank())
+  const local = { ...blank(), lessonDrafts: { values: 'first draft' }, predictions: ['values/case'] }
+  const backup = {
+    ...blank(),
+    lessonDrafts: { values: 'another draft', loops: 'loop' },
+    predictions: ['values/variation'],
+    implemented: ['values'],
+  }
+  const merged = merge(local, parseBackup(JSON.stringify(backup)))
+  assert.deepEqual(merged.lessonDrafts, { values: 'first draft', loops: 'loop' })
+  assert.deepEqual(merged.predictions, ['values/case', 'values/variation'])
+  assert.deepEqual(merged.implemented, ['values'])
+  assert.deepEqual(merged.solved, [])
+  assert.deepEqual(merged.completed, {})
+  for (const bad of [
+    { predictions: ['values/other'] },
+    { implemented: ['fake'] },
+    { lessonDrafts: { values: 123 } },
+  ])
+    assert.throws(() => parseBackup(JSON.stringify({ ...blank(), ...bad })))
+})
 test('Reject malformed imports and unknown identifiers before making changes', () => {
   for (const part of [
     { version: 2 },

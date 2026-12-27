@@ -5,6 +5,8 @@ import { preview } from 'vite'
 import AxeBuilder from '@axe-core/playwright'
 import { fileFor } from '../src/editions.js'
 import { challenges } from '../src/challenges.js'
+import { lessonById } from '../src/catalog.js'
+import { reading } from './readings.js'
 
 const remote = process.env.ATLAS_URL
 const server = remote
@@ -207,12 +209,29 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
   console.log('All four offline year books match their published originals')
+  await reload('lesson/values?part=implementation')
+  const task = reading(lessonById.values).application.sections[2]
+  const editor = page.getByLabel('JavaScript editor')
+  await editor.fill(task.solution)
+  await editor.press('Control+Enter')
+  await page.locator('.lessonEditor .report.success').waitFor()
+  await reload('lesson/values?part=case')
+  assert.equal(await page.locator('textarea').inputValue(), 'offline note')
+  const prediction = page.locator('.part-case .prediction')
+  await prediction.getByLabel('Your prediction').fill('9')
+  await prediction.getByLabel('Your prediction').press('Enter')
+  await prediction.getByText('Prediction checked', { exact: true }).waitFor()
+  await page.getByLabel('Jump to lesson section').selectOption('implementation')
+  await page.locator('.openLessonEditor').click()
+  assert.equal(await editor.inputValue(), task.solution)
+  console.log('Completed a worked case and a lesson implementation offline, then restored the draft')
   await reload('course/programming')
   const courseNotes = page.waitForEvent('download')
   await button('Download course notes').click()
   const notesText = await readFile(await (await courseNotes).path(), 'utf8')
   assert.ok(notesText.includes('## Answer key') && notesText.includes('## Lesson 6'))
   assert.ok(!notesText.includes('offline note'))
+  assert.ok(notesText.includes(task.title) && notesText.includes(task.solution))
   await page.keyboard.press('Control+k')
   await page.getByLabel('Result type').selectOption('Lesson section')
   await page.getByLabel('Search the atlas').fill('adjusted edge weights')

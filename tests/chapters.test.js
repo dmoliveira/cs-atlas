@@ -1,7 +1,6 @@
-import { checks } from './feedback.js'
-import { figures } from '../src/figures/index.js'
+import { reading } from './readings.js'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readdirSync } from 'node:fs'
 import test from 'node:test'
 import { courses, lessons, lessonById } from '../src/catalog.js'
 import { chapterFile, courseFile, parseChapter } from '../src/chapters.js'
@@ -13,10 +12,7 @@ const chapters = new Map()
 for (const lesson of lessons) {
   const file = 'lessons/' + lesson.course.id + '/' + lesson.slug + '.md'
   try {
-    chapters.set(
-      lesson.slug,
-      parseChapter(readFileSync(file, 'utf8'), figures[lesson.slug], checks[lesson.slug]),
-    )
+    chapters.set(lesson.slug, reading(lesson))
   } catch (e) {
     throw new Error('Cannot parse ' + file, { cause: e })
   }
@@ -35,7 +31,9 @@ test('Every course contains six distinct full chapters with practice and a solut
   }
   assert.equal(chapters.size, lessons.length)
   assert.equal(
-    readdirSync('lessons', { recursive: true }).filter((n) => n.endsWith('.md')).length,
+    readdirSync('lessons', { recursive: true }).filter(
+      (n) => n.endsWith('.md') && !n.includes('/applications/'),
+    ).length,
     chapters.size,
   )
   for (const course of courses) {
@@ -140,6 +138,12 @@ test('Every course reader places the original questions before its separate answ
         l.why,
       ]) {
         assert.ok(answers.includes(value), l.slug + ' ' + value)
+      }
+      for (const item of reading.application?.sections ?? []) {
+        assert.ok(questions.includes(item.question.replace(/^### /gm, '##### ')), l.slug)
+        const solution = item.answer || item.reference
+        assert.ok(answers.includes(solution), l.slug)
+        assert.ok(!questions.includes(solution), l.slug)
       }
       assert.ok(!questions.includes(solution), l.slug)
       assert.ok(!questions.includes(reading.check.explanation), l.slug)
