@@ -10,6 +10,7 @@ import { lessons, lessonById } from '../src/catalog.js'
 import { chapterFile, courseFile } from '../src/chapters.js'
 import { guides } from '../src/practice.js'
 import { parseBackup } from '../src/study.js'
+import { matches } from '../src/evaluator.js'
 import AxeBuilder from '@axe-core/playwright'
 
 const remote = process.env.ATLAS_URL
@@ -237,7 +238,8 @@ async function tryApplication(l, application, first) {
   await panel.getByText('Four trials completed.').waitFor()
   for (const [i, trial] of experiment.trials.entries()) {
     const result = rows.nth(i).locator('.trialResult')
-    assert.equal(await result.locator('code').textContent(), JSON.stringify(trial.expected))
+    const output = await result.locator('code').textContent()
+    assert.ok(matches(JSON.parse(output), trial.expected), l.slug + ' ' + trial.label + ' ' + output)
     assert.equal(await result.locator('p').textContent(), trial.observation)
   }
   await btn('Compare my draft').click()
