@@ -117,3 +117,55 @@ function critical(tasks) {
 Every dependency path reaching a task through a predecessor has that predecessor’s finish time plus the task duration. Keeping only the largest prefix and its multiplicity is therefore sufficient. The positive durations ensure that a task with a successor cannot be a final longest-path endpoint.
 
 The traversal takes time proportional to the number of tasks and dependencies combined. Use small graphs so the path counts fit exactly in JavaScript numbers. Test a one-day improvement by editing a duration and running the function again.
+
+## Track how ties multiply across successive project stages
+
+A publishing team starts with two days of preparation. Two independent three-day tasks follow. Both must finish before either of two review tasks can begin. Publication needs one day after both reviews.
+
+The first review always takes two days. Change the duration of the second review. Both reviews inherit two equally long paths through the earlier three-day tasks. The longer review determines the earliest time publication can start.
+
+When the reviews finish together, either earlier branch can lead into either review on a critical path. Each path is a sequence of dependencies. The project still has to complete every task, including those outside a longest path.
+
+Read the output as elapsed time and the number of longest paths. A change can alter one quantity while leaving the other fixed.
+
+### Inputs
+
+~~~json
+[
+  ["Second review takes one day",[[[2,[]],[3,[0]],[3,[0]],[2,[1,2]],[1,[1,2]],[1,[3,4]]]]],
+  ["Both reviews take two days",[[[2,[]],[3,[0]],[3,[0]],[2,[1,2]],[2,[1,2]],[1,[3,4]]]]],
+  ["Second review takes three days",[[[2,[]],[3,[0]],[3,[0]],[2,[1,2]],[3,[1,2]],[1,[3,4]]]]],
+  ["Second review takes four days",[[[2,[]],[3,[0]],[3,[0]],[2,[1,2]],[4,[1,2]],[1,[3,4]]]]]
+]
+~~~
+
+### Predict
+
+In the tied trial, how many critical paths contain task one and task four together?
+
+### Hint
+
+Choose one branch at each stage. Fixing both intermediate tasks leaves just the preparation and publication endpoints.
+
+### Answer
+
+**1**. The path is 0 → 1 → 4 → 5. The other three paths use task two, task three or both.
+
+### Observations
+
+~~~json
+[
+  [[8,2],"The first review finishes at day seven. Either earlier branch can lead into it."],
+  [[8,4],"Two earlier branches and two equally long reviews give four critical paths. The finish date stays at day eight."],
+  [[9,2],"The second review is now the only critical review. It inherits two longest paths."],
+  [[10,2],"The slower review delays publication by another day. The two critical paths stay the same."]
+]
+~~~
+
+### Transfer
+
+Return to the tied trial. A new approval task takes seven days from the start and must also finish before publication. It has no other dependencies. Give the new duration and path count. How do they change if approval takes eight days?
+
+### Worked solution
+
+At seven days the approval finishes alongside both reviews. It adds one path of length eight through publication, so the project takes eight days with five critical paths. At eight days the approval alone determines the start of publication. The project takes nine days and has one critical path. The four review paths are still present but are shorter.

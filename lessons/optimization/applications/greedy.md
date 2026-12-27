@@ -111,3 +111,55 @@ function schedule(talks) {
 The sort preserves a reproducible tie rule while keeping the original input intact. Each accepted talk advances the room’s ready time. A rejected talk cannot become feasible later because the ready time never decreases.
 
 Sorting takes order n log n work with a comparison sort. The scan is linear. To verify the project, enumerate subsets for small inputs and compare their largest feasible size with the number of returned indices.
+
+## Find the reset that changes the chosen timetable
+
+A conference planner has five proposed talks in a single room. Talk zero is a demonstration that runs from minute zero to four. Its cleanup time depends on which equipment the speaker brings. The other talks have no cleanup.
+
+Talk two begins at minute four and ends at six. Talk three starts at six, followed by talk four at eight. Talk one is a longer alternative running from minute two to seven.
+
+A larger reset makes talk zero finish later for scheduling purposes. The first minute of cleanup blocks the start of talk two. Another minute creates a tie in ready times between talks zero and two. A third minute puts talk two ahead of both zero and one.
+
+Trace the selected indices in chronological order. A change in the identity of the first talk can leave the number of talks unchanged.
+
+### Inputs
+
+~~~json
+[
+  ["No cleanup",[[[0,4,0],[2,7,0],[4,6,0],[6,8,0],[8,10,0]]]],
+  ["One minute",[[[0,4,1],[2,7,0],[4,6,0],[6,8,0],[8,10,0]]]],
+  ["Two minutes",[[[0,4,2],[2,7,0],[4,6,0],[6,8,0],[8,10,0]]]],
+  ["Three minutes",[[[0,4,3],[2,7,0],[4,6,0],[6,8,0],[8,10,0]]]]
+]
+~~~
+
+### Predict
+
+What is the largest whole number of cleanup minutes for talk zero that still puts it in the selected schedule?
+
+### Hint
+
+Compare the ready time of talk zero with that of talk two. Include the case where the two times match.
+
+### Answer
+
+**2**. A reset of two gives ready time six, so talk zero wins the tie. With any longer reset, talk two is selected first and talk zero can no longer fit.
+
+### Observations
+
+~~~json
+[
+  [[0,2,3,4],"The room is ready at minute four. All four short sessions fit exactly back to back."],
+  [[0,3,4],"Talk two starts one minute too early. The room is free in time for talk three."],
+  [[0,3,4],"Talks zero and two both leave the room ready at six. The smaller original index wins the tie."],
+  [[2,3,4],"Talk two is ready at six, a minute before the other early candidates. It replaces the demonstration."]
+]
+~~~
+
+### Transfer
+
+The organizer promises a speaking slot to talk zero and needs at least three talks in total. With a three-minute reset, can a different ordering meet the promise? Give the largest possible count under this requirement.
+
+### Worked solution
+
+Talk zero must be first because it starts at minute zero. Its reset keeps the room occupied until seven. Talks one, two and three have all started by then, so only talk four can follow. The best schedule that includes zero has two talks. The unconstrained schedule achieves three by choosing talk two first.

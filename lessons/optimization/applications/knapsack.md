@@ -107,3 +107,55 @@ function cacheValue(capacity, groups) {
 The two rows keep the choices for the current group independent. Reading from the old row also makes the direction of the capacity scan irrelevant. With capacity C, G groups and M options in total, storage is proportional to C + 1. Copying rows and scanning options takes at most order (C + 1)(G + M) work.
 
 Check small cases by generating all legal choices, including the possibility of skipping each group. This extends the subset enumeration in the timetable project to alternatives within a talk.
+
+## Find the storage upgrade that changes the best download
+
+An archive contains recordings A, B and C. Each has a compact version and a full version. The app may store only one version of each recording. The first number in every pair is its size and the second is its value.
+
+A has options (2, 6) and (5, 14). B has (2, 5) and (3, 6). C has (1, 1) and (4, 10). The full recording of A is valuable on its own. The compact version of A frees three units for other recordings.
+
+Try four consecutive capacity limits. Follow the best value as capacity grows. An extra unit can justify replacing a previously selected recording when a different combination finally fits.
+
+To check a result by hand, first choose a version of A or skip it. Spend the remaining space on the best compatible combination of B and C. Compare the three totals.
+
+### Inputs
+
+~~~json
+[
+  ["Five units",[5,[[[2,6],[5,14]],[[2,5],[3,6]],[[1,1],[4,10]]]]],
+  ["Six units",[6,[[[2,6],[5,14]],[[2,5],[3,6]],[[1,1],[4,10]]]]],
+  ["Seven units",[7,[[[2,6],[5,14]],[[2,5],[3,6]],[[1,1],[4,10]]]]],
+  ["Eight units",[8,[[[2,6],[5,14]],[[2,5],[3,6]],[[1,1],[4,10]]]]]
+]
+~~~
+
+### Predict
+
+How much value does the ninth unit of capacity add compared with eight units?
+
+### Hint
+
+With nine units, full A and full C fit together. Compare their score against the best three-recording combinations.
+
+### Answer
+
+**3**. Full A and full C give 14 + 10 = 24. The strongest three-recording choice at nine units gives 22 from compact A, full B and full C. The increase from 21 to 24 is three.
+
+### Observations
+
+~~~json
+[
+  [14,"Full A uses the entire budget. The three compact versions would earn only twelve."],
+  [16,"Compact A and full C earn sixteen. Full A with compact C would give fifteen."],
+  [19,"Full A returns to the best choice. Adding compact B earns five more points."],
+  [21,"Compact A, compact B and full C fit exactly. The best value now uses all three recordings."]
+]
+~~~
+
+### Transfer
+
+An app keeps every old download and allows only additions or upgrades. Starting from the optimum at seven units, can it reach the optimum at eight without downgrading or deleting a recording? Find the best result under that restriction.
+
+### Worked solution
+
+Seven units hold full A and compact B. At eight units the app can upgrade B to full or add compact C. Either action adds one point for a total of twenty. The optimum of 21 requires replacing full A with compact A, keeping compact B and adding full C. A locally sensible upgrade rule can miss the best whole collection.

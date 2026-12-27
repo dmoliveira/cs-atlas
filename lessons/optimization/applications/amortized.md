@@ -119,3 +119,55 @@ function costs(actions) {
 The model batches a transfer into a single arithmetic calculation because it needs only the count of stack actions. An actual queue must move the individual items. Try two schedules with the same number of arrivals and services. Interleaving requests changes the peak even when the total stays fixed.
 
 For an interactive conference app, record both measures. Total work estimates resource use, while the largest single operation can help explain a visible pause.
+
+## Control a latency spike by changing the batch size
+
+A queue uses two stacks. Arrivals go onto the incoming stack. When service needs an item and the outgoing stack is empty, the entire incoming stack moves across. The oldest item can then be popped.
+
+A dispatcher receives six items and serves all six. Compare four schedules with different batches. Every item is pushed on arrival, popped from the incoming stack, pushed onto the outgoing stack and finally popped for service.
+
+That gives four stack actions per item across a complete schedule. The expensive moment is the first service of a batch. If it moves k items, it costs 2k actions for the transfer and one more for the service itself.
+
+Each trial empties the queue before the next batch arrives. Inspect the peak to see how the same amount of work can be distributed differently across requests.
+
+### Inputs
+
+~~~json
+[
+  ["One batch of six",["AAAAAASSSSSS"]],
+  ["Two batches of three",["AAASSSAAASSS"]],
+  ["Three batches of two",["AASSAASSAASS"]],
+  ["One at a time",["ASASASASASAS"]]
+]
+~~~
+
+### Predict
+
+A dispatcher requires a maximum of seven stack actions per request. What is the largest complete batch it can admit to an empty queue before serving anything?
+
+### Hint
+
+A batch of k items makes the first service cost 2k + 1.
+
+### Answer
+
+**3**. Three items cost seven actions on the first service. Four would cost nine and exceed the limit.
+
+### Observations
+
+~~~json
+[
+  [[24,13,0],"The first service moves six items and pops one. The remaining five services each cost one."],
+  [[24,7,0],"Each first service moves three items. The transfer cost is split across two requests."],
+  [[24,5,0],"A first service costs five actions and a second costs one. Three such batches still total 24 actions."],
+  [[24,3,0],"Every service transfers just one item. This is the smallest possible peak for a nonempty queue starting from empty."]
+]
+~~~
+
+### Transfer
+
+Compare the traces AAAASS and AASSAA. Each ends with two items pending. Compute the total and peak cost of each trace. Explain why equal pending counts do not imply equal work so far.
+
+### Worked solution
+
+In AAAASS the four arrivals cost four, the first service costs nine and the next costs one. The total is fourteen and the peak is nine. In AASSAA the first two arrivals and two services cost eight. Two further arrivals bring the total to ten with peak five. The pending items in the first trace have already moved across, while those in the second still await a transfer.

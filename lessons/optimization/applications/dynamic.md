@@ -105,3 +105,55 @@ function bestTalks(talks) {
 The backward scan finds all compatible predecessors as one prefix because finish times are sorted. The two branches account for every feasible subset exactly once. A zero-value talk can therefore increase the number of optima without increasing the score.
 
 This version uses quadratic time in the worst case. Binary search for the compatible prefix can reduce the work to order n log n. Verify both scores and counts by exhaustive enumeration on the small project inputs.
+
+## Count tied schedules across two independent time blocks
+
+A festival offers two blocks of talks. In the first block, a single session worth five points competes with a pair of shorter sessions worth two and three. In the second, a session worth four competes with a pair whose final value varies.
+
+Each block has a choice between a long session and two compatible short ones. The first block ends at minute three, exactly when the second begins. Any choice from the first block can be combined with any choice from the second.
+
+The first block always has two ways to earn five. Examine the last three entries of each trial to see whether the second block contributes one optimal choice or two. A tie in each block produces four schedules because the choices combine independently.
+
+The algorithm counts distinct sets of original indices. Two schedules that earn equal value can still contain different numbers of talks.
+
+### Inputs
+
+~~~json
+[
+  ["Final short talk worth one",[[[0,3,5],[0,1,2],[1,3,3],[3,6,4],[3,5,2],[5,6,1]]]],
+  ["Final short talk worth two",[[[0,3,5],[0,1,2],[1,3,3],[3,6,4],[3,5,2],[5,6,2]]]],
+  ["Final short talk worth three",[[[0,3,5],[0,1,2],[1,3,3],[3,6,4],[3,5,2],[5,6,3]]]],
+  ["Raise the first long talk too",[[[0,3,6],[0,1,2],[1,3,3],[3,6,4],[3,5,2],[5,6,3]]]]
+]
+~~~
+
+### Predict
+
+In the second trial, how many optimal schedules contain exactly three talks?
+
+### Hint
+
+In each block choose either one long talk or two short talks. To get three in total, the blocks must use different kinds of choices.
+
+### Answer
+
+**2**. The first block can supply the single talk and the second the pair, or the first can supply the pair and the second the single talk. The other two schedules contain two and four talks.
+
+### Observations
+
+~~~json
+[
+  [[9,2],"The second block’s long talk wins by one point. Either first-block choice works."],
+  [[9,4],"The two second-block choices both earn four. Combining them with two first-block choices gives four optimal sets."],
+  [[10,2],"The two short talks now win the second block outright. There are still two first-block choices."],
+  [[11,1],"The first long talk now wins its block. Pairing it with the last two short talks gives a unique optimum."]
+]
+~~~
+
+### Transfer
+
+Add one more session covering minutes zero through six with value nine to the second trial. Find the new optimal value and count. What happens if the added session earns ten instead?
+
+### Worked solution
+
+The new session conflicts with every previous talk. At nine points, it adds exactly one more optimal set, bringing the count to five while the value stays nine. At ten it beats all four previous winners. The optimal value becomes ten with just one set. A spanning session competes with whole schedules rather than combining with each block.

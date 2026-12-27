@@ -119,3 +119,55 @@ function routes(n, edges) {
 With positive edge costs, a minimum route to a vertex can use only predecessors settled earlier. Equal-distance vertices may be processed in either order. This property is essential for the counting rule.
 
 The direct implementation scans every edge for each settled vertex. Grouping edges by origin lets the loop inspect just the outgoing edges. Check the result on the conference example with one walkway removed at a time.
+
+## Find when a shortcut replaces several equally good routes
+
+A campus map has five junctions numbered zero through four. Two paths lead from zero to junction three. One goes through junction one and the other through junction two. Each of those paths costs four.
+
+A corridor from three to the destination costs three. There is also a direct route from one to four costing five. Before adding a new shortcut, three routes tie at total cost seven.
+
+A planner proposes a direct edge from zero to four and varies its cost. The first route discovered by the algorithm may use this edge because it starts at zero. Later relaxations can replace the tentative distance and its count.
+
+Watch the count at the destination. An equal-cost arrival adds the number of ways to reach its predecessor. A strictly shorter arrival discards every previously counted route to that destination.
+
+### Inputs
+
+~~~json
+[
+  ["No shortcut",[5,[[0,1,2],[0,2,2],[1,3,2],[2,3,2],[3,4,3],[1,4,5]]]],
+  ["Shortcut costs eight",[5,[[0,1,2],[0,2,2],[1,3,2],[2,3,2],[3,4,3],[1,4,5],[0,4,8]]]],
+  ["Shortcut costs seven",[5,[[0,1,2],[0,2,2],[1,3,2],[2,3,2],[3,4,3],[1,4,5],[0,4,7]]]],
+  ["Shortcut costs six",[5,[[0,1,2],[0,2,2],[1,3,2],[2,3,2],[3,4,3],[1,4,5],[0,4,6]]]]
+]
+~~~
+
+### Predict
+
+In the seven-cost shortcut trial, how many of the shortest routes pass through junction one?
+
+### Hint
+
+From junction one, consider the corridor through three and the bypass to four separately.
+
+### Answer
+
+**2**. The paths 0 → 1 → 3 → 4 and 0 → 1 → 4 both cost seven. The remaining two routes avoid junction one.
+
+### Observations
+
+~~~json
+[
+  [[7,3],"Two routes pass through three and one goes directly from one to four."],
+  [[7,3],"The first tentative distance of eight is replaced by seven. The expensive edge contributes no shortest route."],
+  [[7,4],"The shortcut ties the previous minimum and adds one more route."],
+  [[6,1],"Every indirect path costs at least seven. The direct edge is now the only minimum."]
+]
+~~~
+
+### Transfer
+
+Return to the graph without the shortcut. Add a second distinct corridor from three to four with the same cost of three. What minimum and route count should the program return? Why does adding one edge create more than one route?
+
+### Worked solution
+
+The minimum remains seven. There are two ways to reach three at cost four and two distinct corridors to finish, giving four routes through three. The bypass through one contributes one more, for a count of five. The new edge extends each shortest prefix to three separately.
