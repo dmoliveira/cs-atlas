@@ -101,3 +101,55 @@ function leafPages(start, end, perPage) {
 The requested entries cover a contiguous run of leaf pages. The count includes both the first and last pages. An exact boundary at the exclusive end does not require the following page for the requested entries.
 
 This model counts qualifying data pages. A real range scan may inspect an additional entry to detect the stopping boundary. Distinguish the estimate from the observed query plan in your project.
+
+## Shift a range without changing its length
+
+A sorted leaf index holds eight entries per page. The application needs exactly eight consecutive entries. A developer estimates that each query will touch one leaf page because the range and page are the same size.
+
+For the range [8, 16), the estimate is correct. Both endpoints fall on page boundaries. Move the start one position to the right. The last entry now falls on the following page.
+
+The program receives the start, exclusive end and page capacity. Keep the range length constant and shift its position. Count the sets of page numbers rather than the entries alone.
+
+Each query has the same number of qualifying rows. If every leaf page requires a separate read, the number of reads can still change with alignment.
+
+### Inputs
+
+~~~json
+[
+  ["Aligned at eight",[8,16,8]],
+  ["One position later",[9,17,8]],
+  ["Half a page later",[12,20,8]],
+  ["Aligned at sixteen",[16,24,8]]
+]
+~~~
+
+### Predict
+
+How many distinct leaf pages would be read if all four queries shared a cache that never evicts a page?
+
+### Hint
+
+Take the union of the pages touched by the four ranges.
+
+### Answer
+
+**2**. Only pages one and two are needed. Their shared use lets a cache satisfy the repeated requests.
+
+### Observations
+
+~~~json
+[
+  [1,"All eight entries occupy page one."],
+  [2,"Seven entries use page one and the last uses page two."],
+  [2,"There are four qualifying entries on each of two pages."],
+  [1,"The entire range occupies page two."]
+]
+~~~
+
+### Transfer
+
+Suppose the start is uniformly distributed over the eight possible positions within a leaf page. For an eight-entry query, what is the expected number of pages touched?
+
+### Worked solution
+
+Exactly one start position is aligned and requires one page. The other seven positions require two. The expected count is (1 × 1 + 7 × 2)/8 = 15/8, or 1.875. Dividing the requested length by the capacity alone would underestimate typical work.

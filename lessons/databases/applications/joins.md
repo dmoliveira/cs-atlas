@@ -107,3 +107,55 @@ function available(copies, loans) {
 A copy with no history cannot appear in the borrowed set, so it survives. A copy with an open loan remains excluded even if it also has returned loans. Repeated open rows produce only one set member.
 
 Run both SQL formulations on the same small fixture. Compare their sorted results with a sorted copy of the JavaScript answer. That checks the query’s meaning without depending on its execution plan.
+
+## Check whether loan history changes availability
+
+A library lists physical copies 8, 3 and 6 in that display order. A staff member needs the IDs of available copies. Copy 8 has an open loan. Copy 3 has no loans yet. Copy 6 has been returned.
+
+A common join mistake is to select rows with a returned loan. That misses the copy with no history. It can also show a copy as available merely because its previous loan ended, even while a different loan remains open.
+
+Keep the copies fixed. Add returned loans, then add a new open loan for copy 6. Finally close the remaining open loan for copy 8. The result should preserve the original display order and list each available copy once.
+
+Think of the query as a set difference. Begin with the known copies. Remove each ID for which an open loan exists.
+
+### Inputs
+
+~~~json
+[
+  ["One open loan",[[8,3,6],[[8,false],[6,true]]]],
+  ["More history",[[8,3,6],[[8,false],[6,true],[6,true]]]],
+  ["Six borrowed again",[[8,3,6],[[8,false],[6,true],[6,true],[6,false]]]],
+  ["Eight returned",[[8,3,6],[[8,true],[6,true],[6,true],[6,false]]]]
+]
+~~~
+
+### Predict
+
+In how many trials is copy 3 available even though it has no loan history?
+
+### Hint
+
+A copy with no open loan qualifies even if it never appears in the loan table.
+
+### Answer
+
+**4**. The condition is satisfied for copy 3 in every trial. Requiring a matching returned row would exclude it from all four.
+
+### Observations
+
+~~~json
+[
+  [[3,6],"Copy 3 has no history. Copy 6 has only a returned loan."],
+  [[3,6],"Another return changes no current availability."],
+  [[3],"The open loan for 6 excludes it despite its two prior returns."],
+  [[8,3],"Copy 8 becomes available and resumes its original position."]
+]
+~~~
+
+### Transfer
+
+A report joins copies to all their loans, then filters for returned loans or missing matches. In the third trial, which copy is wrongly included? Why would making the report distinct fail to repair the logic?
+
+### Worked solution
+
+Copy 6 has two returned loans as well as a current one. The filter includes it through the returned rows. Removing duplicates would reduce two incorrect entries to one incorrect entry. Instead, check for the absence of any open loan for that copy.

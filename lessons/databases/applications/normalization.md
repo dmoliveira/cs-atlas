@@ -101,3 +101,55 @@ function loanTitles(books, copies, loans) {
 The two maps represent two separate relationships. In the second test the copy IDs happen to match real book IDs, but they refer to different books. That exposes an incorrect shortcut that would look plausible on many fixtures.
 
 Compare the number of returned rows with the number of loans. Also inspect the identities and titles. A one-to-one row count alone does not prove that every relationship was followed correctly.
+
+## Follow a title correction through two levels of references
+
+A library owns two copies of one book and a single copy of another. Three historical loans reference those physical copies. The report displays the title found by following the copy’s book ID.
+
+A catalog editor corrects the first title. Both loan rows for that book immediately show the correction when the report is regenerated. The second book is unaffected even when its title happens to be identical.
+
+Use the four catalog snapshots below. First change the title, then give both books the same title, and finally change the order of the loan records. Observe which data changes require editing one stored fact and which affect only report ordering.
+
+The report describes current catalog titles. A historical receipt that must preserve wording at the time of checkout would require a separate snapshot or a versioned title record.
+
+### Inputs
+
+~~~json
+[
+  ["First catalog",[[[1,"Trees"],[2,"Graphs"]],[[11,1],[12,1],[21,2]],[[5,11],[7,12],[8,21]]]],
+  ["Title corrected",[[[1,"Tree Search"],[2,"Graphs"]],[[11,1],[12,1],[21,2]],[[5,11],[7,12],[8,21]]]],
+  ["Same title",[[[1,"Tree Search"],[2,"Tree Search"]],[[11,1],[12,1],[21,2]],[[5,11],[7,12],[8,21]]]],
+  ["Loans reordered",[[[1,"Tree Search"],[2,"Graphs"]],[[11,1],[12,1],[21,2]],[[8,21],[7,12],[5,11]]]]
+]
+~~~
+
+### Predict
+
+How many report rows change when moving from the first catalog to the corrected catalog?
+
+### Hint
+
+Find the loans whose copies refer to book one.
+
+### Answer
+
+**2**. Loan five uses copy eleven and loan seven uses copy twelve. Both copies point to book one, so both rows change.
+
+### Observations
+
+~~~json
+[
+  [[[5,"Trees"],[7,"Trees"],[8,"Graphs"]],"Two loans resolve to the same book through different copies."],
+  [[[5,"Tree Search"],[7,"Tree Search"],[8,"Graphs"]],"One catalog change appears in two report rows."],
+  [[[5,"Tree Search"],[7,"Tree Search"],[8,"Tree Search"]],"The matching strings do not merge the distinct book IDs."],
+  [[[8,"Graphs"],[7,"Tree Search"],[5,"Tree Search"]],"The report follows the new order of loan IDs."]
+]
+~~~
+
+### Transfer
+
+The team needs both the title at checkout and the current title. Outline a data model that preserves these two meanings when a book is renamed.
+
+### Worked solution
+
+Keep the current title on the book row. Store the title at checkout as a historical value on the loan or reference a numbered title revision. The report can then show both versions. A correction to the current title should not silently change the archived receipt.

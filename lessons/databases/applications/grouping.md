@@ -109,3 +109,55 @@ function overdueCounts(readers, loans, today) {
 The initial map contributes one group for every requested reader. A qualifying row increments exactly one group. Readers with only historical loans retain zero.
 
 Test the project report with a reader who has no activity and another with only returned loans. Both should stay visible. Compare the sum of overdue counts against a separate count of qualifying rows.
+
+## Reconstruct the days when a reader becomes overdue
+
+A library reviews three reader accounts at the beginning of each day. Reader A has open loans due on days 10 and 12. Reader B has a loan due on day nine that has already been returned. Reader C has one open loan due on day eleven.
+
+Only open loans with due dates strictly earlier than the report date count as overdue. A loan due today is still within the allowed period. Keep the loan records unchanged and advance the reporting day.
+
+The function returns one count per reader, including zeros. Check the instant when each positive count first appears. The sum of the counts measures overdue loans, while the number of positive counts measures affected readers.
+
+A librarian who sends one reminder per reader needs the second quantity. An inventory check may instead need the total number of late copies.
+
+### Inputs
+
+~~~json
+[
+  ["Day ten",[["A","B","C"],[["A",10,false],["A",12,false],["B",9,true],["C",11,false]],10]],
+  ["Day eleven",[["A","B","C"],[["A",10,false],["A",12,false],["B",9,true],["C",11,false]],11]],
+  ["Day twelve",[["A","B","C"],[["A",10,false],["A",12,false],["B",9,true],["C",11,false]],12]],
+  ["Day thirteen",[["A","B","C"],[["A",10,false],["A",12,false],["B",9,true],["C",11,false]],13]]
+]
+~~~
+
+### Predict
+
+On day thirteen, enter the number of overdue loans followed by the number of readers who should receive a reminder.
+
+### Hint
+
+First sum the counts. Then count how many are positive.
+
+### Answer
+
+**3, 2**. A has two overdue loans and C has one. A single reminder can cover both of A’s loans.
+
+### Observations
+
+~~~json
+[
+  [[0,0,0],"The loan due on day nine has ended. Today’s deadline has not passed."],
+  [[1,0,0],"A has one overdue copy. C’s loan is due today."],
+  [[1,0,1],"C now joins A in the reminder list."],
+  [[2,0,1],"A’s second deadline has passed. Three loans affect two readers."]
+]
+~~~
+
+### Transfer
+
+A returns the copy due on day ten at the end of day eleven. What counts should be reported at the start of day twelve, and how many separate reminders should be sent?
+
+### Worked solution
+
+A’s earlier loan is now closed, and the loan due on day twelve is still on time. B has no open loan. C’s deadline has passed. The counts are [0, 0, 1], so only C receives a reminder. This shows why overdue counts can decrease even as the reporting date advances.

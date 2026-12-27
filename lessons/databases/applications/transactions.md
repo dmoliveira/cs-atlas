@@ -110,3 +110,55 @@ function returns(open, requests) {
 The Boolean guard models an atomic outcome. The database implementation still needs a transaction around the two writes. The model’s set preserves insertion order, so successful deletions leave the surviving IDs in their original order.
 
 For every trace, the initial count must equal the final count plus the committed return count. That identity catches a removal without a corresponding event.
+
+## Replay a return after its log write fails
+
+A library has three active loans, numbered 5, 9 and 12. Returning a book must close its loan and append an audit record in the same transaction. A failure to write the log causes the entire change to roll back.
+
+Start each trial from the same active list. A request gives the loan ID and a Boolean indicating whether its log write would succeed. An already closed loan must not create another audit entry.
+
+Compare a failed return, a retry, a repeated success and an interleaved return for a different loan. The program reports the remaining active IDs and the number of committed log entries.
+
+Use a conservation check after every trial. Each successful transaction removes one previously open loan and creates one entry. The initial number of loans should equal remaining open loans plus committed returns.
+
+### Inputs
+
+~~~json
+[
+  ["Failed log",[[5,9,12],[[9,false]]]],
+  ["Retry succeeds",[[5,9,12],[[9,false],[9,true]]]],
+  ["Repeated success",[[5,9,12],[[9,true],[9,true]]]],
+  ["Another loan returns",[[5,9,12],[[9,false],[12,true],[9,true]]]]
+]
+~~~
+
+### Predict
+
+How many committed entries are produced across all four independent trials?
+
+### Hint
+
+Add the second output components. The initial active list is restored for each run.
+
+### Answer
+
+**4**. The totals are zero, one, one and two. A failed or duplicate operation contributes no extra entry.
+
+### Observations
+
+~~~json
+[
+  [[[5,9,12],0],"The rollback leaves the entire active list intact."],
+  [[[5,12],1],"The retry closes loan nine and commits one log entry."],
+  [[[5,12],1],"The second request finds no open loan nine."],
+  [[[5],2],"The failure does not prevent loan twelve from committing before the retry."]
+]
+~~~
+
+### Transfer
+
+A service writes the log in a separate transaction before closing the loan. It crashes after the log commits. Which invariant fails, and what does a retry risk?
+
+### Worked solution
+
+Three loans remain active but one committed entry already exists, so the conservation check gives four instead of three. A retry might append another entry for the same return. A single transaction for both operations can eliminate that intermediate state. The service must also treat a retry of a committed return as a no-op.

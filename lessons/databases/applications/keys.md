@@ -107,3 +107,55 @@ function validLoans(copies, loans) {
 ~~~
 
 All rows must pass the membership test. Only open rows participate in the duplicate test. This independent check can audit a small table loaded from a file. In the project, use the database constraint to enforce the rule during concurrent writes.
+
+## Find which loan records can coexist
+
+A library owns two physical copies, 40 and 41. Each loan record references a copy. The second field says whether that loan has been returned. Borrowing a copy more than once is allowed, provided at most one loan remains open.
+
+One librarian proposes making the copy ID unique throughout the loan table. This would prevent two open loans but would also prohibit a second legitimate borrowing after a return.
+
+Try the same copy IDs with different return states. Then introduce an unknown copy ID. A returned loan still needs a valid reference to the holdings table.
+
+Separate the checks into two questions. Does every row refer to a real copy? Among the rows still open, does any copy occur more than once? Both must hold.
+
+### Inputs
+
+~~~json
+[
+  ["Two old loans",[[40,41],[[40,true],[40,true]]]],
+  ["One current loan",[[40,41],[[40,true],[40,false]]]],
+  ["Double booking",[[40,41],[[40,false],[40,false]]]],
+  ["Missing copy",[[40,41],[[40,true],[42,true]]]]
+]
+~~~
+
+### Predict
+
+How many valid datasets would a uniqueness rule on every loan’s copy ID wrongly reject?
+
+### Hint
+
+Look for repeated IDs in datasets that satisfy both the reference and open-loan rules.
+
+### Answer
+
+**2**. Both the two old loans and the one-current-loan scenario reuse copy 40 legally. Full uniqueness would reject them.
+
+### Observations
+
+~~~json
+[
+  [true,"Two ended loans can coexist for the same copy."],
+  [true,"The older loan is closed and only one remains open."],
+  [false,"Both loans claim the same physical copy at once."],
+  [false,"The returned loan still references a copy outside the library’s holdings."]
+]
+~~~
+
+### Transfer
+
+A librarian deletes a copy after it is withdrawn. The database should preserve its borrowing history. How could the library represent the withdrawal while keeping the reference rule valid?
+
+### Worked solution
+
+Keep the copy row with a status such as withdrawn. Exclude it from new loans and the availability report, while retaining its ID for historical loans. In the project, test an attempt to borrow a withdrawn copy and a report that still shows its past loans.
