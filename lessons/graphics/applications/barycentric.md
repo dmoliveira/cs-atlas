@@ -95,3 +95,55 @@ function pick(vertices, weights) {
 At least one weight is positive, so the denominator is positive. When all three depths agree, the common reciprocal cancels and the ordinary weighted sum works.
 
 For the cube project, test the center of each projected face and a point on a shared diagonal. The two triangles meeting along the diagonal should recover the same position there, up to rounding.
+
+## Move a triangle corner along its viewing ray
+
+A student clicks an image of a triangle whose projected corners are (0, 0), (2, 0) and (0, 2). The click is at (1, 0.5). Its screen weights are one quarter, one half and one quarter.
+
+Keep the first and third vertices at depth two. Move the second vertex along its viewing ray. At depth d its camera coordinates are (2d, 0, d). Its projected position stays at (2, 0), so the triangle’s outline and the click remain unchanged.
+
+The recovered surface point moves because the triangle has tilted in space. The reciprocal depth at the click is 0.25/2 + 0.5/d + 0.25/2. Invert that sum to find the new depth.
+
+Every reconstructed point should lie on the same viewing ray. Its x coordinate equals its depth and its y coordinate equals half that depth.
+
+### Inputs
+
+~~~json
+[
+  ["Near corner",[[[0,0,2],[2,0,1],[0,4,2]],[0.25,0.5,0.25]]],
+  ["Flat triangle",[[[0,0,2],[4,0,2],[0,4,2]],[0.25,0.5,0.25]]],
+  ["Corner at depth four",[[[0,0,2],[8,0,4],[0,4,2]],[0.25,0.5,0.25]]],
+  ["Corner at depth six",[[[0,0,2],[12,0,6],[0,4,2]],[0.25,0.5,0.25]]]
+]
+~~~
+
+### Predict
+
+If the second vertex moves to (20, 0, 10), what depth does the click recover? Round to two decimal places.
+
+### Hint
+
+Add one quarter to one half divided by ten. Take the reciprocal of that sum.
+
+### Answer
+
+**3.33**. The reciprocal depth is 0.25 + 0.05 = 0.30. Its reciprocal is 10/3, about 3.33.
+
+### Observations
+
+~~~json
+[
+  [[1.3333333333333333,0.6666666666666666,1.3333333333333333],"The click is at depth 4/3. The near corner receives two thirds of the surface weight."],
+  [[2,1,2],"All depths agree. The surface weights equal the screen weights."],
+  [[2.6666666666666665,1.3333333333333333,2.6666666666666665],"The corner now receives one third of the surface weight. The click is at depth 8/3."],
+  [[3,1.5,3],"A quarter of the surface weight belongs to the far corner. The click is still much closer than that corner."]
+]
+~~~
+
+### Transfer
+
+The corner keeps moving farther away along the same ray. Can the clicked point ever reach depth five? Give the limiting depth and explain why the fixed corners still matter.
+
+### Worked solution
+
+The term 0.5/d approaches zero as d grows. The other two contributions still sum to 0.25, so the depth approaches four from below. It cannot reach five. The projected click gives half the screen weight to the fixed vertices, and their reciprocal depths keep contributing even when the moving vertex is very far away.

@@ -99,3 +99,55 @@ function coverage(limit, side) {
 The half-cell offset on each axis contributes one whole unit to the numerator. With side four and limit one, six of sixteen samples lie strictly inside. Four samples lie on the boundary and are excluded.
 
 For this edge, the exact coverage at limit one is half. Try larger grids and compare the estimates with that reference. A shared edge in the renderer needs consistent ownership so adjacent faces assign each boundary sample exactly once.
+
+## Locate the brightness jumps as an edge moves
+
+A diagonal white face moves across a black pixel. The renderer tests sixteen sample centers using a four-by-four grid. A sample contributes white if its coordinate sum is strictly less than the moving limit.
+
+The sums on this grid are multiples of one quarter. The first diagonal contains one sample with sum 0.25. The next contains two samples with sum 0.5. The third contains three with sum 0.75.
+
+The true covered area grows smoothly as the edge moves. For limits between zero and one, the area is half the square of the limit. The sampled estimate changes only when the edge passes a diagonal of sample centers.
+
+Look for a pair of trials with the same brightness even though the line moved. Then find a much smaller movement that causes multiple samples to change at once.
+
+### Inputs
+
+~~~json
+[
+  ["Just below one half",[0.49,4]],
+  ["Exactly one half",[0.5,4]],
+  ["Just above one half",[0.51,4]],
+  ["Just above three quarters",[0.76,4]]
+]
+~~~
+
+### Predict
+
+If the limit is exactly 0.75, how many of the sixteen sample centers lie inside?
+
+### Hint
+
+Include the diagonals with sums 0.25 and 0.5. The samples with sum 0.75 are on the boundary.
+
+### Answer
+
+**3**. The first diagonal contributes one and the second contributes two. The third contributes none at equality.
+
+### Observations
+
+~~~json
+[
+  [0.0625,"Only the sample with sum 0.25 passes. The two samples at 0.5 remain outside."],
+  [0.0625,"The strict comparison excludes the two samples exactly on the edge. The brightness stays at one sixteenth."],
+  [0.1875,"The next diagonal adds two samples at once. Three of sixteen samples now pass."],
+  [0.375,"Three more samples enter together at the next crossing. The first three diagonals together cover six of sixteen samples."]
+]
+~~~
+
+### Transfer
+
+Two neighboring faces share the line x + y = 1. One uses a strict less-than test and the other a strict greater-than test. On the same grid, how many samples are left unassigned? Propose a rule that gives every sample exactly one owner.
+
+### Worked solution
+
+Four sample centers lie on the diagonal where the sum equals one. Both strict tests reject them, creating a gap. Give one face the rule x + y < 1 and the other x + y ≥ 1. The first face receives six samples and the second receives ten. The shared edge has a single owner and all sixteen samples are covered.

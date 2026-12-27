@@ -97,3 +97,55 @@ function shade(normal, material, lights) {
 The light direction affects all channels through one geometric factor. Reflectance then controls the fraction of each channel that the face returns. A grazing light contributes zero because its dot product with the normal is zero.
 
 The cost grows linearly with the number of lights. Check that reordering the lights does not change the result beyond ordinary rounding error. In the renderer, use normals and light directions expressed in the same coordinate frame.
+
+## Read a turning surface from its color channels
+
+A matte panel has reflectance [0.5, 1, 0.25]. A magenta light arrives from positive z with intensity [1, 0, 1]. A cyan light arrives from positive x with intensity [0, 1, 1]. The panel turns around the vertical axis.
+
+The red channel can receive light only from the front source. The green channel can receive light only from the side source. Both lights contribute blue. This arrangement lets the output color reveal the orientation of the panel.
+
+For a horizontal unit normal, the front factor is its z component clamped at zero. The side factor is its x component clamped at zero. Multiply each incoming channel by the corresponding reflectance.
+
+Notice what changes when the normal turns away from one light. A negative dot product contributes nothing. The other light can still illuminate the surface.
+
+### Inputs
+
+~~~json
+[
+  ["Face the front light",[[0,0,1],[0.5,1,0.25],[[[0,0,1],[1,0,1]],[[1,0,0],[0,1,1]]]]],
+  ["Turn toward both",[[0.6,0,0.8],[0.5,1,0.25],[[[0,0,1],[1,0,1]],[[1,0,0],[0,1,1]]]]],
+  ["Face the side light",[[1,0,0],[0.5,1,0.25],[[[0,0,1],[1,0,1]],[[1,0,0],[0,1,1]]]]],
+  ["Turn away from the front",[[0.8,0,-0.6],[0.5,1,0.25],[[[0,0,1],[1,0,1]],[[1,0,0],[0,1,1]]]]]
+]
+~~~
+
+### Predict
+
+For a normal of (0.8, 0, 0.6), enter the linear red, green and blue outputs in order.
+
+### Hint
+
+The red output is half the front factor. The green output is the side factor. Blue receives a quarter of their sum.
+
+### Answer
+
+**0.3, 0.8, 0.35**. The two factors are 0.6 and 0.8. Their sum remains 1.4, so the blue result matches the second trial even though red and green change.
+
+### Observations
+
+~~~json
+[
+  [[0.5,0,0.25],"Only the magenta light contributes. Its blue component is reduced to a quarter by the panel."],
+  [[0.4,0.6,0.35],"The factors are 0.8 and 0.6. Their sum gives incoming blue of 1.4, reduced to 0.35 by the material."],
+  [[0,1,0.25],"The front light is tangent to the surface. Only the cyan source supplies green and blue."],
+  [[0,0.8,0.2],"The negative front factor is clamped to zero. It cannot reduce the blue supplied by the side light."]
+]
+~~~
+
+### Transfer
+
+Allow the panel to tilt vertically as well as turn horizontally. A pixel now has linear color [0.3, 0, 0.15]. Find two different unit normals that could produce it. Which information about the normal has been lost?
+
+### Worked solution
+
+The red value fixes z at 0.6. Green is zero, so x may be zero or negative. The unit length condition gives x² + y² = 0.64. Both (−0.8, 0, 0.6) and (0, 0.8, 0.6) work. The lights ignore y, and clamping hides how far x extends behind the side light. Blue confirms the sum of the two factors without resolving the ambiguity.

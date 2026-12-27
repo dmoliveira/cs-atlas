@@ -94,3 +94,55 @@ function clip(a, b, near, far) {
 Sorting by parameter preserves direction for both increasing and decreasing depths. Intersecting with the original segment prevents a crossing on an infinite extension from becoming a false hit.
 
 In the cube renderer, use this routine to draw wireframe edges. For filled faces, clipping each edge alone can leave a gap along the cut. The polygon clipping rule in the chapter supplies the new boundary connecting those intersections.
+
+## Follow an edge as the near plane passes through it
+
+A wireframe edge runs from (−4, 0, 1) to (4, 8, 9). The far plane stays at depth eleven. An artist moves the near plane forward to see which part of the edge survives.
+
+Depth increases by eight along the edge. Both horizontal and vertical coordinates also increase by eight. A point at depth z on this segment therefore has x = z − 5 and y = z − 1.
+
+The first surviving point is where the near plane meets the segment, provided the plane lies between the endpoint depths. The other endpoint stays fixed while the plane moves forward.
+
+At depth nine the two surviving endpoints coincide. The intersection contains one point. A further movement leaves the entire edge outside the visible interval. These two cases need different representations in a geometry routine.
+
+### Inputs
+
+~~~json
+[
+  ["Near plane at three",[[-4,0,1],[4,8,9],3,11]],
+  ["Near plane at five",[[-4,0,1],[4,8,9],5,11]],
+  ["Near plane at nine",[[-4,0,1],[4,8,9],9,11]],
+  ["Near plane at ten",[[-4,0,1],[4,8,9],10,11]]
+]
+~~~
+
+### Predict
+
+With the near plane at depth seven, what fraction of the original edge length survives?
+
+### Hint
+
+The depth changes linearly along this straight edge. Compare the surviving depth interval with the original span of eight.
+
+### Answer
+
+**0.25**. The visible interval runs from seven to nine. Its length is two depth units out of eight. The same fraction of the three-dimensional length survives.
+
+### Observations
+
+~~~json
+[
+  [[[-2,2,3],[4,8,9]],"The first quarter of the edge is removed. Six of the eight depth units survive."],
+  [[[0,4,5],[4,8,9]],"The near plane reaches the midpoint. The portion with negative x is gone."],
+  [[[4,8,9],[4,8,9]],"Only the last endpoint survives. The closed depth interval includes that point."],
+  [null,"The edge never reaches depth ten. The intersection is empty."]
+]
+~~~
+
+### Transfer
+
+Now use near depth three and far depth seven, and traverse the original edge in reverse. Give the two clipped endpoints in order. At unit focal distance, what are their projected horizontal coordinates?
+
+### Worked solution
+
+The reverse traversal first reaches depth seven at (2, 6, 7), then depth three at (−2, 2, 3). Their projected horizontal coordinates are 2/7 and −2/3. The endpoints are equally far from the world center in x, but the nearer point has a larger projected offset because its depth is smaller.

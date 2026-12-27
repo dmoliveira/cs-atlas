@@ -90,3 +90,55 @@ function recover(left, right, row, focal, baseline, center) {
 The calculation uses the same focal length in both cameras and a baseline parallel to the image’s horizontal axis. Every valid result can be checked by projecting it into both views.
 
 For the software renderer, generate a second image by moving the eye horizontally while leaving its orientation fixed. Compare reconstructed corner positions with the original mesh. Resize both images together and update their focal length and centers in pixels.
+
+## Check a stereo rig after moving the right camera
+
+An engineer observes a point one meter to the right of the left camera, half a meter above it and five meters ahead. Both cameras use focal length 400 pixels and principal point (320, 240). The left image shows the point at column 400 and row 200.
+
+The right camera slides along the horizontal axis. Increasing the separation between the cameras increases the disparity of a fixed point. With depth five, each meter of separation produces 400/5 = 80 pixels of disparity.
+
+In every trial the input baseline matches the actual camera spacing. The right column changes with the spacing while the left observation stays fixed. The reconstructed point should remain stationary.
+
+This gives a calibration check. If the camera moves but the software keeps the old baseline, the reconstruction still projects to the same left pixel. Its size and depth will be wrong by the same factor.
+
+### Inputs
+
+~~~json
+[
+  ["Eighth-meter baseline",[400,390,200,400,0.125,[320,240]]],
+  ["Quarter-meter baseline",[400,380,200,400,0.25,[320,240]]],
+  ["Half-meter baseline",[400,360,200,400,0.5,[320,240]]],
+  ["One-meter baseline",[400,320,200,400,1,[320,240]]]
+]
+~~~
+
+### Predict
+
+At a baseline of 0.75 meters, what column will the point occupy in the right image?
+
+### Hint
+
+Use 80 pixels of disparity per meter of separation. Subtract the disparity from the fixed left column.
+
+### Answer
+
+**340**. A baseline of 0.75 meters gives 60 pixels of disparity. The right column is 400 − 60 = 340.
+
+### Observations
+
+~~~json
+[
+  [[1,0.5,5],"Ten pixels of disparity give depth 400 × 0.125 / 10 = 5 meters."],
+  [[1,0.5,5],"The baseline and the disparity both double. Their ratio remains fixed."],
+  [[1,0.5,5],"The right image moves another twenty pixels left. All three recovered coordinates stay the same."],
+  [[1,0.5,5],"The point lies on the right camera’s vertical center line because its horizontal coordinate equals the baseline."]
+]
+~~~
+
+### Transfer
+
+Use the half-meter trial’s image measurements with a mistakenly configured baseline of 0.25 meters. Find the reconstructed point. Can checking the reprojection in both cameras with the same mistaken configuration expose this scale error?
+
+### Worked solution
+
+The disparity is forty pixels. The mistaken depth is 400 × 0.25/40 = 2.5 meters. The reconstructed point is (0.5, 0.25, 2.5). With the mistaken baseline, the right offset is 400 × (0.5 − 0.25)/2.5 = 40 pixels, still giving column 360. Both reprojections pass. An independent length measurement can reveal the scale error.
