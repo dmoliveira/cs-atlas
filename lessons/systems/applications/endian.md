@@ -89,3 +89,55 @@ function nextOffset(bytes, start) {
 The header is inspected only after proving that two bytes are available. A successful call advances by at least two, including when the payload is empty. This ensures a scanning loop can make progress on every complete record.
 
 For a systems implementation with fixed-width arithmetic, compare the declared length with the number of available payload bytes before adding it to a large cursor. That avoids relying on an addition that might overflow.
+
+## Separate a zero-length record from a truncated header
+
+A reader receives the bytes [2, 0, 65, 66, 0, 0, 1, 0, 67]. Records start with a two-byte little-endian length. The first length is two and the payload is A followed by B.
+
+An empty payload is legal. The reader still consumes the two header bytes, advancing to the following record. This matters for a loop that repeatedly assigns the returned offset to its cursor.
+
+The four trials start at different positions in the same byte sequence. The final one starts at the very last byte. The function checks only that a complete header and its declared payload fit. It cannot establish that a supplied offset is a genuine record boundary.
+
+Follow the returned offsets from the beginning. Stop when the cursor reaches the end of the stream. A null result before that point would indicate an incomplete record.
+
+### Inputs
+
+~~~json
+[
+  ["First header",[[2,0,65,66,0,0,1,0,67],0]],
+  ["Empty record",[[2,0,65,66,0,0,1,0,67],4]],
+  ["Last record",[[2,0,65,66,0,0,1,0,67],6]],
+  ["Only one byte left",[[2,0,65,66,0,0,1,0,67],8]]
+]
+~~~
+
+### Predict
+
+How many complete records can be read by following valid offsets from the beginning?
+
+### Hint
+
+Begin at zero and use each successful return as the next starting offset until you reach nine.
+
+### Answer
+
+**3**. The chain of record boundaries is 0, 4, 6 and 9. The empty record is the second of the three.
+
+### Observations
+
+~~~json
+[
+  [4,"The two-byte header and two-byte payload occupy positions zero through three."],
+  [6,"The zero length still consumes a full header."],
+  [9,"One payload byte follows the header. The returned offset is the end of the stream."],
+  [null,"The starting point lacks a second header byte."]
+]
+~~~
+
+### Transfer
+
+If a reader accidentally starts at position three instead of four, what length does it decode? Why can a bounds check sometimes fail to detect a wrong starting position?
+
+### Worked solution
+
+The bytes at three and four are 66 and zero, giving a length of 66. The resulting end would be 71, beyond the buffer, so this case fails. A misplaced offset could also encounter a small apparent length and produce a plausible end. To establish valid boundaries, retain the offset from the preceding successful parse.

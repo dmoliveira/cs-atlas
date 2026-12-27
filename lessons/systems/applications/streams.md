@@ -112,3 +112,55 @@ function readChunks(chunks) {
 Every successful iteration removes at least two bytes. Incomplete input exits the inner loop with its bytes intact. The simple array copies are suitable for the small examples here.
 
 Try splitting the eight-byte sample at each of its seven internal boundaries. Every split should yield the same two lengths and no retained bytes. This checks the parser against a change in transport behavior that should be invisible to the record consumer.
+
+## Change packet boundaries without changing the file
+
+A six-byte stream contains a one-byte record followed by the header of a two-byte record and just one payload byte. The visible bytes are [1, 0, 65, 2, 0, 66]. More data may arrive later.
+
+The reader should emit the first payload length and retain the entire incomplete second record. The record boundary is determined by the length header. A transport chunk boundary can occur anywhere.
+
+Replay the identical stream as one chunk, as two chunks separated at a record boundary, as a header split across reads and as six one-byte chunks.
+
+The final result gives the list of completed lengths and the exact pending bytes. Both parts should agree across all four runs. This property is a powerful way to test a streaming decoder.
+
+### Inputs
+
+~~~json
+[
+  ["Single chunk",[[[1,0,65,2,0,66]]]],
+  ["At a boundary",[[[1,0,65],[2,0,66]]]],
+  ["Split the header",[[[1],[0,65,2],[0,66]]]],
+  ["Byte by byte",[[[1],[0],[65],[2],[0],[66]]]]
+]
+~~~
+
+### Predict
+
+How many pending bytes remain after the last run?
+
+### Hint
+
+Count both bytes of the incomplete record’s header and the payload byte already received.
+
+### Answer
+
+**3**. The retained sequence is [2, 0, 66]. The second payload is only half present, so its length cannot yet be emitted as complete.
+
+### Observations
+
+~~~json
+[
+  [[[1],[2,0,66]],"The first record is complete. The second lacks one payload byte."],
+  [[[1],[2,0,66]],"The first chunk is a full record. The second remains pending."],
+  [[[1],[2,0,66]],"The decoder must retain a single header byte across both cuts."],
+  [[[1],[2,0,66]],"Six small deliveries reconstruct the same two record prefixes."]
+]
+~~~
+
+### Transfer
+
+A final chunk supplies [67, 0, 0]. What should the complete lengths and eventual pending bytes be? Account for every byte in the original stream and the new chunk.
+
+### Worked solution
+
+The first new byte completes the two-byte payload. The remaining two zeros encode an empty record. The completed lengths are [1, 2, 0] and the pending array is empty. Three headers occupy six bytes and the payloads total three, matching the nine bytes received.

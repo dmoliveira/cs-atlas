@@ -102,3 +102,55 @@ function layout(widths) {
 After each iteration the offset marks the first unused byte. The next aligned start is at or beyond that point, so fields cannot overlap. The final rounding makes the next record a legal starting point.
 
 Verify the offsets by testing whether each is divisible by its own width. Then add one stride to every offset and repeat the test. This checks the property that matters for arrays of records.
+
+## Measure the cost of a field order
+
+A binary descriptor contains four fields with widths 4, 2, 1 and 1 bytes. The layout rule requires every field to begin at a multiple of its own width. The next descriptor must start at a multiple of four.
+
+The payload always occupies eight bytes. Padding can appear between fields and at the end of the record. To measure overhead, subtract eight from the stride returned as the final output entry.
+
+Compare four arrangements. Start with the widest field first, then put a narrow field before it. In the other trials, pay attention to whether a narrow field can fill a hole left by alignment.
+
+A different layout can change the file format even when the record size stays the same. A decoder needs the same field order as the writer.
+
+### Inputs
+
+~~~json
+[
+  ["Wide fields first",[[4,2,1,1]]],
+  ["Narrow field first",[[1,4,2,1]]],
+  ["Fill the first gap",[[1,1,2,4]]],
+  ["Separate narrow fields",[[2,1,4,1]]]
+]
+~~~
+
+### Predict
+
+How many arrangements achieve the minimum possible stride?
+
+### Hint
+
+A stride cannot be smaller than the sum of the field widths. Look for exactly eight.
+
+### Answer
+
+**2**. The first and third arrangements contain no padding. The other two require four additional bytes per record.
+
+### Observations
+
+~~~json
+[
+  [[0,4,6,7,8],"Every field begins at an aligned position and the stride is eight."],
+  [[0,4,8,10,12],"Three bytes precede the four-byte field and one byte pads the end."],
+  [[0,1,2,4,8],"The two narrow fields together reach the next two-byte boundary."],
+  [[0,2,4,8,12],"One byte of internal padding and three at the end give stride twelve."]
+]
+~~~
+
+### Transfer
+
+For a file of 500 descriptors, how much space does the compact layout save over the twelve-byte layout? Why could changing only the writer break the reader?
+
+### Worked solution
+
+Each descriptor saves four bytes, so 500 save 2,000 bytes. A reader that still expects the old offsets could interpret padding as data. It would also step twelve bytes between records even though the next record begins after eight. Store or agree on the layout version before changing the format.

@@ -101,3 +101,55 @@ function snapshots(records) {
 Each array is created while the correct bytes are present. The subsequent call to `set` only changes the scratch buffer. In a more general reader, copy just the live portion of the buffer rather than an unused suffix.
 
 For the record project, hold two decoded results across a third read. Repeating the test with different payloads helps reveal shared storage that identical values would conceal.
+
+## Detect aliasing by changing only the last record
+
+A file reader reuses a two-byte scratch buffer. It must retain the first record for a report written after the file closes. A developer saves a reference to the scratch buffer on every iteration.
+
+If all input records happen to contain the same bytes, a reference and a copy produce identical output. The test would give false confidence. Keep the first two records fixed and vary the final record to expose the difference.
+
+The correct function creates an independent snapshot after every read. A faulty function that saves the same buffer three times would show the final contents at all three positions.
+
+Compare the first two output rows across the four runs. They should survive even when the final input differs. A single earlier record changing in response to a later read is evidence of shared storage.
+
+### Inputs
+
+~~~json
+[
+  ["All equal",[[[4,9],[4,9],[4,9]]]],
+  ["Change first byte",[[[4,9],[4,9],[7,9]]]],
+  ["Change second byte",[[[4,9],[4,9],[4,1]]]],
+  ["Change both bytes",[[[4,9],[4,9],[0,255]]]]
+]
+~~~
+
+### Predict
+
+How many inputs would expose the faulty implementation that keeps three references to one scratch buffer?
+
+### Hint
+
+Check whether the last record is different from the first two.
+
+### Answer
+
+**3**. In the last three runs an alias would replace earlier values with the last buffer contents. Equal values in the first run hide that error.
+
+### Observations
+
+~~~json
+[
+  [[[4,9],[4,9],[4,9]],"The repeated values alone cannot distinguish copies from aliases."],
+  [[[4,9],[4,9],[7,9]],"The first two snapshots keep their original first byte."],
+  [[[4,9],[4,9],[4,1]],"The earlier second bytes remain nine."],
+  [[[4,9],[4,9],[0,255]],"Both positions of the final record differ from the saved prefix."]
+]
+~~~
+
+### Transfer
+
+For records [1, 2], [3, 4] and [5, 6], suppose the reader copies only the first record and stores views for the next two. What is the final report?
+
+### Worked solution
+
+The first snapshot remains [1, 2]. Both views share the scratch storage, so after the final read each contains [5, 6]. The report becomes [[1, 2], [5, 6], [5, 6]]. Inspecting all three positions is necessary to find the partial repair.

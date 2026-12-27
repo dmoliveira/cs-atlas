@@ -100,3 +100,55 @@ function utf8Size(text) {
 The four branches partition valid scalar values by their encoded lengths. The loop needs constant extra space and visits each code point once. For a real writer, encode the string once and use the length of the resulting byte array as the header value. An independent count like this one helps test the writer.
 
 Check the length against the largest representable two-byte value before writing it. A payload of 65,536 bytes cannot be represented by an unsigned two-byte length.
+
+## Budget the payload for visually similar labels
+
+A record reader stores short labels in UTF-8. An editor suggests allocating one byte for every visible character. That works for the English label “Cafe”, but a name can contain an accent or a symbol represented by several bytes.
+
+Use four spellings of a cafe label. The accented form can use a single precomposed letter or a plain e followed by a combining accent. These two forms look alike in many fonts. Their code point sequences differ.
+
+The prefix Caf occupies three ASCII bytes. A precomposed é occupies two bytes. In the decomposed form, e occupies one and the combining acute accent occupies two. A final coffee symbol can also require several bytes.
+
+The experiment measures payload size before the two-byte record header is added. Compare the counts with a five-byte payload budget. A reader that guesses the boundary from visual length might consume part of the next record.
+
+### Inputs
+
+~~~json
+[
+  ["ASCII label",["Cafe"]],
+  ["Precomposed accent",["Café"]],
+  ["Combining accent",["Café"]],
+  ["Coffee symbol",["Café☕"]]
+]
+~~~
+
+### Predict
+
+How many labels fit a five-byte payload limit?
+
+### Hint
+
+Compare each payload size with five. The header is stored separately.
+
+### Answer
+
+**2**. The ASCII and precomposed labels fit. The decomposed form needs six bytes even though it can look identical to the precomposed spelling.
+
+### Observations
+
+~~~json
+[
+  [4,"All four letters occupy one byte each."],
+  [5,"The precomposed é adds two bytes to the three-byte prefix."],
+  [6,"The plain e contributes one byte and the combining accent contributes two."],
+  [8,"The coffee symbol U+2615 adds three more bytes."]
+]
+~~~
+
+### Transfer
+
+A system allocates seven bytes for the whole record, including the two-byte header. Can it hold the decomposed label? What would a normalization step change if the application allows it?
+
+### Worked solution
+
+The decomposed label requires eight bytes including its header, one too many. Normalizing the letter and accent to the single precomposed é reduces the payload to five bytes, so the record fits exactly. If preserving the original code points is required, allocate more space and keep the original bytes.
