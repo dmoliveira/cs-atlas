@@ -102,3 +102,55 @@ function peaks(tree) {
 The fixed calculation follows the source order at every node. The optimized calculation makes the best choice using the best schedules for each child. Since each subtree finishes with one result, the order affects the peak through that one waiting value.
 
 For a chain of additions nested to the right, the fixed peak grows with the number of leaves. The optimized peak stays at two. Verify the difference by recording the stack length after each emitted instruction.
+
+## Fit the same six operands into a smaller stack
+
+A compiler for a pocket calculator has room for three stack values. It receives four expressions with the same six number leaves and the same five subtraction operators. The grouping varies, so their mathematical results can differ.
+
+A leaf needs one slot. When evaluating a binary tree, one completed child waits on the stack throughout the other child’s calculation. If the child needing more slots runs first, its peak can occur before any sibling value is waiting.
+
+For a chain growing to the right, a strict left-first compiler pushes each left operand before it can finish the chain. A compiler free to choose the order can work from the deepest pair outward and swap the two operands before each subtraction that needs it.
+
+Look at the third trial. Its top-level children each need two slots with a good schedule. Whichever child goes second must compute with the first result still present.
+
+### Inputs
+
+~~~json
+[
+  ["Left chain",[["-",["-",["-",["-",["-",9,8],7],6],5],4]]],
+  ["Right chain",[["-",9,["-",8,["-",7,["-",6,["-",5,4]]]]]]],
+  ["Two short chains",[["-",["-",["-",9,8],7],["-",["-",6,5],4]]]],
+  ["Pair and right chain",[["-",["-",9,8],["-",7,["-",6,["-",5,4]]]]]]
+]
+~~~
+
+### Predict
+
+How many swaps does the two-slot schedule for the right chain need if the deepest pair is evaluated left first and every other subtraction evaluates the right child first?
+
+### Hint
+
+The deepest subtraction already has its operands in order. Count the remaining subtraction nodes.
+
+### Answer
+
+**4**. Five subtractions combine six leaves. The innermost one needs no swap. Each of the remaining four pushes its left operand after its right result and must exchange the top two values.
+
+### Observations
+
+~~~json
+[
+  [[2,2],"Each subtraction leaves one result. The next operand needs one more slot."],
+  [[6,2],"Left-first evaluation pushes all six leaves. Starting at the deepest pair keeps the peak at two."],
+  [[3,3],"Each side needs two slots. One side must complete while the other result occupies a slot."],
+  [[5,3],"The right chain can run in two slots. The completed left pair adds one waiting value during that computation."]
+]
+~~~
+
+### Transfer
+
+A compiler tries to save space by replacing a right chain of subtraction with a left chain. Evaluate the first two trials to decide whether that rewrite is valid. Give a safe way to reduce the peak without changing the tree.
+
+### Worked solution
+
+The left chain gives 9 − 8 − 7 − 6 − 5 − 4 = −21. The right chain starts with 5 − 4 = 1, then produces 5, 2, 6 and finally 3. The rewrite changes the value. Keep the original grouping, evaluate the deepest pair first and use a swap before each remaining subtraction to preserve operand order.

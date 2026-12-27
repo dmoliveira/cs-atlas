@@ -110,3 +110,55 @@ function scan(source) {
 Each successful pass advances the cursor, including a comment that runs right to the end. Every emitted span can be used to recover the original characters with `slice`. The scan takes linear time in the length of the source.
 
 Try passing the resulting text fields to the parser and retaining the two positions for each diagnostic. The parser can then point to a misplaced operator even when a long comment precedes it.
+
+## Keep diagnostic positions stable when a comment changes
+
+A student writes a calculator expression containing an unfamiliar character. The editor uses the scanner’s integer result to underline that character. If scanning succeeds, it uses the returned half-open spans to highlight individual tokens.
+
+Start with a four-character line. The third character is an at sign. Replacing it with a hash introduces a comment that consumes the rest of the line. The scanner can now finish even though the surviving expression ends with a plus operator.
+
+Add a second line to supply an operand. A Unix newline occupies one position in the source. Every skipped character still counts toward the next token’s starting position. This lets the editor highlight the original text directly.
+
+In the last run, an at sign appears just after a valid product on the second line. A scanner that accidentally kept the comment open across the newline would miss it.
+
+### Inputs
+
+~~~json
+[
+  ["Unknown character",["4+@2"]],
+  ["Start a comment",["4+#2"]],
+  ["Add a line",["4+#2\n6*7"]],
+  ["Error after the product",["4+#2\n6*7@"]]
+]
+~~~
+
+### Predict
+
+Insert a single tab immediately before the six in the last run. At what index will the scanner report the at sign?
+
+### Hint
+
+Count the tab as one character even if the editor displays it as several columns.
+
+### Answer
+
+**9**. The insertion moves every character from the six onward one position to the right. The previous error at index eight moves to nine.
+
+### Observations
+
+~~~json
+[
+  [2,"The at sign is at index two. Scanning stops before the final digit."],
+  [[["4",0,1],["+",1,2]],"The hash and the following digit are skipped. Checking whether the plus has a right operand belongs to the parser."],
+  [[["4",0,1],["+",1,2],["6",5,6],["*",6,7],["7",7,8]],"The newline ends the comment. The first token on the second line starts at index five."],
+  [8,"The new at sign is outside the comment. The scanner returns its absolute position."]
+]
+~~~
+
+### Transfer
+
+A formatter expands each tab to four spaces before scanning. The editor still highlights the original text. For the modified last run, what index does the formatter report and how should the editor recover the original location?
+
+### Worked solution
+
+The four spaces add three positions compared with one tab, so the formatter reports twelve. Subtract three for this tab to recover index nine. For general edits, record a mapping from positions in the expanded text back to the original source, or scan the original before formatting. Visual column numbers and source offsets serve different purposes.

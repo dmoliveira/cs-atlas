@@ -134,3 +134,55 @@ function tree(tokens) {
 The next token determines the role of a minus through the function currently reading it. Each recursive call consumes a sign or an opening parenthesis first. A term finishes its multiplication chain before the surrounding expression can combine it with another term.
 
 The valid-input assumption lets the exercise skip a known closing parenthesis. For the project, verify that token explicitly and require the cursor to finish at the end of the list.
+
+## Move parentheses without changing the order of the numbers
+
+Four students write expressions using the same numbers and operators in the same order. They disagree about the result. The only difference is where they put parentheses.
+
+Trace a tree from its root. The root operation runs after both child expressions have produced their values. A root subtraction with a multiplication on the right means the product is ready before the subtraction happens.
+
+Without parentheses, the two subtractions group from the left and multiplication binds more tightly. Parentheses can force a smaller expression to become a single operand of multiplication. They can also change which subtraction supplies the right operand of another.
+
+The tree stores those decisions directly. Once the grouping is known, the evaluator can compute the result without consulting the original punctuation.
+
+### Inputs
+
+~~~json
+[
+  ["No parentheses",[[18,"-",4,"-",2,"*",3]]],
+  ["Group the middle",[[18,"-","(",4,"-",2,")","*",3]]],
+  ["Group the left",[["(",18,"-",4,"-",2,")","*",3]]],
+  ["Group the right",[[18,"-","(",4,"-",2,"*",3,")"]]]
+]
+~~~
+
+### Predict
+
+What result would the unparenthesized expression produce if subtraction were incorrectly grouped from the right while multiplication kept its precedence?
+
+### Hint
+
+Write the right operand of the first subtraction as a complete expression before evaluating it.
+
+### Answer
+
+**20**. Right grouping gives 18 − (4 − 2 × 3). The inner subtraction yields −2, so the outer subtraction yields 20.
+
+### Observations
+
+~~~json
+[
+  [["-",["-",18,4],["*",2,3]],"The left child is fourteen and the right child is six. The root returns eight."],
+  [["-",18,["*",["-",4,2],3]],"Four minus two becomes a single factor. Its product with three is six, so the result is twelve."],
+  [["*",["-",["-",18,4],2],3],"The two subtractions finish first. Multiplying twelve by three gives 36."],
+  [["-",18,["-",4,["*",2,3]]],"The right child evaluates to minus two. Subtracting it from eighteen gives twenty."]
+]
+~~~
+
+### Transfer
+
+A pretty-printer wants to drop parentheses from the fourth trial while preserving the tree. Can it do so? Give a second example where dropping parentheses changes the tree even though the numeric result is preserved.
+
+### Worked solution
+
+The fourth trial needs its parentheses. Without them, the first trial’s tree gives eight instead of twenty. For a case where the value survives, compare 2 + (3 + 4) with 2 + 3 + 4. The first tree groups the last two leaves and the second groups the first two. Both yield nine. A printer promising the same tree must preserve the grouping even there.

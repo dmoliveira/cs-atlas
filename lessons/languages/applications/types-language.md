@@ -102,3 +102,55 @@ function infer(node) {
 For a conditional, equal branch types of Error still return Error. An invalid test also causes the whole conditional to fail. The traversal visits every node once and uses a call stack proportional to the tree depth.
 
 Compare this static pass with an evaluator that runs only the chosen branch. Test both on a false branch that contains an invalid comparison. That example separates the two responsibilities clearly.
+
+## Locate a type error in a branch that never runs
+
+A calculator offers a conditional shortcut. If the test is true, the expression returns the integer seven. Otherwise it calculates a fallback value. The main test is the literal true in every trial, so the fallback never runs during ordinary evaluation.
+
+A static checker still visits the fallback. A comparison is a valid Boolean expression, but it cannot stand in for an integer when the other branch returns seven. A comparison can instead select between two integer alternatives.
+
+The last trial introduces a faulty addition inside that nested conditional. Even though both conditionals have predictable tests, the type rules still apply to every operand. Start at the leaves, work upward and identify the first node whose rule fails.
+
+The checker reports only the type of the root. A useful editor would preserve the path to the first failing node so the author can repair the smallest relevant expression.
+
+### Inputs
+
+~~~json
+[
+  ["Integer fallback",[["if",true,7,["+",2,3]]]],
+  ["Comparison as fallback",[["if",true,7,["<",2,3]]]],
+  ["Comparison as a test",[["if",true,7,["if",["<",2,3],1,0]]]],
+  ["Bad addition inside",[["if",true,7,["if",["<",2,3],1,["+",false,0]]]]]
+]
+~~~
+
+### Predict
+
+How many of the four trees would a test that evaluates only the chosen branch successfully run to the value seven?
+
+### Hint
+
+Consider which subtree the literal true selects before inspecting the fallback.
+
+### Answer
+
+**4**. Every test selects the same integer literal. None of the fallback expressions is evaluated, so this runtime test misses both static errors.
+
+### Observations
+
+~~~json
+[
+  ["Int","The addition returns an integer. Both branches agree and the main test is Boolean."],
+  ["Error","The comparison itself is valid. Its Boolean result conflicts with the integer in the first branch."],
+  ["Int","The nested conditional converts a Boolean choice into an integer result. Both alternatives have the same type."],
+  ["Error","The addition receives a Boolean operand. Its error propagates through both conditionals."]
+]
+~~~
+
+### Transfer
+
+The language designer proposes checking only branches that a compiler can prove reachable. In the last trial, would this rule change the outcome? Now replace the outer true and the inner comparison with independent Boolean inputs. Which combination exposes the faulty addition?
+
+### Worked solution
+
+With the original constant tests, the outer fallback is unreachable, so checking only reachable expressions would accept the tree. With independent inputs, the outer test must be false to enter the fallback. The inner test must also be false to select the addition. That path tries to add a Boolean to an integer. A checker that accepts the tree for arbitrary inputs must account for that path.

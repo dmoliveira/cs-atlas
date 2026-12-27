@@ -108,3 +108,55 @@ function evaluate(expr) {
 The new frame points to the old environment. Neither branch of a binary expression changes the chain available to its sibling. A variable reference walks at most as many frames as there are enclosing local bindings.
 
 Try recording how many frames each reference visits. The price example would search two frames for fee and one for the final price. This is a small model of how an interpreter can resolve names without copying every outer variable.
+
+## Check which value a local calculation captures
+
+A billing expression starts with a base price of four. A rush order doubles that price. The service fee is one more than the price at the point where the fee is calculated. The final total adds the current price and the saved fee.
+
+The calculator binds a local name to a number. When it evaluates a fee expression, it immediately looks up the nearest price and stores the result. A later binding of the same price name leaves that saved number intact.
+
+In the first trial the surcharge comes after the fee calculation. The next two trials move or rename bindings. Follow the environment from the outermost expression inward and record the price available at each use of the name.
+
+In the final trial the promotion is local to one operand of an addition. The second operand sees the price from the enclosing expression again. This is useful for comparing an adjusted price with the original price in one calculation.
+
+### Inputs
+
+~~~json
+[
+  ["Fee before surcharge",[["let","p",4,["let","fee",["+","p",1],["let","p",["*","p",2],["+","p","fee"]]]]]],
+  ["Fee after surcharge",[["let","p",4,["let","p",["*","p",2],["let","fee",["+","p",1],["+","p","fee"]]]]]],
+  ["Keep both prices",[["let","p",4,["let","rush",["*","p",2],["let","fee",["+","p",1],["+","rush","fee"]]]]]],
+  ["Surcharge in one operand",[["let","p",4,["+",["let","p",["*","p",2],"p"],["+","p",1]]]]]
+]
+~~~
+
+### Predict
+
+In the fourth trial, what total would a faulty evaluator return if the inner value of p leaked into the right operand?
+
+### Hint
+
+Keep the left result of eight. Use the leaked price when computing the fee on the right.
+
+### Answer
+
+**17**. The right operand would add one to eight instead of four. The faulty total would be 8 + 9.
+
+### Observations
+
+~~~json
+[
+  [13,"The fee captures five. The inner price is eight, so the final sum is thirteen."],
+  [17,"The fee calculation sees the inner price of eight. It contributes nine."],
+  [13,"The name rush holds eight. The original p still supplies the base for the fee."],
+  [13,"The left operand returns eight. The right operand starts in the outer environment and returns five."]
+]
+~~~
+
+### Transfer
+
+Change only the original price from four to seven in the first two trials. Find both totals. Explain how the difference between them depends on the original price.
+
+### Worked solution
+
+The first fee is eight and the doubled price is fourteen, so the first total is 22. The second fee is fifteen, giving 29. For an original price p, the two expressions yield 2p + (p + 1) and 2p + (2p + 1). The second exceeds the first by p because only the fee calculation changes.

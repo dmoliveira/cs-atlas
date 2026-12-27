@@ -102,3 +102,55 @@ function numberStatus(text) {
 An invalid transition can return immediately because every transition from Dead would stay there. All other states are represented explicitly. The work grows with the number of characters, and the state fits in a fixed amount of memory.
 
 The interpreter’s core grammar uses integers. When experimenting with this decimal extension, check the lexical rule independently before deciding how the evaluator should handle fractional results.
+
+## Decide when a stream of digits can be committed
+
+A live score editor receives fragments of a decimal number. The input ends with a separate commit signal. Until that signal arrives, the editor can show a preview and keep accepting more characters.
+
+Try the four prefixes below in order. The first contains a complete integer. A point extends the same token and temporarily makes it incomplete. The next digits make it complete again. A second point breaks the grammar and forces the user to revise the text.
+
+A preview of the integer is useful, but saving it as soon as the machine says ready would split a single decimal into two pieces. The caller needs both the current state and an indication of whether the user has finished typing.
+
+At commit time, accept only a ready token. During editing, allow the waiting state to persist. For invalid text, identify the first character that left the set of possible prefixes.
+
+### Inputs
+
+~~~json
+[
+  ["Integer prefix",["568"]],
+  ["Point arrives",["568."]],
+  ["Fraction arrives",["568.04"]],
+  ["Another point",["568.04."]]
+]
+~~~
+
+### Predict
+
+If the editor receives the fragments 568, a point, 0 and 4 separately and checks after every fragment, how many checks return ready?
+
+### Hint
+
+Check the entire accumulated text each time. The prefix with just one fractional digit is already complete.
+
+### Answer
+
+**3**. The four prefixes are 568, 568., 568.0 and 568.04. Only the second one is waiting.
+
+### Observations
+
+~~~json
+[
+  ["ready","The whole-number state accepts this prefix and can still consume a point."],
+  ["waiting","The point state needs a digit before the token can be committed."],
+  ["ready","Both digits belong to the fractional part. The zero after the point is significant to the value."],
+  ["invalid","A second point leaves the machine in its dead state. Appending digits cannot repair this prefix."]
+]
+~~~
+
+### Transfer
+
+A student types 568.04.5 and asks the editor to suggest one deletion that will produce a valid token. Which two single-character deletions work, and why is an automatic choice risky?
+
+### Worked solution
+
+Deleting the first point gives 56804.5. Deleting the second gives 568.045. Removing any digit leaves two points, so those are the only repairs by a single deletion. Both pass the machine, but they represent very different values. The editor can highlight both candidates and ask the user which value was intended.
