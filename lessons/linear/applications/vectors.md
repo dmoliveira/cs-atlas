@@ -96,3 +96,55 @@ function drag(points, from, to, scale) {
 Only two divisions are needed for the entire drag. Each point then uses two additions. The new array lets the caller keep the original positions for undo.
 
 Test the editor by dragging upward. The displayed y coordinate should increase in the mathematical view. Then reverse the drag and check that the original shape returns.
+
+## Keep a drag consistent when the editor zooms
+
+A coordinate editor shows the same triangle at four zoom levels. Its mathematical vertices are (0, 0), (2, 0) and (0, 1). A pointer moves from pixel (80, 60) to (120, 40).
+
+The screen displacement is forty pixels to the right and twenty upward. Because screen rows increase downward, the vertical pixel change is negative. Convert it to a positive mathematical displacement before moving the vertices.
+
+At twenty pixels per unit, the move translates every vertex by (2, 1). At a higher zoom the same gesture covers fewer mathematical units. Each trial varies only the scale.
+
+A useful check is to subtract two vertices after the translation. The vector from the first vertex to the second should still be (2, 0). Translation changes each position by the same amount.
+
+### Inputs
+
+~~~json
+[
+  ["Ten pixels per unit",[[[0,0],[2,0],[0,1]],[80,60],[120,40],10]],
+  ["Twenty pixels per unit",[[[0,0],[2,0],[0,1]],[80,60],[120,40],20]],
+  ["Forty pixels per unit",[[[0,0],[2,0],[0,1]],[80,60],[120,40],40]],
+  ["Eighty pixels per unit",[[[0,0],[2,0],[0,1]],[80,60],[120,40],80]]
+]
+~~~
+
+### Predict
+
+By what factor does the mathematical displacement shrink between the first and last runs?
+
+### Hint
+
+Divide the first horizontal displacement by the last horizontal displacement. Both components scale by the same factor.
+
+### Answer
+
+**8**. The horizontal move goes from four units to half a unit. The vertical move goes from two units to a quarter.
+
+### Observations
+
+~~~json
+[
+  [[[4,2],[6,2],[4,3]],"The pointer moves four units right and two up."],
+  [[[2,1],[4,1],[2,2]],"Both components are half as large as in the first run."],
+  [[[1,0.5],[3,0.5],[1,1.5]],"The vertical component is half a unit."],
+  [[[0.5,0.25],[2.5,0.25],[0.5,1.25]],"The same gesture moves the triangle only half a unit horizontally."]
+]
+~~~
+
+### Transfer
+
+At forty pixels per unit, choose a new screen endpoint that produces the same mathematical displacement as the ten-pixel run, starting at (80, 60).
+
+### Worked solution
+
+A displacement of (4, 2) now requires 160 pixels right and eighty pixels up. The endpoint is (240, −20). The negative row lies above the original coordinate origin. If the editor clips the pointer to the visible canvas, that exact gesture may be impossible.

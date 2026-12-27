@@ -95,3 +95,55 @@ function localPoint(matrix, shift, screen) {
 ~~~
 
 The program implements the elimination formulas. Testing a matrix with both translation and rotation is useful because the order of operations is then easy to get wrong. Check each returned point by mapping it forward again.
+
+## Estimate how much a screen error grows in local coordinates
+
+An editor scales local x by a positive factor and leaves y unchanged. It then shifts the result by (10, 5). A click arrives at screen point (18, 8).
+
+Subtract the shift first. The displacement from the transformed origin is (8, 3). Undo the scaling by dividing the first component by its scale. Leave the second component alone.
+
+The four trials lower the horizontal scale while keeping the click fixed. At a small scale, many local units fit into a narrow part of the screen. Even a small horizontal measurement error can move the recovered point substantially.
+
+The last run collapses the horizontal direction entirely. The determinant is then zero. The function signals that a unique inverse does not exist.
+
+### Inputs
+
+~~~json
+[
+  ["Fourfold scale",[[4,0,0,1],[10,5],[18,8]]],
+  ["Double scale",[[2,0,0,1],[10,5],[18,8]]],
+  ["Unit scale",[[1,0,0,1],[10,5],[18,8]]],
+  ["Zero scale",[[0,0,0,1],[10,5],[18,8]]]
+]
+~~~
+
+### Predict
+
+How many times larger is the horizontal error at unit scale than at fourfold scale for the same screen error?
+
+### Hint
+
+A one-unit error gives a quarter of a local unit in the first run and one local unit in the third.
+
+### Answer
+
+**4**. The unit-scale error is four times the fourfold-scale error.
+
+### Observations
+
+~~~json
+[
+  [[2,3],"The eight-unit screen displacement becomes two local units."],
+  [[4,3],"The same eight screen units now cover four local units."],
+  [[8,3],"Only the shift needs to be removed at unit scale."],
+  [null,"Every local point maps to screen x equal to ten. This click has no preimage."]
+]
+~~~
+
+### Transfer
+
+Keep the zero horizontal scale but move the click to (10, 8). Does the function’s null result now mean that no point maps there? Explain by giving two local points with that image.
+
+### Worked solution
+
+Every point (x, 3) maps to (10, 8). For example, (0, 3) and (5, 3) both work. Null signals the absence of a unique solution. This case has infinitely many preimages, while the earlier click had none.

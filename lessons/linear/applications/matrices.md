@@ -97,3 +97,55 @@ function mapPoints(u, v, points) {
 The two components follow directly from x times u plus y times v. The starter used the columns as rows. The identity matrix could not reveal this mistake, because its transpose is identical.
 
 In the editor, draw the two axis probes alongside the triangle. A student should be able to see the first direction change when the matrix entries are transposed.
+
+## Change one basis vector and predict which points move
+
+The coordinate editor draws a small grid using the images of the local unit axes. Keep the horizontal basis vector at (1, 0). Tilt the vertical vector from (0, 1) to (k, 1).
+
+The resulting map sends a point (x, y) to (x + ky, y). A point on the horizontal axis has y equal to zero, so it stays fixed. A point two units above that axis moves sideways by twice k.
+
+This transformation is a shear. The shape of a square changes while its base and height remain constant. A grid can therefore look quite different without changing its area.
+
+Run the same three points with four tilts. Compare the displacement of the upper point with the displacement of the lower one. The point below the axis moves in the opposite direction.
+
+### Inputs
+
+~~~json
+[
+  ["No tilt",[[1,0],[0,1],[[2,0],[0,2],[1,-1]]]],
+  ["Tilt right",[[1,0],[1,1],[[2,0],[0,2],[1,-1]]]],
+  ["Double tilt",[[1,0],[2,1],[[2,0],[0,2],[1,-1]]]],
+  ["Tilt left",[[1,0],[-1,1],[[2,0],[0,2],[1,-1]]]]
+]
+~~~
+
+### Predict
+
+What is the horizontal displacement of the point (1, −1) when k equals two?
+
+### Hint
+
+Subtract the original x coordinate from the transformed x coordinate.
+
+### Answer
+
+**-2**. The point goes from x = 1 to x = −1. Its displacement is two units to the left.
+
+### Observations
+
+~~~json
+[
+  [[[2,0],[0,2],[1,-1]],"The two basis vectors give the identity map."],
+  [[[2,0],[2,2],[0,-1]],"The top point moves two units right and the lower point one left."],
+  [[[2,0],[4,2],[-1,-1]],"Doubling k doubles both horizontal displacements."],
+  [[[2,0],[-2,2],[2,-1]],"The upper point moves left and the lower point moves right."]
+]
+~~~
+
+### Transfer
+
+Apply a shear with k = three, then another with k = −3. Show the result for an arbitrary point. What does this imply about the order of these two particular maps?
+
+### Worked solution
+
+The first map gives (x + 3y, y). The second subtracts 3y and restores (x, y). Reversing the order also restores the original point. These shears add their coefficients and have opposite values, so each is the inverse of the other.

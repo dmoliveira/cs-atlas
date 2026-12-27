@@ -89,3 +89,55 @@ function areaAfter(area, matrices) {
 The initial area is already signed. Each multiplication preserves the orientation rule. A collapsed shape has zero area under all subsequent linear maps.
 
 For your editor, compare this prediction with the signed area obtained from transformed vertices. Then check a basis vector to establish whether the operations were applied in the intended order.
+
+## Distinguish a reversed orientation from a collapse
+
+A triangle has signed area six. A reflection reverses the vertex order and changes the sign of the area. A stretch can increase the magnitude. A singular map can collapse the shape to a line.
+
+Use the horizontal reflection with rows (−1, 0) and (0, 1). Its determinant is −1. A vertical stretch by two has determinant two. A map with rows (1, 0) and (0, 0) has determinant zero.
+
+Combine these maps in several orders. Track the sign and magnitude separately. Two reflections can restore the original orientation. Once the area has reached zero, further linear maps cannot restore a two-dimensional shape.
+
+The program receives an initial signed area and a sequence of matrices in row order. Its return value gives the final signed area.
+
+### Inputs
+
+~~~json
+[
+  ["One reflection",[6,[[-1,0,0,1]]]],
+  ["Two reflections",[6,[[-1,0,0,1],[-1,0,0,1]]]],
+  ["Reflection and stretch",[6,[[-1,0,0,1],[1,0,0,2]]]],
+  ["Collapse and stretch",[6,[[1,0,0,0],[1,0,0,2]]]]
+]
+~~~
+
+### Predict
+
+How many final shapes have nonzero area and the opposite orientation to the original triangle?
+
+### Hint
+
+The original signed area is positive. Count negative outputs only.
+
+### Answer
+
+**2**. The first and third runs give negative areas. The collapsed shape has zero area and no two-dimensional orientation.
+
+### Observations
+
+~~~json
+[
+  [-6,"The area magnitude stays six and the orientation reverses."],
+  [6,"Two sign changes restore the original orientation."],
+  [-12,"The stretch doubles the magnitude after the reversal."],
+  [0,"The first map removes the vertical dimension. The second cannot recover it."]
+]
+~~~
+
+### Transfer
+
+Can two different transformations give the same signed area and still move the triangle to different positions? Use the identity and a quarter turn as examples.
+
+### Worked solution
+
+Both have determinant one, so each preserves the signed area of six. A vertex at (2, 0) stays in place under the identity and moves to (0, 2) under a counterclockwise quarter turn. Area alone cannot verify the complete transformation.

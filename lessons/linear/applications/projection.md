@@ -96,3 +96,55 @@ function snap(a, b, p) {
 The formula handles interior points and both endpoints. Reversing the endpoint order should produce the same snapped point because it describes the same segment. Test that property with the original pointer and with a pointer past the end.
 
 An editor can snap to the nearest of several edges by comparing squared distances to the candidates. Using squared distances avoids taking a square root for each comparison.
+
+## Follow the nearest point as a pointer crosses an endpoint
+
+An editor snaps a moving pointer to a horizontal segment from (2, 3) to (6, 3). The pointer moves along the row y = 5. Its vertical distance from the supporting line is always two.
+
+For a pointer above the segment, the nearest point has the same x coordinate and y equal to three. Outside the segment, the nearest point is one of the endpoints. The horizontal error then contributes to the distance as well.
+
+Compare four positions, including one beyond each end. The path of the snapped point stays still at the left endpoint, moves across the segment and then stays still at the right endpoint.
+
+This produces a useful diagnostic for a drawing tool. A snap that continues beyond an endpoint suggests that the implementation projected onto an infinite line.
+
+### Inputs
+
+~~~json
+[
+  ["Left of the segment",[[2,3],[6,3],[0,5]]],
+  ["Above the first endpoint",[[2,3],[6,3],[2,5]]],
+  ["Above the middle",[[2,3],[6,3],[4,5]]],
+  ["Right of the segment",[[2,3],[6,3],[8,5]]]
+]
+~~~
+
+### Predict
+
+In how many of the four trials is the snapping distance exactly two?
+
+### Hint
+
+A distance of two requires no horizontal error. Compare each input x with the returned x.
+
+### Answer
+
+**2**. The pointer directly above the left endpoint and the one above the midpoint both move vertically by two. The two outside positions also need a horizontal correction.
+
+### Observations
+
+~~~json
+[
+  [[2,3],"The perpendicular foot would lie before the left endpoint."],
+  [[2,3],"The left endpoint is also the perpendicular foot."],
+  [[4,3],"The foot lies halfway along the segment."],
+  [[6,3],"The nearest legal point is the right endpoint."]
+]
+~~~
+
+### Transfer
+
+Reverse the order of the endpoints. For the pointer (4, 5), what is the new interpolation parameter and snapped point? What happens for the pointer (2, 5)?
+
+### Worked solution
+
+The midpoint still uses parameter 0.5 and gives (4, 3). The point (2, 5) now snaps to the second endpoint at parameter one. Reversing the order changes the meaning of the parameter but leaves the geometric segment and nearest point unchanged.
