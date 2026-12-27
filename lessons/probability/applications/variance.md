@@ -94,3 +94,55 @@ function pool(groups) {
 The function needs two passes because the overall mean determines each between-group term. With one group, that term is zero. With different group means and zero within-group variances, all variation comes from the differences between groups.
 
 Use the formula to check separate summaries for short and long jobs. Compare the pooled answer with a direct variance calculation on the original waiting-time list.
+
+## Separate spread within shifts from drift between shifts
+
+A factory checks the duration of two production shifts. Each shift contains 20 jobs. Within each shift the population variance is four square seconds. Across the full day the mean duration is ten seconds.
+
+A change of operator moves the two shift means in opposite directions. If one falls to eight and the other rises to twelve, the overall mean stays ten. A dashboard tracking only that mean would show a flat line.
+
+The variance captures the change. Each job’s deviation from ten consists of a deviation from its shift mean and a shift offset. The first contribution averages to four in squared units. The second contribution is the square of the distance from either shift mean to ten because both shifts are equally large.
+
+Compare what happens when that distance doubles. The time difference between the two shifts grows twice as fast as the distance of either mean from the center.
+
+### Inputs
+
+~~~json
+[
+  ["Same center",[[[20,10,4],[20,10,4]]]],
+  ["One second apart from center",[[[20,9,4],[20,11,4]]]],
+  ["Two seconds apart from center",[[[20,8,4],[20,12,4]]]],
+  ["Four seconds apart from center",[[[20,6,4],[20,14,4]]]]
+]
+~~~
+
+### Predict
+
+If the shift means move to seven and thirteen, what fraction of the overall variance comes from the difference between shifts? Give a percentage rounded to one decimal place.
+
+### Hint
+
+Square the distance of each mean from ten. Divide that contribution by the total variance.
+
+### Answer
+
+**69.2**. The between-shift contribution is 3² = 9. The total is 4 + 9 = 13, so the fraction is 9/13, about 69.2 percent.
+
+### Observations
+
+~~~json
+[
+  [[10,4],"The shift means coincide. All the spread comes from variation within shifts."],
+  [[10,5],"The two offsets have magnitude one, adding one square second to the variance."],
+  [[10,8],"The between-shift contribution is four, equal to the within-shift contribution."],
+  [[10,20],"The shift offsets add sixteen square seconds. The daily mean stays ten."]
+]
+~~~
+
+### Transfer
+
+A third day has means six and fourteen, with 30 jobs in the first shift and ten in the second. Each shift still has variance four. Find the overall mean and variance, and explain why the result differs from the final trial.
+
+### Worked solution
+
+The weighted mean is (30 × 6 + 10 × 14)/40 = 8. The offsets from eight are −2 and 6. Their weighted squared average is 0.75 × 4 + 0.25 × 36 = 12. Adding the within-shift variance gives 16. The heavier first shift pulls the center toward six, reducing the spread of the shift means about that center.

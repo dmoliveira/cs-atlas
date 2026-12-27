@@ -100,3 +100,55 @@ function waitRates(groups) {
 A group of size zero has no observed rate. A group of positive size with no long waits has rate zero. The distinction keeps missing evidence separate from a measured outcome.
 
 For the queue project, report the count behind each rate. It lets a reader reproduce the pooled result and see which groups carry the most weight.
+
+## Find out when a dashboard hides an empty group
+
+A lab reports the fraction of visitors waiting more than ten minutes. It lists daytime and evening visitors, then the combined rate. A holiday timetable gradually shifts all visits into the evening.
+
+In the daytime, one visitor in four waits a long time. In the evening, one in ten does. The first three trials keep those rates fixed and move visitors from one shift to the other. Each trial covers 100 visitors.
+
+For a group with arrivals, zero long waits is a measured rate of zero. A group with zero arrivals has no sample from which to calculate a rate. The last trial closes the daytime desk. The overall report still has a denominator.
+
+Read the final entry of each output as the probability for a visitor drawn uniformly from that day’s arrivals. To predict it, imagine choosing a shift in proportion to its share of visitors and then choosing a visitor within that shift.
+
+### Inputs
+
+~~~json
+[
+  ["Eighty daytime",[[[80,20],[20,2]]]],
+  ["Forty daytime",[[[40,10],[60,6]]]],
+  ["Twenty daytime",[[[20,5],[80,8]]]],
+  ["Evening only",[[[0,0],[100,10]]]]
+]
+~~~
+
+### Predict
+
+In the third trial, what percentage of visitors who waited a long time came in the evening? Round to one decimal place.
+
+### Hint
+
+Restrict the denominator to customers who waited a long time across both shifts.
+
+### Answer
+
+**61.5**. Eight of the 13 long waits occurred in the evening. The ratio 8/13 is about 61.5 percent.
+
+### Observations
+
+~~~json
+[
+  [[0.25,0.1,0.22],"The 20 daytime cases and two evening cases contribute 22 long waits."],
+  [[0.25,0.1,0.16],"The evening group supplies three fifths of the visitors and six of the 16 long waits."],
+  [[0.25,0.1,0.13],"The evening shift has more long waits in absolute numbers despite its lower rate."],
+  [[null,0.1,0.1],"The daytime rate is undefined and the evening group supplies every observation."]
+]
+~~~
+
+### Transfer
+
+Compare two reports. On Monday, the daytime row is [0, 0] and the evening row is [40, 4]. On Tuesday, the rows are [20, 0] and [20, 4]. What would a dashboard lose by turning every missing rate into a zero? What is the pooled rate on each day?
+
+### Worked solution
+
+Both days have four long waits among 40 visitors, so both pooled rates are 10 percent. Monday offers no evidence about daytime service. Tuesday records 20 daytime visits without a long wait. Replacing the missing value with zero makes those two daytime histories look identical and hides the change in the evening rate from 10 to 20 percent.

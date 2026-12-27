@@ -89,3 +89,55 @@ function paired(runs) {
 The starter reports the root mean squared deviation of the observed differences. The requested standard error also depends on the number of independent runs. For the two differences 2 and 0, the sample variance is two and the standard error is one.
 
 Retain the paired rows in the project report. A reader can verify both the sign of the saving and the calculation of its uncertainty.
+
+## Measure the cost of breaking a matched comparison
+
+A team compares two queue policies on four trace files. Both policies respond to traffic peaks, so a busy trace tends to raise both mean waits. Each row records the mean for A and B on one trace.
+
+A spreadsheet sorts the B column separately from the A column. The individual columns still contain all the measurements. The difference of their means stays fixed because the sum of the paired differences is the sum of A minus the sum of B.
+
+The estimated standard error behaves quite differently. It measures the spread of the within-row differences. Moving a B measurement to a different trace changes those differences even when the average saving stays the same.
+
+The first trial uses the real pairs. The next three deliberately scramble B to expose the damage. These scrambled calculations illustrate the formula. A valid matched estimate requires the original trace identities.
+
+### Inputs
+
+~~~json
+[
+  ["Original traces",[[[6,5],[8,5],[10,9],[12,9]]]],
+  ["Swap middle rows",[[[6,5],[8,9],[10,5],[12,9]]]],
+  ["Swap end rows",[[[6,9],[8,5],[10,9],[12,5]]]],
+  ["Reverse B",[[[6,9],[8,9],[10,5],[12,5]]]]
+]
+~~~
+
+### Predict
+
+In the original traces, what is the sample variance of the four savings in square minutes? Round to two decimal places.
+
+### Hint
+
+Subtract the mean saving from each saving. Use three as the divisor for the sample variance.
+
+### Answer
+
+**1.33**. The savings are 1, 3, 1 and 3. Each differs from two by one in magnitude. Their squared deviations sum to four, giving 4/3.
+
+### Observations
+
+~~~json
+[
+  [[2,0.5773502691896257],"The four savings alternate between one and three minutes. The squared deviations sum to four."],
+  [[2,1.2909944487358056],"A loss of one and a saving of five replace the two middle observations. The squared deviations now sum to 20."],
+  [[2,2.0816659994661326],"The two extreme savings are minus three and seven. The squared deviations sum to 52."],
+  [[2,2.3804761428476167],"The savings now span ten minutes and the squared deviations sum to 68."]
+]
+~~~
+
+### Transfer
+
+A colleague gives you only the two column means and their sample variances. Can you recover the matched standard error? Use the first and final trials to explain which piece of information you need.
+
+### Worked solution
+
+The two trials have identical column means and variances because they contain the same values in each column. Their standard errors differ because the covariance between the two columns changes with the pairing. The variance of A − B is the variance of A plus that of B minus twice their covariance. You need the original pairs or their sample covariance to recover the matched estimate.

@@ -88,3 +88,55 @@ function expectedWait(outcomes, gap) {
 The function sums the contribution of each outcome. With gap zero, the result equals the mean service time. With a gap at least as large as the longest service, no customer waits.
 
 Use this two-arrival experiment to validate the simulator before running longer queues. A model with no idle periods can hide the error in the starter.
+
+## Price a minute of extra spacing between appointments
+
+A workshop books two repairs. The first job takes two minutes with probability 0.75 and eight minutes with probability 0.25. A technician wants to decide how far apart to schedule the two arrivals.
+
+With no gap, the second customer waits through the entire first repair. Increasing the gap by a minute saves a full minute of waiting in either outcome until the gap reaches two. Beyond that point, extra spacing helps only when the first repair is long.
+
+This creates a bend in the graph of expected waiting time against the gap. The slope starts at −1, changes to −0.25 at two minutes and becomes zero at eight. Each slope is the negative of the probability that the first job still occupies the technician just after that time.
+
+Use the trials to compare equal increases in the gap. The last two gaps are both larger than the mean repair time of 3.5 minutes.
+
+### Inputs
+
+~~~json
+[
+  ["Back to back",[[[2,0.75],[8,0.25]],0]],
+  ["Two minutes",[[[2,0.75],[8,0.25]],2]],
+  ["Four minutes",[[[2,0.75],[8,0.25]],4]],
+  ["Six minutes",[[[2,0.75],[8,0.25]],6]]
+]
+~~~
+
+### Predict
+
+How many minutes of expected waiting does the customer save by moving the gap from three minutes to five?
+
+### Hint
+
+Both gaps fall between the two possible service times. Only one outcome benefits from the change.
+
+### Answer
+
+**0.5**. In the long case, the wait drops from five minutes to three. The expected saving is 0.25 × 2 = 0.5 minutes.
+
+### Observations
+
+~~~json
+[
+  [3.5,"The expected wait equals the mean duration of the first repair."],
+  [1.5,"Only the long repair leaves work, with six minutes remaining one quarter of the time."],
+  [1,"The short repair has finished and the long repair leaves four minutes."],
+  [0.5,"There are two minutes left in the long case and no wait in the short case."]
+]
+~~~
+
+### Transfer
+
+Each minute of gap costs the workshop one credit in reserved time. Each minute of customer waiting costs three credits. Find the gap between zero and eight that minimizes the expected total cost. Explain why adding a minute on either side of your chosen gap has a different effect.
+
+### Worked solution
+
+Choose two minutes. Below two, each extra minute costs one credit and saves three in waiting costs. Above two, it saves only 3 × 0.25 = 0.75 credits, so the total rises. At two the expected bill is 2 + 3 × 1.5 = 6.5 credits. The change in slope identifies the minimum without checking every gap.

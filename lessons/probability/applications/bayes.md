@@ -93,3 +93,55 @@ function alertRisk(prior, sensitivity, falseRate) {
 The denominator must include both ways an alert can occur. When it is zero, the observation cannot arise under the assumed model. An observed alert would then force you to revisit the model.
 
 In the queue project, count how often a backlog threshold predicts an actual long delay. Keep the prior, sensitivity and ordinary false-alert rate alongside the conditional result.
+
+## Set a false-alarm budget for a dispatch team
+
+A dispatch team can investigate only a small number of warnings. Long delays occur in one out of ten periods. A monitor detects nine tenths of those delays. Engineers try different ways to remove spurious warnings while preserving this detection rate.
+
+Think in batches of 1000 periods. Expect 100 delays and 900 ordinary periods. The sensitivity fixes the expected number of true warnings at 90. The false-alert rate determines how many of the 900 ordinary periods also produce a warning.
+
+The fraction of warnings that are true is called **precision**. A team that checks every warning experiences this fraction directly. A high sensitivity can coexist with a low precision if ordinary periods produce many alerts.
+
+Read each trial with the 90 true warnings in mind. Each reduction in the false-alert rate changes the denominator of the precision calculation. In a real monitor, test the assumption of fixed sensitivity against labeled periods.
+
+### Inputs
+
+~~~json
+[
+  ["Twenty percent false rate",[0.1,0.9,0.2]],
+  ["Ten percent false rate",[0.1,0.9,0.1]],
+  ["Five percent false rate",[0.1,0.9,0.05]],
+  ["Two percent false rate",[0.1,0.9,0.02]]
+]
+~~~
+
+### Predict
+
+The team requires at least 80 percent of warnings to be true. What is the largest false-alert rate it can accept, expressed as a percentage?
+
+### Hint
+
+There can be at most one false warning for every four true warnings. Divide the allowed number by the number of ordinary periods.
+
+### Answer
+
+**2.5**. Ninety true warnings permit 22.5 false warnings in expectation. Dividing 22.5 by 900 gives 0.025, or 2.5 percent.
+
+### Observations
+
+~~~json
+[
+  [0.3333333333333333,"Expect 180 false warnings for 90 true warnings. One third of investigations find a delay."],
+  [0.5,"The expected counts are 90 true and 90 false. Half the warnings correspond to delays."],
+  [0.6666666666666666,"Only 45 ordinary periods trigger a warning. Two thirds of all warnings are true."],
+  [0.8333333333333334,"The team gets 18 false warnings for every 90 true warnings. Precision reaches five sixths."]
+]
+~~~
+
+### Transfer
+
+Two monitors operate on the same workload. Monitor X has sensitivity 0.9 and false-alert rate 0.05. Monitor Y has sensitivity 0.7 and false-alert rate 0.01. The team wants to catch at least 80 percent of delays and investigate at most 150 warnings per 1000 periods in expectation. Which monitor qualifies?
+
+### Worked solution
+
+X catches 90 of the 100 expected delays and adds 45 false warnings, for 135 total. Y catches 70 delays and adds nine false warnings, for 79 total. Y has higher precision, 70/79 compared with 90/135. Only X meets both constraints because the required detection rate is 80 percent.

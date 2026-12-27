@@ -92,3 +92,55 @@ function finishDistribution(p) {
 The three expressions partition all possibilities. Their sum equals the square of short + p, which is one. At either extreme of p, the entire distribution collapses to a single total.
 
 Use this model to check a simulator. Run many independent two-customer trials and compare the observed fractions with the exact values. A small difference can arise from sampling. An impossible finish time indicates a problem with the model or measurement.
+
+## Choose a reservation length from a distribution
+
+A library reserves a scanner for two users at a time. A routine scan takes one minute and a large scan takes three. Each user independently brings a large document with probability p. The next pair can start on time only if both scans fit within the reservation.
+
+The planner wants at least 90 percent of pairs to finish on time. For a two-minute slot, only the first entry of the distribution counts. For a four-minute slot, add the first two entries. A six-minute slot covers every outcome.
+
+Try four different mixes of documents. The two middle mixes give equally frequent four-minute totals. A manager who records only the fraction of pairs finishing in exactly four minutes would miss an important change in the risk of overrunning the slot.
+
+A useful shortcut for a four-minute reservation is to count the failure event. Both users must bring large documents for the slot to run over.
+
+### Inputs
+
+~~~json
+[
+  ["One in eight",[0.125]],
+  ["Three in eight",[0.375]],
+  ["Five in eight",[0.625]],
+  ["Seven in eight",[0.875]]
+]
+~~~
+
+### Predict
+
+What is the shortest reservation length in whole minutes that meets the target for the first mix?
+
+### Hint
+
+Check the chance of finishing within two minutes, then within four. A three-minute slot covers exactly the same outcomes as two minutes.
+
+### Answer
+
+**4**. The two-minute probability is 49/64. Adding the 14/64 chance of a mixed pair brings the coverage to 63/64, above 90 percent.
+
+### Observations
+
+~~~json
+[
+  [[0.765625,0.21875,0.015625],"A four-minute slot covers 63 of every 64 pairs in the model."],
+  [[0.390625,0.46875,0.140625],"Nine of 64 pairs need six minutes, so four minutes falls short of the target."],
+  [[0.140625,0.46875,0.390625],"The middle probability stays at 30/64 while the two extremes trade places."],
+  [[0.015625,0.21875,0.765625],"Six minutes is now the most likely total, with probability 49/64."]
+]
+~~~
+
+### Transfer
+
+The library insists on four-minute bookings. What is the largest possible value of p that still meets the target? Give the exact expression and check whether an estimate of 0.32 would be safe.
+
+### Worked solution
+
+The probability of an overrun is p². Require p² ≤ 0.10, so the largest allowed p is √0.10, about 0.3162. At 0.32 the overrun probability is 0.1024. The completion probability is 0.8976, just below the target. Rounding the maximum upward changes the decision.
