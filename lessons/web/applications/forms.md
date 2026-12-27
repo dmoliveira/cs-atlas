@@ -100,3 +100,55 @@ function issues(title, start, due) {
 The order of the checks gives a stable focus order. The caller can focus the first returned field after a submission attempt. A successful submission has an empty result.
 
 This helper assumes the browser has already supplied normalized date values. A program accepting arbitrary text needs separate calendar validation. In the project, test a same-day task, a task spanning December and January and a title containing only spaces.
+
+## Trace focus as a student fixes a form
+
+A study planner checks a title, a start date and a due date. It returns the names of fields that need correction in that order. The interface will move focus to the first field in the returned list.
+
+Start with a blank title and a due date earlier than the start. First fix the title. Next remove the start date, then provide a new start date that agrees with the deadline.
+
+The due date can be compared with the start only when the start exists. Removing the earlier field changes which rule can be applied. A validator should recompute the whole error list after each change.
+
+Track the first field receiving focus and the number of remaining issues. The interface should clear both an outdated message and any stale focus instruction as soon as the underlying error disappears.
+
+### Inputs
+
+~~~json
+[
+  ["Initial form",[" ","2027-05-10","2027-05-08"]],
+  ["Title fixed",["Trace","2027-05-10","2027-05-08"]],
+  ["Start removed",["Trace","","2027-05-08"]],
+  ["Same-day task",["Trace","2027-05-08","2027-05-08"]]
+]
+~~~
+
+### Predict
+
+Across these four submissions, how many times is the due field actually listed as an issue?
+
+### Hint
+
+Count the returned arrays containing due, including the one where it appears second.
+
+### Answer
+
+**2**. The initial form and the title correction both retain the early due date. Removing the start field leaves only the missing-start error.
+
+### Observations
+
+~~~json
+[
+  [["title","due"],"The blank title and early deadline both require correction."],
+  [["due"],"The due field is now the first and only issue."],
+  [["start"],"The start is missing. There is no date to compare against the deadline."],
+  [[],"Equality is allowed and every required value is present."]
+]
+~~~
+
+### Transfer
+
+A user enters a valid title, an empty start and an empty due date. After correcting the start, the user sets the due date to the preceding day. Write the issue lists after all three actions. Which control should receive focus?
+
+### Worked solution
+
+The initial list is [start, due], so focus starts at the missing start date. After the start is filled, the remaining list is [due]. Entering a date earlier than the start also gives [due], now for a different reason. The message should change from “Enter a due date” to “Choose a date on or after the start.”

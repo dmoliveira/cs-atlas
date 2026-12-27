@@ -101,3 +101,55 @@ function columns(width, padding, minimum, gap, count) {
 First compute the capacity. The maximum with one implements the narrow-screen fallback. Taking the smaller of that result and the count handles an empty list and avoids displaying empty tracks.
 
 Use the first two tests as a boundary pair in the browser. Change the container by one pixel and inspect the computed grid. A hidden border or extra padding can change the result even while the outer width stays fixed.
+
+## Measure the effect of a scrollbar on a card grid
+
+A planner displays six cards. Each column needs at least 200 pixels. The gap between neighboring columns is twelve pixels, and the container has sixteen pixels of padding on both sides.
+
+Three columns require 3 × 200 + 2 × 12 = 624 pixels of content width. The two padding regions raise the required outer width to 656. At exactly that width the three columns fit.
+
+A vertical scrollbar may reduce the available width of a container. A student reports that a layout with three columns becomes two columns after adding a long note. Model the width entering the layout calculation before and after the change.
+
+The experiment varies only that width. It can expose a layout boundary without needing a particular device or scrollbar implementation. Compare the number of occupied columns with the space required by three cards.
+
+### Inputs
+
+~~~json
+[
+  ["Before the scrollbar",[668,16,200,12,6]],
+  ["Twelve pixels lost",[656,16,200,12,6]],
+  ["Thirteen pixels lost",[655,16,200,12,6]],
+  ["Sixteen pixels lost",[652,16,200,12,6]]
+]
+~~~
+
+### Predict
+
+Starting from 668 pixels, what is the largest whole-number width loss that preserves three columns?
+
+### Hint
+
+Subtract the minimum outer width for three columns from the original width.
+
+### Answer
+
+**12**. Losing twelve pixels leaves exactly 656. Losing one more forces a two-column layout.
+
+### Observations
+
+~~~json
+[
+  [3,"The content area is 636 pixels, twelve more than required."],
+  [3,"The three-column layout fits exactly."],
+  [2,"The content area is one pixel short of the three-column requirement."],
+  [2,"The remaining 620 pixels can fit only two columns."]
+]
+~~~
+
+### Transfer
+
+The outer width is 652 pixels and the design must retain the same padding and gaps. What is the largest whole-number minimum card width that allows three columns? Explain any unused pixels.
+
+### Worked solution
+
+After padding, 620 pixels remain. The two gaps consume twenty-four, leaving 596 for the cards. Dividing by three gives 198 with two pixels left over. A minimum width of 198 fits. At 199 the three cards would need 597 pixels, one too many.

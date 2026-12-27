@@ -100,3 +100,55 @@ function applyTasks(tasks, events) {
 The map gives a single source of truth for the flags. Updating an existing key keeps its identity. The final pass walks the original task order and selects only unfinished records.
 
 Try the duplicate completion test first. A single event starting from false cannot distinguish a toggle from an explicit completion. A duplicate exposes the difference immediately.
+
+## Replay events that arrive in a different order
+
+A student marks task 12 complete and then reopens it. The planner receives explicit desired states rather than toggle commands. Begin with task 12 pending, task 20 complete and task 3 pending.
+
+Sending the same desired state twice leaves a task in that state. Sending two different desired states in reverse order can change the final result. These are separate properties of an event handler.
+
+The trials compare a single completion, a repeated completion and two opposite orders of completion and reopening. In every case task 3 remains pending. The resulting list should preserve the original order of task identifiers.
+
+If a remote event arrives after a newer change, applying it blindly can undo the user’s decision. An event log needs enough ordering information to decide which update is current.
+
+### Inputs
+
+~~~json
+[
+  ["Complete once",[[[12,false],[20,true],[3,false]],[[12,true]]]],
+  ["Deliver twice",[[[12,false],[20,true],[3,false]],[[12,true],[12,true]]]],
+  ["Reopen last",[[[12,false],[20,true],[3,false]],[[12,true],[12,false]]]],
+  ["Complete last",[[[12,false],[20,true],[3,false]],[[12,false],[12,true]]]]
+]
+~~~
+
+### Predict
+
+How many trials leave exactly one pending task?
+
+### Hint
+
+Task 3 is always pending. Count the runs where the final desired state of task 12 is true.
+
+### Answer
+
+**3**. Only the third trial reopens task 12 as its last action. The repeated completion has the same effect as one completion.
+
+### Observations
+
+~~~json
+[
+  [[3],"Task 12 disappears from the pending list."],
+  [[3],"The second delivery repeats an existing state."],
+  [[12,3],"The last update reopens 12. Its original position is preserved."],
+  [[3],"Reversing the event order leaves 12 complete."]
+]
+~~~
+
+### Transfer
+
+Suppose completion has revision 7 and reopening has revision 8. They arrive in the order 8, 7, 7. Design a rule that keeps the intended task state despite the delivery order.
+
+### Worked solution
+
+Store the highest accepted revision for each task. Accept revision eight and set the state to pending. Both copies of seven are older and should be ignored. Use per-task revisions because an unrelated task can have a different update history.

@@ -108,3 +108,55 @@ function searchView(events) {
 The pure event model makes races reproducible. No test needs to sleep for a guessed interval. The start-clear-start test shows that the third intent has revision three even though only two requests were made.
 
 In the browser, record an event when a search begins and another when a promise settles. Replay that event log through the model and compare the modeled view with the real one.
+
+## Find the response that can overwrite a newer search
+
+A student searches for “arrays”, then immediately searches for “trees”. The planner has issued two requests. The first response may arrive after the second one, even when both requests succeed.
+
+Use the revision numbers as a trace of the user’s intentions. Each new request increments the current revision. A reply can change the display only when its revision matches the current one.
+
+The four trials use the same two starts. The first two change the order of the replies. The third has one reply missing. The last represents a failure of the current request after an older success.
+
+The display must distinguish an unresolved current request from a failed one. An old result arriving during either state should leave the newer request’s outcome intact.
+
+### Inputs
+
+~~~json
+[
+  ["Old reply first",[[["start"],["start"],["reply",1,"arrays"],["reply",2,"trees"]]]],
+  ["New reply first",[[["start"],["start"],["reply",2,"trees"],["reply",1,"arrays"]]]],
+  ["Only the old reply",[[["start"],["start"],["reply",1,"arrays"]]]],
+  ["Current request fails",[[["start"],["start"],["reply",1,"arrays"],["reply",2,"error"]]]]
+]
+~~~
+
+### Predict
+
+How many trials end with the result for the second search displayed?
+
+### Hint
+
+Look for a successful reply carrying revision two.
+
+### Answer
+
+**2**. The first two trials contain the same successful current reply. Its position relative to the old response does not matter.
+
+### Observations
+
+~~~json
+[
+  ["trees","The first reply is stale. Revision two eventually supplies the displayed result."],
+  ["trees","The delayed first response cannot replace the current result."],
+  ["loading","The current request has yet to answer."],
+  ["error","The failure belongs to revision two, so it determines the final view."]
+]
+~~~
+
+### Transfer
+
+A student starts a search, clears the input, then starts another search with the same words. The first reply arrives after the second search starts. Why is comparing query text insufficient? Give the revision numbers.
+
+### Worked solution
+
+The first search has revision one, clearing advances it to two, and the repeated search has revision three. The two requests have the same text but may refer to different data or different moments. The first reply must be ignored because it carries revision one. The new request can still be loading.
