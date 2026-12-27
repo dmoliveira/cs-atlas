@@ -29,14 +29,14 @@ ENGINE=webkit npm run test:offline
 
 | Check | What a pass means |
 | --- | --- |
-| `npm test` | Course links, practice data, all 144 lesson answers, all 576 drill answers, step traces, lab models and media metadata agree with their fixtures. All 24 reference programs pass 141 cases in QuickJS. Progress and backup tests cover older data and conflicting edits. |
+| `npm test` | Course links, practice data, all 144 lesson answers, all 576 drill answers, step traces, lab models and media metadata agree with their fixtures. All 24 course programs pass 141 cases in QuickJS. All 144 lesson implementations pass 806 cases in both Node and QuickJS. Progress and backup tests cover older data and conflicting edits. |
 | `npm run build` | Vite produces a static site. The offline inventory and downloadable bundles are generated from that same build. |
 | `npm run test:browser` | A learner can take a lesson, solve checks, use the editor, hear audio, save work, manipulate a 3D scene, search and transfer progress. Local checks visit every lesson, course, project and lab, opening all 144 key terms and checking their glossary links. Selected screens also pass automated axe checks. |
-| `npm run test:reader` | At 320 px every chapter opens at the requested section. The test reveals rows, diagnoses an incorrect argument, opens hints and solutions, adjusts and resets all diagrams and checks all 24 course downloads. A separate progress record tracks solved diagnoses. The print and download checks exclude private edits. |
+| `npm run test:reader` | At 320 px every chapter opens at the requested section. The test reveals rows, diagnoses an incorrect argument, opens hints and solutions, adjusts and resets all diagrams and checks all 24 course downloads. It verifies all 288 course links to the cases and exercises, runs the first lesson exercise and checks the saved draft. The print and download checks exclude private edits. |
 | `npm run test:paths` | At a 320 px viewport, all six projects connect to their 48 lessons and 24 lab presets. The learner can return to the right stage, answer each prediction and download each worksheet. |
-| `npm run test:offline` | A new profile can cancel, install, open a fresh tab with networking disabled, search full chapters, adjust a diagram, download course notes, all four books and the workbook, use media, run code and remove the copy without losing a note or another cache. Local tests change a byte of a cached page and check that only its bundle downloads again. Chromium also simulates a failed upgrade. |
+| `npm run test:offline` | A new profile can cancel, install, open a fresh tab with networking disabled, search full chapters, adjust a diagram, download course notes, all four books and the workbook, use media, solve a prediction, run a lesson exercise, reopen the draft and remove the copy without losing a note or another cache. Local tests change a byte of a cached page and check that only its bundle downloads again. Chromium also simulates a failed upgrade. |
 
-To test the public version, set `ATLAS_URL=https://dmoliveira.github.io/cs-atlas/` before each browser command. Use the revision on Pages so local expected data matches. Public checks skip simulated damage and the additional course navigation in `test:browser`. The reader suite still visits all 144 lessons. The offline test downloads about 59 MB into an isolated profile.
+To test the public version, set `ATLAS_URL=https://dmoliveira.github.io/cs-atlas/` before each browser command. Use the revision on Pages so local expected data matches. Public checks skip simulated damage and the additional course navigation in `test:browser`. The reader suite still visits all 144 lessons. The offline test downloads about 60 MB into an isolated profile.
 
 ## Check the complete readings
 
@@ -44,18 +44,20 @@ Each lesson has a Markdown chapter with a worked table, a three-step argument, f
 
 Each knowledge check has a distinct hint, two targeted replies and a follow-up problem with a worked explanation. The tests check 288 numeric replies and verify that all 144 follow-up solutions appear in the answer key of the downloaded course notes. The browser test submits mistakes, opens hints and solutions and inspects the exported completion records to ensure those actions award no credit.
 
-After building, run the extended browser pass to execute every editable example, audit each diagram with axe and try both replies and the follow-up on every check. Without those flags the reader suite tests one editor, audits one diagram and tries the first lesson’s feedback while still exercising every chapter.
+Each of the 144 companion readings has two predictions and a JavaScript exercise. Tests check the 288 answer formats and all 1,296 section destinations. Each starter must run and fail at least one case. The reference solution must pass all of its cases. The course notes put the prompts and starter code before the answer key.
+
+After building, run the extended browser pass to execute every editable example, audit each diagram with axe, try both replies and the follow-up on every check, and submit every prediction and implementation. The suite compares the exported progress with the exercises it completed. Without those flags the reader suite tests one of each activity while still visiting every chapter.
 
 ```sh
-ALL_EXAMPLES=1 AUDIT_FIGURES=1 ALL_FEEDBACK=1 npm run test:reader
-ENGINE=webkit ALL_EXAMPLES=1 AUDIT_FIGURES=1 ALL_FEEDBACK=1 npm run test:reader
+ALL_EXAMPLES=1 AUDIT_FIGURES=1 ALL_FEEDBACK=1 ALL_APPLICATIONS=1 npm run test:reader
+ENGINE=webkit ALL_EXAMPLES=1 AUDIT_FIGURES=1 ALL_FEEDBACK=1 ALL_APPLICATIONS=1 npm run test:reader
 ```
 
 Set `YEAR=3` or `COURSE=signals` to narrow the check. The browser tests use new profiles. No saved student work is needed.
 
 ## Printed editions
 
-The standard test suite compares the source data and published files to the recorded hashes for all four editions. The reader checks the PDF page links on 144 lessons and 24 courses. In the offline test each year book must come from the service worker and match the original file byte for byte.
+The year books cover the core chapters. The lesson print view includes the companion problems, code and solutions. The standard test suite compares the source data and published files to the recorded hashes for all four editions. The reader checks the PDF page links on 144 lessons and 24 courses. In the offline test each year book must come from the service worker and match the original file byte for byte.
 
 Follow the [book build instructions](../CONTRIBUTING.md#rebuild-the-four-year-books) to run `.work/workbook/bin/python tests/books.py`. This separate check reads the 768 A4 pages with Poppler and pypdf. It compares lesson text, code, exercises, explanations, project checks and solutions to the sources. It renders each chapter opening and decodes all 144 QR codes. The four books include 1,828 internal and 1,264 external link targets when repeated destinations on a page are counted once. The check validates the internal page references and expected lesson, experiment and drill URLs. It does not test the availability of third-party websites.
 

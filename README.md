@@ -18,18 +18,21 @@
 
 ## 📖 Inside a lesson
 
-Each of the **144 chapters** starts with a question. Read two explanations, change an input, predict the next row of a worked example, then find the first mistake in a proposed solution. Try a new problem before revealing its hint and model answer.
+Each of the **144 lessons** begins with a question. Work through the explanation and a step-by-step trace. Find the first mistake in a proposed solution and try the independent problem. Then apply the idea to a project through **two worked cases and a JavaScript exercise** with hints, tests and an explained solution.
+
+In the first session, follow a rider through five trips. Predict the balance before another purchase, then change the ticket prices. In the editor, an apparently correct balance hides an overcharge. Run the starter, find the first failing test and repair the calculation. [Trace the fare](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=case) · [Change the prices](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=variation) · [Fix the charge](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=implementation)
 
 | Try a chapter | Change one thing | What you can explain afterwards |
 | --- | --- | --- |
 | [Charger inventory](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=reasoning) | Return four chargers instead of one | Why the closing count can exceed the opening count |
 | [Workshop attendance](https://dmoliveira.github.io/cs-atlas/#/lesson/joins?part=method) | Move a filter from `ON` to `WHERE` | Why an empty session disappears from a roster |
-| [Signal aliasing](https://dmoliveira.github.io/cs-atlas/#/lesson/alias?part=method) | Sample two waves at 8 Hz and then at 10 Hz | How different frequencies produce identical samples |
-| [Shuttle simulation](https://dmoliveira.github.io/cs-atlas/#/lesson/model?part=method) | Remove one seat from each departure | Why a zero wait and a missing wait mean different things |
+| [Signal aliasing](https://dmoliveira.github.io/cs-atlas/#/lesson/alias?part=case) | Record the same tone at 12 Hz and 15 Hz | How to narrow a list of possible source frequencies |
+| [Mesh picking](https://dmoliveira.github.io/cs-atlas/#/lesson/barycentric?part=implementation) | Move one corner of a triangle farther from the camera | How to reconstruct the 3D point under a click |
+| [Shuttle simulation](https://dmoliveira.github.io/cs-atlas/#/lesson/model?part=case) | Fill both seats on a connecting shuttle | When a longer route gets a student to the library sooner |
 
-**95 editable JavaScript examples** and **68 adjustable diagrams** put an experiment in every chapter. Run an example in the browser, change the input and reset it. Lesson edits last until you leave the page. Each diagram has a text description and a result that updates with the controls.
+The core chapters include **95 editable JavaScript examples** and **68 adjustable diagrams**. Change an input and reset the example whenever you want to start again. Each diagram has a text description and a result that updates with the controls. The separate lesson exercises save your code in this browser.
 
-Use **Ctrl/⌘ K** and select **Lesson section** to search the text of all 864 sections. The reading toolbar jumps between sections, copies a section link, downloads the chapter as Markdown or prints the lesson. On a [course page](https://dmoliveira.github.io/cs-atlas/#/course/programming), **Download course notes** collects all six chapters and the project with an answer key at the end. Lesson and course downloads leave out your private notes and edits.
+Use **Ctrl/⌘ K** and select **Lesson section** to search all 1,296 sections. Each course page links directly to a worked case and coding exercise for each lesson. The reading toolbar jumps between sections, copies a section link, downloads the chapter as Markdown or prints the lesson. On a [course page](https://dmoliveira.github.io/cs-atlas/#/course/programming), **Download course notes** collects all six chapters and the project with an answer key at the end. Lesson and course downloads leave out your private notes and edits.
 
 ## 🧭 Pick a starting point
 
@@ -40,7 +43,7 @@ Use **Ctrl/⌘ K** and select **Lesson section** to search the text of all 864 s
 | 3 · Applied computing | Linear algebra, statistics, signals, languages, concurrent systems and machine learning | [Write an expression interpreter](https://dmoliveira.github.io/cs-atlas/#/project/languages) | [Year 3 PDF](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-3.pdf) |
 | 4 · Advanced engineering | Optimization, graphics, embedded systems, performance, planning and experimental design | [Deliver a campus transit lab](https://dmoliveira.github.io/cs-atlas/#/project/capstone) | [Year 4 PDF](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-4.pdf) |
 
-**Each book has 192 A4 pages** (about 4.6–4.7 MB). Every chapter takes four pages. Work through the explanation and example, cover the next row in the trace, then try the problems. Scan the chapter QR code to open the live lesson. Projects, two term cases and a separate answer key come with each book. To try one session, print [Year 1, pages 4–7](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-1.pdf#page=4) and check your work on page 156.
+**Each book has 192 A4 pages** (about 4.6–4.7 MB). Each core chapter takes four pages. For the two additional cases and the coding exercise, use the online lesson, its print view or the Markdown notes. Work through the explanation and example, cover the next row in the trace, then try the problems. Scan the chapter QR code to open the live lesson. Projects, two term cases and a separate answer key come with each book. To try one session, print [Year 1, pages 4–7](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-1.pdf#page=4) and check your work on page 156.
 
 The four years are a suggested pace for independent study. Each of the [eight terms](https://dmoliveira.github.io/cs-atlas/#/terms) brings three courses together in a case study. Study two lessons per week for three weeks, build a project during week four and reserve week five for verification, extension and peer review. The [study guide](docs/study-guide.md) includes a sample week and a rubric.
 
@@ -69,11 +72,13 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 
 ## 📚 Study, practice and return
 
+- **288 [predictions](https://dmoliveira.github.io/cs-atlas/#/lesson/alias?part=variation)** ask you to calculate a result or decide whether a claim holds. Try a hint or compare your reasoning with the worked answer. A correct submission records the prediction in **My progress**.
+- **144 [lesson exercises](https://dmoliveira.github.io/cs-atlas/#/lesson/interleave?part=implementation)** come with 806 tests across the curriculum. Run the starter, compare results with the expected values and edit your solution. Your draft is saved as you work. Try [replaying competing queue claims](https://dmoliveira.github.io/cs-atlas/#/lesson/interleave?part=implementation) or [scoring a route on unseen journeys](https://dmoliveira.github.io/cs-atlas/#/lesson/evaluation?part=implementation).
 - **144 [error diagnosis problems](https://dmoliveira.github.io/cs-atlas/#/lesson/bisection?part=diagnosis)** give feedback on each of three steps. See how many you have solved in [My progress](https://dmoliveira.github.io/cs-atlas/#/progress). Each chapter also has an independent task with a sample solution.
 - **144 [knowledge checks](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=checks)** include a hint and targeted feedback for two possible wrong answers each. Try entering 12 and then 16 in the variables check. The replies trace different mistakes. Solve the question or open its solution to see a follow-up problem. Use **Compare your reasoning** after making a prediction.
 - **576 [calculation drills](https://dmoliveira.github.io/cs-atlas/#/drills)** give every lesson four more variations with worked solutions. A bookmarked drill resumes at the first unsolved variation. Try [halving a search interval](https://dmoliveira.github.io/cs-atlas/#/drill/bisection).
 - **144 concept questions** form [custom practice rounds](https://dmoliveira.github.io/cs-atlas/#/practice). Choose by year, course, bookmarks or completed lessons. Revisit misses until you can explain each answer.
-- **24 [JavaScript exercises](https://dmoliveira.github.io/cs-atlas/#/code)** include starter code, hints, 141 test cases in total, custom inputs and explained solutions. [Try the fare calculator](https://dmoliveira.github.io/cs-atlas/#/code/programming). Use Ctrl/⌘ Enter to run, or download your draft as a JavaScript file.
+- **24 [course exercises](https://dmoliveira.github.io/cs-atlas/#/code)** include starter code, hints, 141 test cases in total, custom inputs and explained solutions. [Try the fare calculator](https://dmoliveira.github.io/cs-atlas/#/code/programming). Use Ctrl/⌘ Enter to run, or download your draft as a JavaScript file.
 - **6 [program walkthroughs](https://dmoliveira.github.io/cs-atlas/#/lesson/loops)** let you change an input, follow each line and check the values in memory. Toggle the [loop condition](https://dmoliveira.github.io/cs-atlas/#/lesson/debugging) to see how one missing comparison changes the result.
 - **24 [project workshops](https://dmoliveira.github.io/cs-atlas/#/projects)** include an annotated example, a failure case, a follow-up experiment, a JSON input file and a JavaScript starter with local tests. [Clip a triangle](https://dmoliveira.github.io/cs-atlas/#/project/graphics?view=workshop) or [compare two shuttle schedules](https://dmoliveira.github.io/cs-atlas/#/project/capstone?view=workshop). Write a private report and export it as Markdown.
 - **32 [interactive labs](https://dmoliveira.github.io/cs-atlas/#/labs)** pair 2D and 3D diagrams with narrated videos and English captions. Open a video transcript to jump to a chapter or recreate any of 128 steps. Copy a link to your exact settings. Each lesson also has a spoken introduction. All narration uses a synthetic voice.
@@ -83,13 +88,13 @@ Prefer geometry? [Drag the 3D cube](https://dmoliveira.github.io/cs-atlas/#/lab/
 
 Progress lives in this browser’s local storage. You can keep different notes open side by side. If you edit the same field in two tabs, the last save wins. Update older offline copies before switching between online and offline study.
 
-Use **My progress → Export** before clearing site data or changing devices. Import merges bookmarks, project milestones, term checks, path predictions, solved error diagnoses and drill variations, latest concept answers and completion records, keeping existing notes, report fields and code drafts on conflicts. The backup contains your notes, reports and code. Keep it private.
+Use **My progress → Export** before clearing site data or changing devices. Import combines bookmarks, lesson predictions, exercise results, project milestones, term checks, path predictions, solved diagnoses and drills, concept answers and completion records. Existing notes, report fields and code drafts take priority on conflicts. The backup contains your notes, reports and code. Keep it private.
 
 The coding exercises and editable examples run synchronous JavaScript inside QuickJS in a Web Worker when you press Run. It has no browser or network APIs. Each case has an 8 MB memory limit and a 300 ms execution budget. Passing examples is feedback for self-study. Try additional inputs to test your reasoning.
 
 ## 📥 Study offline
 
-Open [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) on the device you want to use. Select **Save offline** and leave the page open until the download finishes. The complete copy includes the lessons, interactive diagrams, coding engine, glossary, four PDF books, workbook, audio and videos. Budget about 59 MB. The page shows the exact size before downloading.
+Open [Study offline](https://dmoliveira.github.io/cs-atlas/#/offline) on the device you want to use. Select **Save offline** and leave the page open until the download finishes. The complete copy includes the lessons, interactive diagrams, coding engine, glossary, four PDF books, workbook, audio and videos. Budget about 60 MB. The page shows the exact size before downloading.
 
 Use a regular browser window. Private sessions can discard offline files. Reopen the same address in the same browser. Return to **Study offline** while connected to check for updates or remove the copy. Updates reuse verified groups of files from this browser. Failed downloads leave the previous copy in place. Linked readings, GitHub Discussions and donations need a connection. A browser may reclaim local storage, so keep an exported progress backup.
 

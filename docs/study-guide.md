@@ -28,6 +28,16 @@ Open [the charger inventory](https://dmoliveira.github.io/cs-atlas/#/lesson/valu
 5. **Try a new problem.** Write down how you would swap two scores before opening the hint. Test equal scores as well as different ones. Check the solution, then solve the [numeric knowledge check](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=checks).
 6. **Reason backward.** Try recovering the initial value from the final result. Decide whether replacing the middle instruction with a fixed assignment changes your answer. Open **Compare your reasoning** and write one remaining question in **My notes**.
 
+## Apply the lesson to a fare calculator
+
+Open [the first worked case](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=case). A rider pays three credits per trip until reaching a daily cap of twelve. The machine must report both what the rider paid on this trip and the updated balance.
+
+1. **Predict the state.** Draw a row for each trip. With six credits already paid, what balance enters the second trip? Type your answer without units. Use **Show hint** when you need a smaller first step.
+2. **Change an assumption.** In [the second case](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=variation) the prices vary. Enter the three charges in order, separated by commas. Check whether their sum matches the change in balance.
+3. **Run the starter.** Open [the lesson exercise](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=implementation) and choose **Run tests**. Compare the expected and received arrays for the first failure. Identify which value can be wrong even when the final balance looks right.
+4. **Repair it.** Change the function and use Ctrl/⌘ Enter to run the tests. Try another case on paper, such as a rider who has already paid the cap. Use **Show reference solution** to compare approaches.
+5. **Return to your work.** The browser saves the draft as you type. **My progress** shows predictions checked and implementations passed. The lesson’s numeric knowledge check still governs scheduled review.
+
 **When a calculation stalls.** Use **Show check hint** before revealing the answer. For instance, [the network delay check](https://dmoliveira.github.io/cs-atlas/#/lesson/delay?part=checks) distinguishes forgetting the trip across the link from using bytes where the link rate counts bits. Revise one step and try again. Opening a hint, viewing the solution or reading the follow-up leaves completion unchanged. A correct numeric submission records the lesson. The follow-up is for self-assessment.
 
 <details>
@@ -39,11 +49,11 @@ The original ends at 10 available and 2 missing. Four returns leave 13 available
 
 **Finding your place again.** A solved diagnosis appears in [My progress](https://dmoliveira.github.io/cs-atlas/#/progress). The numeric knowledge check records completion and schedules review separately. Use the section menu to revisit a walkthrough, or search **Lesson section** with Ctrl/⌘ K. Use **Copy section link** to share just that place in the lesson.
 
-**Keeping a copy.** The download icon in a lesson gives you the original chapter with its exercises and answers. The printer icon reveals all rows, the initial diagram, hints and solutions. On any course page, **Download course notes** provides all six lessons, the project and a separate answer key in Markdown. These public study copies omit personal notes and editor changes. Use **My progress → Export** for a private backup. Save any temporary lesson code you want to keep before navigating away.
+**Keeping a copy.** The download icon in a lesson gives you the original chapter with its exercises and answers. The printer icon reveals all rows, the initial diagram, hints and solutions. On any course page, **Download course notes** provides all six lessons, the project and a separate answer key in Markdown. These public study copies omit personal notes and editor changes. Use **My progress → Export** for a private backup. Copy any edits to the short **Edit and run** examples you want to keep before leaving. The lesson exercise has its own saved draft and a **Download code** button.
 
 ## Study from a printed chapter
 
-In [Curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum), select a year and download its book. Each course and lesson also shows the matching PDF page. If your viewer opens at the cover, enter that number in the page box. The printed numbers match the PDF pages.
+In [Curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum), select a year and download its book. The books cover the core chapters. For the applied cases and the coding exercise, print from the lesson page or use the course notes. Each course and lesson also shows the matching PDF page. If your viewer opens at the cover, enter that number in the page box. The printed numbers match the PDF pages.
 
 For a first session, print [Year 1, pages 4–7](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-1.pdf#page=4). Keep [the solution on page 156](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-1.pdf#page=156) out of sight until you have written down your reasoning.
 
@@ -80,6 +90,8 @@ The [binary search chapter](https://dmoliveira.github.io/cs-atlas/#/lesson/bisec
 4. **Implement.** In [the editable example](https://dmoliveira.github.io/cs-atlas/#/lesson/bisection?part=method), try the original list containing three copies of 4. Change `<` to `<=`. Use the two results to count the copies. Then try an empty list and a target above every value.
 5. **Review.** Close the code and solve the [termination problem](https://dmoliveira.github.io/cs-atlas/#/lesson/bisection?part=diagnosis). Try a [different interval size](https://dmoliveira.github.io/cs-atlas/#/drill/bisection) without looking at the previous answer.
 
+6. **Apply.** Follow the two worked cases and implement the function in the [binary search lesson](https://dmoliveira.github.io/cs-atlas/#/lesson/bisection?part=case). Predict the first minute when two printers running at three and four pages per minute finish a 15-page job. Try the same search with zero pages.
+
 | Target 12 | Probe values | Final interval | What you know |
 | --- | --- | --- | --- |
 | Chapter, half-open | 15, 7, 11, 13 | [6, 6) | Insert at index 6, immediately before 13 |
@@ -92,7 +104,7 @@ For target 15 the lab can stop on its first comparison. The chapter must still r
 - Use [concept questions](https://dmoliveira.github.io/cs-atlas/#/practice) to distinguish similar ideas and retry the ones you missed.
 - Use [calculation drills](https://dmoliveira.github.io/cs-atlas/#/drills) for four variations per lesson. Type just the number. Check the units on paper. A drill bookmark returns to the first unfinished variation. Solving a drill never moves a scheduled lesson review.
 - On each lesson, stop at **Key term** before expanding it. Say what you think the word means, then compare your explanation with the example. Bookmark the card if you missed an important detail. The [saved flashcard deck](https://dmoliveira.github.io/cs-atlas/#/glossary?scope=saved) lets you practice those terms together.
-- Use [coding exercises](https://dmoliveira.github.io/cs-atlas/#/code) to test an implementation. Try an input of your own before reading the reference solution.
+- Use [course exercises](https://dmoliveira.github.io/cs-atlas/#/code) to test a piece of the larger project. Try an input of your own before reading the reference solution.
 
 ## From a workshop to a project
 

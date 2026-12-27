@@ -30,9 +30,21 @@ For a reading illustrated by a diagram, register a pure model under its lesson s
 
 For the numeric check, edit `lessons/<course-id>/checks.json` under the matching lesson slug. Write a hint that identifies the next useful step without giving the answer. Include two distinct incorrect numbers in `retry` as ordinary decimal strings. Give each a concrete explanation of a calculation that could lead to it and a way to check that step. Avoid assuming you know how a student got there. Use `followUp` to change an assumption, ask for a counterexample or compare two designs. Include a worked `explanation` that shows how the result follows. These last two fields also appear on the printed practice and answer pages.
 
-[Rebuild the affected year books](#rebuild-the-four-year-books) after changing material they contain. Run `npm test`, then `npm run build`. For a focused browser pass, use `COURSE=programming ALL_EXAMPLES=1 AUDIT_FIGURES=1 ALL_FEEDBACK=1 npm run test:reader` with the appropriate course ID. Check the chapter at phone width and in print. Preserve URLs, progress keys and distinct explanations when revising problems.
+[Rebuild the affected year books](#rebuild-the-four-year-books) after changing material they contain. Run `npm test`, then `npm run build`. For a focused browser pass, use `COURSE=programming ALL_EXAMPLES=1 AUDIT_FIGURES=1 ALL_FEEDBACK=1 ALL_APPLICATIONS=1 npm run test:reader` with the appropriate course ID. Check the chapter at phone width and in print. Preserve URLs, progress keys and distinct explanations when revising problems.
 
-### Rebuild the four year books
+## Develop a worked case and lesson exercise
+
+Each lesson has a companion file at `lessons/<course-id>/applications/<lesson-slug>.md`. The reader, search index, course links and Markdown downloads use it directly. See [the fare calculator](lessons/programming/applications/values.md) for a complete example.
+
+1. Give the first case a level-one heading. Start with a small problem from the course project. Work through the calculation with named quantities and units. Use `### Predict`, `### Hint` and `### Answer` in that order.
+2. Use a level-two heading for the second case. Change one assumption, explain its effect and ask for another prediction. Use the same three subheadings. Start each answer with a bold number, comma-separated list of numbers, `yes` or `no`, followed by a period and the reasoning. Give a rounding rule whenever an exact decimal would be impractical.
+3. Use another level-two heading for the implementation. State the function contract and input bounds. Add `### Starter`, `### Test cases`, `### Hint` and `### Solution`. Use `~~~js` fences for the starter and reference function with the same signature. Follow the solution with a walkthrough of why it works.
+4. Put the tests in a `~~~json` fence as an array of [arguments, expected value] pairs. For example, `[[[10, 5], [2, 12]]]` calls the fare exercise with two arguments and expects an array. Include a boundary case and a case that exposes the starter’s mistake. The starter should run and fail at least one test.
+5. Verify the two predictions independently. Run `node --test tests/applications.test.js` to check the code in Node and QuickJS. After building, open the course links, try the exercise and inspect both the printable lesson and the downloaded answer key.
+
+The three sections have stable links using `?part=case`, `?part=variation` and `?part=implementation`. Their progress keys use the lesson slug. The four year books cover the core chapters. The companion files are included in the browser print view and Markdown downloads.
+
+## Rebuild the four year books
 
 The website serves committed PDFs. The regular build needs no Python installation. When you change a printed chapter, exercise, starting diagram, course project, term case or answer, regenerate that year and its entry in `scripts/books/editions.json`. The standard tests flag outdated book data or files.
 
