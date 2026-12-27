@@ -1,0 +1,102 @@
+.part-experiment {
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.experimentTrials {
+  margin: 24px 0;
+  border: 1px solid #d8d5eb;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.experimentTrials figcaption {
+  padding: 13px 18px;
+  background: var(--wash);
+  font-weight: 700;
+}
+.experimentTrials ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.experimentTrials li {
+  padding: 15px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.experimentTrials code {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.trialInput {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.trialInput code {
+  min-width: 0;
+}
+.trialResult {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.trialResult > div {
+  min-width: 0;
+}
+.trialResult small {
+  margin-bottom: 5px;
+}
+.experimentTrials .trialResult p,
+.experimentTrials .paperAnswer p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 16px;
+}
+.trialActions {
+  padding: 16px 18px;
+  background: #f8f7ff;
+  border-top: 1px solid var(--line);
+}
+.trialActions .textLink {
+  min-height: 40px;
+}
+.trialActions p {
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+.trialActions svg {
+  vertical-align: middle;
+}
+@media (max-width: 480px) {
+  .experimentTrials li,
+  .experimentTrials figcaption,
+  .trialActions {
+    padding: 12px;
+  }
+  .trialInput {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trialInput code {
+    width: fit-content;
+  }
+}
+@media print {
+  .experimentTrials {
+    overflow: visible;
+  }
+  .experimentTrials li {
+    break-inside: avoid;
+  }
+  .experimentTrials .paperAnswer {
+    margin-top: 8pt;
+  }
+  .trialResult,
+  .trialActions {
+    display: none;
+  }
+}

@@ -113,3 +113,55 @@ Each trip takes constant work. For n prices the report takes time proportional t
 The tests exercise the empty day, a day of free trips, a day whose final trip is only partly charged and a single very expensive fare. The total and the count have different boundary behavior. Even a partly paid trip adds one to the count.
 
 For a weekly report, call this function separately for each day. Two days of four regular trips should collect 24 between them. Feeding all eight prices into one call would apply the daily cap just once. The location of the reset determines the meaning of the sum.
+
+## Separate boardings from paid trips
+
+Four people take the same four fares in different orders. The prices are one, three, four and eight credits. Each person begins the day at zero. There is no difference in the sum of the advertised fares.
+
+The report stores a running balance, the number of trips with a positive collection and the number of boardings. A trip can increment the second count only if the balance changes. Once the balance reaches twelve, the loop must still account for every remaining boarding.
+
+Try working backward from the cap. If a passenger pays eight and then four, both fares are collected and the daily allowance is exhausted. If the passenger starts with three small fares, there can be more opportunities for a positive collection.
+
+Rearranging the prices is a controlled change. It preserves their total and the length of the list, while changing the prefixes the loop sees. Observe which parts of the report still agree across all four rows.
+
+### Inputs
+
+~~~json
+[
+  ["Two largest first",[[8,4,3,1]]],
+  ["Eight then three",[[8,3,4,1]]],
+  ["Smallest first",[[1,3,4,8]]],
+  ["Eight then one",[[8,1,3,4]]]
+]
+~~~
+
+### Predict
+
+Enter the smallest and largest possible paid-trip counts among these runs, in that order.
+
+### Hint
+
+For each report, look at the middle number. The first number is the total in credits.
+
+### Answer
+
+**2, 4**. Eight followed by four reaches the cap in two trips. Putting the smallest three fares first postpones the cap to the fourth trip. Both reports still show four boardings and twelve credits.
+
+### Observations
+
+~~~json
+[
+  [[12,2,4],"The first two trips fill the allowance. The final pair costs zero."],
+  [[12,3,4],"The third trip contributes one credit. The fourth is free."],
+  [[12,4,4],"The first three trips cost eight in total. The last contributes four."],
+  [[12,3,4],"The first three fares add to exactly twelve. The fourth contributes nothing."]
+]
+~~~
+
+### Transfer
+
+A supervisor sorts all fares in decreasing order before computing the report. Which two fields remain reliable for a full day, and which field can change? Give a concrete two-trip example with an additional third boarding that exposes the issue.
+
+### Worked solution
+
+The total is the smaller of twelve and the sum of the list, so sorting cannot change it. The number of boardings is the list length. For [1, 8, 4] the charges are [1, 8, 3], giving three paid trips. Sorting to [8, 4, 1] produces [8, 4, 0], giving two. A report about paid trips needs the original order.

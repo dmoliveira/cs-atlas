@@ -108,3 +108,55 @@ Every preceding charge agrees with the policy when we reach a new iteration. The
 In the test with prices [10, 5] and receipts [9, 3], the total is 12 either way. A total comparison misses the first incorrect receipt. By returning at the first mismatch, the function avoids blaming the second trip for an error that began at the first.
 
 Keep this routine as an independent check on your fare calculator. Generate a day of receipts, feed them to the checker and change one entry deliberately. A passing check on the original and a failing check at the edited position are evidence that your test can detect the kind of defect you care about.
+
+## Design a receipt test that catches a hidden error
+
+A rider takes three trips listed at three, five and four credits. The register reports a daily total of twelve. Four possible receipt histories have the same total. A supervisor wants to know which history actually matches the sequence.
+
+For the first trip, the rider has the full allowance available. The second trip begins with nine credits of room. It can charge all five. The third trip can charge the remaining four. A correct daily sum is only one part of the contract.
+
+Use the receipt checker to compare each candidate against the same original fares. Its output is a trip number, starting at one, or zero if all receipts match. Look for the first point where the candidate and the correct history diverge.
+
+A useful debugging habit is to find the smallest failing prefix. The earlier receipts provide a known starting state. Later entries may have changed to compensate for the mistake, so reading backward from the total can make the error harder to locate.
+
+### Inputs
+
+~~~json
+[
+  ["Original order",[[3,5,4],[3,5,4]]],
+  ["First two swapped",[[3,5,4],[5,3,4]]],
+  ["Last two swapped",[[3,5,4],[3,4,5]]],
+  ["Shift one credit",[[3,5,4],[2,5,5]]]
+]
+~~~
+
+### Predict
+
+How many histories would pass a check of the daily total but fail the receipt-by-receipt comparison?
+
+### Hint
+
+All four candidate sums equal twelve. Count the nonzero mismatch positions.
+
+### Answer
+
+**3**. The final three histories have the right total and the wrong sequence. The earliest disagreements occur at trips one, two and one respectively.
+
+### Observations
+
+~~~json
+[
+  [0,"All three receipts match the expected history."],
+  [1,"The first receipt charges five instead of three."],
+  [2,"The first entry agrees. The second charges four instead of five."],
+  [1,"The first trip is short by one credit. A later overcharge hides it in the total."]
+]
+~~~
+
+### Transfer
+
+Construct a day of three trips in which the last receipt should be zero. Give an incorrect history with the correct total and identify the earliest mismatch. Then explain how you would make a test report more useful to the operator.
+
+### Worked solution
+
+With fares [6, 6, 5], the expected charges are [6, 6, 0]. A faulty register could produce [6, 5, 1]. Both totals are twelve, but the second receipt is wrong. A useful report would include the trip number, the starting balance of six, the expected charge of six and the observed charge of five. That gives the operator enough information to reproduce the failure.

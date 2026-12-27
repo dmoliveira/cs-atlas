@@ -61,12 +61,13 @@ test('Saved and filtered decks do not change the alphabetical list or repeat a c
 test('Every chapter section is searchable by text and targets a valid reading location', () => {
   const results = sectionResults(readingIndex())
   const titles = applicationTitles()
-  assert.equal(results.length, lessons.length * 9)
+  assert.equal(results.length, lessons.length * 6 + Object.values(titles).flat().length)
   const keys = new Set(results.map((i) => i.key))
   assert.equal(keys.size, results.length)
   for (const l of lessons) {
     for (const part of parts.slice(1, 7)) assert.ok(keys.has('lesson/' + l.slug + '?part=' + part))
-    for (const part of applicationParts) assert.ok(keys.has('lesson/' + l.slug + '?part=' + part))
+    for (const part of applicationParts.slice(0, titles[l.slug].length))
+      assert.ok(keys.has('lesson/' + l.slug + '?part=' + part))
     assert.deepEqual(
       titles[l.slug],
       reading(l).application.sections.map((s) => s.title),
@@ -77,6 +78,10 @@ test('Every chapter section is searchable by text and targets a valid reading lo
   assert.equal(
     find('reconstruct queue statistics from ordered events', sectionKind)[0].key,
     'lesson/communication?part=implementation',
+  )
+  assert.equal(
+    find('price at which the receipt stops growing', sectionKind)[0].key,
+    'lesson/values?part=experiment',
   )
   assert.equal(find('adjusted edge weights')[0].key, 'lesson/heuristics?part=method')
   assert.equal(find('weighted progress', sectionKind)[0].key, 'lesson/heuristics?part=challenge')

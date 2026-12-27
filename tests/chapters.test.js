@@ -143,7 +143,7 @@ test('Every course reader places the original questions before its separate answ
       }
       for (const item of reading.application.sections) {
         assert.ok(questions.includes(item.question.replace(/^### /gm, '##### ')), l.slug)
-        const solution = item.answer || item.reference
+        const solution = item.reference || item.answer
         assert.ok(answers.includes(solution), l.slug)
         assert.ok(!questions.includes(solution), l.slug)
       }

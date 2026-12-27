@@ -108,3 +108,55 @@ The function needs no memory of earlier trips apart from the supplied balance. I
 Check two properties for every example. First, `paid + charge` must equal `after`. Second, the charge must be between zero and the listed price. The test with a price of 20 checks that even the first trip can cross the cap. The zero-price test checks that a free journey leaves the balance alone.
 
 For the course project, compare a day of five ordinary trips with a day of four. The same final total should appear on both days, while one travel log contains an extra entry. Decide which of these records you would need to reconstruct the driver’s report.
+
+## Find the price at which the receipt stops growing
+
+A passenger has already paid eight credits today. The ticket machine receives a list of possible fares from a route planner. The planner needs to quote each alternative independently. Charging one option and carrying its balance into the next would answer a different question.
+
+Draw a number line from eight to the daily limit of twelve. The space between those marks is four credits. Each proposed price first fills that remaining space. Once the balance reaches twelve, an increase in the advertised price can no longer increase the collection.
+
+The program returns two numbers. The first is the size of the jump, and the second is the position at which it lands. A helpful way to check any row is to add the first number to eight and compare with the second.
+
+For this investigation, keep the starting balance fixed. Increase only the listed price. Look at the difference between consecutive charges and see where increasing the price first produces no change at all.
+
+### Inputs
+
+~~~json
+[
+  ["Local service",[8,2]],
+  ["Exact fit",[8,4]],
+  ["One credit more",[8,5]],
+  ["Express service",[8,9]]
+]
+~~~
+
+### Predict
+
+How many of the four fares are collected in full?
+
+### Hint
+
+Compare the price in each input with the first number in its output. A fare that exactly fills the remaining allowance counts as a full collection.
+
+### Answer
+
+**2**. The two- and four-credit prices fit. The five- and nine-credit prices both produce a four-credit charge. Notice that three balances reach twelve even though only two prices are collected in full.
+
+### Observations
+
+~~~json
+[
+  [[2,10],"Two credits fit inside the four remaining. The balance reaches ten."],
+  [[4,12],"Four credits use the whole allowance. The balance reaches the cap."],
+  [[4,12],"The additional credit exceeds the allowance. The charge stays at four."],
+  [[4,12],"Five credits of the listed fare are waived. The stored balance still equals twelve."]
+]
+~~~
+
+### Transfer
+
+A different rider starts with seven credits paid. The machine reports a charge of five and a closing balance of twelve. Give two possible listed prices and explain whether a clerk can recover the exact price from this receipt.
+
+### Worked solution
+
+A listed price of five fills the allowance exactly. A price of eight produces the same receipt because only five credits remain. Every price of at least five gives this pair. To recover the list price, the machine would need to record it separately. A receipt below the cap would be different because then the entire quoted price was collected.

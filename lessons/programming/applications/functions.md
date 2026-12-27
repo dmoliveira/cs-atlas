@@ -118,3 +118,55 @@ The validation reads each value and checks that it is a whole number at least ze
 Try an independent check with an input of [1, 3, 12]. The output [3, 8] accounts for the cap because 1 + 3 + 8 = 12. That identity holds for every valid call. The starter returned the room before payment, which would make the sum too large whenever money changes hands.
 
 Notice that a successful free trip still has an array result. An invalid input has a different result type. A caller can test `result === null` before attempting to read the two entries.
+
+## Read a quote as a promise about the next trip
+
+A transit office issues daily tickets with different spending limits. For one rider the current balance is seven and the advertised fare is six. The office wants to know what changing the limit would do to the quote.
+
+The function returns [amount to collect, remaining allowance]. It must refuse a limit below the current balance. Otherwise the two numbers divide the space between the current balance and the limit.
+
+For a valid return, add the two numbers to seven. The result should equal the supplied limit. This is a useful check even if you have forgotten the internal steps of the function.
+
+Hold the balance and price fixed. Increase the cap through four settings, including one that would contradict the recorded balance. Watch how the two output values divide the available credits. At a high enough cap the first number stops increasing, while the second can still grow.
+
+### Inputs
+
+~~~json
+[
+  ["Below the balance",[7,6,6]],
+  ["Balance equals limit",[7,6,7]],
+  ["Partly covered",[7,6,10]],
+  ["Room for another trip",[7,6,15]]
+]
+~~~
+
+### Predict
+
+How many distinct cap settings in the table give a valid quote with no allowance left?
+
+### Hint
+
+The second number must be zero. Look for a returned pair, then count the qualifying rows.
+
+### Answer
+
+**2**. At cap seven the rider has already reached the limit. At cap ten the trip reaches it. The invalid case supplies no pair, while the fifteen-credit cap leaves two credits unused.
+
+### Observations
+
+~~~json
+[
+  [null,"A limit of six cannot accommodate the seven credits already paid."],
+  [[0,0],"The quote is valid. No money can be collected and no allowance remains."],
+  [[3,0],"Three credits fit, leaving no further allowance."],
+  [[6,2],"The whole fare fits and two credits remain."]
+]
+~~~
+
+### Transfer
+
+A caller receives [4, 3] for a balance of five. What cap and listed price are consistent with that result? Could another positive listed price give the same pair?
+
+### Worked solution
+
+Five already paid, four collected and three still available imply a cap of twelve. Because room remains after the trip, the listed price must have been collected in full. It was four. A lower fare would produce a smaller charge. A higher fare would increase the charge until it used all seven available credits.

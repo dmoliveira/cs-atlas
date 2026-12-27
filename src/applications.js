@@ -1,7 +1,6 @@
 import { readBlocks, split, applicationParts } from './chapters.js'
 
-function prediction(section) {
-  const [lesson, practice] = split(section, '### Predict')
+function prediction(practice) {
   const [prompt, guidance] = split(practice, '### Hint')
   const [hint, answer] = split(guidance, '### Answer')
   const result = answer.match(/^\*\*([^*]+)\*\*\.\s+([\s\S]+)$/)
@@ -14,12 +13,65 @@ function prediction(section) {
   )
     throw Error('Use numbers in order, or yes or no')
   return {
-    content: readBlocks(lesson),
     prompt,
     hint,
     answer,
     expected,
     explanation: result[2],
+  }
+}
+
+function workedCase(section) {
+  const [lesson, practice] = split(section, '### Predict')
+  return {
+    content: readBlocks(lesson),
+    ...prediction(practice),
+    question: section.split('### Answer')[0].trim(),
+  }
+}
+
+function rows(text) {
+  const [block] = readBlocks(text)
+  if (block?.language !== 'json') throw Error('Expected a JSON list of trials')
+  const list = JSON.parse(block.code)
+  if (
+    !Array.isArray(list) ||
+    list.length !== 4 ||
+    list.some((row) => !Array.isArray(row) || row.length !== 2)
+  )
+    throw Error('Give four pairs of values')
+  return list
+}
+
+function experiment(section) {
+  const [lesson, data] = split(section, '### Inputs')
+  const [inputs, practice] = split(data, '### Predict')
+  const [check, rest] = split(practice, '### Observations')
+  const [outputs, followUp] = split(rest, '### Transfer')
+  const [transfer, worked] = split(followUp, '### Worked solution')
+  const results = rows(outputs)
+  const trials = rows(inputs).map(([label, args], i) => {
+    const [expected, observation] = results[i]
+    if (!label?.trim() || !Array.isArray(args) || !observation?.trim()) throw Error('Incomplete trial')
+    return { label, args, expected, observation }
+  })
+  if (!lesson || !transfer || !worked) throw Error('Explain the trial and include a transfer problem')
+  const answer = prediction(check)
+  return {
+    content: readBlocks(lesson),
+    ...answer,
+    trials,
+    transfer,
+    worked: readBlocks(worked),
+    question: section.split('### Answer')[0].trim() + '\n\n### Transfer\n\n' + transfer,
+    reference: [
+      answer.answer,
+      ...trials.map(
+        ({ label, expected, observation }) =>
+          '**' + label + '**  `' + JSON.stringify(expected) + '`  ' + observation,
+      ),
+      '**Transfer**  ' + worked,
+    ].join('\n\n'),
   }
 }
 
@@ -53,6 +105,7 @@ function program(section) {
     solution: solution.code,
     reasoning,
     reference,
+    question: section.split('### Solution')[0].trim(),
   }
 }
 
@@ -61,22 +114,16 @@ function program(section) {
 export function parseApplication(source) {
   const markdown = source.replaceAll('\r\n', '\n').trim()
   const sections = markdown.split(/^#{1,2} /m).slice(1)
-  if (sections.length !== 3) throw Error('Expected two worked cases and one implementation')
-  const [first, second, exercise] = sections.map((section, i) => {
-    const [title, ...lines] = section.split('\n')
-    const body = lines.join('\n').trim()
-    if (!title || !body) throw Error('Missing section title or body')
-    const part = applicationParts[i]
-    const data = i === 2 ? program(body) : prediction(body)
-    return {
-      part,
-      title,
-      ...data,
-      question: body.split(i === 2 ? '### Solution' : '### Answer')[0].trim(),
-    }
-  })
+  if (sections.length < 3 || sections.length > 4)
+    throw Error('Check the worked cases and implementation')
+  const readers = [workedCase, workedCase, program, experiment]
   return {
-    sections: [first, second, exercise],
+    sections: sections.map((section, i) => {
+      const [title, ...lines] = section.split('\n')
+      const body = lines.join('\n').trim()
+      if (!title || !body) throw Error('Missing section title or body')
+      return { part: applicationParts[i], title, ...readers[i](body) }
+    }),
     markdown,
     words: markdown.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu).length,
   }

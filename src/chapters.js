@@ -119,7 +119,7 @@ export function parseChapter(source, figure = null, check) {
   }
 }
 
-export const applicationParts = ['case', 'variation', 'implementation']
+export const applicationParts = ['case', 'variation', 'implementation', 'experiment']
 export const parts = [
   'start',
   'idea',
@@ -222,7 +222,7 @@ export function courseFile(course, chapters, guides) {
       '#### ' + chapter.challenge.title,
       solution,
       ...applications.map(
-        ({ title, answer, reference }) => '#### ' + title + '\n\n' + (answer || reference),
+        ({ title, answer, reference }) => '#### ' + title + '\n\n' + (reference || answer),
       ),
       ...reviewAnswers(l, guide, chapter.check),
       '[Return to lesson ' + n + '](#lesson-' + n + ')',

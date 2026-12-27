@@ -104,7 +104,10 @@ export function ReaderBar({ l, chapter, initial }) {
   const [active, mark] = useState('start')
   const [share, show] = useState(null)
   const bar = useRef(null)
-  const sections = chapter.application ? parts : parts.filter((id) => !applicationParts.includes(id))
+  const sections = parts.filter(
+    (id) =>
+      !applicationParts.includes(id) || chapter.application?.sections.some((item) => item.part === id),
+  )
   const titles = [
     'Introduction',
     chapter.question,
@@ -389,10 +392,15 @@ function Diagnosis({ l, problem }) {
   )
 }
 
-function Disclosure({ label, blocks }) {
+export function Disclosure({ label, blocks }) {
   const [open, set] = useState(false)
   return (
-    <div className="readerAnswer" data-label={label === 'a hint' ? 'Hint' : 'Model solution'}>
+    <div
+      className="readerAnswer"
+      data-label={
+        label === 'a hint' ? 'Hint' : label === 'worked solution' ? 'Worked solution' : 'Model solution'
+      }
+    >
       <button type="button" aria-expanded={open} onClick={() => set(!open)}>
         <Lightbulb size={18} />
         {open ? 'Hide' : 'Show'} {label}

@@ -147,14 +147,14 @@ async function tryFeedback(l, full) {
 
 async function tryApplication(l, application, first) {
   const select = page.getByLabel('Jump to lesson section')
-  const [one, two, task] = application.sections
+  const [one, two, task, experiment] = application.sections
   if (first) {
     await page.getByRole('button', { name: one.title, exact: true }).click()
     await page.waitForFunction(
       () => document.querySelector('#read-case')?.getBoundingClientRect().top < 130,
     )
   }
-  for (const item of [one, two]) {
+  for (const item of [one, two, experiment].filter(Boolean)) {
     const target = page.locator('.part-' + item.part)
     const prompt = target.locator('.prediction')
     const value = item.expected
@@ -226,6 +226,45 @@ async function tryApplication(l, application, first) {
     await page.goto(base + '#/lesson/' + l.slug + '?part=implementation')
     assert.equal(await editor.inputValue(), draft)
     await page.getByText('Tests passed', { exact: true }).waitFor()
+  }
+  if (!experiment) return
+  await select.selectOption('experiment')
+  const panel = page.locator('.experimentTrials')
+  const rows = panel.locator('li')
+  assert.equal(await rows.count(), experiment.trials.length)
+  assert.equal(await panel.locator('.trialResult').count(), 0)
+  await btn('Run trials').click()
+  await panel.getByText('All four results are shown above.').waitFor()
+  for (const [i, trial] of experiment.trials.entries()) {
+    const result = rows.nth(i).locator('.trialResult')
+    assert.equal(await result.locator('code').textContent(), JSON.stringify(trial.expected))
+    assert.equal(await result.locator('p').textContent(), trial.observation)
+  }
+  await btn('Compare my draft').click()
+  await panel.getByText('Your draft matches 4 of 4 results.').waitFor()
+  await btn('Show worked solution').click()
+  await layout()
+  if (first) {
+    const { violations } = await new AxeBuilder({ page }).include('.part-experiment').analyze()
+    assert.deepEqual(
+      violations.map((v) => [v.id, v.nodes[0].target]),
+      [],
+    )
+    await page.emulateMedia({ media: 'print' })
+    try {
+      assert.equal(await panel.locator('.paperAnswer:visible').count(), 4)
+      assert.equal(await panel.locator('.trialResult:visible').count(), 0)
+    } finally {
+      await page.emulateMedia({ media: 'screen' })
+    }
+    await btn('Reset trials').click()
+    assert.equal(await panel.locator('.trialResult').count(), 0)
+    await editor.fill(task.starter)
+    await btn('Run trials').click()
+    await btn('Compare my draft').click()
+    await panel.getByText(/Your draft matches [0-3] of 4 results/).waitFor()
+    await editor.fill(task.solution)
+    assert.equal(await panel.getByText('Your draft', { exact: true }).count(), 0)
   }
 }
 
@@ -375,8 +414,8 @@ try {
       const chapters = c.lessons.map((item) => reading(lessonById[item.slug]))
       assert.equal(book, courseFile(c, chapters, guides))
       for (const [i, lesson] of c.lessons.entries()) {
-        const [worked, , coding] = chapters[i].application.sections
-        for (const { title, part } of [worked, coding]) {
+        const [worked, , coding, experiment] = chapters[i].application.sections
+        for (const { title, part } of [worked, coding, experiment].filter(Boolean)) {
           const href = '#/lesson/' + lesson.slug + '?part=' + part
           const link = page.locator('.courseLesson a[href="' + href + '"]')
           assert.equal((await link.textContent()).trim(), title)
@@ -405,7 +444,13 @@ try {
   assert.deepEqual(new Set(saved.implemented), new Set(applied))
   assert.deepEqual(
     new Set(saved.predictions),
-    new Set(applied.flatMap((id) => [id + '/case', id + '/variation'])),
+    new Set(
+      applied.flatMap((id) =>
+        reading(lessonById[id])
+          .application.sections.filter((s) => s.prompt)
+          .map((s) => id + '/' + s.part),
+      ),
+    ),
   )
   console.log(applied.length, 'applied sessions passed with saved predictions and code')
   assert.deepEqual(errors, [])

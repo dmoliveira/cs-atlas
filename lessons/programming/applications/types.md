@@ -110,3 +110,55 @@ The pattern rejects the empty string and excludes the minus sign, so the parsed 
 The caller should use `count === null` to detect failure. A shortcut such as `if (!count)` also catches zero because zero is false in a Boolean context. Keep the valid zero case as a regression test.
 
 Try `"007"` and then `"7 0"` in a console. The first should become seven and the second should fail. The boundary between accepting text and doing arithmetic is a good place to report exactly what the input rule requires.
+
+## Find what a validator can safely forget
+
+An operator copies trip counts from a text file into a form. Some entries are padded with leading zeros. A second import uses a decimal point. A third file stores numbers as JSON values instead of strings.
+
+The form contract accepts only trimmed strings of decimal digits, with a value from zero through ninety-nine. The converted integer is used for arithmetic. The original spelling can be retained separately for a human audit.
+
+JavaScript's number conversion makes all four inputs below equal to seven. Try evaluating them using the stricter reader. The output will tell you which spellings are allowed and which values must be rejected before conversion.
+
+This is a small experiment in information loss. After conversion to a number, the program cannot recover whether the original was a string or a number, or whether the string contained punctuation. Validation has to inspect the input before discarding that information.
+
+### Inputs
+
+~~~json
+[
+  ["Plain digits",["7"]],
+  ["Padded text",[" 007 "]],
+  ["Decimal notation",["7.0"]],
+  ["Already a number",[7]]
+]
+~~~
+
+### Predict
+
+How many entries are accepted by the form?
+
+### Hint
+
+Check the input type, the spelling after trimming and the range. All three must pass.
+
+### Answer
+
+**2**. The first two entries satisfy the grammar and give the same count. The decimal spelling has punctuation, and the last entry arrives with the wrong type.
+
+### Observations
+
+~~~json
+[
+  [7,"A single decimal digit is a valid string in range."],
+  [7,"Trimming leaves three digits. Leading zeros are allowed."],
+  [null,"The decimal point is outside the accepted grammar."],
+  [null,"The reader requires a string, even when the numeric value is in range."]
+]
+~~~
+
+### Transfer
+
+An import receives the values `"0"`, `""` and `"000"`. A developer filters results using `if (count)`. Which entries would disappear, and how can the developer keep exactly the valid counts?
+
+### Worked solution
+
+The reader returns zero, null and zero. All three are falsy, so the condition drops every entry. Use `count !== null` to keep the first and third. A genuine report of zero trips might be essential when counting how many people completed a survey.

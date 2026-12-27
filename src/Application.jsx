@@ -1,8 +1,17 @@
 import React, { lazy, Suspense, useId, useState } from 'react'
-import { ArrowRight, ChevronRight, CircleCheck, CodeXml, Lightbulb, PenLine } from 'lucide-react'
+import {
+  ArrowRight,
+  ChevronRight,
+  CircleCheck,
+  CodeXml,
+  Lightbulb,
+  PenLine,
+  FlaskConical,
+} from 'lucide-react'
 import { numericAnswer } from './study.js'
 import { useStudy } from './shared.jsx'
 import Highlight from './Highlight.jsx'
+import Experiment from './Experiment.jsx'
 import { Part, Prose, Inline, jump } from './Reader.jsx'
 import './application.css'
 
@@ -226,7 +235,7 @@ function Implementation({ slug, item, initial }) {
 }
 
 export function CaseLinks({ application }) {
-  const [first, , implementation] = application.sections
+  const [first, , implementation, experiment] = application.sections
   return (
     <nav className="caseLinks" aria-label="Applied lesson">
       <button type="button" onClick={() => jump(first.part)}>
@@ -235,12 +244,17 @@ export function CaseLinks({ application }) {
       <button type="button" onClick={() => jump(implementation.part)}>
         <CodeXml size={18} /> {implementation.title}
       </button>
+      {experiment && (
+        <button type="button" onClick={() => jump(experiment.part)}>
+          <FlaskConical size={18} /> {experiment.title}
+        </button>
+      )}
     </nav>
   )
 }
 
 export function Application({ slug, application, initial }) {
-  const [first, second, exercise] = application.sections
+  const [first, second, exercise, experiment] = application.sections
   return (
     <>
       {[first, second].map((item) => (
@@ -256,6 +270,11 @@ export function Application({ slug, application, initial }) {
         </Part>
       ))}
       <Implementation slug={slug} item={exercise} initial={initial} />
+      {experiment && (
+        <Experiment slug={slug} program={exercise} item={experiment}>
+          <Prediction slug={slug} item={experiment} />
+        </Experiment>
+      )}
     </>
   )
 }

@@ -103,3 +103,55 @@ In JavaScript a comparison with a number can convert `null` to zero. The starter
 Test the two boundaries separately. For a first trip with a card, changing the age from five to six should change the price. With an adult and no card, changing the gap from 30 to 31 should change the price. A negative gap deserves its own test because even a child’s free ticket must preserve the error.
 
 Pass a valid price to the balance update from the previous lesson. If the update began at 11 credits, an ordinary three-credit trip would collect one. A free transfer would leave the balance at 11. In both cases a successful boarding updates the timestamp.
+
+## Check which rule takes priority at a boundary
+
+A student card costs two credits per trip for an eligible rider. A valid transfer within thirty minutes costs zero. The first trip has no elapsed time, represented by `null`. A negative time indicates a broken clock or an incorrectly ordered record.
+
+Start with the same eight-year-old student for every row. The rider is old enough to pay the student rate. The card never changes, so any change in the result must come from the elapsed-time input.
+
+Think through the checks in order. The function must establish that a supplied elapsed time is valid before it uses that value to decide whether a transfer is free. If the time is absent, the transfer rule cannot apply.
+
+In JavaScript, the expression `null <= 30` is true because the comparison converts null to zero. A test that checks only this inequality could give away a first trip. Compare the first and last rows with the two genuine transfer times.
+
+### Inputs
+
+~~~json
+[
+  ["First boarding",[8,true,null]],
+  ["Last free minute",[8,true,30]],
+  ["One minute later",[8,true,31]],
+  ["Clock runs backward",[8,true,-1]]
+]
+~~~
+
+### Predict
+
+In how many rows does the function return a positive fare?
+
+### Hint
+
+Count only fees above zero. An invalid time produces no price at all.
+
+### Answer
+
+**2**. The first boarding and the thirty-one-minute gap both cost two credits. At thirty minutes the transfer is free. The negative value must be rejected.
+
+### Observations
+
+~~~json
+[
+  [2,"There is no earlier boarding. The student fare applies."],
+  [0,"Thirty minutes is included in the transfer window."],
+  [2,"The window has ended. The rider is old enough to pay the student fare."],
+  [null,"Validation rejects a negative interval before the transfer rule can run."]
+]
+~~~
+
+### Transfer
+
+A five-year-old without a student card has an elapsed time of −1 minute. Should the machine return zero or null? Explain which branch an implementation must check first and give an input that would expose the opposite order.
+
+### Worked solution
+
+The elapsed time is invalid, so the result is null. Checking the age first would return zero for this very input because the rider is under six. Repeat the test with a six-year-old and the same negative interval. Both ages should be rejected. Two deliberately invalid examples distinguish validation from the fare policy.

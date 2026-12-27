@@ -637,7 +637,7 @@ function Course({ c }) {
           <CourseNotes key={c.id} course={c} />
           <div className="rows">
             {c.lessons.map((l, i) => {
-              const [worked, , coding] = applicationTitles[l.slug]
+              const [worked, , coding, experiment] = applicationTitles[l.slug]
               const link = 'lesson/' + l.slug
               return (
                 <div key={l.slug} className="courseLesson">
@@ -661,6 +661,16 @@ function Course({ c }) {
                       )}
                       {coding}
                     </a>
+                    {experiment && (
+                      <a href={href(link + '?part=experiment')}>
+                        {s.predictions.includes(l.slug + '/experiment') ? (
+                          <CircleCheck size={18} className="green" aria-label="Prediction checked" />
+                        ) : (
+                          <FlaskConical size={18} />
+                        )}
+                        {experiment}
+                      </a>
+                    )}
                   </div>
                 </div>
               )
@@ -1086,7 +1096,8 @@ function ApplicationProgress() {
         <CodeXml size={18} /> Lesson exercises
       </small>
       <p>
-        {s.predictions.length} of {available.length * 2} predictions checked
+        {s.predictions.length} of{' '}
+        {available.reduce((n, l) => n + applicationTitles[l.slug].length - 1, 0)} predictions checked
       </p>
       <p>
         {s.implemented.length} of {available.length} implementations passed

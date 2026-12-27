@@ -47,12 +47,12 @@ test('Case predictions and lesson code survive backups without changing course r
   const backup = {
     ...blank(),
     lessonDrafts: { values: 'another draft', loops: 'loop' },
-    predictions: ['values/variation'],
+    predictions: ['values/variation', 'values/experiment'],
     implemented: ['values'],
   }
   const merged = merge(local, parseBackup(JSON.stringify(backup)))
   assert.deepEqual(merged.lessonDrafts, { values: 'first draft', loops: 'loop' })
-  assert.deepEqual(merged.predictions, ['values/case', 'values/variation'])
+  assert.deepEqual(merged.predictions, ['values/case', 'values/variation', 'values/experiment'])
   assert.deepEqual(merged.implemented, ['values'])
   assert.deepEqual(merged.solved, [])
   assert.deepEqual(merged.completed, {})
