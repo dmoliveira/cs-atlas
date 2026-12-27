@@ -114,8 +114,8 @@ function program(section) {
 export function parseApplication(source) {
   const markdown = source.replaceAll('\r\n', '\n').trim()
   const sections = markdown.split(/^#{1,2} /m).slice(1)
-  if (sections.length < 3 || sections.length > 4)
-    throw Error('Check the worked cases and implementation')
+  if (sections.length !== applicationParts.length)
+    throw Error('Include both worked cases, the implementation and the investigation')
   const readers = [workedCase, workedCase, program, experiment]
   return {
     sections: sections.map((section, i) => {

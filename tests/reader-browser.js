@@ -155,7 +155,7 @@ async function tryApplication(l, application, first) {
       () => document.querySelector('#read-case')?.getBoundingClientRect().top < 130,
     )
   }
-  for (const item of [one, two, experiment].filter(Boolean)) {
+  for (const item of [one, two, experiment]) {
     const target = page.locator('.part-' + item.part)
     const prompt = target.locator('.prediction')
     const value = item.expected
@@ -228,7 +228,6 @@ async function tryApplication(l, application, first) {
     assert.equal(await editor.inputValue(), draft)
     await page.getByText('Tests passed', { exact: true }).waitFor()
   }
-  if (!experiment) return
   await select.selectOption('experiment')
   const panel = page.locator('.experimentTrials')
   const rows = panel.locator('li')
@@ -418,7 +417,7 @@ try {
       assert.equal(book, courseFile(c, chapters, guides))
       for (const [i, lesson] of c.lessons.entries()) {
         const [worked, , coding, experiment] = chapters[i].application.sections
-        for (const { title, part } of [worked, coding, experiment].filter(Boolean)) {
+        for (const { title, part } of [worked, coding, experiment]) {
           const href = '#/lesson/' + lesson.slug + '?part=' + part
           const link = page.locator('.courseLesson a[href="' + href + '"]')
           assert.equal((await link.textContent()).trim(), title)

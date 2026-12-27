@@ -46,8 +46,9 @@ export const drillCount = (s, l) => variants.filter((n) => s.drills.includes(dri
 export const drillLink = (s, l) =>
   'drill/' + l.slug + '/' + (variants.find((n) => !s.drills.includes(drillKey(l.slug, n))) || 1)
 const drillKeys = new Set(lessons.flatMap((l) => variants.map((n) => drillKey(l.slug, n))))
+export const predictionParts = ['case', 'variation', 'experiment']
 const predictionKeys = new Set(
-  lessons.flatMap((l) => ['case', 'variation', 'experiment'].map((part) => l.slug + '/' + part)),
+  lessons.flatMap((l) => predictionParts.map((part) => l.slug + '/' + part)),
 )
 const courseIds = new Set(courses.map((c) => c.id))
 const termKeys = new Set(terms.flatMap((t) => t.checks.map((_, i) => t.number + '/' + i)))

@@ -104,10 +104,7 @@ export function ReaderBar({ l, chapter, initial }) {
   const [active, mark] = useState('start')
   const [share, show] = useState(null)
   const bar = useRef(null)
-  const sections = parts.filter(
-    (id) =>
-      !applicationParts.includes(id) || chapter.application?.sections.some((item) => item.part === id),
-  )
+  const sections = chapter.application ? parts : parts.filter((id) => !applicationParts.includes(id))
   const titles = [
     'Introduction',
     chapter.question,

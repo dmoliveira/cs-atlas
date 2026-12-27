@@ -43,7 +43,7 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/manrope'
 import './style.css'
 import { courses, lessons, lessonById, years, repo, support } from './catalog.js'
-import { parseBackup, merge, toggle, dueLessons, variants } from './study.js'
+import { parseBackup, merge, toggle, dueLessons, predictionParts, variants } from './study.js'
 import reading from './data/reading.json'
 import { labs } from './models.js'
 import { terms as termList } from './data/terms.js'
@@ -661,16 +661,14 @@ function Course({ c }) {
                       )}
                       {coding}
                     </a>
-                    {experiment && (
-                      <a href={href(link + '?part=experiment')}>
-                        {s.predictions.includes(l.slug + '/experiment') ? (
-                          <CircleCheck size={18} className="green" aria-label="Prediction checked" />
-                        ) : (
-                          <FlaskConical size={18} />
-                        )}
-                        {experiment}
-                      </a>
-                    )}
+                    <a href={href(link + '?part=experiment')}>
+                      {s.predictions.includes(l.slug + '/experiment') ? (
+                        <CircleCheck size={18} className="green" aria-label="Prediction checked" />
+                      ) : (
+                        <FlaskConical size={18} />
+                      )}
+                      {experiment}
+                    </a>
                   </div>
                 </div>
               )
@@ -1096,8 +1094,7 @@ function ApplicationProgress() {
         <CodeXml size={18} /> Lesson exercises
       </small>
       <p>
-        {s.predictions.length} of{' '}
-        {available.reduce((n, l) => n + applicationTitles[l.slug].length - 1, 0)} predictions checked
+        {s.predictions.length} of {available.length * predictionParts.length} predictions checked
       </p>
       <p>
         {s.implemented.length} of {available.length} implementations passed

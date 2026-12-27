@@ -244,11 +244,9 @@ export function CaseLinks({ application }) {
       <button type="button" onClick={() => jump(implementation.part)}>
         <CodeXml size={18} /> {implementation.title}
       </button>
-      {experiment && (
-        <button type="button" onClick={() => jump(experiment.part)}>
-          <FlaskConical size={18} /> {experiment.title}
-        </button>
-      )}
+      <button type="button" onClick={() => jump(experiment.part)}>
+        <FlaskConical size={18} /> {experiment.title}
+      </button>
     </nav>
   )
 }
@@ -270,11 +268,9 @@ export function Application({ slug, application, initial }) {
         </Part>
       ))}
       <Implementation slug={slug} item={exercise} initial={initial} />
-      {experiment && (
-        <Experiment slug={slug} program={exercise} item={experiment}>
-          <Prediction slug={slug} item={experiment} />
-        </Experiment>
-      )}
+      <Experiment slug={slug} program={exercise} item={experiment}>
+        <Prediction slug={slug} item={experiment} />
+      </Experiment>
     </>
   )
 }

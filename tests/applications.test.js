@@ -23,7 +23,7 @@ test('Every applied exercise and investigation agrees with the reference program
       assert.ok(!seen.has(item.title), item.title)
       seen.add(item.title)
     }
-    for (const question of [one, two, experiment].filter(Boolean)) {
+    for (const question of [one, two, experiment]) {
       predictions++
       assert.ok(question.explanation && question.prompt, l.slug)
       if (Array.isArray(question.expected)) {
@@ -34,19 +34,17 @@ test('Every applied exercise and investigation agrees with the reference program
     const { name, starter, solution, cases, signature } = program
     assert.ok(cases.length >= 4, l.slug)
     const arity = signature.slice(name.length + 1, -1).split(',').length
-    const extra = experiment?.trials.map(({ args, expected }) => [args, expected]) ?? []
+    const extra = experiment.trials.map(({ args, expected }) => [args, expected])
     const all = [...cases, ...extra]
     for (const group of [cases, extra]) {
       assert.equal(new Set(group.map(([args]) => JSON.stringify(args))).size, group.length, l.slug)
     }
-    if (experiment) {
-      assert.ok(experiment.transfer && experiment.worked.length, l.slug)
-      assert.equal(new Set(experiment.trials.map((t) => t.label)).size, 4, l.slug)
-      assert.equal(new Set(experiment.trials.map((t) => t.observation)).size, 4, l.slug)
-      assert.ok(!experiment.question.includes(experiment.answer), l.slug)
-      assert.ok(!experiment.question.includes(experiment.trials[0].observation), l.slug)
-      trials += extra.length
-    }
+    assert.ok(experiment.transfer && experiment.worked.length, l.slug)
+    assert.equal(new Set(experiment.trials.map((t) => t.label)).size, 4, l.slug)
+    assert.equal(new Set(experiment.trials.map((t) => t.observation)).size, 4, l.slug)
+    assert.ok(!experiment.question.includes(experiment.answer), l.slug)
+    assert.ok(!experiment.question.includes(experiment.trials[0].observation), l.slug)
+    trials += extra.length
     for (const [args, expected] of all) {
       assert.equal(args.length, arity, l.slug)
       const value = runInNewContext(
@@ -72,6 +70,8 @@ test('Every applied exercise and investigation agrees with the reference program
     (name) => name.includes('/applications/') && name.endsWith('.md'),
   )
   assert.equal(files.length, lessons.length)
+  assert.equal(predictions, lessons.length * 3)
+  assert.equal(trials, lessons.length * 4)
   console.log(
     lessons.length,
     'applications,',

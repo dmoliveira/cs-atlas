@@ -61,13 +61,12 @@ test('Saved and filtered decks do not change the alphabetical list or repeat a c
 test('Every chapter section is searchable by text and targets a valid reading location', () => {
   const results = sectionResults(readingIndex())
   const titles = applicationTitles()
-  assert.equal(results.length, lessons.length * 6 + Object.values(titles).flat().length)
+  assert.equal(results.length, lessons.length * 10)
   const keys = new Set(results.map((i) => i.key))
   assert.equal(keys.size, results.length)
   for (const l of lessons) {
     for (const part of parts.slice(1, 7)) assert.ok(keys.has('lesson/' + l.slug + '?part=' + part))
-    for (const part of applicationParts.slice(0, titles[l.slug].length))
-      assert.ok(keys.has('lesson/' + l.slug + '?part=' + part))
+    for (const part of applicationParts) assert.ok(keys.has('lesson/' + l.slug + '?part=' + part))
     assert.deepEqual(
       titles[l.slug],
       reading(l).application.sections.map((s) => s.title),
