@@ -109,3 +109,55 @@ function nearby(links, start) {
 The first scan finds exactly the neighbors of the origin. The second finds exactly the neighbors of that fixed set. Some of those are already in the first layer, and the start may also reappear. The final set operation removes the origin. Each link participates in only two scans.
 
 Run the chain test mentally with a single growing set. Processing B–C could add C just before inspecting C–D, allowing a third step. A different order of edges could hide the fault. Reordering a map file should preserve reachability, so include a shuffled copy in your project audit.
+
+## Distinguish a shortcut from a new destination
+
+A student starts at the gate G. The existing route goes through Hall H and Park P to the lab L. All links run in both directions. The planner displays the number of other stops within two links of G.
+
+A proposal adds a direct link from G to P. A second proposal instead connects H to L. The first change makes Park even closer. The second provides a new way to reach the lab.
+
+Trace the immediate neighbors of G, then collect their neighbors. Mark a stop only once, even if two different routes reach it. Compare the two changes with the original map and with the map containing both changes.
+
+An extra edge can affect travel time, route choice and the count of reachable destinations in different ways. This screen reports only the last quantity.
+
+### Inputs
+
+~~~json
+[
+  ["Original corridor",[[["G","H"],["H","P"],["P","L"]],"G"]],
+  ["Skip Hall",[[["G","H"],["H","P"],["P","L"],["G","P"]],"G"]],
+  ["Skip Park",[[["G","H"],["H","P"],["P","L"],["H","L"]],"G"]],
+  ["Both shortcuts",[[["G","H"],["H","P"],["P","L"],["G","P"],["H","L"]],"G"]]
+]
+~~~
+
+### Predict
+
+How many additional stops are reachable with both shortcuts compared with the original corridor?
+
+### Hint
+
+Compare the first and last output. Count destinations rather than paths.
+
+### Answer
+
+**1**. The lab is the only new destination. Either shortcut is sufficient, so the improvement from adding both is still one.
+
+### Observations
+
+~~~json
+[
+  [2,"Hall and Park are within two links. The lab is three links away."],
+  [3,"The new link reaches Park directly. The lab is now two steps away."],
+  [3,"The lab becomes reachable through Hall in two links."],
+  [3,"Two different routes reach the lab, but it counts once."]
+]
+~~~
+
+### Transfer
+
+The planner now measures the number of stops that remain within two links after any single link fails. For the map with both shortcuts, can the three other stops still be reached after every single failure?
+
+### Worked solution
+
+Yes. Hall and Park each have a direct link to G and a two-step alternative via the other stop. The lab has two paths G–H–L and G–P–L that share no links. Losing one link cannot destroy both. This resilience is visible in a failure test even though the ordinary reachability count stayed at three.

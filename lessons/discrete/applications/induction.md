@@ -108,3 +108,55 @@ This implementation mirrors the induction step. Each iteration freezes the set o
 On a chain listed in forward order, the starter could travel all the way to D in one pass. Reversing the list can make it pass by accident. The two versions of the chain are useful regression tests. A result that depends on file order contradicts the mathematical definition.
 
 For a planner that answers many requests, consider saving the sets from intermediate rounds. A request for one change can reuse R₂, while a direct-only request can reuse R₁. Invalidate the stored sets whenever the map changes.
+
+## Find the first round when expansion adds nothing
+
+The shuttle team has five stops on a line. Start at A and expand a set of reachable stops by one link per round. The sixth stop, X, belongs to another component.
+
+Write the link list in reverse order, from D–E back to A–B. The order should have no effect on the set reached after a fixed number of rounds. An iteration that reads newly added stops before the next round could accidentally take several steps at once.
+
+Use a separate snapshot for the beginning of each round. All the new positions must be justified by a link from that snapshot. A distant stop cannot be discovered early just because the corresponding link occurs later in the list.
+
+Compare the counts at the selected bounds. To establish the first round with no addition, also examine the intermediate sets by hand.
+
+### Inputs
+
+~~~json
+[
+  ["Start only",[[["D","E"],["C","D"],["B","C"],["A","B"]],"A",0]],
+  ["Two rounds",[[["D","E"],["C","D"],["B","C"],["A","B"]],"A",2]],
+  ["Four rounds",[[["D","E"],["C","D"],["B","C"],["A","B"]],"A",4]],
+  ["Ten rounds",[[["D","E"],["C","D"],["B","C"],["A","B"]],"A",10]]
+]
+~~~
+
+### Predict
+
+What is the first positive round number that adds no new stop?
+
+### Hint
+
+Round four still discovers E. Check the very next round.
+
+### Answer
+
+**5**. Each of the first four rounds adds one stop. The fifth sees the same five stops as the fourth, and all later rounds have the same input set.
+
+### Observations
+
+~~~json
+[
+  [1,"Zero steps reach only A."],
+  [3,"The two new layers contain B and C respectively."],
+  [5,"The last new stop is E at distance four."],
+  [5,"The set stays fixed after the line is exhausted. X is unreachable."]
+]
+~~~
+
+### Transfer
+
+Reverse the link list so that A–B appears first. A faulty algorithm adds every new neighbor directly into the set it is scanning. What count might it report after one round? Give a test that distinguishes the faulty rule from simultaneous expansion.
+
+### Worked solution
+
+Scanning A–B, B–C, C–D and D–E can carry the discovery forward through all four links in one pass. That gives five stops after one round, whereas the correct count is two. Run the one-round test in both edge orders. A correct algorithm returns two in both orders. The faulty one can produce two in reverse order and five in forward order.

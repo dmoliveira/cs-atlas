@@ -101,3 +101,55 @@ function routeKind(same, direct, shared) {
 The first successful condition gives a route. All earlier conditions have failed, so no shorter allowed route exists. When the function reaches the final return, it has evidence for every part of the denial rule.
 
 The eight tests cover all assignments of three Boolean variables. Some combinations cannot arise on a simple graph, but they still test the decision procedure in isolation. In your planner, check that the map produces the correct facts before passing them to this helper. A correct truth table cannot repair an incorrect neighbor list.
+
+## Use a route decision to test a mistaken implication
+
+Consider a map with three shuttle stops A, B and C. A and B share C as a neighbor. There is also a direct connection between A and B. A passenger needs a route of at most two links.
+
+A student claims that having a common neighbor implies that the shortest route uses two links. The first condition tells us there is a two-link walk. To establish that it is shortest we must also rule out zero and one.
+
+Each input describes three facts in order. They say whether the endpoints coincide, whether they have a direct link and whether they share a neighbor. Keep the last fact true. Change the other two to explore exactly when the student’s claim survives.
+
+For the last trial, use the abstract decision procedure with all three flags true. This combination can represent a map that allows a stop to have a link to itself.
+
+### Inputs
+
+~~~json
+[
+  ["Shared neighbor alone",[false,false,true]],
+  ["Direct link too",[false,true,true]],
+  ["Return to the start",[true,false,true]],
+  ["All conditions true",[true,true,true]]
+]
+~~~
+
+### Predict
+
+In how many trials is the common-neighbor condition true while the shortest route has fewer than two links?
+
+### Hint
+
+Count the cases where either of the first two Boolean facts is true.
+
+### Answer
+
+**3**. The direct-link case gives one, and the two cases with identical endpoints give zero. All three refute the claim about the shortest route.
+
+### Observations
+
+~~~json
+[
+  [2,"There is no shorter qualifying route, so the common neighbor supplies the answer."],
+  [1,"The direct connection beats the two-link walk."],
+  [0,"The traveler is already at the destination."],
+  [0,"A zero-link route is available regardless of the other two facts."]
+]
+~~~
+
+### Transfer
+
+Rewrite the claim as a statement that is both necessary and sufficient for the shortest route to use exactly two links. Justify both directions.
+
+### Worked solution
+
+The endpoints must differ, there must be no direct link, and there must be a common neighbor. Together the conditions construct a two-link route and exclude both shorter lengths. Conversely, if the shortest route has length two, its middle stop witnesses a common neighbor. Identical endpoints or a direct link would contradict minimality.

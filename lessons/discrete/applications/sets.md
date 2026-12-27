@@ -103,3 +103,55 @@ function transfers(left, right) {
 The first set removes repeated entries in the lookup list. The second removes repeated candidates before the membership check. The filter preserves order, so adding an extra occurrence after a name’s first appearance cannot change the output.
 
 With ordinary hash-based lookup the expected work grows with the sum of the list lengths. An alternative that scans the whole right list for each name can take their product. Test the planner with a stop appearing on just one line and with two distinct stops that differ only in capitalization. Your project needs a clear rule for deciding when two labels represent one location.
+
+## Which order should a transfer list preserve?
+
+Two shuttle lines share several stops. The timetable for the outbound line lists Hall, Lab, Park and Lake. The airport line lists Park, Hall and Pier. A traveler wants the transfer options in the order they occur on the line they are taking.
+
+The mathematical intersection contains Hall and Park. It has no preferred ordering. The application adds an ordering promise by preserving the first occurrence of each shared stop on the traveler’s starting line.
+
+The first three trials reorder one or both lists. The last repeats some names, as a circular route might. Write down the shared set for each trial before tracing the output sequence.
+
+If a test checks only the number of shared stops, it will miss an ordering error. A second test should ask whether swapping the two inputs preserves the same sequence.
+
+### Inputs
+
+~~~json
+[
+  ["Outbound first",[["Hall","Lab","Park","Lake"],["Park","Hall","Pier"]]],
+  ["Airport first",[["Park","Hall","Pier"],["Hall","Lab","Park","Lake"]]],
+  ["Reverse the second line",[["Hall","Lab","Park","Lake"],["Pier","Hall","Park"]]],
+  ["Circle back",[["Hall","Park","Hall","Lake","Park"],["Park","Pier","Hall"]]]
+]
+~~~
+
+### Predict
+
+How many runs produce the exact same ordered output as the first run, including the first run itself?
+
+### Hint
+
+Compare the first occurrence of Hall and Park in the left list for each run.
+
+### Answer
+
+**3**. Runs one, three and four all put Hall before Park. Swapping the inputs in run two reverses that order while preserving the intersection.
+
+### Observations
+
+~~~json
+[
+  [["Hall","Park"],"Hall appears before Park on the starting line."],
+  [["Park","Hall"],"The same two stops occur in the other order."],
+  [["Hall","Park"],"The right list determines membership. Its order has no effect."],
+  [["Hall","Park"],"The first visit to each common stop determines its position."]
+]
+~~~
+
+### Transfer
+
+The university wants a list ordered by a shared timetable index instead. Suppose Park is stop number 2 and Hall is stop number 8. Explain how you could make the output independent of the order of the two arguments.
+
+### Worked solution
+
+Find the shared names once, then sort them by the timetable index. Both input orders will give [Park, Hall]. If two different stops can share an index, a secondary rule such as a unique stop ID is needed to keep the sequence independent of the original order.
