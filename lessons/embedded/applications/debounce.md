@@ -106,3 +106,55 @@ function changes(samples, duration) {
 Checking the duration on the first differing observation handles a zero delay. After acceptance, repeated readings produce no further event until the accepted state changes again.
 
 For a page counter, increment only for transitions to one. Test the same raw trace at two different polling schedules and log how the accepted transition times move.
+
+## Choose a debounce duration for a noisy release
+
+A button starts low. The first high run begins at time two and ends when a low is observed at seven. A longer high run starts at twelve. During an attempted release, the raw level goes low at 23 and remains low at 26 before returning high at 28.
+
+The controller starts a timer at the first sample different from its accepted state. It accepts the transition on the first matching observation that reaches the required duration. Returning to the accepted state before then cancels the candidate.
+
+Vary the required duration while keeping every sample fixed. With zero delay, each observed level change becomes an event. With a longer delay, some short high runs and low runs disappear from the accepted history.
+
+A release matters because a second press requires a confirmed return to zero. A longer duration can merge two physical presses into one observed event.
+
+### Inputs
+
+~~~json
+[
+  ["Immediate changes",[[[0,0],[2,1],[6,1],[7,0],[12,1],[16,1],[22,1],[23,0],[26,0],[28,1],[29,1],[35,1]],0]],
+  ["Three milliseconds",[[[0,0],[2,1],[6,1],[7,0],[12,1],[16,1],[22,1],[23,0],[26,0],[28,1],[29,1],[35,1]],3]],
+  ["Five milliseconds",[[[0,0],[2,1],[6,1],[7,0],[12,1],[16,1],[22,1],[23,0],[26,0],[28,1],[29,1],[35,1]],5]],
+  ["Eleven milliseconds",[[[0,0],[2,1],[6,1],[7,0],[12,1],[16,1],[22,1],[23,0],[26,0],[28,1],[29,1],[35,1]],11]]
+]
+~~~
+
+### Predict
+
+What is the smallest whole-number duration that rejects the first high run but accepts the high run beginning at twelve?
+
+### Hint
+
+Compare the last high observation before each cancellation with the first observation of that run.
+
+### Answer
+
+**5**. The first run supplies matching readings four milliseconds apart, so it passes every duration up to four. At five it fails, while the second run still qualifies at time 22.
+
+### Observations
+
+~~~json
+[
+  [[[2,1],[7,0],[12,1],[23,0],[28,1]],"Every raw change is reported at its first observation, including the short initial pulse."],
+  [[[6,1],[26,0],[35,1]],"The first high is confirmed at six. The low at seven has no confirming observation. The later low is confirmed at 26."],
+  [[[22,1]],"The first high lasts only four observed milliseconds. The later release lasts three, so it also fails the duration test."],
+  [[],"The longest uninterrupted high span between matching observations is ten milliseconds. No press is accepted."]
+]
+~~~
+
+### Transfer
+
+Keep a duration of five milliseconds and insert a single low observation at time 21. When is the press now accepted? Explain why an added sample can change the answer even when the surrounding high readings are unchanged.
+
+### Worked solution
+
+The low at 21 cancels the candidate begun at twelve. A new high at 22 starts a timer, but the low at 23 cancels it after one millisecond. The next high run begins at 28. The sample at 29 is too early, and the high at 35 confirms the press after seven milliseconds. The only accepted event is [35, 1].

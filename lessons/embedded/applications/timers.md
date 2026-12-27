@@ -95,3 +95,55 @@ function due(last, now, period, modulus) {
 Adding the modulus before taking the remainder keeps the intermediate value nonnegative. The number of complete periods tells us how far the ideal clock should progress. Any leftover ticks describe the delay relative to the last scheduled slot.
 
 Run the greenhouse simulation with polls delayed by one or two ticks. Compare the planned timeline with a version that restarts the interval from each actual observation.
+
+## Recover missed sample slots after a delayed poll
+
+A sensor uses a counter with 64 positions. The last planned reading was at count 58. The controller schedules a new reading every seven ticks, even if a busy processor happens to discover a deadline late.
+
+The next four planned counter values are 1, 8, 15 and 22. Count forward from 58 through the wrap to locate the first one. A poll at zero is still one tick early.
+
+Each trial begins with the same last planned count. The output says how many slots have become due and which planned count should anchor the next call. It is possible to discover several deadlines during a single poll.
+
+Compare the last poll with the schedule. The controller knows how many opportunities passed. It can take a fresh measurement now, but it would need a separate recording device to retrieve actual readings from the missed times.
+
+### Inputs
+
+~~~json
+[
+  ["Poll just before the slot",[58,0,7,64]],
+  ["Poll at the first slot",[58,1,7,64]],
+  ["Poll at the second slot",[58,8,7,64]],
+  ["Poll after four slots",[58,23,7,64]]
+]
+~~~
+
+### Predict
+
+Use the last trial’s returned planned count for a new poll at count 30. Enter the number of newly due slots and the latest planned count.
+
+### Hint
+
+The previous poll was at 23, but its returned anchor was 22. Count periods from that anchor.
+
+### Answer
+
+**1, 29**. Eight ticks have passed since count 22. One full period ends at 29 and the remaining tick belongs to the next period.
+
+### Observations
+
+~~~json
+[
+  [[0,58],"Six ticks have elapsed. The last planned reading remains at 58."],
+  [[1,1],"Seven ticks have elapsed. The next planned slot is one full period away."],
+  [[2,8],"Fourteen ticks contain exactly two periods. The first slot was due at count one."],
+  [[4,22],"Twenty-nine ticks have elapsed. Four full periods use 28 ticks and leave one tick toward the next slot."]
+]
+~~~
+
+### Transfer
+
+A diagnostic log reports a poll at 23 after the planned count of 58. The processor might have slept for one additional revolution. How many slots would really be due then, and what counter value would anchor the schedule? What information would distinguish the two histories?
+
+### Worked solution
+
+One extra revolution gives 29 + 64 = 93 elapsed ticks. Thirteen periods use 91 ticks, so the anchor is (58 + 91) modulo 64 = 21. The same observed counts produce four due slots without that extra revolution. A wrap counter or an independent elapsed-time reading can distinguish the histories. The two register values alone cannot.

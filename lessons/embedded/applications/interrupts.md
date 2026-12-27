@@ -102,3 +102,55 @@ function dispatch(arrivals, duration) {
 Each start clears every pending arrival up to and including that instant. If the next unhandled pulse arrives during service, its start time becomes the previous finish. If it arrives later, the processor waits for it. The two loops together consume every arrival once.
 
 Compare the number of service starts with the input length. The difference is the number of arrivals merged into earlier requests. For your controller, also compare the longest delay with the deadline for refreshing the display.
+
+## Find the service time that merges two sensor pulses
+
+A sensor generates pulses at times 0, 2, 3, 6, 7 and 11 microseconds. A controller has one pending flag. It clears that flag at the start of each service. Any number of later arrivals can set it again before the service completes.
+
+The team tries four handler durations. The processor can start immediately when idle. If it is busy, a pending request waits for the end of the current service.
+
+A pulse arriving at a completion time joins the pending flag before the next handler starts. This matters when an earlier pulse has already set the flag. Those two arrivals can lead to just one service.
+
+Compare each list of start times with the six original arrivals. Delayed service and missing counts are different effects. A pulse can wait without being merged with another.
+
+### Inputs
+
+~~~json
+[
+  ["One microsecond",[[0,2,3,6,7,11],1]],
+  ["Two microseconds",[[0,2,3,6,7,11],2]],
+  ["Three microseconds",[[0,2,3,6,7,11],3]],
+  ["Four microseconds",[[0,2,3,6,7,11],4]]
+]
+~~~
+
+### Predict
+
+With a two-microsecond handler, what is the longest delay from arrival to service start for any pulse?
+
+### Hint
+
+Match the six arrivals with the six start times in order. Subtract each arrival time from its start time.
+
+### Answer
+
+**1**. The delays are zero, zero, one, zero, one and zero microseconds. The longest wait is one microsecond.
+
+### Observations
+
+~~~json
+[
+  [[0,2,3,6,7,11],"Every pulse starts its own handler immediately. No request waits."],
+  [[0,2,4,6,8,11],"The pulses at three and seven wait one microsecond each. All six still get separate services."],
+  [[0,3,6,9,12],"The arrivals at two and three share the service that begins at three. Five services remain."],
+  [[0,4,8,12],"The arrivals at two and three merge, and so do the arrivals at six and seven. Four services cover six pulses."]
+]
+~~~
+
+### Transfer
+
+A hardware upgrade replaces the flag with a queue that preserves each pulse. For a three-microsecond handler, give the six service start times and the largest number of pulses waiting at once. Count an arrival at a completion instant before the next service starts.
+
+### Worked solution
+
+The queue starts handlers at 0, 3, 6, 9, 12 and 15. At time three, the arrivals at two and three are both waiting just before service starts. At time seven, the pulses at six and seven are waiting while the pulse from three is in service. The maximum waiting count is two. A two-entry waiting queue suffices for this trace.

@@ -106,3 +106,55 @@ function greenhouse(initial, low, high, ticks) {
 The state rule keeps the fan on in the middle band only if it was already on. After six intervals the reading is 26, but the stop decision belongs to the next interval. This distinction explains the difference between six and seven ticks in the tests.
 
 Verify any run using final temperature = initial + 2 × ticks − 3 × cooling. Each cooling interval replaces a two-degree rise with a one-degree drop.
+
+## Trade a wider temperature band for fewer fan starts
+
+A greenhouse warms by two degrees per interval with the fan off and cools by one with the fan on. The fan always starts at 24 degrees. Try lowering the stop temperature and starting each run at that lower boundary with the fan off.
+
+For an even temperature difference, the warming phase reaches 24 exactly. A band four degrees wide needs two warming intervals and four cooling intervals. The complete cycle lasts six intervals.
+
+A wider band lengthens both phases. The fan still runs for twice as long as it rests during a full cycle. Compare 36 intervals because that duration contains a whole number of cycles for all four bands.
+
+The final switch back to off would occur at the beginning of the next interval. It falls outside the run, so the number of recorded transitions is one less than twice the number of cycles.
+
+### Inputs
+
+~~~json
+[
+  ["Two-degree band",[22,22,24,36]],
+  ["Four-degree band",[20,20,24,36]],
+  ["Six-degree band",[18,18,24,36]],
+  ["Eight-degree band",[16,16,24,36]]
+]
+~~~
+
+### Predict
+
+If the stop temperature is 20, how many fan starts occur in 36 intervals?
+
+### Hint
+
+Divide the total run length by the six-interval cycle length. Each cycle has one start.
+
+### Answer
+
+**6**. The fan starts at ticks 2, 8, 14, 20, 26 and 32. The last cooling phase ends at tick 36.
+
+### Observations
+
+~~~json
+[
+  [[22,23,24],"Twelve three-interval cycles produce twelve starts and eleven stops. The fan runs for 24 intervals."],
+  [[20,11,24],"Six cycles produce six starts and five stops. Cooling still occupies two thirds of the run."],
+  [[18,7,24],"Four longer cycles reduce the number of transitions to seven."],
+  [[16,5,24],"Three cycles give only five recorded transitions. The temperature now falls as low as sixteen."]
+]
+~~~
+
+### Transfer
+
+Set the stop temperature to 21 and start there with the fan off. Find the highest reading and the length of one cycle. Why does the actual swing differ from the three-degree band?
+
+### Worked solution
+
+The first two warming intervals take the temperature from 21 to 23 to 25. The controller sees 25 at the next decision and starts the fan. Four cooling intervals return it to 21. The cycle lasts six intervals and spans four degrees. The two-degree warming step skips the exact start threshold of 24.

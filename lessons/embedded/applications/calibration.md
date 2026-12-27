@@ -91,3 +91,55 @@ function classify(count, slope, offset, modelError, threshold) {
 A negative slope reverses the effect of a count error, but the maximum magnitude is still half its absolute value. A zero slope removes rounding uncertainty entirely. The strict upper comparison keeps equality in the ambiguous region when the lower bound is smaller.
 
 In your greenhouse model, use separate start and stop thresholds. Test a sensor trace that stays near one threshold for several readings and compare the uncertainty-aware decisions with those based on the central estimate.
+
+## Set alarm boundaries for a sensor with a negative slope
+
+A cooling probe estimates temperature as 50 minus twice the recorded count. A higher count therefore indicates a lower temperature. The controller needs to know whether the actual temperature is at least 30 degrees.
+
+Rounding to the nearest count contributes one degree of uncertainty because the slope has magnitude two. Calibration adds another degree. Use a closed interval extending two degrees on either side of each estimate.
+
+The lower endpoint decides whether the alarm is definitely justified. The upper endpoint decides whether the temperature is definitely below the threshold. Equality counts as reaching the threshold.
+
+The trials move the count by one unit each time. Watch the case where an interval just touches 30 from below. A single possible reading at the threshold is enough to prevent a definite below classification.
+
+### Inputs
+
+~~~json
+[
+  ["Count nine",[9,-2,50,1,30]],
+  ["Count ten",[10,-2,50,1,30]],
+  ["Count eleven",[11,-2,50,1,30]],
+  ["Count twelve",[12,-2,50,1,30]]
+]
+~~~
+
+### Predict
+
+What is the largest integer count that still gives a definite above result?
+
+### Hint
+
+The lower endpoint is 50 − 2 times the count, minus two degrees. Require that endpoint to be at least 30.
+
+### Answer
+
+**9**. The inequality 48 − 2c ≥ 30 gives c ≤ 9. Count nine is the largest qualifying integer.
+
+### Observations
+
+~~~json
+[
+  ["above","The estimate is 32 and the interval is [30, 34]. Every possible reading reaches the threshold."],
+  ["uncertain","The estimate is 30. The interval [28, 32] includes values on both sides."],
+  ["uncertain","The interval [26, 30] touches the threshold. Its upper endpoint still qualifies for an alarm."],
+  ["below","The interval [24, 28] lies entirely below 30."]
+]
+~~~
+
+### Transfer
+
+A new calibration reduces the model error bound to zero while the count resolution stays the same. Find all integer counts that produce an uncertain result. Which of the four trials changes classification?
+
+### Worked solution
+
+The remaining radius is one degree from rounding. Uncertainty requires 49 − 2c < 30 and 51 − 2c ≥ 30. Together these give 9.5 < c ≤ 10.5, so only count ten is uncertain. Count eleven now has interval [27, 29] and becomes definitely below. Counts nine and twelve retain their previous classifications.

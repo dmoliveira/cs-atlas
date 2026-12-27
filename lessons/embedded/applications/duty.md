@@ -94,3 +94,55 @@ function ripple(pattern, rise, fall) {
 A running minimum and maximum retain all the information needed about the extremes. Measuring relative to zero works because adding the initial absolute temperature to every reading would change both extrema equally.
 
 For the greenhouse plot, try rotating the same periodic pattern by several ticks. For a balanced cycle, the measured range over a whole cycle stays the same, while the time of each peak changes.
+
+## Separate a temporary swing from a persistent temperature rise
+
+A heater runs for seven ticks. Three ticks add four tenths of a degree each. Four ticks remove two tenths each. Every pattern ends four tenths of a degree above the starting temperature.
+
+A controller must also limit the temperature swing. Grouping all the heating ticks together creates a large excursion. Spreading them through the cycle can keep the temperature closer to its starting value.
+
+The function includes the initial temperature when measuring the highest and lowest values. A pattern that cools first can have a large swing even if its highest reading occurs at the end.
+
+Compare the first and last trials. The entire heating block moves from the start to the end. The range stays the same but the upper and lower limits shift.
+
+### Inputs
+
+~~~json
+[
+  ["Heat first",["1110000",4,2]],
+  ["Alternate then cool",["1010100",4,2]],
+  ["Spread the heating",["1001001",4,2]],
+  ["Cool first",["0000111",4,2]]
+]
+~~~
+
+### Predict
+
+What is the smallest possible swing in tenths of a degree for any arrangement of these seven ticks?
+
+### Hint
+
+The starting and ending values are both included in the range. Find a pattern that never leaves the interval between them.
+
+### Answer
+
+**4**. Every arrangement starts at zero and ends at four, so the swing must be at least four. The pattern 1001001 stays between those values and attains the bound.
+
+### Observations
+
+~~~json
+[
+  [[4,12],"The temperature rises from zero to twelve tenths and then falls to four. The range is twelve."],
+  [[4,8],"The trace reaches eight tenths on the third heating tick. Its minimum is the starting value."],
+  [[4,4],"The trace returns to zero twice and ends at four. The entire swing equals the net change."],
+  [[4,12],"The lowest reading is minus eight tenths. The highest is the final reading of four tenths."]
+]
+~~~
+
+### Transfer
+
+Repeat the third pattern for three cycles without resetting the temperature. Find the final change and the total swing. Then add two cooling ticks to each cycle. How does that change the long-run temperature?
+
+### Worked solution
+
+The three cycles end at four, eight and twelve tenths above the start. The minimum stays zero, so the total swing is twelve tenths. Two extra cooling ticks remove the four tenths gained during each cycle. The new nine-tick pattern returns to zero after each repetition and keeps the swing at four tenths.
