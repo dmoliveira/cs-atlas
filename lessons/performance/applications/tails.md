@@ -1,0 +1,92 @@
+# Include timed-out requests in a latency report
+
+A service receives ten requests. Eight finish after 10, 12, 15, 16, 18, 20, 22 and 24 milliseconds. The remaining two time out at 50 milliseconds. The dashboard reports a 90th percentile of 24 milliseconds from the completed requests.
+
+Using nearest rank on eight observations, the rank is the ceiling of 0.9 × 8, which is eight. The dashboard’s number is accurate for the completed subset. A user cares about the chance that a request returns successfully within a deadline.
+
+For a deadline of 25 milliseconds, eight of ten requests succeeded in time. That is 80 percent. A target of 90 percent is missed despite the small percentile reported for successful responses.
+
+If the system stops waiting at fifty milliseconds, the eventual service times of those two requests may be unknown. Recording fifty as their actual completion time would create observations the benchmark never made.
+
+Report the fraction meeting the deadline, the number of timeouts and the percentile among successes. These measures allow a reader to distinguish a slow service from one that returns quickly for only a subset of its users.
+
+### Predict
+
+With a deadline of 20 milliseconds inclusive, how many of the ten requests met the target?
+
+### Hint
+
+Count successful responses at or before twenty, including the one exactly on the boundary.
+
+### Answer
+
+**6**. The first six successful times qualify. The two slower successes and both timeouts miss the target.
+
+## Bound a percentile when the slowest observations are missing
+
+Assume a timeout at fifty means the corresponding response time would exceed fifty milliseconds. The first eight ordered values are known. The ninth and tenth values exceed the timeout but their exact positions and magnitudes are unknown.
+
+The 80th percentile of the full sample is the eighth value, 24 milliseconds. The 90th percentile is the ninth value, so it exceeds fifty. Its exact value cannot be recovered from this trace.
+
+If the benchmark instead abandoned some requests early at ten milliseconds, the missing values might fall among the known successes. Even the eighth value could then be uncertain. The bound depends on how the observations became missing.
+
+In a simulator, retain the reason for every request that failed to finish. A dropped request, a deadline expiration and a deliberately canceled request may all require different interpretations.
+
+### Predict
+
+For the original ten requests, what is the highest whole-number percentile whose nearest rank is still known exactly under the common timeout assumption?
+
+### Hint
+
+Ranks through eight are known. Find the largest percentage whose product with ten is at most eight after dividing by one hundred.
+
+### Answer
+
+**80**. The 80th percentile uses rank eight. The next whole percentile uses rank nine.
+
+## Report success, timeout and completed-response percentile
+
+Implement `report(times, deadline, percentile)` for a nonempty list of response times in milliseconds, with null representing a timeout. Use an integer percentile from one to one hundred. Return [fraction of all requests successful by the inclusive deadline, timeout count, nearest-rank percentile of successful times]. Return null for the percentile if all timed out.
+
+### Starter
+
+~~~js
+function report(times, deadline, percentile) {
+  return [1, 0, times[0]]
+}
+~~~
+
+### Test cases
+
+~~~json
+[
+  [[[10,12,15,16,18,20,22,24,null,null],25,90],[0.8,2,24]],
+  [[[24,16,null,10,18,15,12,22,20,null],20,50],[0.6,2,16]],
+  [[[null,null],50,99],[0,2,null]],
+  [[[0,5,10],5,100],[0.6666666666666666,0,10]],
+  [[[30,40,10,20],9,25],[0,0,10]]
+]
+~~~
+
+### Hint
+
+Filter successes explicitly so zero remains a valid time. Sort a copy numerically. The rank starts at one and the array starts at zero.
+
+### Solution
+
+~~~js
+function report(times, deadline, percentile) {
+  const successes = times.filter(t => t !== null).sort((a, b) => a - b)
+  const onTime = successes.filter(t => t <= deadline).length
+  const rank = Math.ceil(percentile * successes.length / 100)
+  return [
+    onTime / times.length,
+    times.length - successes.length,
+    rank ? successes[rank - 1] : null
+  ]
+}
+~~~
+
+The on-time fraction uses all requests as its denominator. The percentile uses only successful responses. The function makes the empty-success case explicit instead of interpreting a missing value as a fast response.
+
+Try decreasing the timeout in the service simulator. If slow requests disappear from the successful subset, the reported percentile can improve while the fraction of users receiving a timely answer falls.
