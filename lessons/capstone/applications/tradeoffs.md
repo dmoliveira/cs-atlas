@@ -101,3 +101,55 @@ function select(plans, budgets, deadline) {
 The scan keeps the first plan among exact ties. It replaces the current winner only for a better median or equal median with lower memory. A single pass through the plans suffices once the common limit is known.
 
 For the final design note, report the reason each rejected candidate failed. Then repeat the calculation with a larger tablet budget and identify the first setting that changes the recommendation.
+
+## Find the deadlines that change a release decision
+
+A campus lab has two devices with planner budgets of 64 and 48 MB. Four designs have passed the same correctness checks. Each design is described by its measured peak memory, median latency and slowest latency.
+
+The team wants one release for both devices. It first rules out any plan exceeding either memory budget or the current deadline. It then chooses the lowest median among the surviving plans.
+
+All four candidates fit the smaller device. Their median times become shorter as their worst measured times become longer. Relaxing the deadline admits a faster typical experience at the cost of accepting slower outliers.
+
+The deadline includes equality. Compare the original plan indices across the four trials. A change in the required worst case can reverse the choice even when the benchmarks stay fixed.
+
+### Inputs
+
+~~~json
+[
+  ["Thirty milliseconds",[[[48,9,70],[40,11,44],[32,13,38],[24,16,30]],[64,48],30]],
+  ["Thirty-eight milliseconds",[[[48,9,70],[40,11,44],[32,13,38],[24,16,30]],[64,48],38]],
+  ["Forty-four milliseconds",[[[48,9,70],[40,11,44],[32,13,38],[24,16,30]],[64,48],44]],
+  ["Seventy milliseconds",[[[48,9,70],[40,11,44],[32,13,38],[24,16,30]],[64,48],70]]
+]
+~~~
+
+### Predict
+
+The lab adds a device with a 36 MB budget and uses a 50-millisecond deadline. Which original plan index should it release?
+
+### Hint
+
+Take the smallest budget first. Only the two designs using at most 36 MB remain eligible.
+
+### Answer
+
+**2**. Plans two and three both meet the deadline and fit every device. Plan two has the lower median at thirteen milliseconds.
+
+### Observations
+
+~~~json
+[
+  [3,"Only the final plan meets the deadline. Its median is sixteen milliseconds."],
+  [2,"Plan two now qualifies. Its median of thirteen improves on plan three by three milliseconds."],
+  [1,"Plan one meets the deadline exactly. It has the lowest median among the three feasible designs."],
+  [0,"Every plan qualifies. Plan zero wins with a median of nine milliseconds."]
+]
+~~~
+
+### Transfer
+
+Keep the new device and deadline. A fifth plan uses 30 MB, has median latency thirteen and a slowest query of 49 milliseconds. Should the selection change? Explain how the tie is broken and what happens if the deadline tightens to 40.
+
+### Worked solution
+
+At fifty milliseconds the new plan qualifies and ties plan two on median latency. It uses 30 MB instead of 32, so the tie rule selects new index four. At forty milliseconds its slowest measured query fails the limit. Plan two becomes the winner again. The tie rule matters only after applying both constraints.

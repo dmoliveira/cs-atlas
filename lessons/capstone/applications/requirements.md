@@ -104,3 +104,55 @@ function audit(edges, origin, destination, path, reported, optimal) {
 The verifier never calls the route planner. It uses a small map and a separately established optimum, which reduces the chance of reproducing the planner’s mistake inside the test.
 
 For the capstone, add a versioned fixture for each closed link, tie and unreachable query. If the map changes, recompute the reference values before comparing release candidates.
+
+## Diagnose a stale itinerary after a map update
+
+A campus planner caches a route from Gate to Lab through Quad. It reports six minutes. The reviewer has a small map with only two possible paths, so the minimum can be checked by hand after each update.
+
+Initially the two paths tie. A change to the direct connection makes it faster. The cached path still consists of open edges and its displayed duration is still accurate, but it no longer achieves the minimum.
+
+The third trial restores the direct route’s original time and closes the link from Quad to Lab. The cached itinerary is now infeasible. The fourth trial updates the path but leaves the old duration on the screen.
+
+The audit returns a Boolean. To diagnose a rejection, check the endpoints, the existence of every directed link, the sum of the link times and the independently established optimum in that order.
+
+### Inputs
+
+~~~json
+[
+  ["Two optimal paths",[[["Gate","Quad",2],["Quad","Lab",4],["Gate","Lab",6]],"Gate","Lab",["Gate","Quad","Lab"],6,6]],
+  ["Direct route becomes faster",[[["Gate","Quad",2],["Quad","Lab",4],["Gate","Lab",5]],"Gate","Lab",["Gate","Quad","Lab"],6,5]],
+  ["Quad exit closes",[[["Gate","Quad",2],["Gate","Lab",6]],"Gate","Lab",["Gate","Quad","Lab"],6,6]],
+  ["Old number on a new path",[[["Gate","Quad",2],["Quad","Lab",4],["Gate","Lab",5]],"Gate","Lab",["Gate","Lab"],6,5]]
+]
+~~~
+
+### Predict
+
+How many of the four trials report the independently verified minimum duration, regardless of whether the path passes the audit?
+
+### Hint
+
+Compare the last two arguments of each trial. The path itself can fail a separate check.
+
+### Answer
+
+**2**. The first and third trials report six against an optimum of six. The third still fails because its path uses a closed link.
+
+### Observations
+
+~~~json
+[
+  [true,"Both paths take six minutes. The contract accepts either one."],
+  [false,"The path is open and the total is correct. It loses to the five-minute direct route."],
+  [false,"The expected and displayed totals agree, but the link from Quad to Lab is absent."],
+  [false,"The direct path is optimal. Its displayed duration should be five instead of six."]
+]
+~~~
+
+### Transfer
+
+A reviewer tests the second map with an incorrect reference minimum of six. The cached route now reports six and passes the audit. Why is this a false acceptance? Write a small independent check that would have caught it.
+
+### Worked solution
+
+The audit trusts the supplied optimum. Both cached edges exist and their times sum to six, so a stale reference makes every comparison succeed. Enumerate the two paths on this map before running the audit. The direct link costs five and the route through Quad costs 2 + 4 = 6. Their minimum is five. Recompute this reference whenever the fixture changes.

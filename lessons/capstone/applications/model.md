@@ -93,3 +93,55 @@ function connection(arrival, ahead, departures, seats, travel) {
 The strict comparison is important. If two riders are ahead and the vehicle has two seats, the student is third and must wait. An absent connection is represented explicitly rather than as a zero-minute journey.
 
 For the capstone map, pair the graph’s path calculation with a queue trace at each transfer. Check whether a nominally short path remains feasible under the published timetable and capacity.
+
+## Measure the value of arriving exactly at departure time
+
+A student transfers at Quad. Two people are already ahead at the moment the student arrives. Each shuttle has two free seats and takes four minutes to reach Lab. Departures are scheduled for minutes 6, 8, 10, 14 and 18.
+
+The queue count already reflects any earlier departures. For each possible arrival, begin with two people ahead and ignore vehicles that have left. The first eligible vehicle serves those two riders. The second can carry the student.
+
+Vary the student’s arrival by a few minutes. The boarding time can jump when the student misses an eligible departure. A one-minute delay can move the trip to a later vehicle even though the ride itself takes exactly the same time.
+
+The returned value is arrival at Lab. Subtract four to recover the boarding time and subtract the student’s arrival at Quad to find the transfer wait.
+
+### Inputs
+
+~~~json
+[
+  ["Reach Quad at seven",[7,2,[6,8,10,14,18],2,4]],
+  ["Reach Quad at eight",[8,2,[6,8,10,14,18],2,4]],
+  ["Reach Quad at nine",[9,2,[6,8,10,14,18],2,4]],
+  ["Reach Quad at eleven",[11,2,[6,8,10,14,18],2,4]]
+]
+~~~
+
+### Predict
+
+How many minutes of transfer waiting does the student save by reaching Quad at eight instead of nine?
+
+### Hint
+
+Subtract the four-minute ride from each destination time. Then subtract the corresponding time of arrival at Quad.
+
+### Answer
+
+**3**. Arriving at eight gives a wait of 10 − 8 = 2 minutes. Arriving at nine gives a wait of 14 − 9 = 5 minutes. The earlier arrival saves three minutes of waiting.
+
+### Observations
+
+~~~json
+[
+  [14,"The vehicle at six has gone. The two earlier riders board at eight and the student boards at ten."],
+  [14,"An arrival exactly at departure time is eligible. The student still boards at ten."],
+  [18,"The first eligible vehicle is now at ten. The student must wait for the one at fourteen."],
+  [22,"The two people ahead fill the vehicle at fourteen. The student boards the last listed departure at eighteen."]
+]
+~~~
+
+### Transfer
+
+The student reaches Quad at nine and must arrive at Lab by minute fourteen. How many free seats per shuttle are needed at minimum? Would the same capacity meet the deadline for an arrival at eleven?
+
+### Worked solution
+
+To arrive by fourteen, the student must board by ten. With two riders ahead, the shuttle at ten needs at least three free seats. At eleven that shuttle has already departed. Even with an empty vehicle at fourteen the ride ends at eighteen, so increasing capacity alone cannot meet the deadline in that case.

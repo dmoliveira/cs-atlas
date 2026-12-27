@@ -118,3 +118,55 @@ function rehearsal(pairs, limit) {
 Each pair belongs to one category, so the four totals must sum to the number of participants. A correct selection after assistance remains useful evidence about the task, but it does not meet the specified unassisted criterion.
 
 For the project report, include the prompt, the counterbalanced order and the outcome definitions. Add a short trace explaining one usability problem and a concrete change that your next rehearsal can evaluate.
+
+## Check whether a usability conclusion depends on the time limit
+
+Six fictional participants try an old route selector and a new one. Each record contains validity, elapsed seconds and hint use. One participant stops before completing an attempt. The team scores only complete pairs for improvement and regression.
+
+A successful attempt must select a valid route within the limit without a hint. Change the limit while keeping the attempts fixed. Some participants move from two failures to an improvement and later to two successes.
+
+A participant who uses a hint still fails the unassisted criterion even under a generous time limit. An invalid selection also remains a failure. These outcomes are useful to distinguish from a slow but otherwise valid attempt.
+
+Read the unchanged count carefully. It combines participants who succeeded twice with participants who failed twice. Inspect the original pairs before describing a high unchanged count as evidence of easy use.
+
+### Inputs
+
+~~~json
+[
+  ["Thirty seconds",[[[[true,45,false],[true,25,false]],[[true,20,false],[true,50,false]],[[true,65,false],[true,35,false]],[[true,25,true],[true,60,false]],[[false,20,false],[true,20,true]],[null,[true,30,false]]],30]],
+  ["Forty seconds",[[[[true,45,false],[true,25,false]],[[true,20,false],[true,50,false]],[[true,65,false],[true,35,false]],[[true,25,true],[true,60,false]],[[false,20,false],[true,20,true]],[null,[true,30,false]]],40]],
+  ["Fifty seconds",[[[[true,45,false],[true,25,false]],[[true,20,false],[true,50,false]],[[true,65,false],[true,35,false]],[[true,25,true],[true,60,false]],[[false,20,false],[true,20,true]],[null,[true,30,false]]],50]],
+  ["Sixty seconds",[[[[true,45,false],[true,25,false]],[[true,20,false],[true,50,false]],[[true,65,false],[true,35,false]],[[true,25,true],[true,60,false]],[[false,20,false],[true,20,true]],[null,[true,30,false]]],60]]
+]
+~~~
+
+### Predict
+
+At the sixty-second limit, how many of the five participants with complete pairs succeed on both interfaces?
+
+### Hint
+
+Inspect the first two pairs and check whether any other participant has two valid, timely, unassisted attempts.
+
+### Answer
+
+**2**. The first and second participants meet every criterion twice. The third is too slow on the old interface, the fourth uses an old-interface hint and the fifth has no unassisted success.
+
+### Observations
+
+~~~json
+[
+  [[1,1,3,1],"The first participant improves and the second regresses. The other three complete pairs contain no successful attempts."],
+  [[2,1,2,1],"The third participant now succeeds on the new interface. The second still needs fifty seconds on it."],
+  [[1,0,4,1],"The first two participants now succeed twice. The third improves, and the fourth and fifth still fail twice."],
+  [[2,0,3,1],"The fourth participant succeeds without a hint at exactly sixty seconds. The stopped pair remains incomplete."]
+]
+~~~
+
+### Transfer
+
+At the fifty-second limit, report the success rates on each interface among complete pairs. Then explain why counting the stopped pair’s new attempt as an improvement would be misleading.
+
+### Worked solution
+
+The old interface has two successes out of five, or 40 percent. The new interface has three out of five, or 60 percent. The stopped participant made a valid new selection in thirty seconds, but there is no completed old attempt to compare with it. Record that pair separately and report the missing outcome beside the rates.

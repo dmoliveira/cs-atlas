@@ -105,3 +105,55 @@ function compare(rows) {
 The mean is conditional on completed pairs. To interpret it, also publish the number of complete pairs and the total number of arrivals. Equal served counts can still conceal a change in who boarded.
 
 For your final report, include a row for every original rider ID. Compare the matched summary with the service coverage on each held-out workload.
+
+## Watch a timetable comparison change as the observation window grows
+
+Six riders test two timetables in a simulation. All begin waiting at time zero. The same riders appear in the same order under both policies. An unfinished wait is recorded as null at the end of the observation window.
+
+The first two riders benefit from the candidate. The next two wait longer under it. The last two are served by only one timetable each in the recorded trace.
+
+Extend the cutoff from four to sixteen minutes. Each longer window can reveal previously missing waits. The set of riders contributing to the paired mean grows only when both of their waits are known.
+
+Read all four outputs together. A shorter mean wait among the first riders can coexist with fewer riders served overall. At a later cutoff, the comparison can even change sign without either timetable changing.
+
+### Inputs
+
+~~~json
+[
+  ["Observe through minute four",[[[2,1],[4,2],[null,null],[null,null],[null,null],[null,null]]]],
+  ["Observe through minute six",[[[2,1],[4,2],[6,null],[null,null],[null,null],[null,null]]]],
+  ["Observe through minute ten",[[[2,1],[4,2],[6,9],[8,null],[null,null],[10,null]]]],
+  ["Observe through minute sixteen",[[[2,1],[4,2],[6,9],[8,16],[null,12],[10,null]]]]
+]
+~~~
+
+### Predict
+
+In the final trial, how many riders received service under exactly one timetable?
+
+### Hint
+
+Look for rows with exactly one missing wait. A rider with two observed waits is served under both timetables.
+
+### Answer
+
+**2**. The fifth rider is served only by the candidate and the sixth only by the baseline. Both are excluded from the paired mean.
+
+### Observations
+
+~~~json
+[
+  [[2,2,1.5,0],"Both early riders finish under both policies. Their savings of one and two average 1.5 minutes."],
+  [[3,2,1.5,0],"A third baseline rider finishes. The candidate has yet to serve that rider, so the paired mean stays fixed."],
+  [[5,3,0,1],"The third pair contributes a loss of three minutes, canceling the first two savings."],
+  [[5,5,-2,2],"The fourth rider loses eight minutes. Four complete pairs now have total saving minus eight. The served counts tie."]
+]
+~~~
+
+### Transfer
+
+Write a two-sentence result for a report at minute sixteen. Include the coverage, the direction and size of the paired change, and the number of riders who waited longer. Why would a report at minute four alone give a different impression?
+
+### Worked solution
+
+Each timetable served five of six riders by minute sixteen, with four riders served by both. Among those four, the candidate increased mean wait by two minutes and made two riders wait longer. At minute four only the two beneficiaries had been served by both timetables. The earlier result describes a different subset of riders.
