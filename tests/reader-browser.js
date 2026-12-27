@@ -234,7 +234,7 @@ async function tryApplication(l, application, first) {
   assert.equal(await rows.count(), experiment.trials.length)
   assert.equal(await panel.locator('.trialResult').count(), 0)
   await btn('Run trials').click()
-  await panel.getByText('All four results are shown above.').waitFor()
+  await panel.getByText('Four trials completed.').waitFor()
   for (const [i, trial] of experiment.trials.entries()) {
     const result = rows.nth(i).locator('.trialResult')
     assert.equal(await result.locator('code').textContent(), JSON.stringify(trial.expected))
@@ -252,19 +252,20 @@ async function tryApplication(l, application, first) {
     )
     await page.emulateMedia({ media: 'print' })
     try {
-      assert.equal(await panel.locator('.paperAnswer:visible').count(), 4)
+      assert.equal(await rows.locator('.paperAnswer:visible').count(), 4)
+      assert.ok(await panel.locator('.prediction .paperAnswer').isVisible())
       assert.equal(await panel.locator('.trialResult:visible').count(), 0)
     } finally {
       await page.emulateMedia({ media: 'screen' })
     }
     await btn('Reset trials').click()
     assert.equal(await panel.locator('.trialResult').count(), 0)
-    await editor.fill(task.starter)
+    await editor.fill('function ' + task.signature + ' { return "Unexpected" }')
     await btn('Run trials').click()
     await btn('Compare my draft').click()
-    await panel.getByText(/Your draft matches [0-3] of 4 results/).waitFor()
+    await panel.getByText('Your draft matches 0 of 4 results.').waitFor()
     await editor.fill(task.solution)
-    assert.equal(await panel.getByText('Your draft', { exact: true }).count(), 0)
+    assert.equal(await panel.getByText('Draft differs', { exact: true }).count(), 0)
   }
 }
 

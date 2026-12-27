@@ -23,7 +23,7 @@ function Trial({ trial, result, comparison }) {
           {comparison && (
             <div>
               <small className={comparison.ok ? 'green' : 'miss'}>
-                {comparison.ok ? 'Draft matches' : 'Your draft'}
+                {comparison.ok ? 'Draft matches' : 'Draft differs'}
               </small>
               <code>{comparison.error || compact(comparison.value, 180)}</code>
             </div>
@@ -43,7 +43,7 @@ function Trial({ trial, result, comparison }) {
   )
 }
 
-function Trials({ slug, program, trials }) {
+function Trials({ slug, program, trials, children }) {
   const { s } = useStudy()
   const draft = s.lessonDrafts[slug]
   const { start, stop, busy } = useRunner(slug)
@@ -80,6 +80,7 @@ function Trials({ slug, program, trials }) {
           />
         ))}
       </ol>
+      {children}
       <div className="trialActions">
         <div className="actions">
           {busy ? (
@@ -125,7 +126,7 @@ function Trials({ slug, program, trials }) {
               {trials.length} results.
             </p>
           ) : (
-            ready && <p>All four results are shown above.</p>
+            ready && <p>Four trials completed.</p>
           )}
         </div>
       </div>
@@ -137,8 +138,9 @@ export default function Experiment({ slug, program, item, children }) {
   return (
     <Part name={item.part} title={item.title} icon={FlaskConical} label="Investigation">
       <Prose blocks={item.content} />
-      <Trials slug={slug} program={program} trials={item.trials} />
-      {children}
+      <Trials slug={slug} program={program} trials={item.trials}>
+        {children}
+      </Trials>
       <h3>Take it further</h3>
       <p>
         <Inline text={item.transfer} />

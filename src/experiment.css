@@ -23,8 +23,10 @@
   border-top: 1px solid var(--line);
   color: var(--ink);
 }
-.experimentTrials code {
-  font-size: 14px;
+.chapter .experimentTrials :not(pre) > code {
+  font:
+    15px/1.6 ui-monospace,
+    monospace;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
@@ -40,7 +42,7 @@
 }
 .trialResult {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
   gap: 12px;
   margin-top: 14px;
 }
@@ -49,12 +51,19 @@
 }
 .trialResult small {
   margin-bottom: 5px;
+  letter-spacing: 0.04em;
 }
 .experimentTrials .trialResult p,
 .experimentTrials .paperAnswer p {
   grid-column: 1 / -1;
   margin: 0;
   font-size: 16px;
+}
+.experimentTrials .prediction {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
 }
 .trialActions {
   padding: 16px 18px;
@@ -84,6 +93,9 @@
   .trialInput code {
     width: fit-content;
   }
+  .chapter .experimentTrials :not(pre) > code {
+    font-size: 14px;
+  }
 }
 @media print {
   .experimentTrials {
@@ -92,8 +104,15 @@
   .experimentTrials li {
     break-inside: avoid;
   }
+  .experimentTrials .prediction {
+    border-top: 1px solid #888;
+  }
   .experimentTrials .paperAnswer {
     margin-top: 8pt;
+  }
+  .chapter .experimentTrials :not(pre) > code {
+    font-size: 10pt;
+    color: #111;
   }
   .trialResult,
   .trialActions {
