@@ -102,3 +102,55 @@ function heldMean(readings, end, width) {
 The first reading covers the start of the window, so all positive durations sum to width. A boundary reading at end contributes zero duration. Extending the last known level up to end gives the current average even between reports.
 
 For a full plot, try calling the function with several increasing endpoints. For a large recording, maintain the area as the window moves by subtracting the departing area and adding the new area. The original function gives a useful reference for checking that optimization.
+
+## Recover a short burst from overlapping averages
+
+A controller reports a baseline load of two units. At time five the load rises to ten and at time seven it returns to two. A technician reads the moving average at time eight and changes the window width to find the burst.
+
+The burst contributes eight extra units for each second it overlaps the window. A window covering only baseline reports two. A window reaching back to time six includes one second of high load and one of baseline.
+
+A longer window can produce the same reading for a different reason. A four-second window ending at eight contains the entire two-second burst. Half its duration is at the high level, just as in the two-second window.
+
+Keep the end time fixed during the runs. The product of the mean and the width gives the area under the load curve. Subtracting areas for two nested windows isolates the earlier interval.
+
+### Inputs
+
+~~~json
+[
+  ["Last second",[[[0,2],[5,10],[7,2]],8,1]],
+  ["Last two seconds",[[[0,2],[5,10],[7,2]],8,2]],
+  ["Last four seconds",[[[0,2],[5,10],[7,2]],8,4]],
+  ["Last eight seconds",[[[0,2],[5,10],[7,2]],8,8]]
+]
+~~~
+
+### Predict
+
+Using just the two-second and four-second averages, what was the mean load from time four to time six?
+
+### Hint
+
+Subtract the area of the shorter window from that of the longer one. The two windows differ by two seconds.
+
+### Answer
+
+**6**. The two areas are 24 and 12. Their difference of twelve covers two seconds, giving a mean of six over the earlier interval.
+
+### Observations
+
+~~~json
+[
+  [2,"The interval from seven to eight contains only the baseline."],
+  [6,"One second of high load and one of baseline give area twelve."],
+  [6,"The full burst contributes twenty units of area, and the remaining two seconds contribute four."],
+  [4,"The area is 32. Six seconds at baseline dilute the two high seconds."]
+]
+~~~
+
+### Transfer
+
+If the technician could choose any positive window width up to eight seconds, which width would give the highest average at time eight? Justify your answer for widths both smaller and larger than your choice.
+
+### Worked solution
+
+Use a three-second window. It includes the entire burst and just one second of baseline, giving (20 + 2)/3 = 22/3. From one to three seconds, each increase adds time at load ten, raising the mean. Beyond three seconds every added interval is at load two, lowering the mean. Widths up to one second report two.

@@ -97,3 +97,55 @@ function amplitudes(magnitudes) {
 A real signal has equal magnitudes at reflected frequency indices. Counting each ordinary pair once in the output and giving it a factor of two produces a one-sided amplitude display. The two possible unpaired bins receive a factor of one.
 
 Use the viewer to test a pure constant, a bin-centered cosine and an alternating sequence. These three inputs isolate the special cases. A power display would use a different scaling rule because power depends on squared amplitude.
+
+## Track a steady tone as the recording grows
+
+A sensor samples a 5 Hz cosine of amplitude three at 20 samples per second. A constant offset of one sits underneath the oscillation. The team records one, two, three and four complete cycles and computes the unscaled Fourier magnitudes of each record.
+
+The same physical tone moves to a different bin with each recording length. A record of N samples has bin spacing 20/N Hz. The 5 Hz tone therefore occupies bin N/4, with a partner at N − N/4.
+
+Each extra cycle adds another four samples with the same phase pattern. The unscaled magnitudes at those two bins grow in proportion to N, just like the offset at bin zero. The amplitude display accounts for that growth by dividing by N.
+
+In each result, find the bin with height three. Check its frequency by multiplying the index by the bin spacing. An index alone cannot identify a physical frequency without the recording length and sampling rate.
+
+### Inputs
+
+~~~json
+[
+  ["One cycle",[[4,6,0,6]]],
+  ["Two cycles",[[8,0,12,0,0,0,12,0]]],
+  ["Three cycles",[[12,0,0,18,0,0,0,0,0,18,0,0]]],
+  ["Four cycles",[[16,0,0,0,24,0,0,0,0,0,0,0,24,0,0,0]]]
+]
+~~~
+
+### Predict
+
+For a recording of five full cycles, what is the unscaled magnitude at the positive-frequency bin for the tone?
+
+### Hint
+
+Each cycle has four samples. The positive-frequency bin contains half the cosine amplitude times the number of samples.
+
+### Answer
+
+**30**. Five cycles give 20 samples. The matching bin is five and its magnitude is 20 × 3/2 = 30.
+
+### Observations
+
+~~~json
+[
+  [[1,3,0],"Bin one is 5 Hz. Dividing six by four and doubling gives three."],
+  [[1,0,3,0,0],"The new spacing is 2.5 Hz. Bin two still represents 5 Hz."],
+  [[1,0,0,3,0,0,0],"The matching magnitudes at bins three and nine each contribute one and a half."],
+  [[1,0,0,0,3,0,0,0,0],"The peak is at bin four. Its raw magnitude is four times the first recording’s, but the displayed height is unchanged."]
+]
+~~~
+
+### Transfer
+
+An engineer keeps the recording time at one second but doubles the sampling rate to 40 samples per second. Find the new bin index, unscaled magnitude and displayed height. What does the sampling rate change here?
+
+### Worked solution
+
+The 40 samples still cover one second, so the spacing remains 1 Hz and the tone stays at bin five. The raw magnitude doubles to 40 × 3/2 = 60. The display reports 2 × 60/40 = 3. A higher rate extends the observable range to 20 Hz while the unchanged recording duration preserves the bin spacing.

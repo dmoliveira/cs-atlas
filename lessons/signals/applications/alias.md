@@ -102,3 +102,55 @@ function candidates(limit, rateA, seenA, rateB, seenB) {
 The scan does constant work per candidate and stores only the matches. It keeps the boundary at half the rate, where reflection leaves the same frequency. A zero remainder also has a single folded value of zero.
 
 Compare this list with the overlapping cosine traces in your viewer. An empty list means that no source in the model matches the observations. Investigate assumptions about the frequency range, phase and measurement precision before drawing conclusions.
+
+## Decide whether a wider search needs a third recording
+
+A vibration sensor sees a 3 Hz alias at ten samples per second and a 1 Hz alias at eight samples per second. The source is a single steady sinusoid with integer frequency. The team has to decide how much to trust the upper bound in its equipment specification.
+
+The first observation admits frequencies with remainder three or seven modulo ten. The second admits remainders one or seven modulo eight. A source must pass both tests.
+
+Try the same measurements under progressively wider bounds. The two rates have a least common multiple of 40. Adding 40 to a compatible frequency preserves both remainders. Once a frequency qualifies, every copy separated by 40 Hz also qualifies if it lies inside the search range.
+
+A third recording can distinguish some of the surviving candidates. To choose a rate, fold each candidate into that rate’s observable interval and look for repeated answers.
+
+### Inputs
+
+~~~json
+[
+  ["Search through 7 Hz",[7,10,3,8,1]],
+  ["Search through 20 Hz",[20,10,3,8,1]],
+  ["Search through 40 Hz",[40,10,3,8,1]],
+  ["Search through 80 Hz",[80,10,3,8,1]]
+]
+~~~
+
+### Predict
+
+How many compatible sources are there if the bound is exactly 57 Hz?
+
+### Hint
+
+Start with all four candidates below 40. Add their copies one by one, keeping the upper bound inclusive.
+
+### Answer
+
+**6**. The first four candidates survive. Adding 40 produces 47 and 57 within the bound. The next copy is 63, which exceeds it.
+
+### Observations
+
+~~~json
+[
+  [[7],"The candidate at the inclusive upper bound passes both tests. Three folds to three at rate eight and fails."],
+  [[7,17],"Seventeen has remainders seven and one. The new candidate fits the same measurements."],
+  [[7,17,23,33],"The full 40 Hz block contains four compatible frequencies."],
+  [[7,17,23,33,47,57,63,73],"Every candidate in the first block has a copy forty hertz higher."]
+]
+~~~
+
+### Transfer
+
+The bound is 40 Hz. Choose between a third recording at nine or twelve samples per second. Which rate can identify the source regardless of which of the four candidates is real? Show the aliases in candidate order.
+
+### Worked solution
+
+At rate nine, the candidates 7, 17, 23 and 33 fold to 2, 1, 4 and 3 Hz. All four are distinct. At rate twelve they fold to 5, 5, 1 and 3 Hz. The first two still collide, so nine samples per second is the better choice for this candidate set.

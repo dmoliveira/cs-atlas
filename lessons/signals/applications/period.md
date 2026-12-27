@@ -99,3 +99,55 @@ function loopSamples(a, b, rate) {
 The two continuous phases repeat every 1/g seconds, where g is the greatest common divisor of a and b. A sample boundary at n/rate seconds coincides with a repeat exactly when n × g is a multiple of rate. Reducing the fraction g/rate gives the smallest such n as its denominator.
 
 At 100 samples per second, the 18 and 24 Hz pair needs fifty sample intervals, covering three continuous loops. Repeating just sixteen or seventeen samples would introduce a phase jump. Draw samples at indices zero through forty-nine, then reuse sample zero for the next frame.
+
+## Find a buffer that closes at the sample boundary
+
+Two rotating markers move at 24 and 36 turns per second. A display stores their positions in a circular buffer. When it reaches the end, the next step must land on the first pair of positions with no jump in either marker’s phase.
+
+In continuous time the markers first return together after 1/12 second. They have completed two and three turns respectively. At 120 samples per second, this instant lies exactly ten intervals after the start.
+
+Changing the rate can put that return between sample instants. At 150 samples per second, it lies 12.5 intervals from the start. The display must continue until a joint return lands on an integer sample index.
+
+For a rate R, look for the smallest positive integer m that makes m × R/12 an integer. The buffer will contain that integer number of intervals. The duration of the stored loop is m/12 seconds.
+
+### Inputs
+
+~~~json
+[
+  ["120 samples per second",[24,36,120]],
+  ["144 samples per second",[24,36,144]],
+  ["150 samples per second",[24,36,150]],
+  ["154 samples per second",[24,36,154]]
+]
+~~~
+
+### Predict
+
+At 128 samples per second, how many samples does the shortest buffer need?
+
+### Hint
+
+Reduce 128/12 to a fraction in lowest terms. How many continuous periods will clear its denominator?
+
+### Answer
+
+**32**. Each continuous period contains 32/3 intervals. Three periods give 32 intervals and the first joint return on the sample grid.
+
+### Observations
+
+~~~json
+[
+  [10,"The first continuous return falls on sample ten. The two markers complete two and three turns."],
+  [12,"The first return is again a sample instant. More samples fit into the same duration."],
+  [25,"Two continuous periods give exactly 25 intervals. A buffer of either twelve or thirteen samples would introduce a jump."],
+  [77,"Six continuous periods fit in half a second. The markers complete twelve and eighteen turns."]
+]
+~~~
+
+### Transfer
+
+A device can hold 20 pairs of positions and needs at least 130 samples per second. Choose the lowest usable rate among 132, 136, 140 and 144. Explain why the result depends on divisibility as well as speed.
+
+### Worked solution
+
+At 132 the first continuous return is after eleven intervals, so the lowest listed rate already fits. At 136 and 140 the fractions 34/3 and 35/3 require three periods, giving 34 and 35 samples. At 144 the first return takes twelve samples. A slightly faster display can need a much longer buffer.
