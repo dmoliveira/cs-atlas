@@ -102,3 +102,55 @@ function cacheCost(addresses) {
 The full block number identifies the occupant unambiguously. A real direct-mapped cache needs only the tag because the index is already known. Using `null` for an empty line avoids confusing an initial miss with a hit on block zero.
 
 Feed the addresses from a processor trace into this model. Try two different layouts for the same three input values and compare the cost while preserving the arithmetic result.
+
+## Measure the effect of moving a second array
+
+A tiny processor alternates between reading the first two cells of array A and the first two cells of array B. Array A begins at address zero. The cache holds two lines of four cells each. A block numbered b occupies line b modulo two.
+
+Place B at four different addresses and use the same reading order. Each run starts with an empty cache. The address sequence always alternates between the arrays.
+
+When both arrays use different lines, a single miss for each block can supply all later reads. If both map to one line, every switch between the arrays can evict the block needed next.
+
+The function returns misses and total cycles. Each lookup costs one cycle and each miss adds ten. Compare the results to see which layouts let both blocks remain resident.
+
+### Inputs
+
+~~~json
+[
+  ["B starts at four",[[0,4,1,5,0,4,1,5]]],
+  ["B starts at eight",[[0,8,1,9,0,8,1,9]]],
+  ["B starts at twelve",[[0,12,1,13,0,12,1,13]]],
+  ["B starts at seven",[[0,7,1,8,0,7,1,8]]]
+]
+~~~
+
+### Predict
+
+How many additional cycles does the layout starting B at eight cost compared with the layout starting B at four?
+
+### Hint
+
+The two traces have the same number of lookups. Count the additional misses and multiply by ten.
+
+### Answer
+
+**60**. Six more misses cost sixty extra cycles. The starting address changes cache placement even though the sequence of logical requests stays the same.
+
+### Observations
+
+~~~json
+[
+  [[2,28],"Blocks zero and one occupy separate lines. The next six reads hit."],
+  [[8,88],"Blocks zero and two compete for line zero. Every read evicts the previous block after the first fill."],
+  [[2,28],"Block three uses line one, leaving the first array resident."],
+  [[5,58],"B crosses a block boundary. The reads of eight displace block zero."]
+]
+~~~
+
+### Transfer
+
+Keep B at eight and change the access order to 0, 1, 0, 1, 8, 9, 8, 9. Predict the number of misses and cycles. What changed about locality?
+
+### Worked solution
+
+Only the first read of each block misses. The first four reads reuse block zero, then the next four reuse block two. This gives two misses and 28 cycles. The two blocks still compete for one line, but the program finishes using the first block before the second evicts it.

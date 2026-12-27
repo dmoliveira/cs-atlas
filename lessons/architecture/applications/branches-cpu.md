@@ -99,3 +99,55 @@ function branchField(pc, target) {
 ~~~
 
 A valid negative displacement is mapped into its stored representation by adding 32. When decoding, subtract 32 from a field of at least 16. Reconstruct the target from that signed value and the ordinary successor. This round trip gives a useful independent test for your assembler.
+
+## Map the reach of a five-bit branch field
+
+A branch instruction begins at byte address 200. Every instruction takes four bytes, so the ordinary successor is 204. A signed displacement in the instruction tells the processor how many instruction widths to move from that successor.
+
+With five bits, a signed field represents offsets from −16 through 15. The negative endpoint can reach one instruction farther than the positive endpoint. The assembler returns the stored unsigned pattern or null for an impossible destination.
+
+Place the destination at the lower boundary and one instruction before it. Then do the same at the upper boundary and one instruction beyond. All four destinations are aligned, so any rejection comes from range alone.
+
+To check an encoded value, decode it back to a signed offset. For a pattern of at least sixteen, subtract thirty-two. Multiply by four and add 204 to reconstruct the destination.
+
+### Inputs
+
+~~~json
+[
+  ["Lowest reachable address",[200,140]],
+  ["One instruction too far back",[200,136]],
+  ["Highest reachable address",[200,264]],
+  ["One instruction too far forward",[200,268]]
+]
+~~~
+
+### Predict
+
+How many aligned destinations, including the ordinary successor, can this branch encode?
+
+### Hint
+
+Count all signed offsets from −16 through 15 inclusive.
+
+### Answer
+
+**32**. There are sixteen negative offsets, zero and fifteen positive offsets. Each corresponds to a different aligned byte address.
+
+### Observations
+
+~~~json
+[
+  [16,"The offset is −16, represented by the bit pattern 10000."],
+  [null,"The offset would be −17. The field cannot encode it."],
+  [15,"The offset is +15, represented by 01111."],
+  [null,"The offset would be +16, outside the signed range."]
+]
+~~~
+
+### Transfer
+
+A careless assembler stores only the low five bits of the offset for destination 268. Where does the resulting instruction actually jump? Explain why a range check must precede encoding.
+
+### Worked solution
+
+The desired offset is sixteen. Its five-bit pattern 10000 decodes as −16. Adding −64 to the ordinary successor of 204 jumps to byte 140. Truncation sends the processor to the opposite end of the reachable range.

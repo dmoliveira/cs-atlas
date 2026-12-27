@@ -92,3 +92,55 @@ function elapsed(instructions, misses, stalls, mhz) {
 Dividing cycles by cycles per microsecond yields microseconds. Multiplication by 1000 converts those to nanoseconds. At 1000 MHz each cycle lasts one nanosecond, which gives a quick check on the conversion.
 
 Use instruction, memory and dependency counts collected from the same simulated program. Replaying a different input for one component would make the totals inconsistent.
+
+## Separate clock speed from cycles spent waiting
+
+A routine executes sixty instructions. It encounters two separate stalls, each adding two cycles. Every cache miss adds ten cycles. The base work and stalls therefore account for sixty-four cycles before misses are considered.
+
+A hardware designer can double the clock frequency or improve the cache. Use a two-by-two comparison with low and high miss counts at two clock rates.
+
+A higher frequency shortens the time per cycle. A lower miss count reduces the number of cycles. In this model a miss costs the same number of cycles at either clock rate, so the two effects can be measured independently.
+
+The experiment returns cycles and elapsed nanoseconds. Track both fields. Equal cycle counts can lead to different elapsed times, and different counts can sometimes give the same elapsed time.
+
+### Inputs
+
+~~~json
+[
+  ["Slow clock, six misses",[60,6,2,500]],
+  ["Slow clock, two misses",[60,2,2,500]],
+  ["Fast clock, six misses",[60,6,2,1000]],
+  ["Fast clock, two misses",[60,2,2,1000]]
+]
+~~~
+
+### Predict
+
+At 500 MHz, how many nanoseconds does removing four misses save?
+
+### Hint
+
+Each miss costs ten cycles. At this frequency each cycle takes two nanoseconds.
+
+### Answer
+
+**80**. Four misses cost forty cycles, giving eighty nanoseconds at 500 MHz.
+
+### Observations
+
+~~~json
+[
+  [[124,248],"The two-nanosecond clock period doubles the cycle count in nanoseconds."],
+  [[84,168],"Four fewer misses remove forty cycles."],
+  [[124,124],"The same 124 cycles now take one nanosecond each."],
+  [[84,84],"The shorter clock period and lower miss count combine."]
+]
+~~~
+
+### Transfer
+
+A faster memory system reduces the miss penalty from ten to five cycles. At 500 MHz with six misses and two stalls, how long does the routine now take? Compare it with the original six-miss run at 1000 MHz.
+
+### Worked solution
+
+Sixty instructions, thirty miss cycles and four stall cycles give ninety-four cycles. At two nanoseconds each, that is 188 nanoseconds. The original fast-clock run takes 124 nanoseconds, so it is still faster in this simplified model.

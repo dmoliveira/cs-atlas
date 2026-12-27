@@ -99,3 +99,55 @@ function addByte(a, b) {
 The high bit is set precisely for a stored value of at least 128. The Boolean comparisons implement the sign argument above. The output is converted into a signed value only after the low byte is determined.
 
 An independent test can interpret both inputs as signed numbers, add them mathematically and compare the result with the allowed range. Check all 65,536 pairs if you want exhaustive coverage of this small instruction.
+
+## Find all four combinations of the two addition flags
+
+The same byte can represent an unsigned integer or a signed two’s complement integer. The processor sets a carry flag for an unsigned sum of at least 256. It sets a signed overflow flag when the mathematical sum lies outside −128 through 127.
+
+A student assumes that if the carry flag is set, the signed result must also be wrong. Choose pairs that test this implication in both directions.
+
+For each pair, first add the stored patterns as unsigned numbers. Then decode both operands as signed numbers and add again. Compare the exact signed result with the signed range before you inspect the stored result byte.
+
+The output gives the signed interpretation of that byte followed by carry and overflow. A wrapped value may still be meaningful for one interpretation.
+
+### Inputs
+
+~~~json
+[
+  ["Small positives",[60,50]],
+  ["Positive overflow",[120,20]],
+  ["Mixed signs",[240,32]],
+  ["Negative overflow",[150,170]]
+]
+~~~
+
+### Predict
+
+In how many trials do the two flags disagree?
+
+### Hint
+
+Compare the last two components of each result. A mixed-sign sum can have carry without signed overflow.
+
+### Answer
+
+**2**. The positive overflow sets only overflow. The mixed-sign example sets only carry. The other two trials have matching flags.
+
+### Observations
+
+~~~json
+[
+  [[110,0,0],"The exact sum fits both ranges."],
+  [[-116,0,1],"The unsigned sum is 140. The positive signed sum exceeds 127."],
+  [[16,1,0],"The signed sum is −16 + 32 = 16, even though 240 + 32 exceeds 255."],
+  [[64,1,1],"The signed sum is −106 − 86 = −192. The stored byte wraps to 64."]
+]
+~~~
+
+### Transfer
+
+Construct a pair of stored byte patterns that yields zero with both flags set. Explain why the same result byte can also appear with neither flag set.
+
+### Worked solution
+
+Adding 128 and 128 gives an unsigned total of 256, so the stored result is zero and carry is set. Both operands represent −128. Their signed sum is −256, outside the range, so overflow is set too. Adding zero to zero gives the same stored result with both flags clear.

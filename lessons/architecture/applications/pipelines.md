@@ -99,3 +99,55 @@ function finishCycles(dependencies, stall) {
 The ideal completion time is n + 3 for a nonempty program. The additional term is the number of dependent entries times the penalty. The function expresses this relationship without drawing the whole pipeline.
 
 For the project, use a trace to identify the dependencies first. A real machine may have other hazards, including structural conflicts or dependencies spanning more than one previous instruction. This model isolates the immediate dependency cost.
+
+## Compare instruction count with dependency cost
+
+A processor executes six instructions through four stages. The first completes after four cycles. Each further instruction adds one cycle. A true entry marks an instruction that waits for its immediate predecessor.
+
+The independent baseline therefore takes nine cycles. In this teaching model each dependency adds two stall cycles. The first entry is always false because no earlier instruction exists in the sequence.
+
+Hold the instruction count fixed and move two dependencies from adjacent positions to separated ones. Then make every instruction after the first dependent. Compare the observed time with the count of true entries.
+
+A real pipeline can have several kinds of hazards and stalls that overlap. This experiment isolates the assumptions of one additive model, so you can identify when a more detailed trace would be needed.
+
+### Inputs
+
+~~~json
+[
+  ["Independent work",[[false,false,false,false,false,false],2]],
+  ["Two adjacent dependencies",[[false,true,true,false,false,false],2]],
+  ["Two separated dependencies",[[false,true,false,false,true,false],2]],
+  ["One long chain",[[false,true,true,true,true,true],2]]
+]
+~~~
+
+### Predict
+
+How many cycles does the fully dependent run add to the independent baseline?
+
+### Hint
+
+There are five opportunities for a dependency after the first instruction.
+
+### Answer
+
+**10**. Five extra waits of two cycles increase the completion time from nine to nineteen.
+
+### Observations
+
+~~~json
+[
+  [9,"The six instructions complete in consecutive cycles starting at cycle four."],
+  [13,"Two stalls add four cycles to the baseline."],
+  [13,"The same number of waits gives the same total under this model."],
+  [19,"Five dependencies each cost two cycles."]
+]
+~~~
+
+### Transfer
+
+A compiler inserts two independent instructions into the fully dependent sequence and eliminates three of the original dependencies. With the same stall cost, does the new eight-instruction sequence finish earlier?
+
+### Worked solution
+
+The eight independent instructions would take eleven cycles. The two remaining dependencies add four, giving fifteen. The original required nineteen. The new sequence uses two more instructions but saves six cycles of waiting, for a net improvement of four cycles.

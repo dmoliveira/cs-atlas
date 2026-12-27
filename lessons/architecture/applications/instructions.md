@@ -111,3 +111,55 @@ function execute(program, memory) {
 Every completed instruction advances the loop by one. Each exit reports the position of the instruction that stopped execution. An invalid address exits before any changes to memory or the accumulator.
 
 Adapt this loop to log a row after each completed operation. Include the instruction’s old PC and the next PC as separate columns. That will make the later introduction of jumps much easier to inspect.
+
+## Move a fault across a write to memory
+
+The simulator prepares an invoice in cell zero. The starting value is ninety-nine. Cell one holds a base amount of eight and cell two holds a fee of five. The intended sequence loads the base, adds the fee and stores the result.
+
+An address error stops execution before the offending operation changes any state. Earlier instructions have already taken effect. This is why the position of a fault matters to a program that writes intermediate results.
+
+Each trial begins with the same sixteen cells. In the last three runs an invalid address replaces a valid one at a different instruction. The reported fields are the instruction index, accumulator, cell zero and exit status.
+
+First predict how much arithmetic has completed by the time each run stops. Then ask whether the amount in the accumulator has been published to memory.
+
+### Inputs
+
+~~~json
+[
+  ["Normal run",[[["LOAD",1],["ADD",2],["STORE",0],["HALT"]],[99,8,5,0,0,0,0,0,0,0,0,0,0,0,0,0]]],
+  ["Bad load",[[["LOAD",16],["ADD",2],["STORE",0],["HALT"]],[99,8,5,0,0,0,0,0,0,0,0,0,0,0,0,0]]],
+  ["Bad addition",[[["LOAD",1],["ADD",16],["STORE",0],["HALT"]],[99,8,5,0,0,0,0,0,0,0,0,0,0,0,0,0]]],
+  ["Bad store",[[["LOAD",1],["ADD",2],["STORE",16],["HALT"]],[99,8,5,0,0,0,0,0,0,0,0,0,0,0,0,0]]]
+]
+~~~
+
+### Predict
+
+How many runs end with thirteen in the accumulator and ninety-nine still in cell zero?
+
+### Hint
+
+Look for a fault after the addition has completed and before the new value is stored.
+
+### Answer
+
+**1**. Only the last run has both conditions. The successful run also computes thirteen but writes that value to cell zero.
+
+### Observations
+
+~~~json
+[
+  [[3,13,13,"halt"],"The addition and store both finish before HALT."],
+  [[0,0,99,"address"],"The first instruction faults. The accumulator has its initial value."],
+  [[1,8,99,"address"],"The load completed. The invalid addition never changes the accumulator."],
+  [[2,13,99,"address"],"The calculation is complete, but no valid store has occurred."]
+]
+~~~
+
+### Transfer
+
+Add an invalid load immediately after the valid store in the first run. What should the four reported fields be? Explain whether the simulator rolls the store back.
+
+### Worked solution
+
+The reported state is [3, 13, 13, "address"]. The invalid load leaves the accumulator untouched. The earlier store has already written thirteen to cell zero, and the instruction-level fault rule does not undo successful instructions.
