@@ -113,3 +113,55 @@ function controller(samples) {
 The update of previous is deliberately outside the reset and capture branches. A low sample can rearm the controller, and a high sampled during reset still has meaning for the next edge.
 
 To finish the adding machine, combine the arithmetic with the controls. Verify all 256 input pairs with one capture per pair and a release between captures. Then hold the button down while changing operands. The displayed word should stay fixed and the event count should increase only once.
+
+## Move a reset through a single button press
+
+A tester holds the capture button down for two clock edges and releases it on the third. The adder presents sums of seven, nine and eleven. The controller captures only on a transition from released to pressed.
+
+Reset has priority over capture. It clears the display and still records the current button level. The capture count records accepted presses over the entire run, even if the display is cleared later.
+
+Keep the button readings and sums unchanged. Move a one-edge reset from the press to the hold and then to the release. Compare each final display with the capture count.
+
+This experiment asks what evidence survives a reset. A zero display can mean a valid capture was erased or that no capture ever took place.
+
+### Inputs
+
+~~~json
+[
+  ["No reset",[[[1,0,7],[1,0,9],[0,0,11]]]],
+  ["Reset at press",[[[1,1,7],[1,0,9],[0,0,11]]]],
+  ["Reset during hold",[[[1,0,7],[1,1,9],[0,0,11]]]],
+  ["Reset at release",[[[1,0,7],[1,0,9],[0,1,11]]]]
+]
+~~~
+
+### Predict
+
+How many trials end with the display cleared but a recorded capture?
+
+### Hint
+
+Find the rows where the final pair is [0, 1].
+
+### Answer
+
+**2**. The hold and release resets occur after the initial press has been counted. A reset at the press prevents the capture itself.
+
+### Observations
+
+~~~json
+[
+  [[7,1],"The first edge captures seven. Holding the button creates no further event."],
+  [[0,0],"Reset suppresses the rising edge. The held button is remembered."],
+  [[0,1],"Seven was captured before the reset erased the display."],
+  [[0,1],"The final edge clears the display while the capture count stays one."]
+]
+~~~
+
+### Transfer
+
+A designer also clears the remembered button level on every reset. What would happen in the reset-at-press trial? Explain how to detect that alternative design from the final pair.
+
+### Worked solution
+
+Reset at the first edge would leave the remembered level at zero. The still-pressed button would look like a new rising edge on the second clock, capturing nine. The result would be [9, 1] instead of [0, 0]. This test distinguishes the handling of button history without needing an internal signal probe.

@@ -113,3 +113,55 @@ function addWord(a, b) {
 The result uses a slot for each input position and one extra slot on the left. The loop processes the columns from units upward. When a column finishes, its output digit is final and the carry records exactly what remains to be added at the next weight.
 
 For the adding-machine project, enumerate all 16 possible values of each input. Check all 256 pairs with the decoder from the first lesson. An implementation that dropped every carry could still produce a plausible answer for many pairs whose active bits never overlap.
+
+## Locate the first sum that needs a fifth bit
+
+The adding machine receives two four-bit unsigned words. Its front panel has four ordinary lamps and a separate carry lamp. A student wants to know when that extra lamp turns on as the second input increases.
+
+Fix the first word at 1101, which represents thirteen. The largest value representable by four bits is fifteen. The extra lamp turns on when the combined value first reaches sixteen.
+
+Use the four trial inputs in order. For each one, record the four low bits before reading the leading carry. The low bits alone can appear to decrease while the true sum continues to increase.
+
+The machine returns the full five-bit sum. Treating the carry as a continuation of the position weights lets you recover the correct value without repeating the arithmetic.
+
+### Inputs
+
+~~~json
+[
+  ["Add one",[[1,1,0,1],[0,0,0,1]]],
+  ["Add two",[[1,1,0,1],[0,0,1,0]]],
+  ["Add three",[[1,1,0,1],[0,0,1,1]]],
+  ["Add four",[[1,1,0,1],[0,1,0,0]]]
+]
+~~~
+
+### Predict
+
+Which decimal value of the second operand first makes the carry lamp light?
+
+### Hint
+
+Subtract the fixed first operand from sixteen.
+
+### Answer
+
+**3**. Adding two reaches fifteen, the largest four-bit unsigned result. Adding three reaches sixteen and turns on the carry.
+
+### Observations
+
+~~~json
+[
+  [[0,1,1,1,0],"Thirteen plus one is fourteen. The carry lamp stays off."],
+  [[0,1,1,1,1],"Fifteen fills all four low positions."],
+  [[1,0,0,0,0],"Sixteen sets only the fifth bit."],
+  [[1,0,0,0,1],"Seventeen uses the fifth bit and the units bit."]
+]
+~~~
+
+### Transfer
+
+A technician sees only the low four bits 0010. Give one addition that produces this display without a carry and another that produces it with a carry. Can those four lamps alone distinguish the two cases?
+
+### Worked solution
+
+One plus one gives two, displayed as 00010 across all five lamps. Nine plus nine gives eighteen, displayed as 10010. The low bits agree because the totals differ by sixteen. Without the leading bit, both appear as 0010.

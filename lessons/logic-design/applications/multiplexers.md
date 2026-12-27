@@ -101,3 +101,55 @@ function display(words, high, low) {
 The ternary expression models a two-way choice on an entire word. The two intermediate words each have the selected offset inside their pair. The final stage picks which pair reaches the display.
 
 For four sources, five positions require fifteen one-bit selectors. There are two stages along a path to any lamp. When you expand to eight sources, sketch how many selectors you need and how many stages a signal must traverse.
+
+## Read the selector by changing one control bit
+
+The display selector receives four five-bit values. Use the words [9, 7, 16, 15], representing the two operands, their sum and a carry pattern. Adding 1001 to 0111 produces a carry from each of the four columns, so the carry pattern is 01111. Each setting selects an index using twice the high control plus the low control.
+
+A technician wants to test each wire with only one switch movement at a time. The sequence 00, 01, 11, 10 visits every setting. Only one bit changes between consecutive settings, so each observed change can be linked to a single switch.
+
+Record the sequence of selected words. Then consider a wiring mistake that exchanges the two controls. The settings where both controls agree would remain unchanged. At the other settings the selected word would come from a different input.
+
+The values are deliberately distinct. Duplicate values would make some selector errors invisible to this test.
+
+### Inputs
+
+~~~json
+[
+  ["Both controls low",[[9,7,16,15],0,0]],
+  ["Raise low control",[[9,7,16,15],0,1]],
+  ["Raise high control",[[9,7,16,15],1,1]],
+  ["Lower low control",[[9,7,16,15],1,0]]
+]
+~~~
+
+### Predict
+
+Enter the values shown by a circuit with the two controls exchanged at settings 01 and 10, in that order.
+
+### Hint
+
+The physical setting 01 would reach the selector as 10. The physical setting 10 would reach it as 01.
+
+### Answer
+
+**16, 7**. The wiring error swaps the second operand and the sum at these settings. The display is still correct at 00 and 11.
+
+### Observations
+
+~~~json
+[
+  [9,"Index zero selects the first operand."],
+  [7,"Index one selects the second operand."],
+  [15,"Index three selects the carry pattern."],
+  [16,"Index two selects the sum."]
+]
+~~~
+
+### Transfer
+
+Assume the only possible faults are correctly connected controls or exchanged controls. With these words, what is the smallest number of settings needed to distinguish the two cases? What changes if the second and third words become equal?
+
+### Worked solution
+
+One observation at 01 suffices because the two candidate circuits predict seven and sixteen. If the second and third words are equal, every setting produces the same value in both circuits. You must first choose a different input word set.

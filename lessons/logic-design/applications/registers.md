@@ -107,3 +107,55 @@ function capture(initial, samples) {
 The order in this particular program preserves the old display until history has copied it. For more complicated feedback circuits, use a separate next-state object so that every calculation sees the same old inputs.
 
 In your adder simulator, try changing both operand switches with enable low. The visible sum should hold. Capture a new sum once the inputs have settled, then verify that the old result appears in the history register.
+
+## Find which clock edges can change the history
+
+A pair of registers holds the latest displayed sum and its predecessor. A tester begins with a display of nine and a history of three. The adder presents the values ten, twelve and fifteen on three successive clock edges.
+
+To understand the history rule, mark only enabled edges. Each enabled edge copies the old display into history and then installs the new value. A disabled edge leaves both registers alone.
+
+Keep the adder outputs fixed and vary the enable sequence. Some tests produce the same final display with different history values. That is a useful way to check whether the second register actually stores the previous accepted sample.
+
+A single final display reading cannot establish the full sequence of events. The pair holds more information, but information about still earlier events can also disappear.
+
+### Inputs
+
+~~~json
+[
+  ["Enable all",[[9,3],[[10,1],[12,1],[15,1]]]],
+  ["Skip the middle",[[9,3],[[10,1],[12,0],[15,1]]]],
+  ["Only the last edge",[[9,3],[[10,0],[12,0],[15,1]]]],
+  ["Skip the last edge",[[9,3],[[10,1],[12,1],[15,0]]]]
+]
+~~~
+
+### Predict
+
+How many runs finish at fifteen while retaining the initial display value in history?
+
+### Hint
+
+The desired final pair is [15, 9]. Trace which enabled edge can move nine into history.
+
+### Answer
+
+**1**. Only the third trial has a single enabled edge at the last sample. Earlier captures replace the original display before that edge.
+
+### Observations
+
+~~~json
+[
+  [[15,12],"The last two captures are twelve and fifteen."],
+  [[15,10],"The middle result never reaches the display."],
+  [[15,9],"The initial display becomes the history after the only capture."],
+  [[12,10],"The last sample does not change either register."]
+]
+~~~
+
+### Transfer
+
+Can different enable sequences produce the same final pair even when all three adder values are distinct? Use the same initial values and construct two examples.
+
+### Worked solution
+
+Enabling all three edges yields [15, 12]. Disabling the first edge while enabling the second and third gives that same pair. The final two accepted samples occupy both registers, so the first capture is no longer visible.

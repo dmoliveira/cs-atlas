@@ -101,3 +101,55 @@ function decodeWord(bits) {
 After reading 1, 0, 1 and 1 the running values are 1, 2, 5 and 11. Each step shifts the prefix one place to the left, leaving a units position for the new digit. The calculation also works for a five-bit output. In the project, decode the output lamps independently of the adder and compare the value with ordinary addition.
 
 Check the asymmetric inputs first. A reversed decoder passes 0000 and 1111. Both look the same from either end.
+
+## Find a bit that is wired to the wrong lamp
+
+A four-bit unsigned display is connected to switches labeled 8, 4, 2 and 1. An engineer suspects that two wires were exchanged during assembly. Testing only zeros and all ones would hide a permutation of the wires.
+
+Turn on exactly one switch at a time. The expected result is the weight of that switch. A wrong value tells you where that signal arrived. This is called a walking-one test because the single high bit moves across the word.
+
+Suppose a physical display reports 8, 2, 4 and 1 for these four trials in order. Compare that record with the software decoder. Identify the first misplaced signal and look for a second that explains the same wiring fault.
+
+These tests can detect exchanged positions. If the circuit combines two inputs before driving a lamp, additional tests with several switches high may be necessary.
+
+### Inputs
+
+~~~json
+[
+  ["Leftmost switch",[[1,0,0,0]]],
+  ["Second switch",[[0,1,0,0]]],
+  ["Third switch",[[0,0,1,0]]],
+  ["Rightmost switch",[[0,0,0,1]]]
+]
+~~~
+
+### Predict
+
+How many of the four hardware readings disagree with the intended decoder?
+
+### Hint
+
+Compare the sequence 8, 2, 4, 1 with the four positional weights.
+
+### Answer
+
+**2**. The middle two readings are exchanged. The leftmost and rightmost switches produce their expected values.
+
+### Observations
+
+~~~json
+[
+  [8,"Only the weight-eight position contributes."],
+  [4,"The second position represents four."],
+  [2,"The third position represents two."],
+  [1,"The last position contributes one."]
+]
+~~~
+
+### Transfer
+
+Give a word with two high bits that would still decode correctly with the two middle wires swapped. Explain why it cannot diagnose the fault.
+
+### Worked solution
+
+The word 0110 reads six in either wiring because the two exchanged positions both carry one. The word 1001 also works because both carry zero. A test must make those two input positions different. For example, 0101 should give five and would give three after the swap.

@@ -111,3 +111,55 @@ function compareBits(a, b) {
 In JavaScript the bit operators `^` and `|` perform XOR and OR. With zero and one inputs, they give the required single-bit outputs. Once any becomes one it stays one. Odd toggles on every disagreement. These two forms of memory produce different answers when a second difference arrives.
 
 The empty arrays agree at every inspected position and contain no differences. That is why the initial values already produce a meaningful result. In your adder project, use the equality signal to compare the expected and observed output words.
+
+## Can a parity bit certify agreement?
+
+A transmitter sends four data bits and the receiver compares them with a stored copy. The comparison returns [equal, odd], where odd indicates an odd number of disagreements.
+
+Use 1010 as the stored copy. Each trial flips one more position in the received word, starting from the left. Write a disagreement mask by placing a one where the inputs differ. A four-bit mask such as 1100 contains two disagreements.
+
+The first output depends on whether any bit differs. The second output changes whenever another bit is flipped. Predict when the parity indicator can return to its original state even though the received word has changed.
+
+A single parity bit can detect an odd number of changes. A comparison using the full stored copy has more information available. The receiver in this experiment can check both signals.
+
+### Inputs
+
+~~~json
+[
+  ["No changes",[[1,0,1,0],[1,0,1,0]]],
+  ["One change",[[1,0,1,0],[0,0,1,0]]],
+  ["Two changes",[[1,0,1,0],[0,1,1,0]]],
+  ["Three changes",[[1,0,1,0],[0,1,0,0]]]
+]
+~~~
+
+### Predict
+
+How many trials give odd equal to zero even though the words differ?
+
+### Hint
+
+Find a row with at least one change and an even number of changes.
+
+### Answer
+
+**1**. The third trial has two disagreements. Its parity output matches the original even though its equality output is zero.
+
+### Observations
+
+~~~json
+[
+  [[1,0],"The disagreement mask is 0000."],
+  [[0,1],"The mask is 1000, containing one set bit."],
+  [[0,0],"The mask is 1100. The two changes cancel in the parity output."],
+  [[0,1],"The mask is 1110, giving odd parity."]
+]
+~~~
+
+### Transfer
+
+The sender supplies a parity bit but the receiver has no stored copy. Can the receiver identify which position changed after detecting odd parity? Explain with two possible received words.
+
+### Worked solution
+
+A single change to 1010 can give 0010 or 1110. Both have odd parity relative to the even-parity original. The parity flag alone cannot distinguish which position changed. Identifying the location requires additional information, such as checks over different subsets of the bits.
