@@ -106,3 +106,55 @@ function admit(arrivals, service, slots) {
 The head advances at most once per accepted packet. Every arrival needs one capacity check, so total work is linear in the number of arrivals. Keeping all the end times also provides the trace returned to the caller.
 
 In the project, compare admitted and dropped counts against the input count. A missing packet at the receiver can now be traced either to a recorded drop or to an arrival that is still pending.
+
+## Measure what a larger buffer buys during a burst
+
+A router receives five packets at time zero and two more at time six. Each packet needs three milliseconds of service. The router can hold one active packet plus its configured number of waiting slots.
+
+At time six, two services have completed if enough work was admitted at the start. The second completion is processed before new arrivals. A new arrival can therefore use space released at that instant.
+
+Increase the waiting capacity from zero to three. Observe how many packets are dropped and when the last accepted packet finishes. The same input can produce more successful deliveries and a later final completion.
+
+The return value lists completion times in accepted order. A queue length at the end would miss every earlier rejection because the router eventually drains.
+
+### Inputs
+
+~~~json
+[
+  ["No waiting slots",[[0,0,0,0,0,6,6],3,0]],
+  ["One slot",[[0,0,0,0,0,6,6],3,1]],
+  ["Two slots",[[0,0,0,0,0,6,6],3,2]],
+  ["Three slots",[[0,0,0,0,0,6,6],3,3]]
+]
+~~~
+
+### Predict
+
+How many extra packets are admitted with three waiting slots compared with one?
+
+### Hint
+
+Compare the lengths of the two completion lists or subtract the drop counts.
+
+### Answer
+
+**2**. Six packets finish with three slots and four with one. Both configurations receive seven requests.
+
+### Observations
+
+~~~json
+[
+  [[[3,9],5],"Only one packet fits per burst. The worker is idle from three to six."],
+  [[[3,6,9,12],3],"Two packets from each burst are accepted."],
+  [[[3,6,9,12,15],2],"Three initial packets fit. The two new arrivals fill the released positions."],
+  [[[3,6,9,12,15,18],1],"Only one of the five initial arrivals is lost."]
+]
+~~~
+
+### Transfer
+
+What is the smallest number of waiting slots that admits all seven arrivals? When will the final packet finish?
+
+### Worked solution
+
+The first five arrivals must fit at time zero, so one active position and four waiting slots are necessary. At time six the first two completions have released two positions, enough for the second burst. Seven consecutive services take twenty-one milliseconds.

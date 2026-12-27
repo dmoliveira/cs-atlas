@@ -94,3 +94,55 @@ function chooseRoute(routes, size) {
 The loop examines all supplied links once. A strict comparison keeps the earlier index when two totals match. The empty collection never changes the initial answer of −1.
 
 In the project, use enumerated routes on a small graph to check the routing algorithm. Enumeration can be expensive for a large graph, but it gives a useful independent result on a small one.
+
+## Find a route that can never win
+
+Three paths connect the same two machines. The first path has cost 2 + 3x milliseconds, where x is the packet size in kilobytes. The second costs 6 + x. A proposed third route costs 7 + 2x.
+
+The third route has both a higher fixed delay and a larger per-kilobyte cost than the second. For every nonnegative packet size, it is at least one millisecond slower. We can rule it out before comparing the first two.
+
+The remaining routes tie when 2 + 3x equals 6 + x, which gives x = 2. The order of the candidate list matters at that exact boundary because the function chooses the earliest minimum.
+
+Run four sizes and record the selected index. Then compute the travel time separately. An unchanged index does not imply an unchanged cost.
+
+### Inputs
+
+~~~json
+[
+  ["Tiny message",[[[[2,3]],[[6,1]],[[7,2]]],0.5]],
+  ["At the crossover",[[[[2,3]],[[6,1]],[[7,2]]],2]],
+  ["Just above",[[[[2,3]],[[6,1]],[[7,2]]],2.5]],
+  ["Large message",[[[[2,3]],[[6,1]],[[7,2]]],8]]
+]
+~~~
+
+### Predict
+
+At a size of eight kilobytes, how many milliseconds does the selected route save compared with the first route?
+
+### Hint
+
+Compare 2 + 3 × 8 with 6 + 8.
+
+### Answer
+
+**12**. The first path costs 26 milliseconds and the selected path costs fourteen.
+
+### Observations
+
+~~~json
+[
+  [0,"The costs are 3.5, 6.5 and 8 milliseconds."],
+  [0,"The first two each cost eight. The first index wins the tie."],
+  [1,"The second path costs 8.5, below the first path’s 9.5."],
+  [1,"The second path costs fourteen. Its smaller slope now matters most."]
+]
+~~~
+
+### Transfer
+
+Replace the third route by 4 + 2x. Can it ever be strictly cheaper than both other paths? Explain using the two ranges of packet sizes.
+
+### Worked solution
+
+Below two kilobytes, the first path is cheaper because 2 + 3x is below 4 + 2x. Above two, the second path is cheaper because 6 + x is below 4 + 2x. At two all three cost eight. The replacement is never strictly best, even though neither other route beats it for every size.

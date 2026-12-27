@@ -96,3 +96,55 @@ function startTimes(count, window, send, credit) {
 A constant credit delay preserves the order of returned slots. The oldest outstanding transmission is the one limiting the next start when the window is full. Taking the later readiness time respects both constraints.
 
 Run tests on opposite sides of the bandwidth-delay boundary. A sender that checks only the previous transmission will look correct when the window is already large enough.
+
+## Choose a window that keeps the sender occupied
+
+A sender has eight packets ready. Each packet takes three milliseconds to transmit. Its credit returns ten milliseconds after the start of transmission.
+
+With one available credit the sender must wait until time ten before starting packet two. With several credits it can send successive packets while the earlier ones are in flight.
+
+The number of credits required for uninterrupted sending is the smallest whole number w for which 3w is at least ten. The first credit must return by the time the sender is ready to start packet w + 1.
+
+Compare the start times at four window sizes. A gap of three indicates uninterrupted transmission. Any larger gap measures a stall caused by waiting for credit.
+
+### Inputs
+
+~~~json
+[
+  ["One credit",[8,1,3,10]],
+  ["Two credits",[8,2,3,10]],
+  ["Three credits",[8,3,3,10]],
+  ["Four credits",[8,4,3,10]]
+]
+~~~
+
+### Predict
+
+How many idle milliseconds occur between the first start and the last start with a window of three?
+
+### Hint
+
+Seven uninterrupted gaps would take 7 × 3 milliseconds. Compare that with the actual last start.
+
+### Answer
+
+**2**. The last start is at 23 instead of 21. The waits from nine to ten and nineteen to twenty account for the two missing milliseconds.
+
+### Observations
+
+~~~json
+[
+  [[0,10,20,30,40,50,60,70],"Every packet waits for the preceding credit to return."],
+  [[0,3,10,13,20,23,30,33],"Two starts occur in each ten-millisecond cycle."],
+  [[0,3,6,10,13,16,20,23],"The sender loses one millisecond at each window boundary."],
+  [[0,3,6,9,12,15,18,21],"The first credit returns before the fifth packet needs it."]
+]
+~~~
+
+### Transfer
+
+The credit time drops from ten to nine milliseconds. Find the smallest window that allows uninterrupted sending. What happens at the exact moment when the sender needs the first credit again?
+
+### Worked solution
+
+Three credits now suffice because 3 × 3 equals nine. The first credit returns exactly when packet four is ready to begin. No idle gap is required. A strict comparison that demanded an earlier return would incorrectly add a delay.

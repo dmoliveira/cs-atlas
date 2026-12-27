@@ -95,3 +95,55 @@ function deliveries(count, links) {
 After any relay, an evenly spaced stream remains evenly spaced. It either retains the incoming spacing or takes on the slower transmitter’s service interval. Applying that fact to each successive link proves the formula for the chain.
 
 For the simulator, compare the formula with a packet-by-packet event trace. A disagreement often points to a link incorrectly being held busy during propagation.
+
+## Separate the first delivery from the spacing of later packets
+
+A relay carries four identical packets over two links. The baseline first link takes three milliseconds to transmit and two to propagate. The second takes five to transmit and one to propagate.
+
+The first packet must traverse both links in sequence. Later packets can overlap. Their spacing depends on the slower transmitter, which occupies its link for five milliseconds per packet.
+
+Compare reducing propagation by one millisecond with reducing transmission by one millisecond. Either change can advance the first arrival. Only an improvement to the bottleneck transmitter can narrow the interval between subsequent arrivals.
+
+Use the delivery times to compute two measurements. Record the first arrival, then subtract consecutive times to obtain the delivery interval. The distinction matters when a change is intended to help a long transfer rather than a single request.
+
+### Inputs
+
+~~~json
+[
+  ["Baseline",[4,[[3,2],[5,1]]]],
+  ["Shorter propagation",[4,[[3,1],[5,1]]]],
+  ["Faster first sender",[4,[[2,2],[5,1]]]],
+  ["Faster relay",[4,[[3,2],[4,1]]]]
+]
+~~~
+
+### Predict
+
+How many milliseconds earlier does the last packet arrive in the faster-relay run than in the baseline?
+
+### Hint
+
+Compare the fourth arrival in each run. One millisecond is saved on the first delivery and on each of three later gaps.
+
+### Answer
+
+**4**. The last delivery moves from 26 to 22 milliseconds. The saving grows with the length of the transfer.
+
+### Observations
+
+~~~json
+[
+  [[11,16,21,26],"The first packet needs eleven milliseconds. Later packets arrive five apart."],
+  [[10,15,20,25],"All arrivals shift one millisecond earlier. The spacing is unchanged."],
+  [[10,15,20,25],"The second transmitter still limits delivery to one packet every five milliseconds."],
+  [[10,14,18,22],"The first delivery moves earlier and the spacing drops to four."]
+]
+~~~
+
+### Transfer
+
+Reduce the second transmission time from five to two milliseconds while leaving both propagation times unchanged. What are the new delivery times? Which link now limits the spacing?
+
+### Worked solution
+
+The first packet takes 3 + 2 + 2 + 1 = 8 milliseconds. The first link now needs three milliseconds per transmission, so the deliveries are [8, 11, 14, 17]. Speeding the second link further would shorten the first delivery but leave the spacing at three.

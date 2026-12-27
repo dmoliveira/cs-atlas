@@ -91,3 +91,55 @@ function frameCost(message, limit, overhead) {
 The count is the smallest number of frames whose combined payload capacity covers the message. Each frame pays the overhead once. Fixed-size frames additionally pay the unused part of the final payload capacity.
 
 Check the result with an exact multiple and then a message one byte longer. The short-frame result should increase by one plus the overhead. The fixed-frame result should increase by a full frame.
+
+## Find the byte that triggers another frame
+
+A link limits every frame to 512 bytes including a twelve-byte header. A full frame can therefore hold 500 payload bytes. A message close to one thousand bytes can occupy two or three frames.
+
+Each trial reports the number of frames, the bytes sent with a short final frame and the bytes sent when every frame is padded to the full size.
+
+Consider adding one byte to a message that exactly fills two frames. A short final frame must include its own header. A fixed-size frame must also carry enough padding to reach the configured limit.
+
+Plot the total with payload size on the horizontal axis. The short-frame rule increases almost one byte at a time with an extra jump at a boundary. The fixed-frame rule has flat intervals with larger jumps.
+
+### Inputs
+
+~~~json
+[
+  ["999 bytes",[999,512,12]],
+  ["1000 bytes",[1000,512,12]],
+  ["1001 bytes",[1001,512,12]],
+  ["1002 bytes",[1002,512,12]]
+]
+~~~
+
+### Predict
+
+How many more bytes does fixed-size transmission send than short-frame transmission for the 1001-byte message?
+
+### Hint
+
+Subtract the second output from the third in the 1001-byte trial.
+
+### Answer
+
+**499**. The last frame has one byte of payload and twelve bytes of header. The remaining 499 bytes are padding.
+
+### Observations
+
+~~~json
+[
+  [[2,1023,1024],"The second frame needs one byte of padding under the fixed-size rule."],
+  [[2,1024,1024],"Two complete frames carry the payload exactly."],
+  [[3,1037,1536],"A third frame holds one payload byte and another header."],
+  [[3,1038,1536],"The same three frames now carry one additional useful byte."]
+]
+~~~
+
+### Transfer
+
+Two independent 501-byte messages are sent separately. If the application may combine them into one 1002-byte message, how many bytes does it save under each frame policy?
+
+### Worked solution
+
+Each separate message needs two frames. With short frames the two messages cost 2 × (501 + 24) = 1050 bytes. Combining them costs 1038, saving twelve bytes. Fixed frames cost 2048 separately and 1536 together, saving 512 bytes. This assumes the combined message requires no extra delimiter.

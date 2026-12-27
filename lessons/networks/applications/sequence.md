@@ -101,3 +101,55 @@ function reassemble(arrivals) {
 The condition removes the expected packet and advances only when that removal succeeds. The buffer never contains an identifier below next after an event finishes. Each distinct delivered packet is removed once, so the inner loop does not multiply the total work by the number of arrivals.
 
 For the project, log the value of next after each event. Show the exact moment at which a late packet releases its waiting successors.
+
+## Observe how one missing packet holds back a stream
+
+A receiver sees packet numbers zero through five, but several arrive out of order. The receiver passes packets to the application only in increasing order, starting at zero.
+
+The first four arrivals are zero, four, three and five. The receiver can deliver zero immediately. It then waits for one, holding three later packets. Further arrivals can fill a gap or repeat a packet already present.
+
+Each trial continues from that same prefix. The output gives the next expected number and the number of distinct packets still waiting. Since delivered packets form a prefix beginning at zero, the next expected number also counts packets already delivered.
+
+Look for a case where adding one packet causes several stored packets to leave the buffer. That is why a snapshot of buffer size can change sharply after a single arrival.
+
+### Inputs
+
+~~~json
+[
+  ["Initial gap",[[0,4,3,5]]],
+  ["Repeat four",[[0,4,3,5,4]]],
+  ["One arrives",[[0,4,3,5,4,1]]],
+  ["Two arrives",[[0,4,3,5,4,1,2]]]
+]
+~~~
+
+### Predict
+
+How many packets are delivered by the final arrival alone, including the packet that just arrived?
+
+### Hint
+
+Subtract the next expected number before the arrival from the new next expected number.
+
+### Answer
+
+**4**. The final event delivers two, three, four and five. Three of those were already waiting.
+
+### Observations
+
+~~~json
+[
+  [[1,3],"Packets three, four and five wait behind the missing packet one."],
+  [[1,3],"The repeated packet takes no extra waiting position."],
+  [[2,3],"The receiver delivers one but still lacks two."],
+  [[6,0],"The missing packet completes the consecutive run through five."]
+]
+~~~
+
+### Transfer
+
+If packet two had arrived before one, what would the receiver report immediately after two and then after one? Explain whether the final ordering changes.
+
+### Worked solution
+
+After two, packet one is still missing. The four distinct waiting packets are two through five, giving [1, 4]. Arrival one releases the entire run and gives [6, 0]. The order of delivery remains zero through five.
