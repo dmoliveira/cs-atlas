@@ -103,3 +103,55 @@ function spans(table, start, length) {
 The loop advances by at least one byte and stops at each needed boundary. A frame of zero is valid, so checking for an absent entry is important. The complexity grows with the number of pages touched.
 
 In the simulator, check that the span lengths sum to the requested length and every physical span lies inside one frame. These properties catch a missed page boundary.
+
+## Read across the edge of an unmapped page
+
+A process has virtual pages zero and one mapped to frames three and zero. Virtual page two is absent. A developer tries to copy data beginning near the end of page one.
+
+A page has 64 bytes. The range starting at virtual address 120 has eight bytes available before the next page begins at 128. Frame zero is a valid frame whose physical addresses start at zero.
+
+Each trial asks for a different number of bytes from the same starting point. The function reports physical spans in virtual traversal order. If any required page is missing, it rejects the whole request.
+
+Notice the difference between a zero-length range and an invalid range. A zero-length read requires no mapped bytes. A positive read extending into the missing page cannot be satisfied as a whole.
+
+### Inputs
+
+~~~json
+[
+  ["Zero bytes",[[3,0,null],120,0]],
+  ["Seven bytes",[[3,0,null],120,7]],
+  ["Exactly to the boundary",[[3,0,null],120,8]],
+  ["One byte too far",[[3,0,null],120,9]]
+]
+~~~
+
+### Predict
+
+What is the largest length in bytes that can be read from address 120 without touching the missing page?
+
+### Hint
+
+Subtract the start address from the exclusive end of page one.
+
+### Answer
+
+**8**. The legal range [120, 128) contains eight bytes. A ninth byte would require page two.
+
+### Observations
+
+~~~json
+[
+  [[],"The empty request has no physical spans."],
+  [[[56,7]],"The offset within page one is 56. Frame zero begins at address zero."],
+  [[[56,8]],"The final byte is virtual address 127, still in page one."],
+  [null,"Virtual address 128 requires the missing page."]
+]
+~~~
+
+### Transfer
+
+Map page two to frame seven and request ten bytes from address 120. What physical spans should the reader receive? Why should it avoid treating the physical addresses as one continuous range?
+
+### Worked solution
+
+The first span is [56, 8] in frame zero. The remaining two bytes start at frame seven’s base address, 7 × 64 = 448, so the second span is [448, 2]. Reading ten bytes starting at 56 would incorrectly enter frame one.

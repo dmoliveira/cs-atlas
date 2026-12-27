@@ -90,3 +90,55 @@ function overlap(first, wait, last, other) {
 The result gives one useful cross-check. The elapsed time must equal the total CPU work plus the idle time. Substituting the three durations recovers the same final completion time.
 
 For your simulator, record ready, running and blocked intervals separately. A trace of only the running job names cannot explain why a particular gap was unavoidable.
+
+## Find when background work starts delaying a blocked job
+
+Job A runs for three milliseconds, waits six for a device and needs two more milliseconds of CPU time. Job B is ready when the initial burst ends. Once started, B runs without interruption.
+
+The device completes at time nine. If B finishes earlier, the CPU must wait for the device. If B finishes later, the device is ready but A cannot resume until B releases the processor.
+
+Vary the length of B. Write its completion time as three plus its duration. The final burst of A begins at the later of that time and nine.
+
+The return values give A’s finish, B’s finish and CPU idle time. Compare the two columns of finishing times. A busy processor can still delay a job whose input is already available.
+
+### Inputs
+
+~~~json
+[
+  ["Two milliseconds",[3,6,2,2]],
+  ["Five milliseconds",[3,6,2,5]],
+  ["Six milliseconds",[3,6,2,6]],
+  ["Eight milliseconds",[3,6,2,8]]
+]
+~~~
+
+### Predict
+
+What duration of B exactly fills the device wait without delaying A?
+
+### Hint
+
+The device is busy for six milliseconds after the first burst. Match that window.
+
+### Answer
+
+**6**. B runs from three to nine. A can immediately resume and complete at eleven.
+
+### Observations
+
+~~~json
+[
+  [[11,5,4],"B finishes at five. The device still needs four milliseconds."],
+  [[11,8,1],"One millisecond of device time remains after B completes."],
+  [[11,9,0],"The processor and device become available at the same instant."],
+  [[13,11,0],"A waits two milliseconds for B after the device finishes."]
+]
+~~~
+
+### Transfer
+
+B needs eight milliseconds. If the scheduler can interrupt B at time nine, what completion times can it achieve for A and B? Assume a free switch and immediate resumption of B after A finishes.
+
+### Worked solution
+
+B has already run six of its eight milliseconds when the device finishes. A resumes at nine and completes at eleven. B then runs its final two milliseconds, finishing at thirteen. The last completion remains at thirteen, while A finishes two milliseconds earlier.

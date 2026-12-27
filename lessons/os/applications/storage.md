@@ -97,3 +97,55 @@ function readBlocks(mapping, size, start, length) {
 The empty-range check comes before subtracting one from the end. The resulting indices identify every touched block exactly once. Slicing the mapping preserves logical order even when physical IDs decrease.
 
 Test one request that ends exactly at a block boundary and a second that goes one byte farther. The second should need one additional block when those bytes exist.
+
+## Measure how a one-byte shift changes a disk read
+
+A file occupies nineteen bytes. The eight-byte logical blocks are stored in physical blocks twelve, two and nine in that order. A program requests two consecutive bytes near the first block boundary.
+
+The first block contains logical positions zero through seven. The next begins at eight. Reading positions six and seven touches only the first block. Reading seven and eight crosses a boundary, even though the request length stays at two.
+
+Shift the starting offset by one byte for each run. The program returns physical block IDs in the order required by the file. A scanner that sorts physical IDs would reconstruct the file in the wrong order.
+
+Assume a cold cache for each independent request. Compare the number of useful bytes with the number of bytes loaded when the disk supplies complete blocks.
+
+### Inputs
+
+~~~json
+[
+  ["Start at six",[[12,2,9],19,6,2]],
+  ["Start at seven",[[12,2,9],19,7,2]],
+  ["Start at eight",[[12,2,9],19,8,2]],
+  ["Start at nine",[[12,2,9],19,9,2]]
+]
+~~~
+
+### Predict
+
+For the request starting at seven, how many bytes does the disk read per useful byte?
+
+### Hint
+
+Two blocks of eight bytes supply the two requested bytes.
+
+### Answer
+
+**8**. Sixteen physical bytes are loaded to deliver two useful bytes. The amplification is eight.
+
+### Observations
+
+~~~json
+[
+  [[12],"Both positions fit in the first logical block."],
+  [[12,2],"The two bytes lie on opposite sides of the boundary."],
+  [[2],"Both bytes now lie in the second logical block."],
+  [[2],"Shifting within the same block does not change the block list."]
+]
+~~~
+
+### Transfer
+
+Repeat the four requests in order with a cache that retains every block it reads. How many physical bytes are loaded in total? Count repeated requests as useful bytes again.
+
+### Worked solution
+
+The first request loads block twelve. The second reuses twelve and loads block two. The last two requests need only the cached block two. The total is sixteen physical bytes for eight useful bytes, giving amplification two across the sequence.

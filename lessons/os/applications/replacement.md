@@ -116,3 +116,55 @@ function fifoMisses(requests, capacity) {
 The array makes the replacement order visible. Membership and removing the first element may require scanning or shifting the whole queue. A set paired with a circular queue can reduce that cost in a larger simulator.
 
 The first two tests establish the cold start and a hit that would affect LRU. The anomaly pair checks the stated policy in a way that a simple sequential scan cannot.
+
+## See when an extra frame makes no difference
+
+A process accesses pages 2, 3, 2, 1, 4, 2 and 3. A FIFO cache evicts the resident page that entered earliest. A hit does not refresh that page’s position.
+
+The trace contains just four distinct pages, but the repeated accesses can cause extra misses when capacity is smaller. Start with no resident pages in each trial.
+
+At capacity two, the second access to page two is a hit. Page one then evicts two because it was the first page loaded. At capacity three the same eviction is delayed until page four arrives.
+
+Compare the two runs carefully. Delaying the first eviction can still leave the same number of misses by the end of the trace. Measure the full workload before attributing a benefit to a larger cache.
+
+### Inputs
+
+~~~json
+[
+  ["One frame",[[2,3,2,1,4,2,3],1]],
+  ["Two frames",[[2,3,2,1,4,2,3],2]],
+  ["Three frames",[[2,3,2,1,4,2,3],3]],
+  ["Four frames",[[2,3,2,1,4,2,3],4]]
+]
+~~~
+
+### Predict
+
+How many misses are saved by increasing capacity from two to three for this trace?
+
+### Hint
+
+Compare the two middle rows. A delayed eviction helps only if it creates an additional hit.
+
+### Answer
+
+**0**. Both capacities produce six misses. The third frame delays an eviction without creating a new hit in this sequence.
+
+### Observations
+
+~~~json
+[
+  [7,"Consecutive requests always differ. Each one replaces the resident page."],
+  [6,"Only the second access to page two hits."],
+  [6,"The initial hit survives. The fourth distinct page evicts two before its next use."],
+  [4,"Once all four distinct pages have arrived, no further eviction is necessary."]
+]
+~~~
+
+### Transfer
+
+With two frames, replace FIFO by least recently used replacement. Trace the same sequence and compare the miss counts.
+
+### Worked solution
+
+The first two requests miss and the third hits page two. Page one then evicts three, the least recently used page. Page four evicts two. The final two requests miss again. The total is still six. The policies made different eviction decisions even though the final miss counts agree.
