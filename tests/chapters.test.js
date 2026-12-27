@@ -81,6 +81,8 @@ test('Every course contains six distinct full chapters with practice and a solut
     for (const item of [
       l.title,
       l.idea,
+      ...c.application.sections.map((section) => section.title),
+      c.application.sections[2].solution,
       l.example,
       l.question,
       c.check.followUp,
@@ -139,7 +141,7 @@ test('Every course reader places the original questions before its separate answ
       ]) {
         assert.ok(answers.includes(value), l.slug + ' ' + value)
       }
-      for (const item of reading.application?.sections ?? []) {
+      for (const item of reading.application.sections) {
         assert.ok(questions.includes(item.question.replace(/^### /gm, '##### ')), l.slug)
         const solution = item.answer || item.reference
         assert.ok(answers.includes(solution), l.slug)

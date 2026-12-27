@@ -1,3 +1,4 @@
+import applicationTitles from 'virtual:application-titles'
 import { downloadFile } from './files.js'
 import { Chapter, CourseNotes, PrintReview, ReaderBar } from './Reader.jsx'
 import { Application, CaseLinks } from './Application.jsx'
@@ -635,16 +636,35 @@ function Course({ c }) {
         <div>
           <CourseNotes key={c.id} course={c} />
           <div className="rows">
-            {c.lessons.map((l, i) => (
-              <a key={l.slug} className="row" href={href('lesson/' + l.slug)}>
-                <span className="square">{s.completed[l.slug] ? <Check /> : pad(i + 1)}</span>
-                <div>
-                  <strong>{l.title}</strong>
-                  <p>{l.idea.match(/^.*?[.!?](?= |$)/)?.[0] || l.idea}</p>
+            {c.lessons.map((l, i) => {
+              const [worked, , coding] = applicationTitles[l.slug]
+              const link = 'lesson/' + l.slug
+              return (
+                <div key={l.slug} className="courseLesson">
+                  <a className="row" href={href(link)}>
+                    <span className="square">{s.completed[l.slug] ? <Check /> : pad(i + 1)}</span>
+                    <div>
+                      <strong>{l.title}</strong>
+                      <p>{l.idea.match(/^.*?[.!?](?= |$)/)?.[0] || l.idea}</p>
+                    </div>
+                    <ChevronRight />
+                  </a>
+                  <div className="caseLinks">
+                    <a href={href(link + '?part=case')}>
+                      <ArrowRight size={17} /> {worked}
+                    </a>
+                    <a href={href(link + '?part=implementation')}>
+                      {s.implemented.includes(l.slug) ? (
+                        <CircleCheck size={18} className="green" aria-label="Tests passed" />
+                      ) : (
+                        <CodeXml size={18} />
+                      )}
+                      {coding}
+                    </a>
+                  </div>
                 </div>
-                <ChevronRight />
-              </a>
-            ))}
+              )
+            })}
           </div>
         </div>
         <aside>
@@ -780,6 +800,11 @@ function Lesson({ l, via, initial }) {
           <p id="read-start" tabIndex={-1} className="lead readerTarget">
             {l.idea}
           </p>
+          {chapter && !chapter.application && (
+            <p role="alert">
+              The worked cases and exercise could not load. Reload this lesson when connected.
+            </p>
+          )}
           {chapter?.application && <CaseLinks application={chapter.application} />}
           <div className="lessonTools">
             <div className="listen">
@@ -1070,7 +1095,7 @@ function ApplicationProgress() {
         className="textLink"
         href={href('lesson/' + (next || available[0]).slug + '?part=implementation')}
       >
-        {next ? next.title : 'Revisit the first exercise'} <ArrowRight />
+        {next ? applicationTitles[next.slug][2] : 'Revisit the first exercise'} <ArrowRight />
       </a>
     </section>
   )

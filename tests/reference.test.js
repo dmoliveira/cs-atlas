@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readingIndex } from '../scripts/reading-index.js'
+import { readingIndex, applicationTitles } from '../scripts/reading-index.js'
 import { sectionResults, sectionKind } from '../src/reference.js'
 import { parts, applicationParts } from '../src/chapters.js'
 import { reading } from './readings.js'
@@ -60,16 +60,24 @@ test('Saved and filtered decks do not change the alphabetical list or repeat a c
 
 test('Every chapter section is searchable by text and targets a valid reading location', () => {
   const results = sectionResults(readingIndex())
-  const applications = lessons.filter((l) => reading(l).application)
-  assert.equal(results.length, lessons.length * 6 + applications.length * 3)
+  const titles = applicationTitles()
+  assert.equal(results.length, lessons.length * 9)
   const keys = new Set(results.map((i) => i.key))
   assert.equal(keys.size, results.length)
-  for (const l of lessons)
+  for (const l of lessons) {
     for (const part of parts.slice(1, 7)) assert.ok(keys.has('lesson/' + l.slug + '?part=' + part))
-  for (const l of applications)
     for (const part of applicationParts) assert.ok(keys.has('lesson/' + l.slug + '?part=' + part))
+    assert.deepEqual(
+      titles[l.slug],
+      reading(l).application.sections.map((s) => s.title),
+    )
+  }
   const find = prepareSearch([...glossary, ...results])
   assert.equal(find('rider pay on the fifth trip', sectionKind)[0].key, 'lesson/values?part=case')
+  assert.equal(
+    find('reconstruct queue statistics from ordered events', sectionKind)[0].key,
+    'lesson/communication?part=implementation',
+  )
   assert.equal(find('adjusted edge weights')[0].key, 'lesson/heuristics?part=method')
   assert.equal(find('weighted progress', sectionKind)[0].key, 'lesson/heuristics?part=challenge')
   assert.equal(find('KNAPSACK forbidden second copy')[0].key, 'lesson/knapsack?part=method')

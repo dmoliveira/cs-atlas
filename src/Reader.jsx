@@ -57,6 +57,7 @@ export function CourseNotes({ course }) {
     set('loading')
     try {
       const chapters = await Promise.all(course.lessons.map((l) => readChapter(lessonById[l.slug])))
+      if (chapters.some((chapter) => !chapter?.application)) throw Error('Incomplete course')
       const data = courseFile(course, chapters, guides)
       downloadFile(course.id + '-course.md', data, 'text/markdown;charset=utf-8')
       set('saved')

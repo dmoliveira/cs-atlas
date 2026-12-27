@@ -189,6 +189,9 @@ async function tryApplication(l, application, first) {
   await page.locator('.openLessonEditor').click()
   const editor = page.getByLabel('JavaScript editor')
   assert.equal(await editor.inputValue(), task.starter)
+  const tests = page.locator('.lessonEditor .testList li')
+  const input = task.cases[0][0].map((arg) => JSON.stringify(arg)).join(', ')
+  assert.equal(await tests.first().locator('code').first().textContent(), task.name + '(' + input + ')')
   await btn('Run tests').click()
   await page.locator('.lessonEditor .report.retry').waitFor()
   await editor.fill(task.solution)
@@ -358,7 +361,7 @@ try {
         () => document.querySelector('#read-checks')?.getBoundingClientRect().top < 135,
       )
     }
-    if (c.application && (process.env.ALL_APPLICATIONS || !applied.length)) {
+    if (process.env.ALL_APPLICATIONS || !applied.length) {
       await tryApplication(l, c.application, applied.length === 0)
       applied.push(l.slug)
     }
@@ -371,6 +374,14 @@ try {
       const book = await download('Download course notes')
       const chapters = c.lessons.map((item) => reading(lessonById[item.slug]))
       assert.equal(book, courseFile(c, chapters, guides))
+      for (const [i, lesson] of c.lessons.entries()) {
+        const [worked, , coding] = chapters[i].application.sections
+        for (const { title, part } of [worked, coding]) {
+          const href = '#/lesson/' + lesson.slug + '?part=' + part
+          const link = page.locator('.courseLesson a[href="' + href + '"]')
+          assert.equal((await link.textContent()).trim(), title)
+        }
+      }
       assert.ok(!book.includes('Sample private reflection'))
       await layout()
     }
@@ -387,6 +398,7 @@ try {
       'follow-ups checked without awarding credit',
     )
   await page.goto(base + '#/progress')
+  if (process.env.ALL_APPLICATIONS) assert.deepEqual(applied, seen)
   const saved = parseBackup(await download('Export'))
   assert.deepEqual(new Set(saved.diagnosed), new Set(seen))
   assert.deepEqual(saved.completed, {})

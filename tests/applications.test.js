@@ -13,11 +13,8 @@ const vm = await newQuickJSWASMModuleFromVariant(release)
 test('Applied examples give two checkable predictions and a runnable exercise with an incomplete starter', () => {
   const seen = new Set()
   let count = 0
-  let exercises = 0
   for (const l of lessons) {
     const a = reading(l).application
-    if (!a) continue
-    exercises++
     const [one, two, program] = a.sections
     for (const item of a.sections) {
       assert.ok(item.content.length && item.hint, l.slug)
@@ -59,11 +56,11 @@ test('Applied examples give two checkable predictions and a runnable exercise wi
   const files = readdirSync('lessons', { recursive: true }).filter(
     (name) => name.includes('/applications/') && name.endsWith('.md'),
   )
-  assert.equal(files.length, exercises)
+  assert.equal(files.length, lessons.length)
   console.log(
-    exercises,
+    lessons.length,
     'applications,',
-    exercises * 2,
+    lessons.length * 2,
     'predictions and',
     count,
     'implementation tests passed',

@@ -119,7 +119,7 @@ export function Editor({ code, change, run, disabled }) {
     </div>
   )
 }
-export function TestList({ exercise: e, rows }) {
+export function TestList({ exercise: e, rows, showInputs = false }) {
   return (
     <ol className="testList">
       {e.cases.map(([args, expected], i) => {
@@ -137,10 +137,10 @@ export function TestList({ exercise: e, rows }) {
             )}
             <div>
               <code>
-                {e.name}({args.map((v) => compact(v, 60)).join(', ')})
+                {e.name}({args.map((v) => (showInputs ? JSON.stringify(v) : compact(v, 60))).join(', ')})
               </code>
               <p>
-                Expected <code>{compact(expected, 60)}</code>
+                Expected <code>{showInputs ? JSON.stringify(expected) : compact(expected, 60)}</code>
               </p>
               {r && !r.ok && (
                 <p className="miss">

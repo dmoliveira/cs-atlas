@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { lessons } from '../src/catalog.js'
 import { parseApplication } from '../src/applications.js'
@@ -6,6 +6,17 @@ import { parseChapter, parts } from '../src/chapters.js'
 import { figures } from '../src/figures/index.js'
 import { figureNotes } from '../src/figures/model.js'
 import { normalize } from '../src/reference.js'
+
+function appliedSections(l, watch) {
+  const file = resolve('lessons', l.course.id, 'applications', l.slug + '.md')
+  watch(file)
+  return parseApplication(readFileSync(file, 'utf8')).sections
+}
+
+// Course pages need only the headings. Keep the full search index and lessons lazy.
+export function applicationTitles(watch = () => {}) {
+  return Object.fromEntries(lessons.map((l) => [l.slug, appliedSections(l, watch).map((s) => s.title)]))
+}
 
 // Search each section independently. Keep words in their original order and
 // discard repeats, so opening Search never has to fetch 144 separate readings.
@@ -26,31 +37,26 @@ export function readingIndex(watch = () => {}) {
         const words = [...new Set(normalize(body).split(' '))].join(' ')
         return [l.slug, parts[i + 1], title, words]
       })
-    const file = resolve('lessons', l.course.id, 'applications', l.slug + '.md')
-    if (existsSync(file)) {
-      watch(file)
-      const { sections } = parseApplication(readFileSync(file, 'utf8'))
-      for (const { part, title, question } of sections) {
-        const words = [...new Set(normalize(question).split(' '))].join(' ')
-        rows.push([l.slug, part, title, words])
-      }
+    for (const { part, title, question } of appliedSections(l, watch)) {
+      const words = [...new Set(normalize(question).split(' '))].join(' ')
+      rows.push([l.slug, part, title, words])
     }
     return rows
   })
 }
 
 export function readingSearchPlugin() {
-  const id = 'virtual:reading-index'
+  const index = 'virtual:reading-index'
+  const titles = 'virtual:application-titles'
   return {
     name: 'atlas-reading-index',
     resolveId(source) {
-      if (source === id) return '\0' + id
+      if (source === index || source === titles) return '\0' + source
     },
     load(source) {
-      if (source === '\0' + id) {
-        const data = readingIndex((file) => this.addWatchFile(file))
-        return 'export default ' + JSON.stringify(data)
-      }
+      const watch = (file) => this.addWatchFile(file)
+      if (source === '\0' + index) return 'export default ' + JSON.stringify(readingIndex(watch))
+      if (source === '\0' + titles) return 'export default ' + JSON.stringify(applicationTitles(watch))
     },
   }
 }

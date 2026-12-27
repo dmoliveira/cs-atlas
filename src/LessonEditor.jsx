@@ -89,7 +89,7 @@ export default function LessonEditor({ slug, exercise }) {
           </div>
         )}
       </div>
-      <TestList exercise={exercise} rows={result?.rows} />
+      <TestList exercise={exercise} rows={result?.rows} showInputs />
     </div>
   )
 }
