@@ -36,7 +36,9 @@ Open [the first worked case](https://dmoliveira.github.io/cs-atlas/#/lesson/valu
 2. **Change an assumption.** In [the second case](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=variation) the prices vary. Enter the three charges in order, separated by commas. Check whether their sum matches the change in balance.
 3. **Run the starter.** Open [the lesson exercise](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=implementation) and choose **Run tests**. Compare the expected and received arrays for the first failure. Identify which value can be wrong even when the final balance looks right.
 4. **Repair it.** Change the function and use Ctrl/⌘ Enter to run the tests. Try another case on paper, such as a rider who has already paid the cap. Use **Show reference solution** to compare approaches.
-5. **Return to your work.** The browser saves the draft as you type. **My progress** shows predictions checked and implementations passed. The lesson’s numeric knowledge check still governs scheduled review.
+5. **Predict before running.** Open [the fare investigation](https://dmoliveira.github.io/cs-atlas/#/lesson/values?part=experiment). All four trials start with eight credits already paid. Write down the charge and closing balance for each fare. How many fares fit entirely within the remaining allowance? Enter your prediction and select **Run trials**.
+6. **Compare your draft.** Choose **Compare my draft** to run your saved function on the four inputs. If a row differs, check the charge first and then the balance. Edit the function in the implementation section and run the comparison again. The trial results are separate from the exercise tests.
+7. **Transfer the idea.** A different rider receives a capped receipt. Decide which prices could produce it before choosing **Show worked solution**. **My progress** records correct predictions and passed implementations. The lesson’s numeric knowledge check schedules review.
 
 **When a calculation stalls.** Use **Show check hint** before revealing the answer. For instance, [the network delay check](https://dmoliveira.github.io/cs-atlas/#/lesson/delay?part=checks) distinguishes forgetting the trip across the link from using bytes where the link rate counts bits. Revise one step and try again. Opening a hint, viewing the solution or reading the follow-up leaves completion unchanged. A correct numeric submission records the lesson. The follow-up is for self-assessment.
 
@@ -53,7 +55,7 @@ The original ends at 10 available and 2 missing. Four returns leave 13 available
 
 ## Study from a printed chapter
 
-In [Curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum), select a year and download its book. The books cover the core chapters. For the applied cases and the coding exercise, print from the lesson page or use the course notes. Each course and lesson also shows the matching PDF page. If your viewer opens at the cover, enter that number in the page box. The printed numbers match the PDF pages.
+In [Curriculum](https://dmoliveira.github.io/cs-atlas/#/curriculum), select a year and download its book. The books cover the core chapters. For the applied cases, coding exercise and investigation, print from the lesson page or use the course notes. Each course and lesson also shows the matching PDF page. If your viewer opens at the cover, enter that number in the page box. The printed numbers match the PDF pages.
 
 For a first session, print [Year 1, pages 4–7](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-1.pdf#page=4). Keep [the solution on page 156](https://dmoliveira.github.io/cs-atlas/output/pdf/cs-atlas-year-1.pdf#page=156) out of sight until you have written down your reasoning.
 
