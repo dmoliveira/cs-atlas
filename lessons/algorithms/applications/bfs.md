@@ -121,3 +121,55 @@ function shortestCount(graph, start, end) {
 The queue contains each reached vertex once. Each adjacency entry is inspected once when its source is expanded. Initializing the arrays and scanning the graph takes time proportional to the number of vertices plus edges.
 
 Test a triangle. A two-edge detour exists, but there is only one shortest route along the direct edge. Counting all paths through previously discovered neighbors would incorrectly add the detour.
+
+## Add a link that makes old shortest paths obsolete
+
+A campus route finder uses a row of neighbors for each numbered stop. The starting stop is zero and the destination is four. Stop zero initially has two direct neighbors, one and two. Both can reach three, which connects to four.
+
+In the original map the two shortest routes are 0–1–3–4 and 0–2–3–4. Adding a link from one to four gives a shorter route. The earlier pair of paths remains available, but it no longer belongs in the shortest-path count.
+
+The next trial adds a second shortcut through two. Finally a direct edge from zero to four makes every longer route irrelevant to the count.
+
+Keep distance and multiplicity together when interpreting the output. More links can give more alternatives without increasing the number of shortest routes.
+
+### Inputs
+
+~~~json
+[
+  ["Two long routes",[[[1,2],[0,3],[0,3],[1,2,4],[3]],0,4]],
+  ["Shortcut through one",[[[1,2],[0,3,4],[0,3],[1,2,4],[1,3]],0,4]],
+  ["Two shortcuts",[[[1,2],[0,3,4],[0,3,4],[1,2,4],[1,2,3]],0,4]],
+  ["Direct edge",[[[1,2,4],[0,3,4],[0,3,4],[1,2,4],[0,1,2,3]],0,4]]
+]
+~~~
+
+### Predict
+
+How many times does the shortest distance decrease across consecutive trials?
+
+### Hint
+
+Compare the first output component in each row with the preceding row.
+
+### Answer
+
+**2**. The distance changes from three to two, stays two, then falls to one. The third trial changes only the multiplicity.
+
+### Observations
+
+~~~json
+[
+  [[3,2],"Both three-link routes pass through stop three."],
+  [[2,1],"The new route through one alone attains the smaller distance."],
+  [[2,2],"Both neighbors of zero now reach the destination in one more link."],
+  [[1,1],"The single direct link beats every route through a neighbor."]
+]
+~~~
+
+### Transfer
+
+In the original map remove the link from three to four. What should the output be? Then add links from one and two to four. Explain which counts the algorithm should retain.
+
+### Worked solution
+
+Removing the only entrance to four makes it unreachable, giving [−1, 0]. Adding the two new links gives two paths of length two. Stop three still has two ways to reach it from zero, but neither contributes to the new destination count. The answer is [2, 2].

@@ -107,3 +107,55 @@ function mergeCounts(a, b) {
 A missing head has the substitute value Infinity, which is above every allowed key. The loop guard guarantees that at least one real key remains. Each iteration advances one or both indices, and neither index moves backward. The total number of consumed entries is the combined length of the inputs.
 
 Use the output as a compact index for the search project. If you need the position of the first record at a particular time, store a running total of all preceding multiplicities alongside each key.
+
+## Test whether splitting a record stream changes the counts
+
+A log contains six readings at times 1, 1, 2, 4, 4 and 4. Two servers divide the data between them. Each stores its own readings in sorted order. A client merges the streams and reports [time, multiplicity] for each distinct time.
+
+A correct merge should give the same result no matter where a contiguous split occurs. This property lets you check consistency without knowing which server held which record.
+
+Place the split at several positions, including inside each run of equal times. A merge that emits a row whenever one server’s run ends can report the same time twice when the other server still has matching readings.
+
+For each output, check the order of the times and sum the counts. Then compare the actual individual counts against the original log. The total alone cannot detect records attributed to the wrong time.
+
+### Inputs
+
+~~~json
+[
+  ["After one reading",[[1],[1,2,4,4,4]]],
+  ["After two readings",[[1,1],[2,4,4,4]]],
+  ["After four readings",[[1,1,2,4],[4,4]]],
+  ["After five readings",[[1,1,2,4,4],[4]]]
+]
+~~~
+
+### Predict
+
+How many of the four splits put at least one equal key on both servers?
+
+### Hint
+
+Check whether the last key on the first server equals the first key on the second.
+
+### Answer
+
+**3**. The first split divides the ones. The third and fourth divide the fours. Only the second lies between distinct values.
+
+### Observations
+
+~~~json
+[
+  [[[1,2],[2,1],[4,3]],"The two copies of time one come from different servers."],
+  [[[1,2],[2,1],[4,3]],"The streams meet at a boundary between distinct keys."],
+  [[[1,2],[2,1],[4,3]],"The three copies of four are split one and two."],
+  [[[1,2],[2,1],[4,3]],"The final time remains a single group even with the split reversed."]
+]
+~~~
+
+### Transfer
+
+The two streams contain [1, 1, 2, 4] and [2, 4, 4]. A student proposes concatenating them and counting adjacent runs. Give the correct merge and explain the failure.
+
+### Worked solution
+
+The correct output is [[1, 2], [2, 2], [4, 3]]. Concatenation yields [1, 1, 2, 4, 2, 4, 4], where a two comes after a four. Both times are split into separate runs. Comparing the two current heads before consuming equal keys restores the required order.

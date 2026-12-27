@@ -89,3 +89,55 @@ function breakEven(setup, scan, indexed) {
 A positive saving is necessary. Once it exists, q queries save q times that amount. The greatest q that cannot cover setup strictly is the floor of setup divided by saving. Adding one gives the first profitable count.
 
 With zero setup the first query already wins. With equal search costs the two plans may tie forever. Include both cases when you report the crossover in your search project.
+
+## Measure how one saved inspection changes the crossover
+
+A search service would spend 48 key inspections building a sorted index. A scan costs twelve inspections per query. The engineering team can choose among several lookup implementations with different costs after indexing.
+
+For each query, subtract indexed work from scan work. If this saving is positive, the index eventually pays for itself. A saving of six offsets the setup exactly after eight queries. The ninth is the first strict improvement.
+
+Now reduce the saving to one inspection per query. That small difference takes much longer to recover the setup cost. A zero or negative saving means that increasing the number of searches cannot make the indexed version cheaper.
+
+The trial output gives the first profitable query count. A null result says the crossover never occurs in this model. Compare the program’s answers with the two total costs at the preceding and reported counts.
+
+### Inputs
+
+~~~json
+[
+  ["Eight saved",[48,12,4]],
+  ["Six saved",[48,12,6]],
+  ["One saved",[48,12,11]],
+  ["No saving",[48,12,12]]
+]
+~~~
+
+### Predict
+
+How many indexed versions are already strictly cheaper after ten queries?
+
+### Hint
+
+Compare ten with each finite crossover. A version remains cheaper after the crossover because its per-query saving is positive.
+
+### Answer
+
+**2**. Only the first two versions have crossed their thresholds. At ten queries their totals are 88 and 108 inspections against 120 for scanning.
+
+### Observations
+
+~~~json
+[
+  [7,"At six queries the two totals tie. The seventh creates a saving."],
+  [9,"The setup exactly consumes the first eight savings."],
+  [49,"Forty-eight queries just recover the setup. One more is needed."],
+  [null,"The indexed plan keeps its fixed disadvantage at every query count."]
+]
+~~~
+
+### Transfer
+
+Suppose the first version must rebuild its index after every six queries because the data change. Does a workload of sixty queries make indexing cheaper? Explain the difference between this case and a single static archive.
+
+### Worked solution
+
+Every six-query period costs 48 + 6 × 4 = 72 inspections with the index and 6 × 12 = 72 without it. Ten periods still tie at 720. A static archive pays setup once and would cost only 288 inspections for the same sixty queries.

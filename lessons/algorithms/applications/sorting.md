@@ -109,3 +109,55 @@ function sortCost(values) {
 A comparison either triggers one shift or ends the current insertion. At most one comparison per insertion ends without a shift. This bounds the difference between the two counts by n − 1 for a nonempty input.
 
 A sorted list achieves that difference. A reversed list has no stopping comparison because each scan reaches index zero. Use both as controls when measuring the cost of preparing data for binary search.
+
+## Predict shifts from pairs that are out of order
+
+A classroom tool compares the cost of inserting the final reading into a sorted prefix. The first four values are 2, 4, 6 and 8. Each run appends a different fifth value.
+
+An inversion is a pair of positions where the earlier value exceeds the later one. In this experiment every inversion involves the final value. Count how many earlier keys exceed it. Each must shift one place to the right during insertion.
+
+The first four readings already cost three comparisons to insert, one for each after the first. The fifth reading can cause a final comparison with a smaller or equal prefix key. If it belongs at the very beginning, the scan reaches the boundary instead.
+
+The two returned numbers therefore answer different questions. The shift count measures displaced records, while the comparison count includes the work needed to decide when to stop.
+
+### Inputs
+
+~~~json
+[
+  ["Append ten",[[2,4,6,8,10]]],
+  ["Append six",[[2,4,6,8,6]]],
+  ["Append three",[[2,4,6,8,3]]],
+  ["Append one",[[2,4,6,8,1]]]
+]
+~~~
+
+### Predict
+
+What is the difference in the number of shifts between the last two runs?
+
+### Hint
+
+Count earlier values larger than three, then larger than one.
+
+### Answer
+
+**1**. Both runs make seven comparisons in total, but one moves all four earlier records while the other moves only three.
+
+### Observations
+
+~~~json
+[
+  [[4,0],"The first comparison stops the insertion. No earlier record shifts."],
+  [[5,1],"Eight moves right. The scan stops at the earlier six."],
+  [[7,3],"Eight, six and four shift. Comparing with two ends the scan."],
+  [[7,4],"All four earlier values shift. There is no fifth comparison in the final scan."]
+]
+~~~
+
+### Transfer
+
+For [5, 1, 4, 2], count the inversions directly. Then trace insertion sort and check whether every inversion causes exactly one shift.
+
+### Worked solution
+
+Five exceeds one, four and two. Four exceeds two. These are the four inversions. Inserting one shifts five. Inserting four shifts five again. Inserting two shifts five and four. Each shift moves the held key past one larger key, removing that inversion. Equal keys would contribute no inversion under the stable comparison.

@@ -105,3 +105,55 @@ function countThrough(values, limit) {
 The counter is shared by the calls of this one search. Each invocation contributes at most one. The returned boundary is the number of qualifying keys because the array begins at index zero.
 
 Count occurrences of an exact target by subtracting the number strictly below it from the number at most equal to it. This uses two searches. It can count a long run of duplicate values without reading every copy.
+
+## Watch a duplicate run move the boundary
+
+A sorted archive contains [1, 3, 3, 3, 7, 9, 11]. A recursive search returns how many entries are at most a limit and how many keys it inspected to decide.
+
+For a limit of three, the middle key at index three qualifies. The algorithm can count the entire prefix through that index without inspecting the two earlier copies of three. It searches the remaining interval [4, 7) to see whether more entries qualify.
+
+For a limit of two, the same first comparison sends the search left. An equal-value test that stops immediately at the first match would fail to account for later duplicates in other arrays.
+
+Each run starts with seven keys, so the middle divides the range into two three-entry parts. Predict whether the number of inspections changes even when the number of qualifying entries changes sharply.
+
+### Inputs
+
+~~~json
+[
+  ["Limit two",[[1,3,3,3,7,9,11],2]],
+  ["Limit three",[[1,3,3,3,7,9,11],3]],
+  ["Limit six",[[1,3,3,3,7,9,11],6]],
+  ["Limit seven",[[1,3,3,3,7,9,11],7]]
+]
+~~~
+
+### Predict
+
+Enter the largest jump in the qualifying count between consecutive runs.
+
+### Hint
+
+Compare the prefix sizes when the limit changes from two to three.
+
+### Answer
+
+**3**. The three equal keys enter the prefix together. The count changes from one to four in a single step.
+
+### Observations
+
+~~~json
+[
+  [[1,3],"Indices three, one and zero are inspected. Only the first key qualifies."],
+  [[4,3],"The whole run of threes belongs to the qualifying prefix."],
+  [[4,3],"No stored value lies between three and six."],
+  [[5,3],"Index four now qualifies, extending the prefix by one."]
+]
+~~~
+
+### Transfer
+
+Append twelve to the archive. For limits zero and twelve, how many comparisons does each recursive search perform? Use the half-open range and the stated middle rule.
+
+### Worked solution
+
+With eight keys the initial middle is index four. For zero the search visits indices four, two, one and zero before reaching an empty interval. For twelve it visits four, six and seven. The counts are four and three. An even-length interval leaves one more candidate on the left than on the right.

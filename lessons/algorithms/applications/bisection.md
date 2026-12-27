@@ -107,3 +107,55 @@ function deadline(rates, pages) {
 At least one page per minute is possible, so the initial upper bound suffices. Each test removes at least one candidate from further inspection. The search takes logarithmically many tests and each test scans the rates. For this particular model you can precompute their sum once.
 
 Check the answer with a direct calculation using the total rate. For a positive result, its capacity should meet the request and the preceding minute should fall short. This pair of checks is an independent certificate of minimality.
+
+## Find the boundary between two print deadlines
+
+Two printers work at four and six pages per minute. The scheduler can ask whether a batch fits in a given number of minutes. Its answer is true once the total available capacity reaches the requested page count.
+
+At minute two the printers can produce twenty pages. At minute three they can produce thirty. Focus on requests just below and above twenty. A one-page change may leave the answer unchanged or move the deadline by a full minute.
+
+In each trial the function searches over whole minutes. Its answer is the first minute with enough capacity. Check the reported time t by verifying that ten times t reaches the request and ten times the previous minute falls short.
+
+A successful test of the first inequality alone cannot establish minimality. A deadline of ten minutes would also suffice for every batch below.
+
+### Inputs
+
+~~~json
+[
+  ["Nineteen pages",[[4,6],19]],
+  ["Exact capacity",[[4,6],20]],
+  ["One extra page",[[4,6],21]],
+  ["Two extra pages",[[4,6],22]]
+]
+~~~
+
+### Predict
+
+Enter the first feasible minute for each of the four runs in order.
+
+### Hint
+
+Find the smallest whole number t with 10 × t at least the number of pages.
+
+### Answer
+
+**2, 2, 3, 3**. Nineteen and twenty fit within two minutes. Twenty-one and twenty-two require a third minute.
+
+### Observations
+
+~~~json
+[
+  [2,"One minute gives ten pages. Two minutes give twenty."],
+  [2,"The second minute meets the request exactly."],
+  [3,"Two minutes fall short by one. Three minutes suffice."],
+  [3,"The third minute has more than enough remaining capacity."]
+]
+~~~
+
+### Transfer
+
+The faster printer is unavailable during the second minute only. A job needs twenty-one pages. What is the first feasible deadline now? Explain why binary search can still work despite the interruption.
+
+### Worked solution
+
+The cumulative capacities are ten, fourteen and twenty-four pages at minutes one, two and three. The first feasible deadline is still three. Capacity never decreases, so once a time is feasible every later time remains feasible. The predicate must now account for the missing six pages from the interrupted minute.
