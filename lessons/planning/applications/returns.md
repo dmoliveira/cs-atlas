@@ -90,3 +90,55 @@ function present(events, discount) {
 Each event contributes independently, so a gap in the list represents elapsed time without a reward. Two events at the same time receive the same weight. Negative rewards account for costs.
 
 Use the delivery planner to record pickup fees, travel costs and the final payment at their actual times. Test with a discount of one to recover the ordinary total before exploring delayed rewards.
+
+## Find when a delayed reward covers an upfront cost
+
+A robot can decline a task for a return of zero. Accepting costs three points immediately. The task pays two points after one step and eight after two steps.
+
+For a discount factor g, the return is −3 + 2g + 8g². The cost stays fixed while the future payments gain weight as g increases. A positive return favors accepting over doing nothing.
+
+The first trial ignores every delayed payment. The second gives each step half the previous weight. The final trial values the whole sequence at face value.
+
+Notice that the larger payment is also farther away. A delay in that payment may change the decision even if the total undiscounted reward is unchanged.
+
+### Inputs
+
+~~~json
+[
+  ["Only immediate rewards",[[[0,-3],[1,2],[2,8]],0]],
+  ["Half weight per step",[[[0,-3],[1,2],[2,8]],0.5]],
+  ["Three quarters per step",[[[0,-3],[1,2],[2,8]],0.75]],
+  ["No discount",[[[0,-3],[1,2],[2,8]],1]]
+]
+~~~
+
+### Predict
+
+At a discount of 0.5, what is the return if the eight-point payment arrives one step later?
+
+### Hint
+
+Keep the first payment and the upfront cost unchanged. Apply three factors of one half to the larger payment.
+
+### Answer
+
+**-1**. The return becomes −3 + 2 × 0.5 + 8 × 0.5³ = −3 + 1 + 1. A single step of delay changes a tie into a loss.
+
+### Observations
+
+~~~json
+[
+  [-3,"The upfront cost is paid in full. Neither later reward contributes."],
+  [0,"The two future contributions are one and two. They exactly repay the initial three points."],
+  [3,"The later rewards contribute 1.5 and 4.5 points. After the cost, three remain."],
+  [7,"Both payments count in full. The total reward of ten exceeds the cost by seven."]
+]
+~~~
+
+### Transfer
+
+A scheduler offers to pay four points after one step instead of eight after two, while keeping the cost and other payment unchanged. At what discount do the two schedules tie? Which schedule wins for a discount of 0.75?
+
+### Worked solution
+
+The common terms cancel. Compare 4g with 8g². They tie at g = 0, when both delayed payments are ignored, and at g = 0.5, when each contributes two points. At 0.75 the earlier alternative contributes three while the original contributes 4.5. The original wins by 1.5 points.

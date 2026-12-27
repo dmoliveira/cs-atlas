@@ -103,3 +103,55 @@ function backup(states, values, discount) {
 The maximum is outside the expectation because the robot chooses an action before the outcome is known. Returning a fresh array ensures that no state accidentally uses an updated estimate from the same sweep.
 
 For an independent check, start the two-state test at zero. The first sweep gives [2, 5]. The second should give [6, 5] because the first state can then use the five-point continuation.
+
+## Watch a future reward change the first decision
+
+A robot starts in state zero. It can collect three points and finish, or pay one point to enter state one. In state one it tries a delivery. Success earns eight points and ends the trip. Failure earns zero and leaves it in state one. Each outcome has probability one half.
+
+Use a discount of 0.75. If the previous estimate of state one is v, the two actions at zero score three and −1 + 0.75v. The delivery action in state one scores 4 + 0.375v.
+
+The first trial starts with both estimates at zero. Each later trial uses the previous output as its old table. Both states must read the same old table during a sweep.
+
+Watch when the value of state zero first exceeds three. The delivery opportunity becomes more attractive as the estimate of its future value improves.
+
+### Inputs
+
+~~~json
+[
+  ["Start from zero",[[[[[1,3,-1]],[[1,-1,1]]],[[[0.5,8,-1],[0.5,0,1]]]],[0,0],0.75]],
+  ["Use the first table",[[[[[1,3,-1]],[[1,-1,1]]],[[[0.5,8,-1],[0.5,0,1]]]],[3,4],0.75]],
+  ["Use the second table",[[[[[1,3,-1]],[[1,-1,1]]],[[[0.5,8,-1],[0.5,0,1]]]],[3,5.5],0.75]],
+  ["Use the third table",[[[[[1,3,-1]],[[1,-1,1]]],[[[0.5,8,-1],[0.5,0,1]]]],[3.125,6.0625],0.75]]
+]
+~~~
+
+### Predict
+
+What old value for state one makes the two actions at state zero tie? Round to two decimal places.
+
+### Hint
+
+Set −1 + 0.75v equal to three and solve for v.
+
+### Answer
+
+**5.33**. Adding one gives 0.75v = 4, so the exact tie occurs at 16/3, about 5.33.
+
+### Observations
+
+~~~json
+[
+  [[3,4],"Entering state one scores minus one with the old estimates. The immediate reward wins."],
+  [[3,5.5],"Entering state one now scores two, still below three. The delivery value rises to 5.5."],
+  [[3.125,6.0625],"Entering state one now scores 3.125. It beats the immediate reward for the first time."],
+  [[3.546875,6.2734375],"Both new values use 6.0625 for the future delivery opportunity. Neither uses the newly computed 6.2734375."]
+]
+~~~
+
+### Transfer
+
+Solve for the limiting value of state one by setting its new estimate equal to its old estimate. Use that value to find the limiting value of state zero and the action the robot should choose there.
+
+### Worked solution
+
+The equation v = 4 + 0.375v gives 0.625v = 4, so v = 6.4. Entering state one then scores −1 + 0.75 × 6.4 = 3.8. The immediate alternative earns three. The limiting table is [3.8, 6.4], and paying the entry cost is the better action.

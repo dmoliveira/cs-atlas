@@ -98,3 +98,55 @@ function reserve(scores, blocks, fee) {
 Once the opponent removes every higher-scoring selected route, the lowest selected score remains available. Selecting the highest k + 1 scores maximizes that minimum. Negative scores still follow the same ordering because the player must complete the trip.
 
 For the delivery project, compare this simplified game with a grid where several routes share a corridor. A single blocked corridor may eliminate multiple routes, so treating them as independent alternatives can overstate the guarantee.
+
+## Price the extra reservation needed for each possible block
+
+A delivery game offers five routes with scores 6, 11, 11, 9 and 3. A reservation costs one point whether or not the route is used. The player knows the maximum number of blocks before making the reservations.
+
+With b possible blocks, reserve exactly b + 1 routes. The opponent can eliminate the b highest-scoring choices and leave the weakest reservation. The guaranteed score is that surviving route’s score minus all reservation fees.
+
+The two best routes tie. When the opponent gains its first block, a second reservation preserves the same gross guarantee. It still reduces the net guarantee because the player must pay for the extra route.
+
+Read the selected indices alongside the guaranteed net score. Each additional block changes which ranked route sets the guarantee. It also increases the fee total by one.
+
+### Inputs
+
+~~~json
+[
+  ["No blocks",[[6,11,11,9,3],0,1]],
+  ["One block",[[6,11,11,9,3],1,1]],
+  ["Two blocks",[[6,11,11,9,3],2,1]],
+  ["Three blocks",[[6,11,11,9,3],3,1]]
+]
+~~~
+
+### Predict
+
+What is the guaranteed net score if the opponent can block four routes and all five must be reserved?
+
+### Hint
+
+Take the smallest route score and subtract one point for every reservation.
+
+### Answer
+
+**-2**. The opponent can leave the route worth three. The five fees reduce the guarantee to 3 − 5 = −2.
+
+### Observations
+
+~~~json
+[
+  [[10,[1]],"Index one wins the tie for highest score. The only fee reduces eleven to ten."],
+  [[9,[1,2]],"Either surviving route pays eleven before fees. Two reservations leave a net score of nine."],
+  [[6,[1,2,3]],"The opponent can remove both routes worth eleven. The remaining nine covers three fees and leaves six."],
+  [[2,[1,2,3,0]],"The route worth six becomes the fallback. Four reservation fees reduce its net value to two."]
+]
+~~~
+
+### Transfer
+
+With two possible blocks, the player can pay a separate two-point fee for protection that reduces the block limit to one. The usual charge per reservation still applies. Is the protection worth buying, and what is the highest protection fee that would leave the player at least as well off?
+
+### Worked solution
+
+Without protection the guarantee is six. With protection the player needs just two reservations and guarantees nine before paying for protection. The extra two-point charge leaves seven, so buying it improves the worst case by one point. At a fee of three the two plans tie. Any higher fee makes protection worse.

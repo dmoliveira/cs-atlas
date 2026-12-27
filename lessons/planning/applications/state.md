@@ -112,3 +112,55 @@ function delivery(graph, start, a, b, goal) {
 Multiplying the location index by four leaves space for the four possible masks. The queue processes states in nondecreasing move count. The first goal state reached therefore gives a shortest route.
 
 For the project, compare the number of visited states with four times the number of locations. Revisit the same square with different masks and confirm that a permanently blocked corridor can make a goal unreachable.
+
+## Test whether a one-way shortcut makes delivery possible
+
+A courier starts at junction zero. Two corridors lead to pickup locations one and two. Each pickup has an exit to junction three, and junction three leads to the destination at four.
+
+The first map offers a route from the start to either pickup and then to the destination. It gives the courier no way to reach the other pickup afterward. A shortest-path search that checks each parcel separately could miss this problem.
+
+Add a single directed corridor in three different places. A return to the start allows the courier to visit the other branch. A return directly to a pickup can save a move. A link between the two pickup locations can save another.
+
+For each map, trace the courier’s parcel mask on every visit to junction three. The first visit may carry just one parcel. The second can carry both, so the search must admit that later state.
+
+### Inputs
+
+~~~json
+[
+  ["Separate branches",[[[1,2],[3],[3],[4],[]],0,1,2,4]],
+  ["Return to the start",[[[1,2],[3],[3],[4,0],[]],0,1,2,4]],
+  ["Return to pickup one",[[[1,2],[3],[3],[4,1],[]],0,1,2,4]],
+  ["Link the pickups",[[[1,2],[3,2],[3],[4],[]],0,1,2,4]]
+]
+~~~
+
+### Predict
+
+In the third trial, how many moves remain when the courier first reaches junction three carrying parcel two alone?
+
+### Hint
+
+The courier still needs to visit pickup one, return to junction three and then reach the destination.
+
+### Answer
+
+**3**. The remaining route is 3 → 1 → 3 → 4. The two visits to junction three have different masks.
+
+### Observations
+
+~~~json
+[
+  [null,"Each pickup can reach the destination, but neither can reach the other. No complete delivery exists."],
+  [6,"The route 0 → 1 → 3 → 0 → 2 → 3 → 4 revisits zero with one parcel and three with both."],
+  [5,"Collecting parcel two first lets the courier use 3 → 1 to reach the other pickup in one move."],
+  [4,"The new edge 1 → 2 gives a four-move route without revisiting a junction."]
+]
+~~~
+
+### Transfer
+
+In the first map, add an edge from the destination at four back to pickup two. Find the shortest delivery route. What can go wrong if the search stops at the first visit to the destination?
+
+### Worked solution
+
+Use 0 → 1 → 3 → 4 → 2 → 3 → 4, for six moves. The first visit to four carries only parcel one. Its only outgoing edge leads to two, where the second parcel is collected. Starting at pickup two would leave the courier unable to reach one. The search must test both location and mask before declaring success.

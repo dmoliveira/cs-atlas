@@ -94,3 +94,55 @@ function estimate(position, pickups, goal) {
 The two possible orders cover every successful route with two pickups. Taking the minimum keeps the estimate valid even when the nearer pickup would be a poor first choice. The bound can only be too small when walls force extra travel.
 
 Compare A* using this estimate with breadth-first search on the same map. Check that the optimal costs agree before comparing the number of states expanded.
+
+## Find where the best pickup order changes
+
+A robot must collect two parcels on a grid. Parcel A is at (0, 0), parcel B at (6, 0) and the destination at (2, 3). The robot starts somewhere on the horizontal segment between the parcels.
+
+Every complete route contains six moves between the pickup locations. The final leg costs seven moves from B and five from A. Visiting B last therefore adds two moves to the final leg.
+
+For a starting position (x, 0) with x between zero and six, the A-first route costs x + 6 + 7. The B-first route costs (6 − x) + 6 + 5. Compare these expressions before assuming that the closest parcel should come first.
+
+The trials use a grid without walls. The shorter length is exact in that setting. With obstructions, the same calculation provides a lower bound because a wall can force additional travel.
+
+### Inputs
+
+~~~json
+[
+  ["Start at A",[[0,0],[[0,0],[6,0]],[2,3]]],
+  ["One step from A",[[1,0],[[0,0],[6,0]],[2,3]]],
+  ["Two steps from A",[[2,0],[[0,0],[6,0]],[2,3]]],
+  ["Start at B",[[6,0],[[0,0],[6,0]],[2,3]]]
+]
+~~~
+
+### Predict
+
+At position (4, 0), what is the length of the shorter complete route in moves?
+
+### Hint
+
+Compute the starting distance to each parcel. Add six for the middle leg and the appropriate final distance.
+
+### Answer
+
+**13**. A first takes 4 + 6 + 7 = 17 moves. B first takes 2 + 6 + 5 = 13.
+
+### Observations
+
+~~~json
+[
+  [13,"A is free to collect immediately. The remaining legs take six and seven moves."],
+  [14,"The A-first route takes fourteen moves. The B-first route takes sixteen."],
+  [15,"The two orders tie. The shorter first leg through A is balanced by the longer final leg from B."],
+  [11,"B can be collected immediately. The six moves to A and five to the goal give eleven."]
+]
+~~~
+
+### Transfer
+
+Keep the start at (2, 0) but move the destination to (0, 3). Which order now wins even though A is nearer? Find both lengths and explain why choosing the closest parcel can lose.
+
+### Worked solution
+
+A first gives 2 + 6 + 9 = 17 moves. B first gives 4 + 6 + 3 = 13. The extra two moves to reach B first save six on the last leg. The best order depends on where the robot must finish as well as its starting position.

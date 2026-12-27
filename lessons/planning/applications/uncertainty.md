@@ -102,3 +102,55 @@ function choose(routes, deadline, target) {
 The loop evaluates each distribution before comparing routes. A strict improvement preserves the earlier index when expected times tie. If fractions are represented in floating point, check how rounding affects close comparisons at the target.
 
 For the delivery project, vary the deadline and target independently. A change in the selected route identifies the point where the expected-time winner becomes infeasible.
+
+## Find the route changes caused by a tighter reliability target
+
+A dispatcher has four possible routes and an inclusive deadline of eight minutes. Each route has a distribution of travel times. A route qualifies only if its chance of arriving on time meets the required target.
+
+Route zero has mean 6.5 minutes and on-time probability 0.5. Route one has mean 7.25 and probability 0.75. Route two takes eight minutes exactly. Route three usually takes five minutes but occasionally takes 24, giving a mean of 7.375 and probability 0.875.
+
+The dispatcher chooses the lowest mean among qualifying routes. Each time the target passes a route’s on-time probability, that option drops out. A route exactly on the target still qualifies.
+
+Compare the chosen indices with the order of the means. The most reliable route is always available here, but it becomes the best feasible choice only when every faster alternative fails the target.
+
+### Inputs
+
+~~~json
+[
+  ["Half the trips on time",[[[[4,0.5],[9,0.5]],[[6,0.75],[11,0.25]],[[8,1]],[[5,0.875],[24,0.125]]],8,0.5]],
+  ["Three quarters on time",[[[[4,0.5],[9,0.5]],[[6,0.75],[11,0.25]],[[8,1]],[[5,0.875],[24,0.125]]],8,0.75]],
+  ["Seven eighths on time",[[[[4,0.5],[9,0.5]],[[6,0.75],[11,0.25]],[[8,1]],[[5,0.875],[24,0.125]]],8,0.875]],
+  ["Nine tenths on time",[[[[4,0.5],[9,0.5]],[[6,0.75],[11,0.25]],[[8,1]],[[5,0.875],[24,0.125]]],8,0.9]]
+]
+~~~
+
+### Predict
+
+With a target of 0.8, enter the original index of the selected route.
+
+### Hint
+
+Eliminate routes with probabilities below 0.8. Compare the two remaining expected times.
+
+### Answer
+
+**3**. Routes two and three qualify. Route three averages 7.375 minutes, below route two’s eight.
+
+### Observations
+
+~~~json
+[
+  [0,"Every route qualifies. Route zero has the lowest expected time."],
+  [1,"Route zero drops out. Route one meets the threshold exactly and has the best remaining mean."],
+  [3,"Route three qualifies at equality. Its mean is smaller than the reliable route’s eight minutes."],
+  [2,"Only route two reaches this probability. Its deterministic eight minutes count as on time."]
+]
+~~~
+
+### Transfer
+
+The deadline moves to seven minutes and the target remains 0.9. Is any route feasible? Find the highest target that still allows a route and identify its index.
+
+### Worked solution
+
+The on-time probabilities become 0.5, 0.75, zero and 0.875. The eight-minute deterministic route now misses every time. None reaches 0.9. The largest feasible target is 0.875, achieved by route three, which arrives in five minutes in seven eighths of cases.
