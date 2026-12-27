@@ -97,3 +97,55 @@ function calibration(rows, bins) {
 The absolute value belongs outside the sum within each bin. Two identical scores of 0.5 with outcomes zero and one have a perfect group average, even though each individual prediction differs from its outcome.
 
 Empty bins contribute zero. A single wide bin can conceal errors that cancel across score ranges. For the project, display the group counts and compare results at several fixed resolutions.
+
+## Watch calibration errors cancel inside broad bins
+
+Four journeys receive delay scores of 0.125, 0.375, 0.625 and 0.875. Their outcomes are zero, one, zero and one. The average predicted delay probability is one half. Exactly half the journeys are late.
+
+The signed differences between scores and outcomes are 0.125, −0.625, 0.625 and −0.125. A calibration summary adds these differences within each bin before taking an absolute value. Opposite signs can cancel inside the same bin.
+
+Try changing only the number of equal-width bins. With two bins, the first two differences share one bin. With three, the middle two share the central bin instead. The two partitions have different boundaries, so adding a bin can actually reduce the reported gap.
+
+With only four journeys, a bin may hold just one outcome. Treat this as an exercise in reading the statistic. A reliable estimate for a range of scores requires more observations in that range.
+
+### Inputs
+
+~~~json
+[
+  ["One bin",[[[0.125,0],[0.375,1],[0.625,0],[0.875,1]],1]],
+  ["Two bins",[[[0.125,0],[0.375,1],[0.625,0],[0.875,1]],2]],
+  ["Three bins",[[[0.125,0],[0.375,1],[0.625,0],[0.875,1]],3]],
+  ["Four bins",[[[0.125,0],[0.375,1],[0.625,0],[0.875,1]],4]]
+]
+~~~
+
+### Predict
+
+What gap would eight equal-width bins report for these same four observations?
+
+### Hint
+
+The scores are spaced a quarter of the range apart. Each of the eight bins has width one eighth.
+
+### Answer
+
+**0.375**. No two scores share a bin. The four occupied bins contribute the same absolute differences as in the four-bin trial. Empty bins add zero.
+
+### Observations
+
+~~~json
+[
+  [0,"All four signed differences cancel. The average score matches the overall delay fraction."],
+  [0.25,"Each half has an absolute signed sum of 0.5. The combined gap is one divided by four."],
+  [0.0625,"The two largest differences cancel in the middle bin. The two outer bins contribute 0.125 each."],
+  [0.375,"Each score is alone. The absolute differences sum to 1.5, giving a gap of 0.375."]
+]
+~~~
+
+### Transfer
+
+A colleague claims the three-bin result proves that the classifier improved compared with the two-bin result. Use the counts and signed differences to respond. What would you hold fixed to compare two versions of the classifier?
+
+### Worked solution
+
+The forecasts and outcomes are identical. The lower result comes from putting −0.625 and 0.625 together instead of separating them. Compare versions on the same held-out journeys, with the same bin edges and weighting rule. Report each bin’s count, average score and observed rate alongside the overall gap so that cancellations are visible.

@@ -101,3 +101,55 @@ function update(rows, b, w, rate) {
 A single pass over the batch produces both derivatives. Repeating every observation the same number of times leaves the update unchanged because each total and the batch size grow by the same factor.
 
 For the journey project, save the parameters and training objective after each step. A falling objective checks the optimizer on those rows. Use a separate set of routes to decide whether the predictions transfer.
+
+## Find a learning rate that overshoots the target
+
+A planning model predicts b + wx minutes. Two training journeys take two minutes at distance zero and six minutes at distance two. Start each trial with b and w both zero. The initial half mean squared error is (4 + 36)/4 = 10.
+
+The first batch has prediction errors −2 and −6. Their mean is −4, and the mean of the errors multiplied by distance is −6. A step with learning rate r therefore moves to b = 4r and w = 6r.
+
+The returned pair contains parameters. To see whether the step helps, substitute those parameters into the prediction rule. The new predictions are 4r and 16r. Compare each with its target and divide the sum of squared errors by four.
+
+Every run starts at the same point. This isolates the effect of step size from the effect of having taken more steps.
+
+### Inputs
+
+~~~json
+[
+  ["One eighth",[[[0,2],[2,6]],0,0,0.125]],
+  ["One quarter",[[[0,2],[2,6]],0,0,0.25]],
+  ["One half",[[[0,2],[2,6]],0,0,0.5]],
+  ["One full step",[[[0,2],[2,6]],0,0,1]]
+]
+~~~
+
+### Predict
+
+At a learning rate of 0.375, what is the objective immediately after the first step?
+
+### Hint
+
+The new predictions are 4 × 0.375 and 16 × 0.375. Only one of those misses its target.
+
+### Answer
+
+**0.0625**. The predictions are 1.5 and six. The squared errors sum to 0.25, which gives 0.25/4 = 0.0625.
+
+### Observations
+
+~~~json
+[
+  [[0.5,0.75],"Predictions of 0.5 and 2 leave errors of −1.5 and −4. The objective falls to 4.5625."],
+  [[1,1.5],"Predictions of one and four leave errors of −1 and −2. The objective falls to 1.25."],
+  [[2,3],"The first prediction is exact and the second overshoots by two. The objective is one."],
+  [[4,6],"The predictions jump to four and sixteen. The objective rises to 26, above the initial ten."]
+]
+~~~
+
+### Transfer
+
+Start from the third trial’s output and take a second step at rate 0.5. Compute both gradients, the new parameters and the loss. Does this second step undo the initial improvement?
+
+### Worked solution
+
+The errors are zero and two, so the intercept gradient is one and the slope gradient is two. Subtracting half of each gives b = 1.5 and w = 2. The predictions become 1.5 and 5.5. Both errors are −0.5, so the loss falls from one to 0.125. The second step improves the fit further.

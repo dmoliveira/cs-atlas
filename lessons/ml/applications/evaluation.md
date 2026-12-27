@@ -100,3 +100,55 @@ function scoreRoute(rows, held, b, w) {
 The split is based on the route label, so rows from the same route can appear anywhere in the input. The two errors have the same denominator and test population. Changing any held-out duration changes the scores but leaves the training mean fixed.
 
 In the project, also record which rows were used to fit the supplied coefficients. The scoring function cannot detect whether an upstream training step used the test data.
+
+## Hold out every route once and compare the errors
+
+A transit team collects two journeys on each of four routes. Each route has its own fixed delay, but all four have the same rate of two minutes per kilometer. Within each route the two distances average exactly two kilometers.
+
+To evaluate the model on an unseen route, leave that route out and fit the line on the other three. The training journeys come in pairs equally spaced around two kilometers. Their shared slope is two, and the fitted intercept is the average fixed delay among the three training routes.
+
+Each trial supplies the coefficients for its particular training split. The baseline predicts the mean time of those same training journeys. The output gives that mean followed by the two test errors.
+
+Look beyond the average across routes. A model can improve substantially on two routes and still leave a large error on the others. Here each route contributes one vote because every test set contains two journeys.
+
+### Inputs
+
+~~~json
+[
+  ["Hold out A",[[["A",1,3],["A",3,7],["B",1,6],["B",3,10],["C",0,4],["C",4,12],["D",1,9],["D",3,13]],"A",5,2]],
+  ["Hold out B",[[["A",1,3],["A",3,7],["B",1,6],["B",3,10],["C",0,4],["C",4,12],["D",1,9],["D",3,13]],"B",4,2]],
+  ["Hold out C",[[["A",1,3],["A",3,7],["B",1,6],["B",3,10],["C",0,4],["C",4,12],["D",1,9],["D",3,13]],"C",4,2]],
+  ["Hold out D",[[["A",1,3],["A",3,7],["B",1,6],["B",3,10],["C",0,4],["C",4,12],["D",1,9],["D",3,13]],"D",3,2]]
+]
+~~~
+
+### Predict
+
+Enter the average baseline error and the average line error across the four held-out routes, in minutes.
+
+### Hint
+
+Average the second entry of each result for the baseline. Repeat with the third entries for the line.
+
+### Answer
+
+**3.5, 2**. The baseline errors sum to fourteen. The line errors sum to eight. Dividing each by four gives 3.5 and two minutes.
+
+### Observations
+
+~~~json
+[
+  [[9,4,4],"The baseline misses by six and two minutes. The line overestimates both A journeys by four."],
+  [[8,2,0],"The line predicts six and ten exactly. The mean misses both observations by two."],
+  [[8,4,0],"The line again fits both observations. The larger distance range doubles the baseline error compared with route B."],
+  [[7,4,4],"The line underestimates both durations by four minutes. The baseline misses by two and six."]
+]
+~~~
+
+### Transfer
+
+The team wants to guarantee that every route has a mean absolute error strictly below three minutes. Does either method meet this target? For the line, what extra information would let you correct the predictions for A and D in this dataset?
+
+### Worked solution
+
+Neither meets the target. Both have errors of four on A and D. The line’s error is a constant offset within each of these routes. A known fixed delay for the new route would let the model replace its training intercept with one for A or seven for D. Estimating those delays from the held-out answers would invalidate this test. Collect independent measurements or use a feature known before prediction.

@@ -94,3 +94,55 @@ function fitTrip(base, farther, extra) {
 The controlled comparisons make the denominators positive and cancel the intercept and the unchanged feature. The recovered model reproduces all three training times. A zero slope is valid when changing the corresponding feature has no effect in the data.
 
 For the project, use these coefficients as a hand-calculated reference for a small synthetic dataset. Then add random variation and compare the three-point estimate with a fit using all training journeys.
+
+## Measure how a timing error changes a fitted slope
+
+A transit analyst records a base trip of two kilometers with one stop in twelve minutes. A trip with two additional stops takes eighteen minutes. The analyst uses a third trip at a greater distance to estimate the travel time per kilometer.
+
+The underlying model has three fixed minutes, three minutes per kilometer and three per stop. In each trial, the timer on the longer trip accidentally includes two minutes of waiting before departure. The other two observations are accurate.
+
+A difference in time divided by a difference in distance estimates the slope. The extra two minutes therefore add 2 divided by the distance increase to the fitted slope. The intercept shifts to keep the prediction for the base trip exact.
+
+A negative fitted intercept is a clue to investigate the measurements. With only three observations, the model can reproduce all three reported times even when one measurement is wrong.
+
+### Inputs
+
+~~~json
+[
+  ["One extra kilometer",[[2,1,12],[3,1,17],[2,3,18]]],
+  ["Two extra kilometers",[[2,1,12],[4,1,20],[2,3,18]]],
+  ["Four extra kilometers",[[2,1,12],[6,1,26],[2,3,18]]],
+  ["Eight extra kilometers",[[2,1,12],[10,1,38],[2,3,18]]]
+]
+~~~
+
+### Predict
+
+Using the first trial’s fitted coefficients, how many minutes too high is the prediction for a trip of eight kilometers with one stop?
+
+### Hint
+
+Compare the fitted and true times. Both lines agree at two kilometers, so the error grows only over the next six.
+
+### Answer
+
+**12**. The fitted slope exceeds the true slope by two minutes per kilometer. Six additional kilometers give an error of twelve minutes. The predictions are 42 and 30 minutes.
+
+### Observations
+
+~~~json
+[
+  [[-1,5,3],"The timing error adds two minutes per kilometer. The intercept falls below zero to compensate."],
+  [[1,4,3],"The slope error falls to one minute per kilometer. The stop coefficient stays at three."],
+  [[2,3.5,3],"The same two-minute error now changes the slope by half a minute per kilometer."],
+  [[2.5,3.25,3],"The largest distance contrast brings both the slope and the intercept closest to their true values."]
+]
+~~~
+
+### Transfer
+
+The analyst can choose one more accurately timed journey. Should it have two kilometers and five stops or ten kilometers and one stop? Use the first trial to show which observation would reveal the timing problem.
+
+### Worked solution
+
+At two kilometers and five stops, both models predict 24 minutes. Changing only stops leaves the distance error hidden. At ten kilometers and one stop, the fitted model predicts −1 + 50 + 3 = 52 minutes. The accurate time is 3 + 30 + 3 = 36. The longer trip separates the two explanations by sixteen minutes.

@@ -95,3 +95,55 @@ function routeDelay(times, reference, weight) {
 The estimate is a weighted average between the route mean and the reference whenever both are present. With positive weight and no observations the reference alone determines the result. With observations and zero weight the ordinary mean returns.
 
 For the project, compare several weights on a validation set of journeys. Inspect errors on routes with few observations and on routes with many. Their sensitivity to the same weight will differ.
+
+## Find how many trips outweigh a reference estimate
+
+A new route has a reference delay of four minutes. Compare four possible datasets for this route. The smallest contains one trip delayed by twelve minutes. The larger datasets contain pairs of delays of ten and fourteen minutes, also averaging twelve.
+
+The model charges a squared penalty for moving away from the reference. With weight four, the reference contributes as much to the estimate as four observations of four minutes each. If n observations average twelve, the fitted delay is (12n + 16)/(n + 4).
+
+The estimate moves toward twelve as the dataset grows. The mean stays fixed throughout these trials so the change comes entirely from the number of observations. Its distance from the reference is 8n/(n + 4).
+
+The penalty helps stabilize a sparse estimate. It also means that accidentally counting the same records twice will change the result even when their mean is identical.
+
+### Inputs
+
+~~~json
+[
+  ["One trip",[[12],4,4]],
+  ["Two trips",[[10,14],4,4]],
+  ["Four trips",[[10,14,10,14],4,4]],
+  ["Eight trips",[[10,14,10,14,10,14,10,14],4,4]]
+]
+~~~
+
+### Predict
+
+How many observations averaging twelve are needed for the fitted delay to reach ten minutes exactly?
+
+### Hint
+
+Ten lies six minutes above the reference, three quarters of the way from four to twelve. Set the data’s share of the weight to three quarters.
+
+### Answer
+
+**12**. Solving n/(n + 4) = 3/4 gives n = 12. The fitted value is (144 + 16)/16 = 10.
+
+### Observations
+
+~~~json
+[
+  [5.6,"The reference carries four fifths of the weight. The single observation moves the estimate by 1.6 minutes."],
+  [6.666666666666667,"The data now carry one third of the weight, giving a delay of 20/3 minutes."],
+  [8,"The data and reference have equal weight. The estimate is halfway between four and twelve."],
+  [9.333333333333334,"The observations now carry two thirds of the weight. The estimate is still below the sample mean."]
+]
+~~~
+
+### Transfer
+
+A reporting job duplicates all four records from the third trial. The database now looks like the fourth trial. What estimate should the report have produced? If the duplicate rows cannot be removed, what penalty weight would restore that estimate?
+
+### Worked solution
+
+The four distinct observations should give eight minutes. Duplicating all records doubles the contribution of the data to the objective. Doubling the penalty to eight restores the same balance, giving (96 + 8 × 4)/(8 + 8) = 8. This correction relies on every record having been duplicated equally. Uneven duplication can also shift the sample mean.
